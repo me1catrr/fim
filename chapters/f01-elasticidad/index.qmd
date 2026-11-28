@@ -779,13 +779,13 @@ $D_{33} = G$. Es un buen test: compruébalo numéricamente después de programar
 
 ### 6.2 · Implementación con la biblioteca del curso
 
-La función `matriz_constitutiva` de la biblioteca docente (hoy en la propuesta `TensionesF01`, que se integrará en `FIM.jl`) equivale a `hooke` de CALFEM (correspondencia en ADR-011):
+La función `matriz_constitutiva` de la biblioteca docente `FIM.jl` equivale a `hooke` de CALFEM (correspondencia en ADR-011):
 
-{{< codigo archivo="code/julia/propuestas/f01/src/TensionesF01.jl" region="matriz_constitutiva" lang="julia" >}}
+{{< codigo archivo="code/julia/FIM.jl/src/tensiones.jl" region="matriz_constitutiva" lang="julia" >}}
 
 Las deformaciones salen del gradiente de desplazamientos como en @eq-descomposicion:
 
-{{< codigo archivo="code/julia/propuestas/f01/src/TensionesF01.jl" region="deformaciones" lang="julia" >}}
+{{< codigo archivo="code/julia/FIM.jl/src/tensiones.jl" region="deformaciones" lang="julia" >}}
 
 Y este es el cálculo de E01 que genera las cifras de este capítulo (`code/julia/referencia/generar_f01.jl`):
 
@@ -811,15 +811,15 @@ $D_{11} = E/(1-\nu^2) =$ {{< num f01 material.D_tp_11_GPa dec=2 unidad=GPa >}}.
 
 ### 6.3 · Tests independientes y detección de errores
 
-Un código que «da números» no está verificado. Los tests de `code/julia/propuestas/f01/test/runtests.jl` contrastan cada función con una referencia **independiente** de la implementación:
+Un código que «da números» no está verificado. Los tests de `FIM.jl` (`code/julia/FIM.jl/test/test_tensiones.jl` y `test_tensiones_signos.jl`) contrastan cada función con una referencia **independiente** de la implementación:
 
 ::: verificacion
 - **Formas cerradas a mano**: $\lambda$, $G$ y $K$ del acero; $D_{11} = E/(1-\nu^2)$.
 - **Otra vía de cálculo**: la $\mathbf D$ de tensión plana coincide con la inversa de la submatriz $(x, y, xy)$ de la flexibilidad 3D, y la de deformación plana con la submatriz de la rigidez 3D; los principales, con la solución trigonométrica de la cúbica característica.
 - **Casos físicos**: tracción uniaxial (Poisson), presión hidrostática ($\operatorname{tr}\boldsymbol\varepsilon = -p/K$), cortante puro ($\tau = G\gamma$), giro rígido sin deformación.
 - **Casos límite**: $\nu = 0$ (sin acoplamiento), $\nu = \tfrac12$ (rechazado con mensaje), $E$ y $\nu$ intercambiados (mensaje razonado).
-- **Benchmarks** de `planificacion/benchmarks.md`: **B-01** (tensor $[[a, b, 0], [b, a, 0], [0, 0, c]]$ con principales $a \pm b$ y $c$) y **B-02** (energía $W > 0$ en 20 estados aleatorios con semilla fija).
-- **Reproducibilidad**: regenerar `f01.json` no produce diferencias, y el interactivo P01 reproduce el JSON (`node:test`).
+- **Benchmarks** de `planificacion/benchmarks.md`: **B-02** (energía $W > 0$ en 20 estados aleatorios con semilla fija). **B-01** (tensor $[[a, b, 0], [b, a, 0], [0, 0, c]]$ con principales $a \pm b$ y $c$) se incorpora a `FIM.jl` en el hito N2.
+- **Reproducibilidad**: la integración continua regenera `f01.json` y exige el mismo resultado, y el interactivo P01 reproduce el JSON (`node:test`).
 
 Tolerancias justificadas en la cabecera de cada fichero de pruebas (relativas de $10^{-12}$ para fórmulas directas, de $10^{-8}$ para la cúbica cerca de raíces dobles).
 :::
@@ -928,7 +928,7 @@ La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea defi
 
 **Software:**
 
-- Julia 1.12.3, biblioteca estándar (`LinearAlgebra`). Propuesta `TensionesF01` 0.1.0 (`code/julia/propuestas/f01/`), que se integrará en `FIM.jl`.
+- Julia 1.12.3 y la biblioteca docente `FIM.jl` (`code/julia/FIM.jl/`, solo biblioteca estándar).
 - Quarto 1.10.19 con Observable JS; el runtime OJS de Quarto carga Observable Plot, Inputs y d3 desde jsdelivr (interactivo P01; aceptado en ADR-013, con la condición de que la página siga siendo útil sin JavaScript ni red, que cumple la tabla equivalente).
 - CALFEM (función `hooke`), como documentación de la metodología: <https://github.com/CALFEM/calfem-matlab> (licencia MIT).
 - Adaptación de `resistencia` (`Resistencia.jl/src/Tensiones.jl` y `recursos/js/tensiones.js`, commit `3b2d487`, MIT): <https://github.com/me1catrr/resistencia>.

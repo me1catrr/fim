@@ -3,7 +3,7 @@
 // se contrastan con data/referencia/f01.json, generado en Julia
 // (code/julia/referencia/generar_f01.jl), en assets/js/tensiones.test.js.
 //
-// Convenios (los mismos que la propuesta Julia TensionesF01 y FIM.jl; ADR-010):
+// Convenios (los mismos que FIM.jl, src/tensiones.jl; ADR-010):
 //  - SI: Pa, m, deformaciones adimensionales. La presentación (MPa, με) la
 //    hace quien llama.
 //  - Tracción positiva. sigma[i][j]: i = normal del plano, j = dirección.
@@ -15,7 +15,7 @@
 //
 // Adaptado de resistencia@3b2d487, recursos/js/tensiones.js (MIT, © 2026
 // Rafael Castro Triguero): álgebra 3×3, Jacobi y Mohr. Cambios: SI, nombres
-// alineados con TensionesF01, funciones nuevas de deformaciones y
+// alineados con FIM.jl, funciones nuevas de deformaciones y
 // constitutivas, supresión de lo que F01 no usa. Código original de FIM (MIT)
 // en el resto.
 
