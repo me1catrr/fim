@@ -29,6 +29,7 @@ de `HEAD` (ADR-002).
 | Fichero | Contenido |
 |:--|:--|
 | `src/referencia.jl` | `escribir_referencia`, `leer_referencia`, `diferencias_referencia` y `CONVENCIONES` (ADR-002) |
+| `src/tensiones.jl` | Tensor de tensiones, deformaciones, constantes elásticas, Hooke generalizada y `matriz_constitutiva` (≈ `hooke` de CALFEM: Voigt con γ ingenieril; deformación plana 3×3); integrado de la propuesta de F01 (N1b) |
 | `src/elementos.jl` | Barra articulada y viga-pórtico 2D: geometría, transformación y rigidez local y global |
 | `src/topologia.jl` | `numerar_gdl`, `gdl_elemento`, `coordenadas_elemento`, `ensamblar!`, `extraer_desplazamientos` |
 | `src/resolucion.jl` | `resolver` (partición, Cholesky, sin inversas), `diagnosticar_rigidez`, `MecanismoError` |
@@ -37,7 +38,7 @@ de `HEAD` (ADR-002).
 | `analiticas/` | Soluciones analíticas **independientes del motor** (no cargan `FIM`) |
 | `ejemplos/` | Casos resueltos con la API, probados y aptos para el shortcode `codigo` |
 | `scripts/comprobar_referencias.jl` | Reproducibilidad de los JSON (lo ejecuta la CI) |
-| `test/` | Infraestructura, elementos, resolución, esfuerzos y B-13 |
+| `test/` | Infraestructura, tensiones (propuesta F01, signos y unidades), elementos, resolución, esfuerzos y B-13 |
 
 ## Correspondencia con CALFEM (ADR-011)
 
@@ -67,5 +68,9 @@ giro antihorario positivo.
   `resistencia/scripts/generar_referencia_e01.jl` (me1catrr/resistencia,
   commit `3b2d487a5d065c80adf300a224f02261cb1ee3df`, MIT, © 2026 Rafael
   Castro Triguero). Cambios descritos en la cabecera del fichero.
+- `src/tensiones.jl`: propuesta `TensionesF01` de la línea F01 (me1catrr/fim,
+  PR #3, commit `50cbdfe5e83e321bdaf2f5d847511f514047188c`), que a su vez
+  adapta `Resistencia.jl/src/Tensiones.jl` de me1catrr/resistencia (commit
+  `3b2d487a5d065c80adf300a224f02261cb1ee3df`, MIT).
 - Metodología inspirada en CALFEM (Lund University, MIT), leído como
   documentación (ADR-001); no se copia código.
