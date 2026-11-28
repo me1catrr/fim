@@ -75,6 +75,7 @@ caso está en `code/julia/FIM.jl/` y en `data/referencia/`):
 | B-22 | F04 | Brazo inclinado α en el plano y–z, empotrado en el eje, con pesos verticales (datos en ADR-012 §4: L = 2,8 m, α = 25°, P = 1200 N en L/2 y L) | Flecha normal por superposición del voladizo; M_emp = −ΣP·d; V = −ΣP·cos α y N = −ΣP·sen α por tramos; salto de V en nudos cargados; equilibrio global de fuerzas y momentos alrededor de +x | Analítica | analítica |
 | B-23 | F04 | Mismo brazo con la conectividad invertida (i↔j) | N y V se conservan; M cambia de signo; la fibra traccionada en globales no cambia | Analítica (ADR-012 §4) | analítica |
 | B-24 | F04 | Esfuerzos de FIM frente a `beam2s` de CALFEM en elementos inclinados de B-22 | N, V y M iguales sin conversión (ADR-010) | Resultados de CALFEM 3.6 como documentación (ADR-001) | independiente |
+| B-25 | F02/F04 | Voladizo inclinado (β = α o π − α, en el sistema 2D de ADR-012) empotrado en el eje, con peso propio q = ρgA y pesos verticales P_k en a_k; datos del brazo de ADR-012 §4 y ρ, g de la especificación §5 (NOR) | Superposición de B-05, B-08 y B-09 con la proyección del peso: δ = cos β·[qL⁴/(8EI) + Σ P_k a_k²(3L − a_k)/(6EI)]; ū = −sen β·[qL²/(2EA) + Σ P_k a_k/(EA)]; M_emp = −cos β·[qL²/2 + Σ P_k a_k], V = −cos β·[qL + ΣP_k], N = −sen β·[qL + ΣP_k] (ADR-010); U − U_h exacta. Con α = 25°: q = 308,03 N/m, δ = 2,9976·10⁻³ m, M_emp = −5662,15 N·m | Analítica | analítica |
 
 ## Reglas de implementación (Fases 2 y 3)
 
