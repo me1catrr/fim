@@ -254,6 +254,9 @@ class BibliotecaSimbolos(unittest.TestCase):
         self.assertEqual(usados - self.ESPERADOS, set())
 
 
+DATOS_PRUEBA = json.dumps({"e01": {"eps_a_me": 500.26, "neg": -3, "texto": "no", "ok": True, "anidado": {"x": 2}},
+                           "lista": [1, 2.5]})
+
 SVG_OK = """```{=html}
 <svg class="fim-fig" id="fprueba" viewBox="0 0 400 200"%s>
 <title>Título</title><desc>Descripción completa.</desc>
@@ -277,12 +280,17 @@ class ContratoFiguras(unittest.TestCase):
         "color rgb": SVG_OK % ("", '<path fill="rgb(1,2,3)" d="M0 0"/>'),
         "niveles sin técnica": SVG_OK % (' data-niveles="conceptual"', ""),
         "niveles desconocidos": SVG_OK % (' data-niveles="ambas"', '<g class="fim-fig-tecnica"/>'),
+        "datos inexistentes": SVG_OK % (' data-fim-datos="prueba no.existe"', ""),
+        "datos mal escritos": SVG_OK % (' data-fim-datos="prueba"', ""),
+        "JSON inexistente": SVG_OK % (' data-fim-datos="nada e01"', ""),
+        "interactivo sin módulo": SVG_OK % (' data-fim-interactivo="no-existe"', ""),
         "tikz sin desc": '{{< tikz muestra titulo="T" >}}',
         "tikz inexistente": '{{< tikz no-existe titulo="T" desc="D" >}}',
     }
 
     def test_cada_figura_mal_formada_hace_fallar_el_render(self):
-        extra = {"assets/figures/tikz/muestra.svg": '<svg viewBox="0 0 100 50"><path d="M0 0"/></svg>'}
+        extra = {"assets/figures/tikz/muestra.svg": '<svg viewBox="0 0 100 50"><path d="M0 0"/></svg>',
+                 "data/referencia/prueba.json": DATOS_PRUEBA}
         for nombre, cuerpo in self.CASOS.items():
             with self.subTest(nombre):
                 codigo, salida = render_minimo(cuerpo, extra=extra)
@@ -319,6 +327,35 @@ class ContratoFiguras(unittest.TestCase):
         self.assertIn('style="max-width:270px"', html, "1,8 px por punto TeX")
         self.assertIn(">T &lt; 2</title>", html, "el título se escapa")
         self.assertEqual(len(re.findall(r"Figura&nbsp;\d", html)), 2, "Quarto numera las dos figuras")
+
+    def test_datos_de_referencia_e_interactivo(self):
+        cuerpo = SVG_OK % (' data-fim-datos="prueba e01; prueba lista" data-fim-interactivo="demo"',
+                           '<text><tspan>{{< num prueba e01.eps_a_me dec=1 >}}</tspan> με '
+                           '<tspan>{{< num prueba e01.neg dec=0 unidad=MPa >}}</tspan></text>')
+        with tempfile.TemporaryDirectory() as tmp:
+            import shutil
+            import subprocess
+            tmp = Path(tmp)
+            shutil.copytree(RAIZ / "_extensions", tmp / "_extensions")
+            (tmp / "data/referencia").mkdir(parents=True)
+            shutil.copy(RAIZ / "data" / "fotos.yml", tmp / "data" / "fotos.yml")
+            (tmp / "data/referencia/prueba.json").write_text(DATOS_PRUEBA, encoding="utf-8")
+            (tmp / "assets/js").mkdir(parents=True)
+            (tmp / "assets/js/demo.js").write_text("// demo\n", encoding="utf-8")
+            (tmp / "_quarto.yml").write_text("project:\n  type: default\nfilters:\n  - fim\n", encoding="utf-8")
+            (tmp / "doc.qmd").write_text(f"---\ntitle: prueba\n---\n\n{cuerpo}\n", encoding="utf-8")
+            r = subprocess.run([QUARTO, "render", "doc.qmd"], cwd=tmp, capture_output=True, text=True, timeout=180)
+            self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-1500:])
+            html = (tmp / "doc.html").read_text(encoding="utf-8")
+        import html as h
+        m = re.search(r'data-fim-valores="([^"]*)"', html)
+        self.assertIsNotNone(m, "faltan los valores inyectados")
+        valores = json.loads(h.unescape(m.group(1)))
+        self.assertEqual(valores, {"e01.eps_a_me": 500.26, "e01.neg": -3.0, "e01.anidado.x": 2.0,
+                                   "lista.1": 1.0, "lista.2": 2.5}, "solo números, con rutas y listas desde 1")
+        self.assertIn("<tspan>500,3</tspan>", html, "num dentro del SVG: coma decimal")
+        self.assertRegex(html, r"<tspan>−3(&nbsp;|\u00a0)MPa</tspan>", "signo menos tipográfico y unidad")
+        self.assertIn("assets/js/demo.js", html)
 
     def test_sin_simbolos_ni_niveles_no_se_inserta_nada(self):
         cuerpo = SVG_OK.replace('<use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(50,100)"/>',

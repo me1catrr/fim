@@ -6,12 +6,14 @@ project:
   render:
     - pruebas/componentes.qmd
     - pruebas/ojs-minima.qmd
+    - pruebas/roseta-e01.qmd
 
 book:
   chapters:
     - index.qmd
     - pruebas/componentes.qmd
     - pruebas/ojs-minima.qmd
+    - pruebas/roseta-e01.qmd
 
 metadata-files:
   - pruebas/_versiones-pruebas.yml

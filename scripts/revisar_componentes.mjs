@@ -25,6 +25,8 @@ import { existsSync, mkdtempSync, rmSync, readdirSync, readFileSync, statSync } 
 import { tmpdir } from "node:os";
 import { join, resolve, extname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
+import { estadoDesdeValores, lecturas, principalesPlano, textoMicro } from "../assets/js/roseta-core.js";
 
 const RAIZ = fileURLToPath(new URL("..", import.meta.url));
 const SITIO = resolve(process.argv[2] ?? join(RAIZ, "_book-pruebas"));
@@ -355,6 +357,43 @@ async function main() {
     comprobar("los módulos de assets/js se sirven en local y no piden recursos externos",
       propias.some((p) => p.url.endsWith("/assets/js/ejercicios.js")) && externasPropias.length === 0,
       JSON.stringify(externasPropias.map((p) => p.url)));
+
+    // ---- roseta de E01 (Entrega 2): datos de f01.json, predicción, teclado ----
+    if (existsSync(join(SITIO, "pruebas", "roseta-e01.html"))) {
+      const f01 = JSON.parse(readFileSync(join(RAIZ, "data", "referencia", "f01.json"), "utf8"));
+      const valores = Object.fromEntries(Object.entries(f01.e01).filter(([, v]) => typeof v === "number").map(([k, v]) => [`e01.${k}`, v]));
+      const est = estadoDesdeValores(valores);
+      const esperado = (psi) => lecturas(est, psi).map((e) => textoMicro(e).replace("\u00a0με", ""));
+      await cdp.enviar("Page.navigate", { url: `${origen}/pruebas/roseta-e01.html` }, s);
+      await dormir(1500);
+      await ev("localStorage.clear(); location.reload(); true");
+      await dormir(1500);
+      const leer = () => ev(`(() => { const s = document.getElementById('roseta-e01');
+        return { lect: ['a', 'b', 'c'].map((n) => s.querySelector('[data-roseta="lectura-' + n + '"]').textContent),
+          psi: s.getAttribute('data-psi'), bloqueado: document.getElementById('roseta-interactivo').inert,
+          principal: s.querySelector('[data-roseta="principal"]').getAttribute('visibility'),
+          giro: s.querySelector('[data-roseta="giro"]').getAttribute('transform'),
+          estado: document.querySelector('.fim-roseta-estado').textContent }; })()`);
+      const r0 = await leer();
+      comprobar("roseta: lecturas de f01.json en ψ = 0 e interactivo bloqueado hasta predecir",
+        r0.lect.join() === esperado(0).join() && r0.psi === "0" && r0.bloqueado === true, JSON.stringify({ r0, esperado: esperado(0) }));
+      await ev(`(() => { const p = document.getElementById('roseta-pred'); p.querySelectorAll('input')[1].click();
+        [...p.querySelectorAll('button')].find((b) => /Fijar/.test(b.textContent)).click(); return true; })()`);
+      await ev("document.getElementById('roseta-e01-psi').focus(); true");
+      const objetivo = Math.round(f01.e01.theta_p_deg);
+      for (let i = 0; i < objetivo; i++) await tecla("ArrowRight", "ArrowRight", { windowsVirtualKeyCode: 39 });
+      await ev("document.querySelector('.fim-roseta-principal').focus(); true");
+      await tecla(" ");
+      const r1 = await leer();
+      const giroP = (-principalesPlano(est).thetaP).toFixed(2).replace(/\.?0+$/, "");
+      comprobar("roseta: con el teclado, ψ = θp redondeado da las lecturas del núcleo y la galga a en su máximo",
+        r1.bloqueado === false && r1.psi === String(objetivo) && r1.lect.join() === esperado(objetivo).join()
+        && r1.giro === `rotate(${-objetivo} 200 165)` && /εa \+ εc = 300/.test(r1.estado),
+        JSON.stringify({ r1, esperado: esperado(objetivo) }));
+      const principal = await ev(`document.querySelector('#roseta-e01 [data-roseta="principal"]').getAttribute('transform')`);
+      comprobar("roseta: la casilla muestra la dirección principal en θp de f01.json", r1.principal === "visible"
+        && principal === `rotate(${giroP} 200 165)`, JSON.stringify({ principal, giroP }));
+    }
 
     // ---- portada del libro ----
     await cdp.enviar("Page.navigate", { url: `${origen}/index.html` }, s);
