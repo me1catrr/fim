@@ -1,0 +1,43 @@
+% F01 · Componentes del tensor de tensiones en las tres caras visibles del cubo.
+% Adaptado de resistencia@3b2d487, recursos/tikz/cubo-componentes.tex (MIT,
+% © 2026 Rafael Castro Triguero). Cambios en FIM: ejes del punto material
+% x →, y ↑, z hacia el lector (proyección oblicua, triedro dextrógiro, igual
+% que en las figuras planas del capítulo); notación σ_x, τ_xy (τ_ij ≡ σ_ij,
+% i ≠ j); paleta y estilos de fim.sty; tamaño ≤ 277 pt (ADR-014).
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0cm,1cm)},z={(-0.6cm,-0.5cm)},
+  comp/.style={esfuerzo}, et/.style={fill=fimfondo, fill opacity=0.85, text opacity=1, inner sep=1pt}]
+\def\L{3.0}
+% aristas ocultas
+\draw[guia] (0,0,0) -- (\L,0,0);
+\draw[guia] (0,0,0) -- (0,\L,0);
+\draw[guia] (0,0,0) -- (0,0,\L);
+% caras visibles: +z (frente), +x (derecha), +y (arriba)
+\filldraw[cuerpo] (0,0,\L) -- (\L,0,\L) -- (\L,\L,\L) -- (0,\L,\L) -- cycle;
+\filldraw[cuerpo] (\L,0,0) -- (\L,\L,0) -- (\L,\L,\L) -- (\L,0,\L) -- cycle;
+\filldraw[cuerpo] (0,\L,0) -- (\L,\L,0) -- (\L,\L,\L) -- (0,\L,\L) -- cycle;
+% centros de las caras
+\coordinate (cx) at (\L,0.55*\L,0.35*\L);
+\coordinate (cy) at (0.4*\L,\L,0.5*\L);
+\coordinate (cz) at (0.4*\L,0.4*\L,\L);
+% cara +x
+\draw[comp, line width=1.6pt] (cx) -- ++(1.3,0,0) node[right]{$\sigma_x$};
+\draw[comp] (cx) -- ++(0,0.95,0) node[above right=-2pt]{$\tau_{xy}$};
+\draw[comp] (cx) -- ++(0,0,1.1) node[et, below right=-1pt]{$\tau_{xz}$};
+% cara +y
+\draw[comp, line width=1.6pt] (cy) -- ++(0,1.3,0) node[above]{$\sigma_y$};
+\draw[comp] (cy) -- ++(0.95,0,0) node[right]{$\tau_{yx}$};
+\draw[comp] (cy) -- ++(0,0,1.15) node[left]{$\tau_{yz}$};
+% cara +z
+\draw[comp, line width=1.6pt] (cz) -- ++(0,0,1.9) node[below left=-2pt]{$\sigma_z$};
+\draw[comp] (cz) -- ++(0.95,0,0) node[et, right]{$\tau_{zx}$};
+\draw[comp] (cz) -- ++(0,0.95,0) node[et, left]{$\tau_{zy}$};
+% ejes del punto material, fuera del cubo
+\coordinate (O) at (-3.1,1.4,0);
+\draw[eje] (O) -- ++(1.0,0,0) node[above]{$x$};
+\draw[eje] (O) -- ++(0,1.0,0) node[left]{$y$};
+\draw[eje] (O) -- ++(0,0,1.25) node[left]{$z$};
+\end{tikzpicture}
+\end{document}

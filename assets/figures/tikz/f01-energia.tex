@@ -1,0 +1,30 @@
+% F01 · Densidad de energía de deformación en un ensayo uniaxial (apartado 3.8).
+% Código original de FIM (MIT). Diagrama matemático (familia TikZ, ADR-014):
+% la energía es el área bajo la recta σ = E ε, positiva tanto en tracción
+% como en compresión (rótulo y rayado, no solo color).
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% áreas (tracción y compresión)
+\fill[fimesfuerzo, opacity=0.18] (0,0) -- (3,0) -- (3,2.4) -- cycle;
+\fill[fimesfuerzo, opacity=0.18] (0,0) -- (-2,0) -- (-2,-1.6) -- cycle;
+% ejes
+\draw[eje] (-3,0) -- (4.4,0) node[below left]{$\varepsilon$};
+\draw[eje] (0,-2.3) -- (0,3.1) node[left]{$\sigma$};
+% recta de Hooke
+\draw[esfuerzo, -] (-2.6,-2.08) -- (3.6,2.88) node[above left]{$\sigma = E\,\varepsilon$};
+% punto de trabajo
+\draw[guia] (3,0) -- (3,2.4) -- (0,2.4);
+\fill[fimtrazo] (3,2.4) circle (2pt);
+\node[below] at (3,0) {$\varepsilon_x$};
+\node[left] at (0,2.4) {$\sigma_x$};
+\node at (2.15,0.65) {$W$};
+\draw[guia] (-2,0) -- (-2,-1.6);
+\fill[fimtrazo] (-2,-1.6) circle (2pt);
+\node at (-1.35,-0.45) {$W$};
+\node[anchor=north] at (0.7,-2.5) {$W = \tfrac12\,\sigma_x\varepsilon_x = \sigma_x^2/(2E) > 0$};
+\node[anchor=north, nota] at (2.2,-0.55) {tracción};
+\node[anchor=south, nota] at (-1.9,0.1) {compresión};
+\end{tikzpicture}
+\end{document}

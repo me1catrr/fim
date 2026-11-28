@@ -1,0 +1,29 @@
+::: {#fig-f01-barra}
+```{=html}
+<svg class="fim-fig" id="f01-barra" viewBox="0 0 400 196">
+  <title>Barra del test diagnóstico a tracción uniaxial</title>
+  <desc>Barra prismática de acero de eje x. En sus dos extremos actúa la tensión normal σx = {{< num f01 barra.sigma_MPa dec=0 unidad=MPa >}}, con flechas hacia fuera (tracción, positiva). Debajo, el material: E = {{< num f01 material.E_GPa dec=0 unidad=GPa >}} y ν = {{< num f01 material.nu dec=1 >}}. Abajo a la izquierda, los ejes del punto material: x hacia la derecha, y hacia arriba y z hacia el lector.</desc>
+  <rect class="fim-fig-cuerpo" x="90" y="70" width="220" height="50"/>
+  <path class="fim-fig-carga" d="M88,80 H42" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M88,95 H42" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M88,110 H42" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M312,80 H358" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M312,95 H358" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M312,110 H358" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="56" y="62">σ<tspan class="fim-fig-sub" dy="5">x</tspan></text>
+  <text class="fim-fig-carga fim-fig-mat" x="330" y="62">σ<tspan class="fim-fig-sub" dy="5">x</tspan></text>
+  <text x="200" y="101" text-anchor="middle"><tspan class="fim-fig-mat">σ<tspan class="fim-fig-sub" dy="5">x</tspan></tspan><tspan dy="-5"> = {{< num f01 barra.sigma_MPa dec=0 unidad=MPa >}}</tspan></text>
+  <text x="225" y="152" text-anchor="middle">acero: <tspan class="fim-fig-mat">E</tspan> = {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, <tspan class="fim-fig-mat">ν</tspan> = {{< num f01 material.nu dec=1 >}}</text>
+  <g class="fim-fig-eje">
+    <path class="fim-fig-eje" d="M38,178 H84" marker-end="url(#fim-m-eje)"/>
+    <path class="fim-fig-eje" d="M30,170 V128" marker-end="url(#fim-m-eje)"/>
+    <use href="#fim-s-hacia-lector" class="fim-fig-eje" transform="translate(30,178)"/>
+    <text class="fim-fig-eje fim-fig-mat" x="88" y="184">x</text>
+    <text class="fim-fig-eje fim-fig-mat" x="38" y="134">y</text>
+    <text class="fim-fig-eje fim-fig-mat" x="6" y="170">z</text>
+  </g>
+</svg>
+```
+
+Barra del test diagnóstico: tracción uniaxial con la tensión sintética del enunciado (SIN) y el acero de la especificación (NOR).
+:::

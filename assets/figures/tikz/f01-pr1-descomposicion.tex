@@ -1,0 +1,40 @@
+% F01 · Problema resuelto 1: un cuadrado unidad de la chapa con el campo
+% homogéneo u = H x, y su descomposición H = ε + ω (apartado 3.1).
+% Código original de FIM (MIT). Datos de data/referencia/f01.json (ADR-002):
+% a, b, c y d en microdeformaciones. Desplazamientos exagerados con un
+% factor de dibujo \k que no es un dato (no se rotula como cifra).
+% Ejes del punto material: x →, y ↑ (z hacia el lector), como en 3.2.
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\pgfmathsetmacro{\k}{0.00075}  % exageración: 1 με → 0,00075 de lado (dibujo; no es un dato)
+\pgfmathsetmacro{\Ha}{\fimdato{f01.pr1.a_me}*\k}
+\pgfmathsetmacro{\Hb}{\fimdato{f01.pr1.b_me}*\k}
+\pgfmathsetmacro{\Hc}{\fimdato{f01.pr1.c_me}*\k}
+\pgfmathsetmacro{\Hd}{\fimdato{f01.pr1.d_me}*\k}
+\pgfmathsetmacro{\Exy}{(\Hb+\Hc)/2}   % ε_xy (escalado)
+\pgfmathsetmacro{\Wyx}{(\Hc-\Hb)/2}   % ω_yx (escalado): positivo = antihorario
+\def\L{1.5}
+% Panel: \panel{x0}{H11}{H12}{H21}{H22}{rótulo}
+\newcommand{\panel}[6]{%
+  \begin{scope}[shift={(#1,0)}]
+    \draw[guia] (0,0) rectangle (\L,\L);
+    \filldraw[cuerpo, fill opacity=0.9] (0,0) -- ({\L*(1+#2)},{\L*#4}) -- ({\L*(1+#2+#3)},{\L*(1+#4+#5)}) -- ({\L*#3},{\L*(1+#5)}) -- cycle;
+    \fill[fimtrazo] (0,0) circle (1.6pt);
+    \node[anchor=north] at (\L/2,-0.25) {#6};
+  \end{scope}}
+\panel{0}{\Ha}{\Hb}{\Hc}{\Hd}{$\mathbf H$}
+\node at (2.6,\L/2) {$=$};
+\panel{3.05}{\Ha}{\Exy}{\Exy}{\Hd}{$\boldsymbol\varepsilon$}
+\node at (5.55,\L/2) {$+$};
+\panel{6.0}{0}{-\Wyx}{\Wyx}{0}{$\boldsymbol\omega$}
+% rótulos técnicos bajo cada panel
+\node[anchor=north, nota, align=center] at (\L/2,-0.85) {campo\\completo};
+\node[anchor=north, nota, align=center] at (3.05+\L/2,-0.85) {deformación\\pura};
+\node[anchor=north, nota, align=center] at (6.0+\L/2,-0.85) {giro\\rígido};
+% ejes
+\draw[eje] (-0.55,-0.1) -- ++(0.7,0) node[below]{$x$};
+\draw[eje] (-0.55,-0.1) -- ++(0,0.7) node[left]{$y$};
+\end{tikzpicture}
+\end{document}

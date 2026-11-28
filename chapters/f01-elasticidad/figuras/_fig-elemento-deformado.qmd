@@ -1,0 +1,35 @@
+::: {#fig-f01-elemento-deformado}
+```{=html}
+<svg class="fim-fig" id="f01-elemento-deformado" viewBox="0 0 400 340">
+  <title>Elemento diferencial deformado: alargamientos, distorsión y giro</title>
+  <desc>Elemento rectangular de lados dx y dy, en discontinuo, con un vértice en el origen de los ejes x (derecha) e y (arriba); z hacia el lector. Relleno, el elemento deformado (exagerado, sin la traslación del vértice). El lado según x se alarga εx dx y gira un ángulo α ≈ ∂uy/∂x en sentido antihorario; el lado según y se alarga εy dy y gira un ángulo β ≈ ∂ux/∂y en sentido horario. Arriba, las relaciones: γxy = α + β (disminución del ángulo recto) y ωyx = (α − β)/2 (giro medio antihorario).</desc>
+  <path class="fim-fig-eje" d="M60,280 H382" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-eje" d="M60,280 V30" marker-end="url(#fim-m-eje)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="372" y="304">x</text>
+  <text class="fim-fig-eje fim-fig-mat" x="68" y="38">y</text>
+  <path class="fim-fig-cuerpo" d="M60,280 L248,258 L266,74 L78,96 Z"/>
+  <path class="fim-fig-guia" d="M60,280 H220 V120 H60 Z" fill="none"/>
+  <circle class="fim-fig-punto" cx="60" cy="280" r="3.5"/>
+  <!-- ángulos -->
+  <path class="fim-fig-trazo" d="M150,280 A90,90 0 0 0 149.4,269.5" fill="none"/>
+  <text class="fim-fig-mat fim-fig-halo" x="156" y="276">α</text>
+  <path class="fim-fig-trazo" d="M60,190 A90,90 0 0 1 68.8,190.4" fill="none"/>
+  <text class="fim-fig-mat fim-fig-halo" x="76" y="206">β</text>
+  <!-- lados iniciales -->
+  <text class="fim-fig-mat fim-fig-halo" x="140" y="303" text-anchor="middle">dx</text>
+  <text class="fim-fig-mat fim-fig-halo" x="44" y="212" text-anchor="end">dy</text>
+  <!-- alargamientos -->
+  <path class="fim-fig-guia" d="M220,284 V316 M248,262 V316"/>
+  <path class="fim-fig-cota" d="M220,310 H248" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat" x="254" y="333">ε<tspan class="fim-fig-sub" dy="5">x</tspan><tspan dy="-5"> dx</tspan></text>
+  <path class="fim-fig-guia" d="M56,120 H26 M74,96 H26"/>
+  <path class="fim-fig-cota" d="M32,120 V96" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat" x="4" y="86">ε<tspan class="fim-fig-sub" dy="5">y</tspan><tspan dy="-5"> dy</tspan></text>
+  <!-- relaciones -->
+  <text class="fim-fig-mat" x="130" y="34">γ<tspan class="fim-fig-sub" dy="5">xy</tspan><tspan dy="-5"> = α + β</tspan></text>
+  <text class="fim-fig-mat" x="130" y="62">ω<tspan class="fim-fig-sub" dy="5">yx</tspan><tspan dy="-5"> = (α − β)/2</tspan></text>
+</svg>
+```
+
+Elemento diferencial antes (discontinuo) y después de deformarse, sin la traslación de su vértice. Las distorsiones ingenieriles son positivas si el ángulo recto disminuye (ADR-010); el giro $\omega_{yx}$ es positivo en sentido antihorario, alrededor de $+z$.
+:::

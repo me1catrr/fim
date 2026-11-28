@@ -1,0 +1,46 @@
+::: {#fig-f01-e01-roseta}
+```{=html}
+<svg class="fim-fig" id="f01-e01-roseta" viewBox="0 0 400 400">
+  <title>E01: roseta rectangular en el alma del brazo, cerca del empotramiento</title>
+  <desc>Abajo, la sección transversal del colector en el plano y–z, con los ejes globales (ADR-012): y hacia arriba, z hacia la izquierda y x, el eje de seguimiento, hacia el lector, con origen en el centro del tubo de torsión. Del tubo sale el brazo derecho en voladizo, inclinado hacia arriba. Sobre el brazo, los ejes locales: x̄ a lo largo del brazo, alejándose del eje de seguimiento, e ȳ = x̄ girado +90° (antihorario). Un círculo marca la roseta, cerca del empotramiento. Arriba, el detalle del alma en los ejes de la galga, con x̄ a la derecha, ȳ hacia arriba y x hacia el lector: tres galgas parten de un punto común; la galga a está a 0° (según x̄), la b a 45° medidos de x̄ hacia +ȳ y la c a 90° (según ȳ). Lecturas ficticias (SIN): εa = {{< num f01 e01.eps_a_me dec=0 >}} με, εb = {{< num f01 e01.eps_b_me dec=0 >}} με y εc = {{< num f01 e01.eps_c_me dec=0 >}} με.</desc>
+  <!-- detalle del alma -->
+  <rect class="fim-fig-guia" x="8" y="8" width="384" height="214" rx="6" fill="none"/>
+  <rect class="fim-fig-cuerpo" x="22" y="38" width="190" height="170"/>
+  <text class="fim-fig-tenue" x="22" y="30">alma (detalle)</text>
+  <path class="fim-fig-guia" d="M70,175 H200 M70,175 L176,69 M70,175 V48"/>
+  <use href="#fim-s-galga" class="fim-fig-trazo" transform="translate(145,175)"/>
+  <use href="#fim-s-galga" class="fim-fig-trazo" transform="translate(123,122) rotate(-45)"/>
+  <use href="#fim-s-galga" class="fim-fig-trazo" transform="translate(70,100) rotate(-90)"/>
+  <circle class="fim-fig-punto" cx="70" cy="175" r="3.5"/>
+  <path class="fim-fig-trazo" d="M108,175 A38,38 0 0 0 96.9,148.1" fill="none"/>
+  <text class="fim-fig-halo" x="120" y="156">45°</text>
+  <text class="fim-fig-mat fim-fig-halo" x="182" y="200">a</text>
+  <text class="fim-fig-mat fim-fig-halo" x="158" y="88">b</text>
+  <text class="fim-fig-mat fim-fig-halo" x="80" y="64">c</text>
+  <text x="232" y="50"><tspan class="fim-fig-mat">ε<tspan class="fim-fig-sub" dy="5">a</tspan></tspan><tspan dy="-5"> = {{< num f01 e01.eps_a_me dec=0 >}} με</tspan></text>
+  <text x="232" y="78"><tspan class="fim-fig-mat">ε<tspan class="fim-fig-sub" dy="5">b</tspan></tspan><tspan dy="-5"> = {{< num f01 e01.eps_b_me dec=0 >}} με</tspan></text>
+  <text x="232" y="106"><tspan class="fim-fig-mat">ε<tspan class="fim-fig-sub" dy="5">c</tspan></tspan><tspan dy="-5"> = {{< num f01 e01.eps_c_me dec=0 >}} με</tspan></text>
+  <text class="fim-fig-tenue" x="232" y="132">ficticias (SIN)</text>
+  <use href="#fim-s-ejes-locales" class="fim-fig-eje" transform="translate(300,205)"/>
+  <use href="#fim-s-hacia-lector" class="fim-fig-eje" transform="translate(300,205)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="360" y="211">x̄</text>
+  <text class="fim-fig-eje fim-fig-mat" x="306" y="156">ȳ</text>
+  <text class="fim-fig-eje fim-fig-mat" x="276" y="198">x</text>
+  <!-- sección transversal -->
+  <g transform="translate(70,330) rotate(-18)">
+    <path class="fim-fig-cuerpo" d="M24,-15 L290,-6 L290,6 L24,15 Z"/>
+    <use href="#fim-s-ejes-locales" class="fim-fig-eje" transform="translate(150,0)"/>
+  </g>
+  <circle class="fim-fig-cuerpo" cx="70" cy="330" r="26"/>
+  <use href="#fim-s-ejes-seccion" class="fim-fig-eje" transform="translate(70,330)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="266" y="294">x̄</text>
+  <text class="fim-fig-eje fim-fig-mat" x="180" y="232">ȳ</text>
+  <circle class="fim-fig-guia" cx="127" cy="311.5" r="12" fill="none"/>
+  <path class="fim-fig-guia" d="M124,299.5 L110,222"/>
+  <text x="70" y="392" text-anchor="middle">tubo de torsión</text>
+  <text x="318" y="292" text-anchor="middle">brazo</text>
+</svg>
+```
+
+E01: la roseta en el alma del brazo derecho. Abajo, la sección con los ejes globales (ADR-012) y los locales del brazo; arriba, el detalle con las tres galgas y sus lecturas, que son sintéticas.
+:::

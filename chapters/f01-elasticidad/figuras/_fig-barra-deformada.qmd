@@ -1,0 +1,21 @@
+::: {#fig-f01-barra-deformada}
+```{=html}
+<svg class="fim-fig" id="f01-barra-deformada" viewBox="0 0 400 252">
+  <title>Barra deformada: alarga en x y se contrae en y y en z</title>
+  <desc>Contorno discontinuo: barra sin deformar, de longitud L y canto h. Cuerpo relleno: barra deformada, más larga y algo más estrecha, con desplazamientos exagerados pero con la proporción real entre contracción y alargamiento (ν). Cotas: L arriba y L(1 + εx) abajo; el canto pasa de h a h(1 + εy). Resultados: εx = {{< num f01 barra.eps_x_me dec=1 >}} με (alargamiento) y εy = εz = {{< num f01 barra.eps_y_me dec=1 >}} με (contracción).</desc>
+  <rect class="fim-fig-cuerpo" x="100" y="53.75" width="200" height="92.5"/>
+  <rect class="fim-fig-guia" x="120" y="50" width="160" height="100" fill="none"/>
+  <path class="fim-fig-carga" d="M302,100 H352" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M98,100 H48" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-guia" d="M120,46 V22 M280,46 V22 M100,150 V188 M300,150 V188"/>
+  <path class="fim-fig-cota" d="M120,30 H280" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat fim-fig-halo" x="200" y="24" text-anchor="middle">L</text>
+  <path class="fim-fig-cota" d="M100,180 H300" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat fim-fig-halo" x="200" y="174" text-anchor="middle">L(1 + ε<tspan class="fim-fig-sub" dy="5">x</tspan><tspan dy="-5">)</tspan></text>
+  <text x="20" y="216"><tspan class="fim-fig-mat">ε<tspan class="fim-fig-sub" dy="5">x</tspan></tspan><tspan dy="-5"> = {{< num f01 barra.eps_x_me dec=1 >}} με: alarga</tspan></text>
+  <text x="20" y="244"><tspan class="fim-fig-mat">ε<tspan class="fim-fig-sub" dy="5">y</tspan></tspan><tspan dy="-5"> = </tspan><tspan class="fim-fig-mat">ε<tspan class="fim-fig-sub" dy="5">z</tspan></tspan><tspan dy="-5"> = {{< num f01 barra.eps_y_me dec=1 >}} με: se contrae</tspan></text>
+</svg>
+```
+
+Barra del test deformada (desplazamientos exagerados; la proporción $\varepsilon_y/\varepsilon_x = -\nu$ es la real). Discontinua, la barra sin deformar.
+:::
