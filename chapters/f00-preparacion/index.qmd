@@ -1698,15 +1698,15 @@ que suponer masas, áreas ni secciones.
    derivadas heredan la clase de sus datos). La tabla siguiente reproduce esa
    tabla con la definición y la fuente de cada parámetro.
 
-   | Parámetro | Símbolo | Definición | Fuente | Clase |
-   |:--|:--|:--|:--|:--|
-   | Apertura | $W$ | Anchura del reflector entre bordes | Price *et al.* (2002), tabla 2 | … |
-   | Distancia focal | $f$ | Del vértice al foco, según $\eta$ | Price *et al.* (2002), tabla 2 | … |
-   | Profundidad | $h_p$ | Del vértice al plano de los bordes | Derivada de $W$ y $f$ | … |
-   | Ángulo de borde | $\varphi_r$ | En el foco, del eje óptico al borde | Derivado de $W$ y $f$ | … |
-   | Longitud de módulo | $L_m$ | Módulo del colector a lo largo de $x$ | Price *et al.* (2002), tabla 2 | … |
-   | Separación entre costillas | $s_c$ | Entre costillas consecutivas, a lo largo de $x$ | — | … |
-   | Posición del eje de seguimiento | $e_g$ | De $V$ a $O_g$ según $\eta$ (positiva hacia el foco) | Se fija en F02 | … |
+   | Parámetro | Definición · fuente | Clase |
+   |:--|:--|:--|
+   | Apertura $W$ | Anchura del reflector entre bordes · Price *et al.* (2002), tabla 2 | … |
+   | Distancia focal $f$ | Del vértice al foco, según $\eta$ · Price *et al.* (2002), tabla 2 | … |
+   | Profundidad $h_p$ | Del vértice al plano de los bordes · derivada de $W$ y $f$ | … |
+   | Ángulo de borde $\varphi_r$ | En el foco, del eje óptico al borde · derivado de $W$ y $f$ | … |
+   | Longitud de módulo $L_m$ | Módulo del colector a lo largo de $x$ · Price *et al.* (2002), tabla 2 | … |
+   | Separación entre costillas $s_c$ | Entre costillas consecutivas, a lo largo de $x$ · sin fuente | … |
+   | Eje de seguimiento $e_g$ | De $V$ a $O_g$ según $\eta$, positiva hacia el foco · se fija en F02 | … |
 
 2. **Ejes** (2 min). Sobre un esbozo de la sección de la @fig-f00-colector,
    marca los ejes globales $(x, y, z)$ con origen en $O_g$, los ejes propios
