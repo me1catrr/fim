@@ -100,7 +100,9 @@ En todo el capítulo:
 
 ### 3.0 · Punto de partida
 
-Antes de empezar, seis minutos para activar lo que ya sabes: dos actividades breves (5 min) y un minuto en el que el profesor recoge en la pizarra las dudas más frecuentes del test diagnóstico.
+Antes de empezar, seis minutos para activar lo que ya sabes: dos actividades breves (5 min) y un minuto en el que el profesor recoge en la pizarra las dudas más frecuentes del test diagnóstico. La @fig-f01-tension-esfuerzo sirve de apoyo a la primera.
+
+{{< include figuras/_fig-tension-esfuerzo.qmd >}}
 
 ::: {#f01-partida .ejercicio tipo="oral" nivel="1" clase="si" duracion="3"}
 En parejas: explica a tu compañero qué representan $\sigma_{xy}$ y $\sigma_{yx}$ en un cubo elemental, por qué son iguales y en qué se diferencia un **esfuerzo** ($N$, $V$, $M$) de una **tensión**.
@@ -895,7 +897,13 @@ $\varepsilon(\theta) + \varepsilon(\theta + 90°) = \varepsilon_{\bar x} + \vare
 
 En la práctica guiada programarás y verificarás el paso galgas → deformaciones → tensiones → principales para el punto de E01. Se trabaja en VS Code con la extensión de Julia; Claude Code u otro asistente es opcional y siempre hay una vía equivalente sin servicios de pago (la plantilla y los tests bastan).
 
-**Especificación.** Entradas en SI: $E$ (Pa), $\nu$, las tres lecturas de la roseta (adimensionales). Salidas: $\boldsymbol\sigma$ 3×3 (Pa), principales ordenados, $\tau_{\max}$ y $W$. Hipótesis: tensión plana. Convenio: tracción positiva, $\gamma$ ingenieril, Voigt $[\varepsilon_x, \varepsilon_y, \gamma_{xy}]$.
+**Especificación.** Entradas en SI: $E$ (Pa), $\nu$, las tres lecturas de la roseta (adimensionales). Salidas: $\boldsymbol\sigma$ 3×3 (Pa), principales ordenados, $\tau_{\max}$ y $W$. Hipótesis: tensión plana. Convenio: tracción positiva, $\gamma$ ingenieril, Voigt $[\varepsilon_x, \varepsilon_y, \gamma_{xy}]$. La @fig-f01-programa-flujo resume la cadena de cálculo con las funciones de `FIM.jl`.
+
+::: {#fig-f01-programa-flujo}
+{{< tikz f01-programa-flujo titulo="Cadena de cálculo de E01 con FIM.jl" desc="Cuatro cajas de datos unidas por flechas, de arriba abajo. Las lecturas epsilon a, b y c (sintéticas, adimensionales) pasan por deformaciones_roseta_rectangular al vector de Voigt epsilon x, epsilon y, gamma xy, con gamma ingenieril. Este pasa por tensor_estado_plano con el tipo tension_plana, E y nu (normativos) al tensor sigma de 3 por 3 en pascales, con sigma z nula. Por último, principales, tau_max y densidad_energia dan sigma 1 mayor o igual que sigma 2 mayor o igual que sigma 3, la tangencial máxima y la energía W en julios por metro cúbico." >}}
+
+Especificación de la práctica: datos y unidades en cada paso, y la función de `FIM.jl` que lo realiza (nombres de ADR-011).
+:::
 
 ::: {#f01-jl-prediccion .ejercicio tipo="opcion" nivel="1" clase="si" duracion="2" respuesta="3"}
 **Predice antes de ejecutar.** ¿Qué vale el término $D_{33}$ de `matriz_constitutiva(:tension_plana, E, nu)`?
@@ -930,6 +938,14 @@ Y este es el cálculo de E01 que genera las cifras de este capítulo (`code/juli
 
 {{< codigo archivo="code/julia/referencia/generar_f01.jl" region="e01_roseta" lang="julia" >}}
 
+La @fig-f01-voigt-d muestra lo que devuelve `matriz_constitutiva(:tension_plana, E, nu)` para el acero, en el orden de Voigt.
+
+::: {#fig-f01-voigt-d}
+{{< tikz f01-voigt-d titulo="Ley de Hooke en notación de Voigt con la D del acero" desc="Ecuación matricial: el vector sigma x, sigma y, tau xy es igual a la matriz D de tensión plana del acero, en gigapascales, por el vector epsilon x, epsilon y, gamma xy. Los términos de D salen de los datos del capítulo. El término D 33, recuadrado, es G; la componente gamma xy, también recuadrada, es la distorsión ingenieril, el doble de epsilon xy." >}}
+
+$\boldsymbol\sigma = \mathbf D\boldsymbol\varepsilon$ en notación de Voigt con la $\mathbf D$ de tensión plana del acero (GPa, de `f01.json`). $D_{33} = G$ solo si el vector lleva $\gamma_{xy}$.
+:::
+
 ::: {#f01-jl-d11 .ejercicio tipo="numerico" nivel="1" clase="si" duracion="3" fuente="f01 material.D_tp_11_GPa" tolrel="0.001" unidad="GPa"}
 Ejecuta `matriz_constitutiva(:tension_plana, 210e9, 0.3)` y escribe $D_{11}$ en GPa.
 
@@ -961,6 +977,14 @@ Un código que «da números» no está verificado. Los tests de `FIM.jl` (`code
 Tolerancias justificadas en la cabecera de cada fichero de pruebas (relativas de $10^{-12}$ para fórmulas directas, de $10^{-8}$ para la cúbica cerca de raíces dobles).
 :::
 
+La @fig-f01-test-cortante muestra por qué un test de cortante puro, $\tau = G\gamma$, detecta el error más frecuente al programar $\mathbf D$.
+
+::: {#fig-f01-test-cortante}
+{{< tikz f01-test-cortante titulo="Un test de cortante puro detecta el error del factor 2" desc="Diagrama de tau xy en megapascales frente a gamma xy en microdeformaciones. Recta continua: tau igual a G gamma, con la pendiente G del acero. Recta discontinua: tau igual a G epsilon xy, el resultado erróneo de pasar epsilon xy en lugar de gamma xy, con la mitad de pendiente. En el gamma del punto de E01, el punto relleno sobre la recta correcta marca la tau de referencia y el punto hueco sobre la recta errónea, la mitad." >}}
+
+Test de cortante puro con el punto de E01 (cifras de `f01.json`): la implementación con $\varepsilon_{xy}$ en lugar de $\gamma_{xy}$ da justo la mitad, y el test lo detecta.
+:::
+
 ::: {#f01-jl-error .ejercicio tipo="error" nivel="3" clase="si" duracion="4" respuesta="3"}
 **Detecta el error del ingeniero.** Un compañero programa la tensión plana así y sus tensiones tangenciales salen la mitad de lo esperado. ¿En qué paso está el error?
 
@@ -982,7 +1006,13 @@ Paso 3: incoherencia entre la matriz (diseñada para $\gamma$) y el vector (con 
 
 ### 6.4 · Registro del uso de IA
 
-Si usas un asistente de IA, registra en la sección E01 del informe: el **prompt razonado** (con la especificación y el convenio), qué parte del código propuso, qué **tests** escribiste tú para verificarlo y qué errores detectaste. La IA no sustituye la verificación: un código generado que no pasa los tests independientes no se entrega.
+Si usas un asistente de IA, registra en la sección E01 del informe: el **prompt razonado** (con la especificación y el convenio), qué parte del código propuso, qué **tests** escribiste tú para verificarlo y qué errores detectaste. La IA no sustituye la verificación: un código generado que no pasa los tests independientes no se entrega. La @fig-f01-ciclo-ia separa los pasos en los que puede ayudar la IA de los que son siempre tuyos.
+
+::: {#fig-f01-ciclo-ia}
+{{< tikz f01-ciclo-ia titulo="Laboratorio con IA: qué pasos son siempre tuyos" desc="Ocho pasos en dos columnas unidos por flechas: 1 especificación, 2 predicción, 3 prompt razonado, 4 plantilla y código, 5 tests independientes, 6 depuración, 7 interpretación, 8 registro del uso de IA. Los pasos 3 y 4, en caja discontinua, son aquellos en los que puede ayudar un asistente; los demás, en caja continua, son siempre del estudiante. Una flecha discontinua vuelve de la depuración al código cuando un test falla." >}}
+
+Secuencia de cada laboratorio con IA (AGENTS.md): el asistente puede intervenir en el prompt y el código, nunca en la especificación, la predicción, los tests independientes ni la interpretación.
+:::
 
 ::: {#f01-ia .ejercicio tipo="reflexion" nivel="2" clase="si" duracion="2"}
 Escribe el prompt que darías a un asistente para obtener `matriz_constitutiva`. ¿Qué tres datos del convenio tienes que incluir para que el resultado sea comprobable?
@@ -1009,9 +1039,17 @@ Como mínimo: (1) el **orden de Voigt** y que la distorsión es **ingenieril** (
 
 : Trabajo posterior de F01 (minutos orientativos; total de `temario.toml`). {.striped}
 
+::: {.resolucion titulo="Tarea 1: comprueba tu resultado (ábrelo después de resolverla)"}
+::: {#fig-f01-trabajo-flexion}
+{{< tikz f01-trabajo-flexion titulo="Tarea 1: malla deformada por el campo de la tarea" desc="Malla rectangular, en discontinuo antes de deformarse, con ejes x a la derecha e y hacia arriba. Después de aplicar el campo de la tarea 1 con k positivo y desplazamientos exagerados, las fibras horizontales se curvan como arcos, con la de arriba más larga y la de abajo más corta, mientras que las líneas verticales siguen rectas y giran: las secciones planas siguen planas." >}}
+
+Tarea 1: el campo deforma la malla como una viga en flexión pura: las secciones siguen planas y las fibras se curvan ($k > 0$ alarga la fibra superior; $\nu$ del acero de `f01.json`). Compáralo con tus deformaciones y tensiones.
+:::
+:::
+
 Criterio de calidad del informe: cada número sale de código ejecutado (no tecleado), cada valor lleva su clase de dato, cada resultado tiene al menos una verificación independiente y las hipótesis están declaradas.
 
-## 08 · Autoevaluación
+## 08 · Autoevaluación {.sin-figura motivo="Preguntas breves de repaso: cada solución remite al apartado y a su figura"}
 
 Al final de la sesión (≈ 9 min, sin nota, intentos ilimitados). Si fallas alguna, la solución indica el apartado que conviene repasar.
 
@@ -1025,7 +1063,7 @@ Al final de la sesión (≈ 9 min, sin nota, intentos ilimitados). Si fallas alg
 
 {{< pregunta f01-a05 >}}
 
-## 09 · Para profundizar
+## 09 · Para profundizar {.sin-figura motivo="Lecturas voluntarias de historia y ampliación, sin conceptos nuevos que dibujar"}
 
 ::: {.profundizar titulo="De Hooke a Navier, Cauchy y Lamé: nacimiento de la elasticidad"}
 Contenido voluntario; no computa en la carga.

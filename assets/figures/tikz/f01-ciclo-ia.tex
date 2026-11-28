@@ -1,0 +1,26 @@
+% F01 · 6.4: secuencia de un laboratorio con IA (AGENTS.md, «Programación
+% asistida con IA»). Los pasos en los que puede intervenir un asistente van
+% en caja discontinua; los demás, que son siempre del estudiante, en caja
+% continua. Código original de FIM (código MIT; figura CC BY-SA 4.0).
+% Diagrama (familia TikZ, ADR-014).
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}[
+  tuyo/.style={cuerpo, rounded corners=3pt, minimum width=3.9cm, minimum height=0.8cm, align=center},
+  ia/.style={tuyo, dashed, fill=fimfondo},
+  f/.style={trazo, -{Stealth[length=2.6mm,width=2.2mm]}}]
+\node[tuyo] (a) at (0,0)     {1 · especificación};
+\node[tuyo] (b) at (0,-1.15) {2 · predicción};
+\node[ia]   (c) at (0,-2.3)  {3 · prompt razonado};
+\node[ia]   (d) at (0,-3.45) {4 · plantilla y código};
+\node[tuyo] (e) at (4.75,-3.45) {5 · tests independientes};
+\node[tuyo] (g) at (4.75,-2.3)  {6 · depuración};
+\node[tuyo] (h) at (4.75,-1.15) {7 · interpretación};
+\node[tuyo] (i) at (4.75,0)     {8 · registro del uso de IA};
+\draw[f] (a) -- (b); \draw[f] (b) -- (c); \draw[f] (c) -- (d);
+\draw[f] (d) -- (e); \draw[f] (e) -- (g); \draw[f] (g) -- (h); \draw[f] (h) -- (i);
+\draw[f, guia] (g.west) -- (d.north east);
+\node[anchor=north west, align=left] at (-1.95,-4.15) {caja continua: siempre tuyo\\caja discontinua: puede ayudar la IA};
+\end{tikzpicture}
+\end{document}

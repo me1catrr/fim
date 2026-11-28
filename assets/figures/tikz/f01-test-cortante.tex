@@ -1,0 +1,35 @@
+% F01 · 6.3: el test de cortante puro τ = Gγ detecta el error del factor 2
+% (pasar εxy en lugar de γxy). Datos de data/referencia/f01.json (ADR-002):
+% G y el punto de E01 (γ, τ). Código original de FIM (código MIT; figura
+% CC BY-SA 4.0). Diagrama matemático (familia TikZ, ADR-014): la recta
+% correcta es continua y la errónea discontinua, cada una con su rótulo.
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}
+\pgfmathsetmacro{\G}{\fimdato{f01.material.G_GPa}}          % GPa
+\pgfmathsetmacro{\g}{\fimdato{f01.e01.gamma_xy_me}}          % με
+\pgfmathsetmacro{\t}{\fimdato{f01.e01.tau_xy_MPa}}           % MPa
+\pgfmathsetmacro{\sx}{5.0/(1.4*\g)}   % cm por με (escala de dibujo)
+\pgfmathsetmacro{\sy}{4.0/(1.15*\t)}  % cm por MPa (escala de dibujo)
+\pgfmathsetmacro{\gmax}{1.3*\g}
+\pgfmathsetmacro{\Gk}{\G/1000}   % MPa por με
+\pgfmathsetmacro{\tm}{\t/2}
+\newcommand{\n}[1]{\pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{#1}}
+% ejes
+\draw[eje] (0,0) -- ({1.4*\g*\sx},0) node[right]{$\gamma_{xy}$ ($\mu\varepsilon$)};
+\draw[eje] (0,0) -- (0,{1.2*\t*\sy}) node[below left]{$\tau_{xy}$ (MPa)};
+% recta correcta y recta con el error
+\draw[esfuerzo, -] (0,0) -- ({\gmax*\sx},{\Gk*\gmax*\sy});
+\draw[esfuerzo, -, dashed] (0,0) -- ({\gmax*\sx},{\Gk*\gmax/2*\sy});
+% punto de E01
+\draw[guia] ({\g*\sx},0) -- ({\g*\sx},{\t*\sy}) -- (0,{\t*\sy});
+\fill[fimtrazo] ({\g*\sx},{\t*\sy}) circle (2.2pt);
+\draw[fimtrazo] ({\g*\sx},{\t/2*\sy}) circle (2.2pt);
+\node[below] at ({\g*\sx},0) {\pgfmathprintnumber[fixed,precision=0]{\g}};
+\node[left] at (0,{\t*\sy}) {\n{\t}};
+\node[left] at (0,{\t/2*\sy}) {\n{\tm}};
+\draw[guia] (0,{\t/2*\sy}) -- ({\g*\sx},{\t/2*\sy});
+\node[anchor=north west, align=left, text=fimesfuerzo] at (-1.2,-0.75) {continua: $\tau = G\gamma$, pendiente $G = \n{\G}$ GPa\\discontinua: $\tau = G\varepsilon_{xy}$ (error), la mitad};
+\end{tikzpicture}
+\end{document}
