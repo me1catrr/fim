@@ -635,7 +635,7 @@ es decir, $K_{55} =$ {{< num f04 celosia.K55_MN dec=0 >}}, $K_{56} =$ {{< num f0
 - *Equilibrio global*: $\sum R_X = 0$ y $\sum R_Y =$ {{< num f04 celosia.r_kN.4 dec=2 >}} + {{< num f04 celosia.r_kN.8 dec=2 >}} $= 80$ kN.
 - *Equilibrio del nudo 3*, con los axiles y sin $\mathbf K$ (@fig-f04-nudo3): $-N_1 - 0{,}8\,N_3 = 0$ y $N_2 + 0{,}6\,N_3 - P = 0$.
 - *Energía*: $\tfrac12\mathbf u^{\mathsf T}\mathbf f = \tfrac12 P\,|u_{Y3}| =$ {{< num f04 celosia.U dec=2 >}}&nbsp;J, igual a $\sum N^2L/(2EA)$.
-- *Referencia independiente*: CALFEM (`exs_bar2`) da los mismos desplazamientos, reacciones y axiles, con diferencias relativas del orden de $10^{-16}$ (contraste B-07 de la línea Núcleo).
+- *Referencia independiente*: CALFEM Python 3.6.16 (`exs_bar2`, `data/externos/calfem/b07.json`) da los mismos desplazamientos, reacciones y axiles, con diferencias relativas del orden de $10^{-16}$ (B-07; lo comprueba el generador en cada ejecución).
 
 **8. Discusión.** La estructura es **hiperestática** (test diagnóstico), pero el método no lo ha necesitado saber: la compatibilidad está en que las tres barras comparten $u_5$ y $u_6$.
 :::
@@ -690,7 +690,7 @@ $u_{Y3} =$ {{< num f04 celosia.uY3_mm dec=4 unidad=mm >}}.
 
 **6. Signos y orientación.** En el nudo 2, el pilar da $M =$ {{< num f04 portico.esfuerzos.1.M_kNm.1 dec=2 >}} y el dintel {{< num f04 portico.esfuerzos.3.M_kNm.1 dec=2 >}}&nbsp;kN·m: **valores opuestos y la misma fibra traccionada**, la exterior. El pilar va de la cabeza a la base, así que su fibra $\bar y < 0$ es la exterior; en el dintel, que va de 2 a 3, la fibra $\bar y < 0$ es la inferior, la interior. Por eso el diagrama se dibuja del lado traccionado y no con el signo.
 
-**7. Verificación.** Equilibrio global: $\sum R_X = -H$, $\sum R_Y = q\cdot 6$ m y momentos respecto del nudo 1 nulos; $M = 0$ en la articulación; equilibrio de momentos del nudo 2; $\mathrm dM/\mathrm d\bar x = -V$ en el dintel. CALFEM (`exs_beam2`) da los mismos desplazamientos y diagramas con diferencias relativas $< 10^{-13}$.
+**7. Verificación.** Equilibrio global: $\sum R_X = -H$, $\sum R_Y = q\cdot 6$ m y momentos respecto del nudo 1 nulos; $M = 0$ en la articulación; equilibrio de momentos del nudo 2; $\mathrm dM/\mathrm d\bar x = -V$ en el dintel. CALFEM Python 3.6.16 (`exs_beam2`, B-07) da los mismos desplazamientos y los mismos $N$, $V$ y $M$ en 21 puntos por elemento, con diferencias relativas $< 10^{-13}$.
 :::
 
 ::: {#fig-f04-portico-m}
@@ -852,7 +852,7 @@ El generador `generar_f04.jl` se detiene sin escribir nada si alguna de estas co
 - **E04, simetría y equilibrio**: $u_X(5) = -u_X(3)$, $u_Y(5) = u_Y(3)$, $\varphi_5 = -\varphi_3$; $R_Y = 4P$ y momento de reacción nulo.
 - **E04, energía**: $\tfrac12\mathbf u^{\mathsf T}\mathbf f =$ {{< num f04 e04.U dec=4 >}}&nbsp;J, igual a $2\int(M^2/2EI + N^2/2EA)\,\mathrm ds$ del voladizo integrada a mano ({{< num f04 e04.U_ana dec=4 >}}&nbsp;J).
 - **Muelle y mecanismo**: con $k_\varphi =$ {{< num f04 e04.muelle.kphi_kNm_rad dec=0 >}}&nbsp;kN·m/rad (SIN) y carga simétrica, $\varphi_O = 0$; con $k_\varphi = 0$, `resolver` detecta el mecanismo (abajo).
-- **Contraste con CALFEM**: la celosía y el pórtico reproducen `exs_bar2` y `exs_beam2` (B-07) con diferencias relativas $\le 5\cdot10^{-14}$.
+- **Contraste con CALFEM** (B-07): la celosía y el pórtico reproducen las salidas de `exs_bar2` y `exs_beam2` guardadas en `data/externos/calfem/b07.json`, generadas con CALFEM Python 3.6.16 fuera de FIM: diferencias relativas $\le 5\cdot10^{-14}$, por debajo de la tolerancia justificada con $\kappa$.
 
 Tolerancias: $10\,\kappa\,\varepsilon$ en desplazamientos, con $\kappa$ el número de condición escalado de cada resolución (en el caso base de E04, $\kappa =$ {{< num f04 e04.condicion dec=0 >}}), multiplicada por el factor de amplificación del redondeo en $M$ y $V$, que se recuperan con cancelación.
 :::
@@ -904,7 +904,7 @@ Como mínimo: (1) el **sistema de referencia** (computacional 2D de ADR-012) y e
 | 2. Tests | Al menos seis tests independientes: simetría, rango y núcleo de las matrices elementales (B-15); invariancia ante rotación de una barra (B-16); equilibrio global; energía; subconjunto B-22; mecanismo con $k_\varphi = 0$ capturado como `MecanismoError` | 60 |
 | 3. Orientación y muelle | Costilla con $\theta = 0°$, 15° y 30° (SIN), primero con el giro impedido y después con $k_\varphi$ finito: comprueba que el momento de reacción es el momento de las cargas respecto de $O$ y que $\varphi_O = -M_{\text{cargas}}/k_\varphi$. ¿Qué brazo trabaja más? | 60 |
 | 4. Costilla con tirantes (E03 → E04) | Añade a cada brazo el tirante de E03 como barra articulada (en la numeración de tres gdl por nudo, `componentes = 1:2`) y comprueba que un brazo aislado con su tirante reproduce B-13 (`data/referencia/b13.json`) | 60 |
-| 5. Referencias independientes | Contrasta la celosía y el pórtico con los resultados de CALFEM (B-07) que facilita el profesorado, y la costilla con la analítica de B-22; tabla de diferencias relativas con su tolerancia justificada | 30 |
+| 5. Referencias independientes | Contrasta la celosía y el pórtico con los resultados de CALFEM (B-07, `data/externos/calfem/b07.json`), y la costilla con la analítica de B-22; tabla de diferencias relativas con su tolerancia justificada | 30 |
 | 6. Sección E04 del informe | Modelo (figura con nudos, elementos, gdl, apoyos y cargas, y la clase de dato de cada valor), código, resultados, diagramas $N$, $V$, $M$ del lado traccionado, verificaciones y registro del uso de IA | 90 |
 | **Total** | | **360** |
 

@@ -269,6 +269,39 @@ M_max_d = Md[1] - Vd[1] * x_V0 - q_d * x_V0^2 / 2
 @assert esf_p[3].x[11] == 3.0 && esf_p[3].M[11] < M_max_d
 
 # =====================================================================
+# Contraste independiente con CALFEM Python 3.6.16 (B-07; datos del PR #26,
+# data/externos/calfem/b07.json, generados fuera de FIM con calfem-python).
+# Se comparan bloques completos en norma infinito con la tolerancia de la
+# resolución (κ) y, en M, con el factor de amplificación de Hermite. En el JSON
+# solo se guarda el resultado (no las diferencias, que son de redondeo y
+# cambiarían entre plataformas).
+# =====================================================================
+const CALFEM_B07 = joinpath(RAIZ, "data", "externos", "calfem", "b07.json")
+calfem = leer_referencia(CALFEM_B07)["casos"]
+difrel(a, b) = maximum(abs, a .- b) / maximum(abs, b)
+cb = calfem["exs_bar2"]
+@assert cb["modelo"]["gdl_prescritos"] == cel.prescritos
+@assert all(isapprox.(reduce(vcat, cb["modelo"]["nudos"]), vec(permutedims(cel.coord)); rtol = 0, atol = 0))
+tol_cel = rtol_resolucion(κ_cel)
+dif_cel = (u = difrel(cel.u, Float64.(cb["resultados"]["desplazamientos"])),
+           N = difrel(cel.N, [Float64(e["N"][1]) for e in cb["resultados"]["esfuerzos"]]),
+           r = difrel(cel.r, Float64.(cb["resultados"]["reacciones"])))
+@assert all(<=(tol_cel), values(dif_cel)) "B-07 exs_bar2: $(dif_cel) > $(tol_cel)"
+cp = calfem["exs_beam2"]
+@assert cp["modelo"]["gdl_prescritos"] == prescritos_p
+@assert cp["modelo"]["puntos_por_elemento"] == 21
+tol_p = rtol_resolucion(κ_p)
+dif_p_u = difrel(u_p, Float64.(cp["resultados"]["desplazamientos"]))
+@assert dif_p_u <= tol_p "B-07 exs_beam2: u $(dif_p_u) > $(tol_p)"
+for e in 1:3
+    ce = cp["resultados"]["esfuerzos"][e]
+    for (k, v) in (("N", esf_p[e].N), ("V", esf_p[e].V), ("M", esf_p[e].M))
+        d = difrel(v, Float64.(ce[k]))
+        @assert d <= tol_p * amp_p "B-07 exs_beam2: elemento $e, $k: $d > $(tol_p * amp_p)"
+    end
+end
+
+# =====================================================================
 # 3 · E04 · Costilla transversal sintética (dos brazos de B-22)
 # =====================================================================
 """
@@ -533,6 +566,13 @@ documento = (
             phiO_muelle_mrad = φO_tk * 1e3,
         ),
     ),
+    contraste_calfem = (
+        caso = "B-07",
+        fuente = "data/externos/calfem/b07.json (calfem-python 3.6.16; PR #26)",
+        celosia = "u, N y reacciones de exs_bar2: diferencia relativa en norma infinito ≤ rtol_resolucion(κ)",
+        portico = "u de exs_beam2 ≤ rtol_resolucion(κ); N, V y M en 21 puntos por elemento ≤ rtol_resolucion(κ)·amplificación de Hermite",
+        superado = true,
+    ),
     verificacion = (
         celosia = "K_LL a mano y regla de Cramer; equilibrio global (fuerzas y momentos) y del nudo 3 con los axiles; energía ½uᵀf = ΣN²L/(2EA)",
         portico = "equilibrio global de fuerzas y momentos; M = 0 en la articulación; equilibrio de momentos del nudo 2; dM/dx̄ = −V; máximo del dintel donde V = 0",
@@ -543,5 +583,5 @@ documento = (
 
 destino = escribir_referencia(joinpath(RAIZ, "data", "referencia", "f04.json"), documento;
                               generador = @__FILE__, fecha = FECHA, raiz = RAIZ,
-                              condicion = condicion)
+                              condicion = condicion, entradas = [CALFEM_B07])
 println("escrito ", relpath(destino, RAIZ), " (κ declarado = ", round(condicion; sigdigits = 3), ")")
