@@ -322,6 +322,8 @@ $$ {#eq-fuerza-unidad}
 
 Para un **giro**, el sistema virtual es un **momento unidad**. El método solo exige conocer los esfuerzos reales y los del sistema virtual, es decir, **equilibrio**: no hay que integrar ninguna ecuación diferencial ni imponer condiciones de contorno. Es la respuesta directa a la pregunta de la sesión.
 
+El mismo principio, escrito con **desplazamientos virtuales** en lugar de fuerzas virtuales, es la base de la forma débil del MEF que verás en F05.
+
 {{< include figuras/_fig-fuerza-unidad.qmd >}}
 
 En el problema común, $m(x) = -(L - x)$ y
@@ -890,7 +892,7 @@ En la práctica guiada programarás y verificarás la flecha del voladizo común
 :::
 
 ::: solucion
-La 1. Es una propiedad del elemento de viga de Euler–Bernoulli que se demuestra en F05.
+La 1. Es una propiedad de los elementos con funciones de forma exactas para la ecuación homogénea: se justifica en F05 para la barra y se enuncia para la viga.
 :::
 :::
 
