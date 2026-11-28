@@ -121,6 +121,7 @@ junto con E02 (apartado [E02](#sec-e02)).
 | Profundidad de la parábola | h_p | | m | | |
 | Posición del eje de seguimiento | e_g | | m | HIP *(se fija en F02)* | |
 | Longitud de módulo | L_m | | m | | |
+| Separación entre costillas | s_c | | m | | |
 | *(añade los que necesites)* | | | | | |
 
 ## Geometría
