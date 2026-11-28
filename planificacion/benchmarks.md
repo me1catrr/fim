@@ -2,7 +2,17 @@
 
 Especificación de los casos de verificación que deberán superar el núcleo
 Julia mínimo (Fase 2), `FIM.jl` (Fase 3) y los módulos JavaScript de los
-interactivos. **Estado de todos: especificado (sin implementar).**
+interactivos.
+
+**Estado de implementación** (actualizado el 2026-11-28; el detalle de cada
+caso está en `code/julia/FIM.jl/` y en `data/referencia/`):
+
+| Estado | Benchmarks |
+|:--|:--|
+| Implementado en `main`, con solución analítica independiente | B-01 y B-02 (N1b), B-03, B-04, B-06 y B-08 (N2a), B-13 (N1) |
+| Implementado en parte | B-23: solo el sentido i→j (N1) |
+| En PR #15 (N2b), pendiente de fusionar | B-05, B-09, B-10, B-11 y B-12. B-18 queda cubierto en la práctica por B-09–B-12 con n = 1, 2 y 4 |
+| Especificado, sin implementar | B-07, B-14 a B-17, B-19 a B-22 y B-24 |
 
 ## Criterios generales
 
@@ -51,7 +61,7 @@ interactivos. **Estado de todos: especificado (sin implementar).**
 | B-08 | F02/F04 | Voladizo con carga puntual P en el extremo | δ = PL³/(3EI); θ = PL²/(2EI); M_emp = −PL (tracciona la fibra superior, ADR-010) | Analítica | analítica |
 | B-09 | F02/F04 | Voladizo con carga uniforme q | δ = qL⁴/(8EI); θ = qL³/(6EI) | Analítica | analítica |
 | B-10 | F02 | Viga biapoyada con carga uniforme q | δ_máx = 5qL⁴/(384EI); M_máx = qL²/8 | Analítica | analítica |
-| B-11 | F03/F04 | Viga empotrada–apoyada con carga uniforme q | R_apoyo = 3qL/8; M_emp = qL²/8 | Analítica | analítica |
+| B-11 | F03/F04 | Viga empotrada–apoyada con carga uniforme q | R_apoyo = 3qL/8; M_emp = −qL²/8 (tracciona la fibra superior, ADR-010) | Analítica | analítica |
 | B-12 | F03/F04 | Viga continua de dos vanos iguales L con carga uniforme q | Reacciones 3qL/8, 5qL/4, 3qL/8 | Analítica | analítica |
 | B-13 | F02/F03/F04 | Brazo en voladizo reforzado con tirante articulado en el extremo, incluida la deformación axil del brazo ([derivación](derivaciones/b13-brazo-tirante.md)) | X = P sen α (L³/3EI) / f₁₁, f₁₁ = sen²α L³/3EI + cos²α L/EA + L_t/E_tA_t; δ = (P − X sen α) L³/3EI; límite EA → ∞: δ = P/(k_b + k_t) | Flexibilidad (analítica) + rigidez (verificación preliminar, error relativo ≤ 4·10⁻¹⁵) + CALFEM (pendiente) | analítica |
 | B-14 | F04 | Pórtico de un vano con pilares biempotrados y dintel muy rígido, carga horizontal H | Rigidez lateral 24 E I_c / h³ (límite I_dintel → ∞) | Analítica (caso límite) | analítica |
