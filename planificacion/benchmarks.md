@@ -9,10 +9,9 @@ caso está en `code/julia/FIM.jl/` y en `data/referencia/`):
 
 | Estado | Benchmarks |
 |:--|:--|
-| Implementado en `main`, con solución analítica independiente | B-01 y B-02 (N1b), B-03, B-04, B-06 y B-08 (N2a), B-13 (N1) |
-| Implementado en parte | B-23: solo el sentido i→j (N1) |
-| En PR #15 (N2b), pendiente de fusionar | B-05, B-09, B-10, B-11 y B-12. B-18 queda cubierto en la práctica por B-09–B-12 con n = 1, 2 y 4 |
-| Especificado, sin implementar | B-07, B-14 a B-17, B-19 a B-22 y B-24 |
+| Implementado en `main`, con solución analítica independiente | B-01 y B-02 (N1b), B-03, B-04, B-06 y B-08 (N2a), B-05 y B-09 a B-12 (N2b), B-13 (N1), B-14 y B-21 a B-23 (N2c). B-18 queda cubierto en la práctica por B-09–B-12 con n = 1, 2 y 4 |
+| Contraste externo preliminar (datos de CALFEM 3.6.16 en `data/externos/calfem/`, 44/44 coincidencias) | B-07 y B-24: pendientes de los tests definitivos de Núcleo (N2d) |
+| Especificado, sin implementar | B-15 a B-17, B-19 y B-20 |
 
 ## Criterios generales
 
@@ -75,6 +74,7 @@ caso está en `code/julia/FIM.jl/` y en `data/referencia/`):
 | B-22 | F04 | Brazo inclinado α en el plano y–z, empotrado en el eje, con pesos verticales (datos en ADR-012 §4: L = 2,8 m, α = 25°, P = 1200 N en L/2 y L) | Flecha normal por superposición del voladizo; M_emp = −ΣP·d; V = −ΣP·cos α y N = −ΣP·sen α por tramos; salto de V en nudos cargados; equilibrio global de fuerzas y momentos alrededor de +x | Analítica | analítica |
 | B-23 | F04 | Mismo brazo con la conectividad invertida (i↔j) | N y V se conservan; M cambia de signo; la fibra traccionada en globales no cambia | Analítica (ADR-012 §4) | analítica |
 | B-24 | F04 | Esfuerzos de FIM frente a `beam2s` de CALFEM en elementos inclinados de B-22 | N, V y M iguales sin conversión (ADR-010) | Resultados de CALFEM 3.6 como documentación (ADR-001) | independiente |
+| B-25 | F02/F04 | Voladizo inclinado (β = α o π − α, en el sistema 2D de ADR-012) empotrado en el eje, con peso propio q = ρgA y pesos verticales P_k en a_k; datos del brazo de ADR-012 §4 y ρ, g de la especificación §5 (NOR) | Superposición de B-05, B-08 y B-09 con la proyección del peso: δ = cos β·[qL⁴/(8EI) + Σ P_k a_k²(3L − a_k)/(6EI)]; ū = −sen β·[qL²/(2EA) + Σ P_k a_k/(EA)]; M_emp = −cos β·[qL²/2 + Σ P_k a_k], V = −cos β·[qL + ΣP_k], N = −sen β·[qL + ΣP_k] (ADR-010); U − U_h exacta. Con α = 25°: q = 308,03 N/m, δ = 2,9976·10⁻³ m, M_emp = −5662,15 N·m | Analítica | analítica |
 
 ## Reglas de implementación (Fases 2 y 3)
 

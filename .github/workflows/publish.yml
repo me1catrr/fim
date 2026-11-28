@@ -38,6 +38,7 @@ jobs:
         run: |
           python3 scripts/comprobar_temario.py
           python3 scripts/comprobar_microevaluacion.py
+          python3 scripts/compilar_tikz.py --comprobar
       - name: Perfil de pruebas y navegador real
         run: |
           quarto render --profile pruebas
