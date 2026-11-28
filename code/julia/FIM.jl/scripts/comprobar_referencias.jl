@@ -23,11 +23,11 @@
 # núcleos de BLAS/LAPACK y el uso de FMA, y los resultados pueden diferir en
 # los últimos bits. Para un sistema resuelto con un algoritmo estable hacia
 # atrás, cada resultado tiene un error relativo ≲ κ·eps respecto del exacto,
-# así que dos plataformas difieren a lo sumo ≈ 2κ·eps; con κ ≤ 4·10⁵ (orden
-# del número de condición escalado de los modelos del núcleo, que cada
-# generador registra) eso da ≤ 1,8·10⁻¹⁰. Un cambio real de modelo o de
-# datos produce diferencias de muchos órdenes de magnitud mayores. No hay
-# tolerancia absoluta: los JSON no deben guardar ruido de redondeo.
+# así que dos plataformas difieren a lo sumo ≈ 2κ·eps. La cota 1e-10 admite
+# κ hasta ≈ 2·10⁵; los generadores registran κ (b13.json: κ = 2,7). Un
+# cambio real de modelo o de datos produce diferencias de muchos órdenes de
+# magnitud mayores. No hay tolerancia absoluta: los JSON no deben guardar
+# ruido de redondeo.
 
 using FIM
 

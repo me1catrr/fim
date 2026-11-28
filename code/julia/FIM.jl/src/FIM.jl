@@ -21,8 +21,24 @@ Estado: `borrador-ia`, pendiente de revisión del profesorado.
 module FIM
 
 include("referencia.jl")
+include("elementos.jl")
+include("topologia.jl")
+include("resolucion.jl")
+include("esfuerzos.jl")
+include("verificacion.jl")
 
-export escribir_referencia, leer_referencia, diferencias_referencia,
-       CONVENCIONES
+# Referencias JSON (ADR-002)
+export escribir_referencia, leer_referencia, diferencias_referencia, CONVENCIONES
+# Elementos (ADR-011)
+export geometria_barra2d, transformacion_barra2d, transformacion_viga2d,
+       rigidez_local_barra2d, rigidez_local_viga2d, rigidez_barra2d, rigidez_viga2d
+# Topología, ensamblaje y extracción
+export numerar_gdl, gdl_elemento, coordenadas_elemento, ensamblar!, extraer_desplazamientos
+# Resolución
+export resolver, diagnosticar_rigidez, MecanismoError
+# Esfuerzos (ADR-010)
+export esfuerzos_barra2d, esfuerzos_viga2d
+# Verificación
+export concuerda, cota_residuo
 
 end # module FIM

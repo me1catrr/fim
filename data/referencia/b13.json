@@ -1,0 +1,344 @@
+{
+  "metadatos": {
+    "esquema": 1,
+    "generador": "code/julia/referencia/generar_b13.jl",
+    "huella_generador": "sha256:91a3220b77f752f77c8954617ba6f9dbbba0bc9e1974cbc4f00b20b48628b13c",
+    "fim_jl": "0.1.0",
+    "julia": "1.12.3",
+    "fecha": "2026-11-28",
+    "estado": "borrador-ia",
+    "convenciones": {
+      "unidades": {
+        "longitud": "m",
+        "fuerza": "N",
+        "momento": "N·m",
+        "tension": "Pa",
+        "modulo_elastico": "Pa",
+        "area": "m²",
+        "inercia": "m⁴",
+        "giro": "rad",
+        "energia": "J",
+        "rigidez_traslacion": "N/m",
+        "rigidez_giro": "N·m/rad"
+      },
+      "signos": {
+        "documento": "ADR-010 (planificacion/convenio-signos.md)",
+        "axil": "N > 0 a tracción",
+        "flector": "M > 0 si tracciona la fibra inferior (ȳ < 0)",
+        "cortante": "V > 0 según +ȳ en la cara de normal +x̄; dM/dx̄ = −V",
+        "acciones_nodales": "positivas según los ejes; giros y momentos antihorarios positivos",
+        "calfem": "coincide con CALFEM en N, V y M (sin conversión)"
+      },
+      "sistemas": {
+        "documento": "ADR-012",
+        "global_fisico": "x: eje de seguimiento; y: vertical hacia arriba; z: hacia la izquierda en la sección",
+        "computacional_2d": "X₂D = −z, Y₂D = y; φ = θ_x, antihorario positivo; gravedad (0, −g)",
+        "local_barra": "x̄ de i a j; ȳ = x̄ girado +90°",
+        "gdl": "por nodo (u_X, u_Y, φ) en el sistema 2D; numeración nodo a nodo, base 1"
+      }
+    }
+  },
+  "benchmark": "B-13",
+  "titulo": "Brazo en voladizo reforzado con un tirante articulado en el extremo",
+  "derivacion": "planificacion/derivaciones/b13-brazo-tirante.md",
+  "ficha": "planificacion/fichas/b13.md",
+  "aviso": "Datos sintéticos de prueba (clase SIN, ADR-007): los de la verificación preliminar de la derivación; no son datos del colector.",
+  "clases_de_dato": {
+    "datos": "SIN",
+    "analitica": "NUM",
+    "matricial": "NUM"
+  },
+  "hipotesis": ["pequeños desplazamientos", "material elástico lineal", "brazo de Euler–Bernoulli con deformación axil (sin deformación por cortante)", "tirante articulado en ambos extremos, solo a axil", "sin pandeo del brazo comprimido", "secciones constantes y sin cargas en los vanos"],
+  "modelo": {
+    "sistema": "computacional 2D (ADR-012): X₂D = −z, Y₂D = y; en globales físicos z = −X₂D, y = Y₂D",
+    "nodos": {
+      "A": [0.0, 0.0],
+      "B": [2.0, 0.0],
+      "C": [0.0, 1.0]
+    },
+    "elementos": [
+      {
+        "nombre": "brazo",
+        "tipo": "viga-pórtico 2D (rigidez_viga2d)",
+        "nodos": ["A", "B"]
+      },
+      {
+        "nombre": "tirante",
+        "tipo": "barra articulada 2D (rigidez_barra2d)",
+        "nodos": ["C", "B"]
+      }
+    ],
+    "gdl": "(u_X, u_Y, φ) por nodo; A = 1:3, B = 4:6, C = 7:9",
+    "gdl_prescritos": [1, 2, 3, 7, 8, 9],
+    "gdl_libres": [4, 5, 6],
+    "carga": "P hacia abajo en B (f[5] = -P)"
+  },
+  "unidades": {
+    "L": "m",
+    "h": "m",
+    "E": "Pa",
+    "A": "m²",
+    "I": "m⁴",
+    "Et": "Pa",
+    "At": "m²",
+    "P": "N",
+    "Lt": "m",
+    "sen_alfa": "1",
+    "cos_alfa": "1",
+    "f11": "m/N",
+    "d1P": "m",
+    "X": "N",
+    "delta": "m",
+    "u_B": "m",
+    "phi_B": "rad",
+    "N_brazo": "N",
+    "V_brazo": "N",
+    "M_A": "N·m",
+    "M_centro": "N·m",
+    "N_tirante": "N",
+    "R_A": "N, N, N·m",
+    "R_C": "N",
+    "U": "J",
+    "energia": "J",
+    "trabajo": "J",
+    "k_brazo": "N/m",
+    "k_tirante": "N/m"
+  },
+  "datos": {
+    "L": 2.0,
+    "h": 1.0,
+    "E": 2.1e11,
+    "A": 0.002,
+    "I": 4.0e-6,
+    "Et": 2.1e11,
+    "At": 0.0003,
+    "P": 5000.0
+  },
+  "geometria": {
+    "Lt": 2.23606797749979,
+    "sen_alfa": 0.4472135954999579,
+    "cos_alfa": 0.8944271909999159
+  },
+  "analitica": {
+    "f11": 6.742233012301553e-7,
+    "d1P": -0.007098628499999333,
+    "X": 10528.601558337597,
+    "delta": 0.0009252896555853416,
+    "u_B": -4.484317865229159e-5,
+    "phi_B": -0.0006939672416890061,
+    "N_brazo": -9417.067516981235,
+    "V_brazo": -291.4662415093826,
+    "M_A": -582.9324830187652,
+    "N_tirante": 10528.601558337597,
+    "R_A": {
+      "X": 9417.067516981235,
+      "Y": 291.4662415093826,
+      "M": 582.9324830187652
+    },
+    "R_C": {
+      "X": -9417.067516981235,
+      "Y": 4708.533758490617
+    },
+    "U": 2.3132241389633617,
+    "trabajo": 2.313224138963354
+  },
+  "matricial": {
+    "X": 10528.601558337594,
+    "delta": 0.0009252896555853448,
+    "u_B": -4.4843178652291566e-5,
+    "phi_B": -0.0006939672416890086,
+    "N_brazo": -9417.06751698123,
+    "V_brazo": -291.4662415093835,
+    "M_A": -582.9324830187672,
+    "M_centro": -291.4662415093836,
+    "N_tirante": 10528.601558337594,
+    "R_A": {
+      "X": 9417.06751698123,
+      "Y": 291.4662415093836,
+      "M": 582.9324830187672
+    },
+    "R_C": {
+      "X": -9417.067516981231,
+      "Y": 4708.533758490616
+    },
+    "energia": 2.3132241389633617,
+    "trabajo": 2.313224138963362
+  },
+  "derivados": {
+    "fraccion_carga_tirante": 0.9417067516981235,
+    "delta_sin_tirante": 0.015873015873015872,
+    "delta_sin_tirante_matricial": 0.015873015873015855,
+    "reduccion_flecha": 17.154645334248922,
+    "k_brazo": 315000.0,
+    "k_tirante": 5.634891303299469e6,
+    "delta_brazo_axil_rigido": 0.0008403514862914027
+  },
+  "tolerancias": {
+    "criterio": "|a − b| ≤ atol + rtol·|b| (b: referencia analítica)",
+    "condicion_K_reducida_escalada": 2.7386775414442157,
+    "rtol": 1.7183315973321934e-14,
+    "atol_desplazamiento": 2.727510471955862e-16,
+    "atol_giro": 1.363755235977931e-16,
+    "atol_fuerza": 8.591657986660967e-11,
+    "atol_momento": 1.7183315973321934e-10,
+    "atol_energia": 1.3637552359779312e-12,
+    "justificacion": "rtol = 10·κ·eps + 50·eps, con κ el número de condición de la rigidez reducida escalada por su diagonal; atol = rtol × magnitud característica (δ_ref = PL³/(3EI), PL²/(3EI), P, PL y P·δ_ref); equilibrio con la cota de residuo de una resolución estable hacia atrás (cota_residuo)."
+  },
+  "comprobaciones": [
+    {
+      "nombre": "X (esfuerzo del tirante)",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "delta (flecha de B)",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "u_B",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "phi_B",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "N del brazo",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "V del brazo",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "M en A",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "reacción X en A",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "reacción Y en A",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "reacción M en A",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "reacción X en C",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "reacción Y en C",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "energía de deformación U",
+      "categoria": "concordancia",
+      "cumple": true
+    },
+    {
+      "nombre": "equilibrio nodal en los gdl libres",
+      "categoria": "equilibrio",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de fuerzas X",
+      "categoria": "equilibrio",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de fuerzas Y",
+      "categoria": "equilibrio",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de momentos en A",
+      "categoria": "equilibrio",
+      "cumple": true
+    },
+    {
+      "nombre": "dM/dx̄ = −V en el brazo",
+      "categoria": "equilibrio",
+      "cumple": true
+    },
+    {
+      "nombre": "alargamiento del tirante (compatibilidad)",
+      "categoria": "compatibilidad",
+      "cumple": true
+    },
+    {
+      "nombre": "Clapeyron: ½uᵀKu = ½fᵀu",
+      "categoria": "energía",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de energías elementales",
+      "categoria": "energía",
+      "cumple": true
+    },
+    {
+      "nombre": "desplazamientos prescritos exactamente nulos",
+      "categoria": "contorno",
+      "cumple": true
+    },
+    {
+      "nombre": "M = 0 en B (extremo articulado)",
+      "categoria": "contorno",
+      "cumple": true
+    },
+    {
+      "nombre": "brazo comprimido (N < 0)",
+      "categoria": "signos",
+      "cumple": true
+    },
+    {
+      "nombre": "tirante traccionado (N > 0)",
+      "categoria": "signos",
+      "cumple": true
+    },
+    {
+      "nombre": "V < 0 en el brazo (carga neta hacia abajo en B)",
+      "categoria": "signos",
+      "cumple": true
+    },
+    {
+      "nombre": "M < 0 en A (tracciona la fibra superior)",
+      "categoria": "signos",
+      "cumple": true
+    },
+    {
+      "nombre": "B baja y gira en sentido horario",
+      "categoria": "signos",
+      "cumple": true
+    },
+    {
+      "nombre": "momento de reacción antihorario en A",
+      "categoria": "signos",
+      "cumple": true
+    },
+    {
+      "nombre": "K simétrica bit a bit",
+      "categoria": "rigidez",
+      "cumple": true
+    },
+    {
+      "nombre": "K reducida de rango completo",
+      "categoria": "rigidez",
+      "cumple": true
+    }
+  ]
+}
