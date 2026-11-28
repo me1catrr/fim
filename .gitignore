@@ -55,3 +55,5 @@ node_modules/
 
 # Configuración local de la vista previa (no se versiona).
 /.claude/launch.json
+# Worktrees de las sesiones paralelas de Claude Code (oleadas).
+/.claude/worktrees/

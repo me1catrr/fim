@@ -15,7 +15,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 import estado_informatico  # noqa: E402
 
-EXCLUIDAS = {"privado", "planificacion", "_book", "_book-pruebas", "node_modules", ".git", ".quarto"}
+EXCLUIDAS = {"privado", "planificacion", "_book", "_book-pruebas", "node_modules", ".git", ".quarto",
+            ".claude"}  # .claude/worktrees/: worktrees de las sesiones paralelas
 
 
 def ficheros(patrones):

@@ -19,6 +19,13 @@ interactivos. **Estado de todos: especificado (sin implementar).**
   - `atol`: 1e-12 × magnitud característica del problema (por ejemplo
     PL/EA para desplazamientos axiales, PL³/EI para flechas, P para fuerzas),
     para evitar falsos fallos en componentes nulas.
+  - **Tolerancia de verificación científica** (todo lo anterior): compara
+    una solución con su referencia independiente. Se justifica caso a caso
+    con el condicionamiento y la escala, sin un valor universal
+    (oleada 1, revisión de N0).
+  - **Tolerancia de reproducibilidad** (otra cosa): compara un JSON
+    regenerado con el versionado, para admitir redondeos entre plataformas.
+    Se justifica en `comprobar_referencias.jl` y no sustituye a la anterior.
   - Convergencia: pendiente observada en escala log–log con tolerancia ±0,1.
   - Datos experimentales: tolerancia según la incertidumbre declarada en su
     ficha (D-xx).
@@ -62,8 +69,13 @@ interactivos. **Estado de todos: especificado (sin implementar).**
 ## Reglas de implementación (Fases 2 y 3)
 
 - Los valores de referencia se generan en Julia y se guardan en
-  `data/referencia/*.json` con versión de Julia, de `FIM.jl` y fecha
-  (ADR-002).
+  `data/referencia/*.json` con versión de Julia y de `FIM.jl`, huella
+  SHA-256 del generador y del código, fecha declarada por el generador y
+  convenios (ADR-002). No llevan el commit, que se obtiene con `git log`.
+- Cada ficha científica separa la **consistencia interna** (identidades que
+  el motor cumple por construcción) de la **verificación independiente**
+  (comparación con soluciones o cálculos que no usan el motor). Lección de
+  la revisión de N1.
 - Una solución analítica se implementa de forma **independiente** del código
   que verifica: no se reutilizan funciones del motor para calcular la
   referencia.
