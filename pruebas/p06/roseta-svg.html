@@ -1,0 +1,72 @@
+<!-- P06 · Roseta extensométrica de E01 en SVG propio (inline). Código original
+     de FIM. Colores desde los tokens --fim-*: se adapta a claro y oscuro.
+     Ejes según ADR-012: x̄ a lo largo del brazo, ȳ = x̄ girado +90° alrededor de
+     +x (antihorario en el dibujo), x hacia el lector. -->
+<svg class="fim-figura p06-roseta" viewBox="0 0 500 320" role="img"
+     aria-labelledby="p06-svg-t p06-svg-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="p06-svg-t">Roseta extensométrica rectangular en el alma del brazo</title>
+  <desc id="p06-svg-d">Chapa del alma con tres galgas que parten de un punto común:
+    la galga a a 0° según x̄, la galga b a 45° medidos de x̄ hacia +ȳ y la galga c
+    a 90°, según ȳ. Abajo a la izquierda, los ejes x̄ (hacia el extremo libre del
+    brazo), ȳ (hacia arriba) y x (hacia el lector).</desc>
+  <defs>
+    <marker id="p06-flecha" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" class="p06-punta"/>
+    </marker>
+    <g id="p06-galga">
+      <rect x="-28" y="-11" width="56" height="22" rx="2" class="p06-galga"/>
+      <path d="M-22,-7 H22 M-22,-3.5 H22 M-22,0 H22 M-22,3.5 H22 M-22,7 H22"
+            class="p06-rejilla"/>
+      <path d="M-28,-4 H-36 M-28,4 H-36" class="p06-hilo"/>
+    </g>
+  </defs>
+  <style>
+    .p06-roseta { max-width: 100%; height: auto; font-family: inherit; }
+    .p06-chapa { fill: var(--fim-surface, #f6f8fa); stroke: var(--fim-border, #dde5ea); stroke-width: 1.5; }
+    .p06-galga { fill: var(--fim-card, #fff); stroke: var(--fim-ink, #0f2233); stroke-width: 1.2; }
+    .p06-rejilla { stroke: var(--fim-accent, #0b6e63); stroke-width: 1.4; fill: none; }
+    .p06-hilo { stroke: var(--fim-muted, #546673); stroke-width: 1.2; fill: none; }
+    .p06-guia { stroke: var(--fim-muted, #546673); stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+    .p06-eje { stroke: var(--fim-ink, #0f2233); stroke-width: 1.6; fill: none; }
+    .p06-arco { stroke: var(--fim-accent, #0b6e63); stroke-width: 1.4; fill: none; }
+    .p06-punta { fill: var(--fim-ink, #0f2233); }
+    .p06-roseta text { fill: var(--fim-text, #1d2b36); font-size: 15px; }
+    .p06-roseta .p06-mate { font-style: italic; font-family: "Times New Roman", serif; font-size: 17px; }
+    .p06-roseta .p06-nota { fill: var(--fim-muted, #546673); font-size: 13px; }
+  </style>
+
+  <!-- Alma del brazo -->
+  <rect x="30" y="20" width="440" height="280" rx="6" class="p06-chapa"/>
+  <text x="44" y="44" class="p06-nota">Alma del brazo (chapa, caras libres)</text>
+
+  <!-- Roseta: centro común C = (290, 175) -->
+  <path d="M290,175 H337 M290,175 L323.2,141.8 M290,175 V128" class="p06-guia"/>
+  <use href="#p06-galga" transform="translate(365,175)"/>
+  <use href="#p06-galga" transform="translate(343,122) rotate(-45)"/>
+  <use href="#p06-galga" transform="translate(290,100) rotate(-90)"/>
+  <circle cx="290" cy="175" r="2.5" class="p06-punta"/>
+
+  <!-- Ángulo de 45° medido de x̄ hacia +ȳ (antihorario) -->
+  <path d="M315,175 A25,25 0 0 0 307.7,157.3" class="p06-arco" marker-end="url(#p06-flecha)"/>
+  <text x="322" y="161">45°</text>
+
+  <!-- Rótulos de las galgas -->
+  <text x="400" y="206" class="p06-mate">ε</text><text x="409" y="211">a</text>
+  <text x="380" y="78" class="p06-mate">ε</text><text x="389" y="83">b</text>
+  <text x="312" y="70" class="p06-mate">ε</text><text x="321" y="75">c</text>
+  <text x="400" y="226" class="p06-nota">0°</text>
+  <text x="384" y="100" class="p06-nota">45°</text>
+  <text x="312" y="90" class="p06-nota">90°</text>
+
+  <!-- Ejes locales (ADR-012) -->
+  <path d="M90,262 H170" class="p06-eje" marker-end="url(#p06-flecha)"/>
+  <path d="M90,262 V182" class="p06-eje" marker-end="url(#p06-flecha)"/>
+  <circle cx="90" cy="262" r="7" class="p06-eje"/>
+  <circle cx="90" cy="262" r="2" class="p06-punta"/>
+  <text x="176" y="267" class="p06-mate">x̄</text>
+  <text x="84" y="174" class="p06-mate">ȳ</text>
+  <text x="60" y="288" class="p06-mate">x</text>
+  <text x="72" y="288" class="p06-nota">hacia el lector</text>
+  <text x="198" y="267" class="p06-nota">→ extremo libre</text>
+</svg>

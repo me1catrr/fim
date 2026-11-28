@@ -43,12 +43,12 @@ interactivos. **Estado de todos: especificado (sin implementar).**
 |:--|:--|:--|:--|:--|:--|
 | B-01 | F01 | Tensor de tensiones con estructura conocida [[a, b, 0], [b, a, 0], [0, 0, c]] | Principales a+b, a−b, c; invariantes I₁, I₂, I₃ | Analítica | analítica |
 | B-02 | F01 | Energía de deformación isótropa con deformaciones aleatorias (semilla fija) | W > 0 si μ > 0 y 3λ + 2μ > 0; W = ½ σ:ε | Analítica | analítica |
-| B-03 | F04 | Dos muelles en serie, extremo fijo, fuerza F en el extremo libre | u₂ = F(1/k₁ + 1/k₂); reacción −F | Analítica | analítica |
+| B-03 | F04 | Dos muelles en serie, extremo fijo, fuerza F en el extremo libre | Nudos 1 (fijo), 2 y 3 (libre): u₂ = F/k₁, u₃ = F(1/k₁ + 1/k₂); N₁ = N₂ = F; reacción −F | Analítica | analítica |
 | B-04 | F02/F04 | Barra empotrada–libre, carga axial P en el extremo | δ = PL/(EA); N = P | Analítica | analítica |
 | B-05 | F04/F05 | Barra empotrada–libre con carga axial uniforme q | u(L) = qL²/(2EA); con elementos lineales y cargas consistentes, desplazamientos nodales exactos | Analítica | analítica |
-| B-06 | F04 | Celosía simétrica de dos barras (ángulo θ con la horizontal), carga vertical P en el nudo común | N = P/(2 sen θ); δ = PL/(2EA sen²θ) | Analítica | analítica |
+| B-06 | F04 | Celosía simétrica de dos barras (ángulo θ con la horizontal), carga vertical P en el nudo común | N = −P/(2 sen θ) (compresión, ADR-010); δ = PL/(2EA sen²θ) | Analítica | analítica |
 | B-07 | F04 | Celosía plana del ejemplo `exs_bar2` de CALFEM y pórtico plano de `exs_beam2` (datos adaptados con atribución MIT; ver estudio de CALFEM) | Desplazamientos, esfuerzos y reacciones | CALFEM Python 3.6.16 | independiente |
-| B-08 | F02/F04 | Voladizo con carga puntual P en el extremo | δ = PL³/(3EI); θ = PL²/(2EI); M_emp = PL | Analítica | analítica |
+| B-08 | F02/F04 | Voladizo con carga puntual P en el extremo | δ = PL³/(3EI); θ = PL²/(2EI); M_emp = −PL (tracciona la fibra superior, ADR-010) | Analítica | analítica |
 | B-09 | F02/F04 | Voladizo con carga uniforme q | δ = qL⁴/(8EI); θ = qL³/(6EI) | Analítica | analítica |
 | B-10 | F02 | Viga biapoyada con carga uniforme q | δ_máx = 5qL⁴/(384EI); M_máx = qL²/8 | Analítica | analítica |
 | B-11 | F03/F04 | Viga empotrada–apoyada con carga uniforme q | R_apoyo = 3qL/8; M_emp = qL²/8 | Analítica | analítica |

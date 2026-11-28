@@ -5,11 +5,13 @@ project:
   output-dir: _book-pruebas
   render:
     - pruebas/componentes.qmd
+    - pruebas/ojs-minima.qmd
 
 book:
   chapters:
     - index.qmd
     - pruebas/componentes.qmd
+    - pruebas/ojs-minima.qmd
 
 metadata-files:
   - pruebas/_versiones-pruebas.yml
