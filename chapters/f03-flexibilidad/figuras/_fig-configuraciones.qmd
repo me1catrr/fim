@@ -21,11 +21,11 @@
   <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(300,140)"/>
   <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(390,135)"/>
   <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(300,190) rotate(90)"/>
-  <text x="300" y="222">c) puntal</text>
+  <text x="318" y="226">c) puntal</text>
   <g class="fim-fig-mat">
     <text x="38" y="166">A</text><text x="114" y="166">B</text><text x="40" y="86">C</text>
     <text x="171" y="166">A</text><text x="247" y="166">B</text><text x="173" y="111">C</text>
-    <text x="304" y="166">A</text><text x="380" y="166">B</text><text x="306" y="214">D</text>
+    <text x="304" y="166">A</text><text x="380" y="166">B</text><text x="310" y="198">D</text>
   </g>
   <text class="fim-fig-mat fim-fig-carga" x="132" y="96">P</text>
   <text class="fim-fig-mat fim-fig-carga" x="265" y="96">P</text>
