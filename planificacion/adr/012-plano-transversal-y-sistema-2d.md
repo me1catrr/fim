@@ -42,6 +42,20 @@ brazo de 2,8 m inclinado 25°, empotrado en el eje de seguimiento, con dos
 pesos verticales P, en el sistema 2D y con el elemento viga-pórtico de
 CALFEM.
 
+**Datos del script** (recuperados de su fuente el 2026-11-28; son los que
+usa B-22 en `FIM.jl`):
+
+- **Geometría:** L = 2,8 m; α = 25° sobre la horizontal, con el brazo
+  **ascendente** y alejándose del eje. Un punto a distancia s del eje está en
+  s·L·(−cos α·e_z + sen α·e_y).
+- **Cargas:** dos pesos P = 1200 N, en L/2 y en L.
+- **Material y sección:** E = 210 GPa; A = 4·10⁻³ m²; I = 2·10⁻⁵ m⁴.
+  Son parámetros sintéticos (ADR-007).
+- **Resultados de referencia:**
+  - M_emp = −P(L/2 + L) cos α = −4567,8 N·m;
+  - flecha normal en la punta
+    δ = P cos α·[L³/3 + (L/2)²(3L − L/2)/6]/(EI) = 2,487·10⁻³ m.
+
 **Resultado: 16/16 comprobaciones superadas.**
 
 - **Ejes:**
