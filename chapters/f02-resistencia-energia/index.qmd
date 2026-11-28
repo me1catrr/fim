@@ -706,7 +706,7 @@ La 3. Es un buen ejemplo de hipótesis docente que hay que contrastar con los da
 $L =$ {{< num f02 celosia.L dec=1 unidad=m >}}, $\alpha =$ {{< num f02 celosia.alpha_deg dec=0 >}}°, $A =$ 3·10⁻⁴&nbsp;m², $P =$ {{< num f02 celosia.P_kN dec=1 unidad=kN >}}; acero de E01 (NOR).
 :::
 
-::: {.resolucion titulo="Resolución"}
+::: {.resolucion titulo="Paso a paso"}
 **1. Equilibrio del vértice.** Por simetría, las dos barras tienen el mismo axil $N$. Proyectando en vertical: $2N\sin\alpha + P = 0$, luego $N = -P/(2\sin\alpha) =$ {{< num f02 celosia.N_kN dec=2 unidad=kN >}} (compresión).
 
 **2. Sistema virtual.** Una fuerza unidad hacia abajo en el vértice da, igual, $n = -1/(2\sin\alpha) =$ {{< num f02 celosia.n dec=4 >}}.
@@ -746,7 +746,7 @@ $\delta = PL/(2EA\sin^2\alpha) =$ {{< num f02 celosia.delta_mm dec=3 unidad=mm >
 Datos de B-10: $L =$ {{< num f02 biapoyada.L dec=1 unidad=m >}}, $q =$ {{< num f02 biapoyada.q_kN_m dec=1 >}}&nbsp;kN/m, $EI$ como en el problema común.
 :::
 
-::: {.resolucion titulo="Resolución"}
+::: {.resolucion titulo="Paso a paso"}
 **1. Esfuerzos reales.** Reacciones $qL/2$; $M(x) = \tfrac q2 x(L - x) \geq 0$ (tracciona la fibra inferior), con $M_{\max} = qL^2/8 =$ {{< num f02 biapoyada.M_max_kNm dec=2 unidad=kN·m >}} en el centro.
 
 **2. Sistema virtual.** Fuerza unidad hacia abajo en $L/2$: $m(x) = x/2$ en la primera mitad y $(L - x)/2$ en la segunda.
@@ -788,7 +788,7 @@ $\delta = 5qL^4/(384EI) =$ {{< num f02 biapoyada.delta_mm dec=3 unidad=mm >}}.
 Geometría del reflector de LS-3 y EuroTrough (registros G-02 y G-03): $W =$ {{< num f02 e00.W dec=2 unidad=m >}} y $f =$ {{< num f02 e00.f dec=2 unidad=m >}}. Las magnitudes derivadas exactas ($h_p$, $\varphi_r$, centroides) heredan esa clase; los valores numéricos de los centroides son resultados de Julia (NUM).
 :::
 
-::: {.resolucion titulo="Resolución"}
+::: {.resolucion titulo="Paso a paso"}
 **1. Centroide frente a centro de masas.** El **centroide** es una propiedad geométrica de una línea, una superficie o un volumen: $\bar\eta = \int\eta\,\mathrm d\Omega/\int\mathrm d\Omega$. El **centro de masas** pondera con la densidad: $\eta_G = \int\eta\,\rho\,\mathrm d\Omega/\int\rho\,\mathrm d\Omega$. Solo coinciden si la densidad es uniforme. El conjunto giratorio tiene piezas de densidades y formas muy distintas, así que su $G$ no es el centroide de ninguna figura.
 
 **2. El espejo es una línea, no una superficie.** Con espesor uniforme, su masa se reparte a lo largo de la parábola $\eta = \xi^2/(4f)$, con $\mathrm ds = \sqrt{1 + (\xi/2f)^2}\,\mathrm d\xi$. Su longitud es $s =$ {{< num f02 e00.s_arco dec=3 unidad=m >}}, {{< num f02 e00.s_sobre_W dec=3 >}} veces la apertura (lo que importa para la masa de vidrio por metro de colector), y su centroide está en $\eta_s =$ {{< num f02 e00.eta_arco dec=3 unidad=m >}}. El centroide de la superficie entre la parábola y la cuerda está mucho más alto, en $3h_p/5 =$ {{< num f02 e00.eta_area dec=3 unidad=m >}}, con $h_p = W^2/(16f) =$ {{< num f02 e00.h_p dec=3 unidad=m >}}.
@@ -830,7 +830,7 @@ $\eta_s =$ {{< num f02 e00.eta_arco dec=3 unidad=m >}}, el {{< num f02 e00.eta_a
 
 {{< foto FOT-03 >}}
 
-::: {.resolucion titulo="Resolución"}
+::: {.resolucion titulo="Paso a paso"}
 **1. Modelo (especificación §7 y §10).** Voladizo de Euler–Bernoulli empotrado en el tubo de torsión (HIP), con $\bar x$ alejándose del eje (ADR-012 §4) y cargas verticales.
 
 **2. Descomposición de la gravedad.** Solo la componente normal, $-\cos\beta$ según $\bar y$, produce flexión; la axial, $-\sin\beta$ según $\bar x$, produce axil.
@@ -932,6 +932,7 @@ Ejecuta el bloque de rigidez y escribe la flecha del extremo en mm.
 - **Equilibrio**: reacciones del voladizo y del brazo iguales a la carga total y momento de empotramiento igual a $-M$.
 - **Energía**: $U = U_P + U_{Pq} + U_q$ y $U = \tfrac12 P\delta$ con una sola carga.
 - **Casos límite y simetría**: brazo horizontal y vertical; brazos derecho e izquierdo simétricos con $\theta = 0$; tubo en el eje sin efecto sobre $G$.
+- **Convenio del giro**: en `FIM.jl` el giro positivo es antihorario (ADR-012); el $\varphi$ del capítulo es horario positivo, así que se compara con $-\varphi_{\text{FIM}}$.
 - **Reproducibilidad**: la CI regenera `f02.json` y exige el mismo resultado; los interactivos reproducen el JSON (`node:test`).
 
 Tolerancias: relativas de $10^{-9}$ entre métodos (el mayor número de condición de las matrices resueltas, del orden de $10^{3}$–$10^{4}$, por el épsilon de la máquina, con un margen amplio) y de $10^{-12}$ en las identidades algebraicas.

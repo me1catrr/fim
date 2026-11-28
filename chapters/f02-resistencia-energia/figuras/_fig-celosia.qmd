@@ -29,5 +29,5 @@
 </svg>
 ```
 
-Celosía sintética del problema resuelto 2. En una barra articulada solo hay axil, y la integral de la fuerza unidad se convierte en una suma sobre las barras.
+Celosía sintética del problema resuelto 1. En una barra articulada solo hay axil, y la integral de la fuerza unidad se convierte en una suma sobre las barras.
 :::

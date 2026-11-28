@@ -280,7 +280,7 @@ c.append(T(200, 272, "las dos barras se comprimen", anchor="middle", cls="fim-fi
 c.append('</g>')
 bloque("celosia", "0 0 400 342", "Celosía simétrica de dos barras con carga en el vértice",
        "Dos barras iguales de longitud L, inclinadas un ángulo α sobre la horizontal, articuladas en dos apoyos fijos a la misma altura y unidas en el vértice superior, donde actúa una carga P hacia abajo. Por simetría, las dos barras soportan el mismo axil N = −P/(2 sen α), de compresión; con una fuerza unidad en el vértice, n = −1/(2 sen α). La flecha del vértice es la suma, en las dos barras, de N n L dividido por EA.",
-       c, "Celosía sintética del problema resuelto 2. En una barra articulada solo hay axil, y la integral de la fuerza unidad se convierte en una suma sobre las barras.",
+       c, "Celosía sintética del problema resuelto 1. En una barra articulada solo hay axil, y la integral de la fuerza unidad se convierte en una suma sobre las barras.",
        niveles="tecnica")
 
 # ---------------------------------------------------------- Castigliano
