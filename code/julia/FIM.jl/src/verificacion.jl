@@ -33,3 +33,25 @@ function cota_residuo(K::AbstractMatrix, u::AbstractVector, f::AbstractVector; f
     n = size(K, 1)
     return factor * n * eps(Float64) .* (abs.(K) * abs.(u) .+ abs.(f))
 end
+
+"""
+    rtol_resolucion(condicion; operaciones = 50) -> Float64
+
+Tolerancia relativa de contraste de una solución obtenida con `resolver`
+frente a una referencia analítica: `10·κ·eps + operaciones·eps`.
+
+- 10·κ·eps: el error relativo de una resolución estable hacia atrás
+  (Cholesky) es ≲ κ·eps, con κ el número de condición escalado de la
+  rigidez reducida (`diagnosticar_rigidez(K, gdl).condicion`); ×10 de
+  margen.
+- `operaciones`·eps: redondeo de la fórmula cerrada de referencia (unas
+  decenas de operaciones por defecto).
+
+La tolerancia absoluta debe añadirse aparte, escalada a la magnitud
+característica de cada resultado (PL/EA, PL³/EI, P, PL…).
+"""
+function rtol_resolucion(condicion::Real; operaciones::Integer = 50)
+    (isfinite(condicion) && condicion >= 1) ||
+        throw(ArgumentError("condicion debe ser finita y ≥ 1 (recibida: $condicion)"))
+    return 10 * condicion * eps(Float64) + operaciones * eps(Float64)
+end
