@@ -50,7 +50,7 @@ En 1638 se imprimieron en Leiden, en la casa de los Elzevir, los *Discorsi e dim
 **Conexión con este capítulo.** La hipótesis de distribución de tensiones de Galileo no coincide con la teoría actual (@fig-f02-galileo, que es un esquema propio): hubo que esperar a la elástica de los Bernoulli y de Euler y a la sistematización de Navier (apartado 09) para disponer de la flexión que usamos hoy. Pero la pregunta del voladizo, cómo crece su respuesta con la longitud y con el canto, sigue siendo la de E02.
 
 ::: reflexion
-Si duplicas todas las dimensiones de un voladizo de acero que solo soporta su peso propio, ¿se duplica su flecha, se cuadruplica o algo más? Lo comprobarás con la fórmula de la flecha bajo carga uniforme del apartado 3.3 (el peso por unidad de longitud crece con el área).
+Si duplicas todas las dimensiones de un voladizo de acero que solo soporta su peso propio (longitud, canto y ancho), ¿se duplica su flecha, se cuadruplica o algo más? Lo comprobarás con la fórmula de la flecha bajo carga uniforme del apartado 3.3: ten en cuenta que el peso por unidad de longitud crece con el área y la inercia, con la cuarta potencia de las dimensiones de la sección.
 :::
 
 ::: fuentes
@@ -219,7 +219,7 @@ $$ {#eq-voladizo}
 con la flecha $\delta$ hacia abajo y el giro $\varphi$ horario, ambos positivos en ese sentido.
 
 ::: {.clase-dato clase="SIN"}
-**Datos del problema común** (los de B-08 y B-09): $L =$ {{< num f02 voladizo.L dec=1 unidad=m >}}, $EI =$ {{< num f02 voladizo.EI_kNm2 dec=0 >}}&nbsp;kN·m² ($E =$ {{< num f02 material.E_GPa dec=0 unidad=GPa >}}, NOR; $I =$ 4·10⁻⁶&nbsp;m⁴, SIN), $P =$ {{< num f02 voladizo.P_kN dec=1 unidad=kN >}} y $q =$ {{< num f02 voladizo.q_kN_m dec=1 >}}&nbsp;kN/m. Son valores elegidos para el ejemplo, sin relación con el colector.
+**Datos del problema común** (los de B-08 y B-09): $L =$ {{< num f02 voladizo.L dec=1 unidad=m >}}, $EI =$ {{< num f02 voladizo.EI_kNm2 dec=0 >}}&nbsp;kN·m² ($E =$ {{< num f02 material.E_GPa dec=0 unidad=GPa >}}, NOR; $I =$ {{< num f02 voladizo.I_cm4 dec=0 >}}&nbsp;cm⁴, SIN), $P =$ {{< num f02 voladizo.P_kN dec=1 unidad=kN >}} y $q =$ {{< num f02 voladizo.q_kN_m dec=1 >}}&nbsp;kN/m. Son valores elegidos para el ejemplo, sin relación con el colector.
 :::
 
 | Magnitud (Julia, `f02.json`) | Debida a $P$ | Debida a $q$ | Total |
@@ -229,7 +229,7 @@ con la flecha $\delta$ hacia abajo y el giro $\varphi$ horario, ambos positivos 
 
 : Flecha y giro del extremo del voladizo común por la elástica (superposición de B-08 y B-09). En el empotramiento, $M =$ {{< num f02 voladizo.M_emp_kNm dec=1 unidad=kN·m >}} y $V =$ {{< num f02 voladizo.V_emp_kN dec=1 unidad=kN >}}. {.striped}
 
-La carga repartida, que es {{< num f02 voladizo.fraccion_q_pct dec=0 >}}&nbsp;% de la flecha, crece con $L^4$: es la razón por la que el peso propio importa tanto en un voladizo largo, y la respuesta a la reflexión de la ficha de Galileo.
+La carga repartida aporta el {{< num f02 voladizo.fraccion_q_pct dec=0 >}}&nbsp;% de la flecha, y su término crece con $L^4$: con la misma sección, alargar un voladizo lo penaliza mucho. **Respuesta a la reflexión de Galileo:** si se escalan *todas* las dimensiones por un factor $s$, el peso propio por unidad de longitud crece como $s^2$ (área), $L^4$ como $s^4$ e $I$ como $s^4$, así que $\delta = qL^4/(8EI) \propto s^2$. Duplicar el voladizo cuadruplica su flecha (no la multiplica por 16), y la flecha relativa $\delta/L$ se duplica: las estructuras grandes no se escalan sin más.
 
 ::: {#f02-elastica-num .ejercicio tipo="numerico" nivel="2" clase="si" duracion="4" fuente="f02 voladizo.delta_mm" tolrel="0.005" unidad="mm"}
 Con los datos del problema común, calcula la flecha **total** del extremo en mm. Hazlo a mano con @eq-voladizo antes de mirar la tabla.
@@ -356,22 +356,6 @@ Paso 2. Con $m = -1$: $\varphi = \frac{1}{EI}\int_0^L [P(L-x) + \tfrac q2 (L-x)^
 :::
 :::
 
-::: {#f02-giro-num .ejercicio tipo="numerico" nivel="2" clase="si" duracion="3" fuente="f02 voladizo.theta" tolrel="0.005" unidad="rad"}
-Con el momento unidad, calcula el giro del extremo del voladizo común en rad (puedes escribir, por ejemplo, `0,012 rad`).
-
-::: {.diagnostico caso="valor" fuente="f02 voladizo.delta_mm"}
-Ese número es la **flecha** en mm: has usado una fuerza unidad, no un momento unidad.
-:::
-
-::: {.diagnostico caso="unidades"}
-Revisa la escala: el giro sale en rad si $EI$ va en N·m², $P$ en N y $L$ en m.
-:::
-
-::: solucion
-$\varphi = PL^2/(2EI) + qL^3/(6EI) =$ {{< num f02 voladizo.theta_mrad dec=2 >}}&nbsp;mrad, horario.
-:::
-:::
-
 ### 3.6 · Teorema de Castigliano
 
 Si $U$ se expresa en función de las cargas, el desplazamiento de una carga puntual $P_i$ en su dirección es la **derivada de la energía** respecto a ella (@fig-f02-castigliano, derecha):
@@ -389,11 +373,11 @@ Como $\partial M/\partial P_i$ es justamente el flector producido por una carga 
 En el problema común, $\partial U/\partial P = (2U_P + U_{Pq})/P$, que da {{< num f02 voladizo.delta_castigliano_mm dec=2 unidad=mm >}} (en Julia, por diferencias centradas de $U(P)$, exactas porque $U$ es cuadrática).
 
 ::: {.idea-calculo titulo="Castigliano: el desplazamiento como derivada de la energía"}
-En 1873 Alberto Castigliano presentó en Turín su tesis *Intorno ai sistemi elastici*, y en 1879 publicó en la misma ciudad, con la casa Negro, la *Théorie de l'équilibre des systèmes élastiques et ses applications*. En ellas aparecen los teoremas que relacionan las derivadas de la energía de deformación con los desplazamientos y con las fuerzas.
+En 1873 Alberto Castigliano presentó en Turín su tesis *Intorno ai sistemi elastici*, y en 1879 publicó en la misma ciudad, con la casa Negro, la *Théorie de l'équilibre des systèmes élastiques et ses applications*. En ellas desarrolla los teoremas sobre las derivadas de la energía de deformación (registro H-15).
 
-**Por qué cambió el cálculo.** Con una sola función, la energía, se obtiene cualquier desplazamiento por derivación, sin plantear la geometría de la deformada. Unos años antes, en 1858, Menabrea había enunciado un principio del trabajo mínimo con una demostración insuficiente (registro H-12): ese principio y las estructuras hiperestáticas son el tema de F03.
+**Por qué cambió el cálculo.** Con una sola función, la energía, se obtiene cualquier desplazamiento por derivación, sin plantear la geometría de la deformada. Quince años antes de la tesis, en 1858, Menabrea había enunciado un principio del trabajo mínimo con una demostración insuficiente (registro H-12): ese principio y las estructuras hiperestáticas son el tema de F03.
 
-**Conexión con este capítulo.** @eq-castigliano es el primer teorema; en F03 usarás la misma idea para las incógnitas hiperestáticas, y en F05 la energía será el punto de partida de los elementos finitos.
+**Conexión con este capítulo.** @eq-castigliano es el teorema que da el desplazamiento como derivada de la energía respecto a la carga (la numeración de los teoremas de Castigliano cambia de un texto a otro); en F03 usarás la misma idea para las incógnitas hiperestáticas, y en F05 la energía será el punto de partida de los elementos finitos.
 
 ::: fuentes
 - A. Castigliano, *Intorno ai sistemi elastici*, tesis, Turín, 1873: [PDF de la tesis](https://architettura.unige.it/bma/PDF/Castigliano_1873_Tesi.pdf); *Théorie de l'équilibre des systèmes élastiques et ses applications*, Turín, Negro, 1879 (registro H-15, verificado en fuente secundaria; biografía en el *Dictionary of Scientific Biography*: [DSB, MacTutor](https://mathshistory.st-andrews.ac.uk/DSB/Castigliano.pdf)).
@@ -436,7 +420,7 @@ La tabla resume el problema común resuelto por cuatro vías. Las tres primeras 
 
 {{< include figuras/_fig-metodos.qmd >}}
 
-**Lectura.** Los métodos no compiten: se **complementan** y se **verifican** entre sí. La elástica da la forma completa; la fuerza unidad y Castigliano, un valor concreto con poco esfuerzo; el método de rigidez escala a muchas barras. El paso a F03 es inmediato: si una estructura tiene más incógnitas que ecuaciones de equilibrio, la compatibilidad de desplazamientos, calculados con estos mismos métodos, da las que faltan. Y el paso a F05 también: el MEF obtiene la matriz de rigidez minimizando la energía de @eq-energia con funciones aproximadas.
+**Lectura.** Los métodos no compiten: se **complementan** y se **verifican** entre sí. La elástica da la forma completa; la fuerza unidad y Castigliano, un valor concreto con poco esfuerzo; el método de rigidez escala a muchas barras. El paso a F03 es inmediato: si una estructura tiene más incógnitas que ecuaciones de equilibrio, la compatibilidad de desplazamientos, calculados con estos mismos métodos, da las que faltan. Y el paso a F05 también: el MEF obtiene la matriz de rigidez haciendo estacionaria la energía potencial total, construida con la energía de deformación de @eq-energia, sobre funciones aproximadas.
 
 ::: {#f02-comparacion .ejercicio tipo="opcion" nivel="2" clase="si" duracion="2" respuesta="3"}
 Necesitas comprobar en el informe la flecha que te da un programa de rigidez en el extremo de un voladizo. ¿Qué verificación es **independiente**?
@@ -466,7 +450,7 @@ El colector gira para seguir al sol, y con él giran los brazos. ¿Cómo cambia 
 {{< include figuras/_fig-e02-brazo.qmd >}}
 
 ::: {.clase-dato clase="SIN"}
-Brazo sintético (ADR-012 §4, B-22): $L =$ {{< num f02 brazo_sin.L dec=1 unidad=m >}}, inclinado $\alpha =$ {{< num f02 brazo_sin.alpha_deg dec=0 >}}° sobre la horizontal con $\theta = 0$; $A =$ 4·10⁻³&nbsp;m², $I =$ 2·10⁻⁵&nbsp;m⁴; dos pesos de espejo de {{< num f02 brazo_sin.P.1 dec=0 unidad=N >}} en $L/2$ y en $L$. Peso propio $q = \rho g A =$ {{< num f02 brazo_sin.q dec=1 >}}&nbsp;N/m ($\rho$ NOR; $g = 9{,}81$&nbsp;m/s², HIP).
+Brazo sintético (ADR-012 §4, B-22): $L =$ {{< num f02 brazo_sin.L dec=1 unidad=m >}}, inclinado $\alpha =$ {{< num f02 brazo_sin.alpha_deg dec=0 >}}° sobre la horizontal con $\theta = 0$; $A =$ {{< num f02 brazo_sin.A_cm2 dec=0 >}}&nbsp;cm², $I =$ {{< num f02 brazo_sin.I_cm4 dec=0 >}}&nbsp;cm⁴; dos pesos de espejo de {{< num f02 brazo_sin.P.1 dec=0 unidad=N >}} en $L/2$ y en $L$. Peso propio $q = \rho g A =$ {{< num f02 brazo_sin.q dec=1 >}}&nbsp;N/m ($\rho$ NOR; $g = 9{,}81$&nbsp;m/s², HIP).
 :::
 
 ::: {#f02-i1-prediccion .ejercicio tipo="prediccion" nivel="2" clase="si" duracion="2" desbloquea="e02-interactivo" respuesta="2"}
@@ -477,7 +461,7 @@ Brazo sintético (ADR-012 §4, B-22): $L =$ {{< num f02 brazo_sin.L dec=1 unidad
    - Es tu predicción: compruébala. Pista: con $\theta = 0$, ¿está el brazo horizontal?
 2. Para $\theta = -\alpha$, cuando el brazo derecho queda horizontal
    - Es tu predicción: compruébala con el interactivo y mira qué componente de la gravedad flecta el brazo.
-3. Para $\theta = 90°$, con el colector girado un cuarto de vuelta
+3. Para $\theta = 90°$, con el colector girado un cuarto de vuelta hacia la izquierda
    - Es tu predicción: compruébala. Pista: con $\beta$ cerca de 90°, el brazo está casi vertical.
 :::
 
@@ -501,7 +485,7 @@ f02 = FileAttachment("../../data/referencia/f02.json").json()
 
 ```{ojs}
 //| echo: false
-viewof i1_theta = Inputs.range([-60, 60], {value: 0, step: 1, label: "θ (°)"})
+viewof i1_theta = Inputs.range([-90, 90], {value: 0, step: 1, label: "θ (°)"})
 viewof i1_pp = Inputs.toggle({label: "Con peso propio", value: true})
 ```
 
@@ -511,14 +495,14 @@ i1 = {
   const b = f02.brazo_sin, d = datosBrazo(b, {conPesoPropio: i1_pp});
   const calc = (t) => { const a = angulosBrazos(b.alpha_deg, t); return {t, der: brazo(a.der, d), izq: brazo(a.izq, d), a}; };
   const curva = [];
-  for (let t = -60; t <= 60; t += 1) { const c = calc(t); curva.push({t, mm: Math.abs(c.der.delta) * 1e3, brazo: "derecho"}, {t, mm: Math.abs(c.izq.delta) * 1e3, brazo: "izquierdo"}); }
+  for (let t = -90; t <= 90; t += 1) { const c = calc(t); curva.push({t, mm: Math.abs(c.der.delta) * 1e3, brazo: "derecho"}, {t, mm: Math.abs(c.izq.delta) * 1e3, brazo: "izquierdo"}); }
   return {actual: calc(i1_theta), curva, b};
 }
 i1_grafico = {
   const svg = Plot.plot({
     width: 460, height: 300, marginLeft: 52, marginBottom: 42,
     style: {fontSize: "14px", background: "transparent"},
-    x: {label: "θ (°)", domain: [-60, 60], grid: true},
+    x: {label: "θ (°)", domain: [-90, 90], grid: true},
     y: {label: "|flecha| (mm)", domain: [0, 3.6], grid: true},
     marks: [
       Plot.line(i1.curva.filter(p => p.brazo === "derecho"), {x: "t", y: "mm", stroke: "var(--fim-accent)", strokeWidth: 3}),
@@ -585,7 +569,7 @@ La 2. Este cambio de signo con $\theta$ es una de las razones por las que E05 es
 
 ### 4.2 · Centro de gravedad del conjunto giratorio (E00, tareas 3 y 4)
 
-¿Dónde conviene poner el eje de seguimiento? Si no pasa por el centro de gravedad $G$ del conjunto giratorio, el peso produce un **par** que el accionamiento debe equilibrar, $M_g(\theta) = m g\,(\eta_G - e_g)\sin\theta$ (especificación §3.2). El interactivo te deja cambiar las masas de los componentes y la posición del eje, y ver moverse $G$ y el par.
+¿Dónde conviene poner el eje de seguimiento? Si no pasa por el centro de gravedad $G$ del conjunto giratorio, el peso produce un **par** que el accionamiento debe equilibrar, $M_g(\theta) = m g\,(\eta_G - e_g)\sin\theta$ (especificación §3.2). El interactivo te deja cambiar las masas de los componentes y la posición del eje, y ver moverse $G$ y el par. Antes, una advertencia que el interactivo permite comprobar: si el eje pasa por el centro del tubo de torsión y el tubo está detrás del vértice, el par **no puede anularse** con ninguna combinación de masas (problema resuelto 3).
 
 ::: {.clase-dato clase="SIN"}
 **Masas relativas ficticias.** Las masas del interactivo son números sin unidades, elegidos para practicar: **no son masas del colector**, que esperan a N3. Las posiciones del reflector (centroide de su línea) y del receptor (foco) se derivan de la geometría DOC-OP de LS-3/EuroTrough; la del tubo de torsión, detrás del vértice en $\eta_t =$ {{< num f02 cdg.eta_t dec=2 unidad=m >}}, y la de los brazos son hipótesis docentes ilustrativas (HIP).
@@ -621,7 +605,7 @@ viewof i2_mr = Inputs.range([0, 2], {value: f02.cdg.m[0], step: 0.05, label: "m 
 viewof i2_mrec = Inputs.range([0, 1], {value: f02.cdg.m[1], step: 0.01, label: "m receptor"})
 viewof i2_mb = Inputs.range([0, 2], {value: f02.cdg.m[2], step: 0.05, label: "m brazos"})
 viewof i2_mt = Inputs.range([0, 4], {value: f02.cdg.m[3], step: 0.05, label: "m tubo"})
-viewof i2_eje = Inputs.radio(new Map([["En el tubo (η = η_t)", "T"], ["En G (e_g = η_G)", "G"], ["En el vértice (e_g = 0)", "V"]]), {value: "T", label: "Eje de seguimiento"})
+viewof i2_eje = Inputs.radio(new Map([["En el tubo (η = η_t)", "T"], ["En G: eje separado del tubo (e_g = η_G)", "G"], ["En el vértice (e_g = 0)", "V"]]), {value: "T", label: "Eje de seguimiento"})
 ```
 
 ```{ojs}
@@ -662,7 +646,7 @@ i2_grafico = {
   const par = Plot.plot({
     width: 360, height: 320, marginLeft: 56, marginBottom: 40,
     style: {fontSize: "14px", background: "transparent"},
-    x: {label: "θ (°)", domain: [-90, 90], grid: true}, y: {label: "M_g / g (masa relativa · m)", domain: [-3, 3], grid: true},
+    x: {label: "θ (°)", domain: [-90, 90], grid: true}, y: {label: "M_g / g (masa relativa · m)", domain: [-Math.max(0.5, 1.1 * Math.abs(i2.maximo)), Math.max(0.5, 1.1 * Math.abs(i2.maximo))], grid: true},
     marks: [Plot.ruleY([0], {stroke: "currentColor"}), Plot.line(i2.par, {x: "t", y: "M", stroke: "var(--fim-accent)", strokeWidth: 3})],
   });
   par.setAttribute("role", "img");
@@ -672,7 +656,7 @@ i2_grafico = {
 html`<div class="sim-lectura" aria-live="polite">
 <p><strong>η<sub>G</sub> = ${fmt(i2.G.eta, 3)} m</strong> (masa relativa total ${fmt(i2.G.m, 2)}); eje en e<sub>g</sub> = ${fmt(i2.eg, 3)} m. Par máximo (θ = 90°): M<sub>g</sub>/g = ${fmt(i2.maximo, 3)}.</p>
 <p>${Math.abs(i2.G.eta - i2.eg) < 1e-9 ? "El eje pasa por G: el par gravitatorio es nulo para cualquier θ." : i2.G.eta > i2.eg ? "G está por encima del eje: el peso tiende a aumentar el giro (equilibrio inestable) y el accionamiento debe sostenerlo." : "G está por debajo del eje: el peso tiende a devolver el colector a θ = 0 y el accionamiento debe vencer ese par."}
-${i2_eje === "G" && i2.G.eta > 0 ? " Ojo: con estas masas G queda delante del vértice, donde no puede estar un tubo de torsión situado detrás del espejo." : ""}</p>
+${i2_eje === "G" ? " El eje no pasa por el tubo de torsión: con el tubo centrado en el eje y detrás del vértice, e_g = η_G es imposible para cualesquiera masas." : ""}</p>
 <p>Leyenda: rombo, G; círculo grande, tubo de torsión; aspa, eje de giro; punto, foco F.</p></div>`
 ```
 :::
@@ -687,12 +671,12 @@ ${i2_eje === "G" && i2.G.eta > 0 ? " Ojo: con estas masas G queda delante del v�
    - La posición del eje no cambia la rigidez de los brazos; cambia el par gravitatorio y el punto de apoyo de la costilla.
 2. Porque el centroide de la superficie de la apertura es el centro de masas del conjunto
    - No: el centro de masas pondera cada componente con su masa; el espejo, además, es una **línea**, y su centroide $C_s$ está más cerca del vértice que $C_A$.
-3. Porque con el eje en $G$ el par gravitatorio es nulo para todo $\theta$; queda por comprobar, con las masas de N3, que $G$ cae donde el eje puede estar físicamente
-   - Correcto. Con las masas ficticias del ejemplo, $G$ queda delante del vértice; un tubo de torsión detrás del espejo (FOT-03) no podría estar centrado en él. Que los colectores reales sitúen el eje cerca de $G$ está pendiente de fuente (especificación §11.6).
+3. Porque con el eje en $G$ el par gravitatorio es nulo para todo $\theta$; pero esa hipótesis es incompatible con un tubo de torsión centrado en el eje y situado detrás del vértice
+   - Correcto. Pero las tres hipótesis «tubo en el eje», «tubo detrás del vértice» (FOT-03) y «$e_g = \eta_G$» son incompatibles para cualesquiera masas (problema resuelto 3): con $e_g = \eta_G$ el eje queda separado del tubo. Que los colectores reales sitúen el eje cerca de $G$ está pendiente de fuente (especificación §11.6).
 :::
 
 ::: solucion
-La 3. Es un buen ejemplo de hipótesis docente que hay que contrastar con los datos cuando lleguen.
+La 3. Es un buen ejemplo de hipótesis docente que hay que revisar: cuál de las tres hipótesis se abandona es una decisión de la especificación, pendiente del profesor.
 :::
 :::
 
@@ -705,7 +689,7 @@ La 3. Es un buen ejemplo de hipótesis docente que hay que contrastar con los da
 {{< include figuras/_fig-celosia.qmd >}}
 
 ::: {.clase-dato clase="SIN"}
-$L =$ {{< num f02 celosia.L dec=1 unidad=m >}}, $\alpha =$ {{< num f02 celosia.alpha_deg dec=0 >}}°, $A =$ 3·10⁻⁴&nbsp;m², $P =$ {{< num f02 celosia.P_kN dec=1 unidad=kN >}}; acero de E01 (NOR).
+$L =$ {{< num f02 celosia.L dec=1 unidad=m >}}, $\alpha =$ {{< num f02 celosia.alpha_deg dec=0 >}}°, $A =$ {{< num f02 celosia.A_cm2 dec=0 >}}&nbsp;cm², $P =$ {{< num f02 celosia.P_kN dec=1 unidad=kN >}}; acero de E01 (NOR).
 :::
 
 ::: {.resolucion titulo="Paso a paso"}
@@ -801,9 +785,11 @@ $$
 \eta_G = \frac{\sum_i m_i\,\eta_i}{\sum_i m_i},
 $$
 
-con $i$ = reflector, receptor y soportes, brazos y tubo de torsión. Con $e_g = \eta_G$ (HIP, especificación §3.2) el par gravitatorio $M_g = m g(\eta_G - e_g)\sin\theta = g\sum_i m_i(\eta_i - e_g)\sin\theta$ se anula para todo $\theta$. Una masa situada en el eje no aporta par, aunque sí desplaza $G$ (interactivo 4.2). Las masas $m_i$ **no** se inventan: llegarán con N3, y entonces habrá que comprobar que $G$ cae donde el eje puede estar físicamente.
+con $i$ = reflector, receptor y soportes, brazos y tubo de torsión. Con $e_g = \eta_G$ (HIP, especificación §3.2) el par gravitatorio $M_g = m g(\eta_G - e_g)\sin\theta = g\sum_i m_i(\eta_i - e_g)\sin\theta$ se anula para todo $\theta$. Una masa situada en el eje no aporta par, aunque sí desplaza $G$ (interactivo 4.2). Las masas $m_i$ **no** se inventan: llegarán con N3.
 
-**4. Peso propio de cada pieza.** Una barra de sección $A$ y densidad $\rho$ pesa $q = \rho g A$ por unidad de longitud, vertical en el sistema computacional 2D: $(0, -q)$. En ejes locales de una barra que forma $\beta$ con $+X_{2D}$: $q_{\bar x} = -q\sin\beta$ y $q_{\bar y} = -q\cos\beta$. Los espejos se cargan en sus apoyos como $P_k = m_e\,g\,b_k$, con $b_k$ el ancho tributario medido **a lo largo de la parábola** y $m_e$ la masa superficial (SIN mientras no tenga fuente, especificación §5).
+**4. Una incompatibilidad que no depende de las masas.** Si el tubo de torsión está centrado en el eje, $\eta_t = e_g$, su término del sumatorio se anula, y $M_g = 0$ para todo $\theta$ exige $\sum_{i\neq t} m_i(\eta_i - \eta_t) = 0$: el centroide del resto de masas tiene que estar en el eje. Pero el reflector, el receptor y los brazos (que van del tubo al espejo) están todos por encima del tubo, $\eta_i > \eta_t$, así que con masas positivas la suma es estrictamente positiva. Por tanto, **«tubo en el eje», «tubo detrás del vértice» y «$e_g = \eta_G$» son incompatibles**: si se mantienen las dos primeras, el accionamiento soporta un par; si se adopta $e_g = \eta_G$, el eje queda separado del tubo. Qué hipótesis cambia en la especificación (§3.2) es una decisión del profesor.
+
+**5. Peso propio de cada pieza.** Una barra de sección $A$ y densidad $\rho$ pesa $q = \rho g A$ por unidad de longitud, vertical en el sistema computacional 2D: $(0, -q)$. En ejes locales de una barra que forma $\beta$ con $+X_{2D}$: $q_{\bar x} = -q\sin\beta$ y $q_{\bar y} = -q\cos\beta$. Los espejos se cargan en sus apoyos como $P_k = m_e\,g\,b_k\,s_c$ (en N), con $b_k$ el ancho tributario medido **a lo largo de la parábola**, $s_c$ la separación entre costillas (HIP, especificación §4.1) y $m_e$ la masa superficial (SIN mientras no tenga fuente, especificación §5).
 :::
 
 ::: {#f02-pr3-arco .ejercicio tipo="numerico" nivel="3" clase="si" duracion="4" fuente="f02 e00.eta_arco" tolrel="0.01" unidad="m"}
@@ -818,7 +804,7 @@ Ese es el centroide de la **superficie** de la apertura ($3h_p/5$). El espejo es
 :::
 
 ::: {.diagnostico caso="valor" fuente="f02 e00.eta_mitad"}
-Has tomado la mitad de la profundidad, $h_p/2$. Eso sería cierto si la línea fuera recta; en la parábola, la longitud se concentra cerca del vértice… pero también se alarga hacia los bordes: hay que integrar.
+Has tomado la mitad de la profundidad, $h_p/2$, como si la masa del espejo estuviera repartida por igual en altura. No lo está: cerca del vértice la parábola es casi horizontal y acumula mucha longitud a poca altura, así que el centroide queda por debajo de $h_p/2$. Hay que integrar $\eta$ a lo largo del arco.
 :::
 
 ::: solucion
@@ -862,8 +848,8 @@ Con el brazo **sintético** del interactivo 4.1 y $\theta = 0$, calcula la flech
 Has olvidado el peso propio del brazo: solo has sumado los pesos de espejo (es el resultado de ADR-012).
 :::
 
-::: {.diagnostico caso="otro"}
-¿Has multiplicado por $\cos\beta$? Solo la componente normal de la gravedad flecta el brazo.
+::: {.diagnostico caso="valor" fuente="f02 brazo_sin.error_sin_cos_mm"}
+Te falta multiplicar por $\cos\beta$: has aplicado todo el peso perpendicular al brazo. Solo la componente normal de la gravedad lo flecta.
 :::
 
 ::: solucion
@@ -933,7 +919,7 @@ Ejecuta el bloque de rigidez y escribe la flecha del extremo en mm.
 - **Benchmarks** de `planificacion/benchmarks.md`, ya verificados en `FIM.jl`: **B-08** y **B-09** (voladizo; se leen sus JSON y se exige la misma flecha), **B-10** (biapoyada) y **B-22** (brazo inclinado de ADR-012 §4, con $q = 0$).
 - **Equilibrio**: reacciones del voladizo y del brazo iguales a la carga total y momento de empotramiento igual a $-M$.
 - **Energía**: $U = U_P + U_{Pq} + U_q$ y $U = \tfrac12 P\delta$ con una sola carga.
-- **Casos límite y simetría**: brazo horizontal y vertical; brazos derecho e izquierdo simétricos con $\theta = 0$; tubo en el eje sin efecto sobre $G$.
+- **Casos límite y simetría**: brazo horizontal y vertical; brazos derecho e izquierdo simétricos con $\theta = 0$; el tubo en el eje desplaza $G$ pero no cambia el par gravitatorio.
 - **Convenio del giro**: en `FIM.jl` el giro positivo es antihorario (ADR-012); el $\varphi$ del capítulo es horario positivo, así que se compara con $-\varphi_{\text{FIM}}$.
 - **Reproducibilidad**: la CI regenera `f02.json` y exige el mismo resultado; los interactivos reproducen el JSON (`node:test`).
 
@@ -941,7 +927,7 @@ Tolerancias: relativas de $10^{-9}$ entre métodos (el mayor número de condici�
 :::
 
 ::: {#f02-jl-error .ejercicio tipo="error" nivel="3" clase="si" duracion="4" respuesta="3"}
-**Detecta el error del ingeniero.** Un compañero modela el brazo inclinado con `FIM.jl` y su flecha sale mayor que la analítica en el factor $1/\cos\beta$. ¿Dónde está el error?
+**Detecta el error del ingeniero.** Un compañero modela el brazo inclinado con `FIM.jl`, con peso propio y pesos de espejo. Los pesos de espejo dan la flecha correcta, pero la parte debida al peso propio sale multiplicada por $1/\cos\beta$. ¿Dónde está el error?
 
 ::: pasos
 1. `coord` con los nudos a lo largo de $(\cos\beta, \sin\beta)$
@@ -955,7 +941,7 @@ Tolerancias: relativas de $10^{-9}$ entre métodos (el mayor número de condici�
 :::
 
 ::: solucion
-Paso 3. Es un error de **sistema de referencia** (ADR-012): carga en globales pasada como si fuera local. El test de B-22 lo detecta.
+Paso 3. Es un error de **sistema de referencia** (ADR-012): una carga en globales pasada como si fuera local. Las cargas puntuales en los nudos se dan en globales y no se ven afectadas, por eso B-22 (sin peso propio) no lo detecta; sí lo detecta el contraste con la analítica del brazo con peso propio (B-25, en N3).
 :::
 :::
 
@@ -981,7 +967,7 @@ Como mínimo: (1) el **sistema de referencia** (ángulo $\beta$ desde $+X_{2D}$,
 |:--|:--|--:|
 | E02.1 · Flecha del brazo, analítica | Fórmulas simbólicas de $\delta$, $\varphi$, $M$, $V$ y $N$ del brazo de E02 con sus hipótesis; comprobación dimensional y de casos límite ($\beta = 0$, $\beta = 90°$, $q = 0$) | 45 |
 | E02.2 · Flecha del brazo en Julia | Función `brazo` con tests (B-22, simetría, casos límite) y contraste con el método de rigidez de `FIM.jl` | 60 |
-| E02.3 · Comparación de métodos | Flecha del brazo por la fuerza unidad y por Castigliano, a mano, y comparación con la elástica; discusión de cuál usarías para el giro en un apoyo de espejo | 40 |
+| E02.3 · Comparación de métodos | Flecha del brazo por la fuerza unidad y por Castigliano, a mano, y comparación con la elástica; giro del voladizo común con el momento unidad (ejercicio de repaso, abajo); discusión de cuál usarías para el giro en un apoyo de espejo | 40 |
 | E02.4 · Influencia de las dimensiones y de θ | Gráficas de $\delta(\theta)$ de los dos brazos y de $\delta$ frente a $L$ e $I$ (forma adimensional mientras no haya datos de N3) | 35 |
 | E02.5 · Sección E02 del informe | Formulación, código, resultados, verificaciones y registro del uso de IA | 30 |
 | E00.3 · Secciones y masas | Tabla de componentes con su clase de dato (lo que llegue con N3) y propiedades $A$, $I$, $\rho A$; centroide de la línea del espejo con Julia | 30 |
@@ -989,6 +975,22 @@ Como mínimo: (1) el **sistema de referencia** (ángulo $\beta$ desde $+X_{2D}$,
 | **Total** | | **270** |
 
 : Trabajo posterior de F02 (minutos orientativos; total y reparto de `temario.toml`: 210 min de E02 y 60 min de las tareas 3 y 4 de E00). {.striped}
+
+::: {#f02-giro-num .ejercicio tipo="numerico" nivel="2" duracion="3" fuente="f02 voladizo.theta" tolrel="0.005" unidad="rad"}
+**Ejercicio de repaso** (dentro de los 40 min de E02.3). Con el momento unidad del apartado 3.5, calcula el giro del extremo del voladizo común en rad (puedes escribir, por ejemplo, `0,012 rad`).
+
+::: {.diagnostico caso="valor" fuente="f02 voladizo.delta_mm"}
+Ese número es la **flecha** en mm: has usado una fuerza unidad, no un momento unidad.
+:::
+
+::: {.diagnostico caso="unidades"}
+Revisa la escala: el giro sale en rad si $EI$ va en N·m², $P$ en N y $L$ en m.
+:::
+
+::: solucion
+$\varphi = PL^2/(2EI) + qL^3/(6EI) =$ {{< num f02 voladizo.theta_mrad dec=2 >}}&nbsp;mrad, horario.
+:::
+:::
 
 **Mientras no llegue N3**, las tareas se entregan en forma simbólica y con los resultados del brazo sintético declarados como SIN; cuando lleguen los datos, se sustituyen y se repiten las verificaciones, sin cambiar el código.
 
@@ -1033,7 +1035,7 @@ Euler–Bernoulli desprecia la deformación por cortante. Con ella, la flecha de
 
 : Contribución del cortante a la flecha de un voladizo de sección rectangular (Julia, `f02.json`). {.striped}
 
-Con esbelteces de 10 o más, el cortante es despreciable: es el ámbito de validez declarado al principio. La teoría que lo incluye se asocia a Timoshenko (1921); la referencia exacta está pendiente de verificar y se ha propuesto su registro.
+Con esbelteces de 10 o más, el cortante es despreciable: es el ámbito de validez declarado al principio. La teoría que lo incluye se asocia habitualmente a Timoshenko. La referencia que suele citarse, de 1921, trata de vibraciones, y la corrección estática podría ser anterior: ambas cuestiones están pendientes de verificar y se ha propuesto su registro.
 :::
 
 ## 10 · Referencias
@@ -1070,7 +1072,7 @@ Con esbelteces de 10 o más, el cortante es despreciable: es el ámbito de valid
 | Teoría I: tipologías, modelos de barra y viga y elástica (3.1–3.3), con 4 actividades | docencia | 30 |
 | Interactivo 4.1: brazo inclinado y θ (predecir, experimentar, interpretar) | problemas | 10 |
 | Descanso | descanso | 20 |
-| Teoría II: energía, trabajos virtuales y Castigliano (3.4–3.6), con 4 actividades | docencia | 25 |
+| Teoría II: energía, trabajos virtuales y Castigliano (3.4–3.6), con 3 actividades | docencia | 25 |
 | Problema resuelto 1: celosía por la fuerza unidad | problemas | 12 |
 | Problema resuelto 2: biapoyada por la fuerza unidad y Castigliano | problemas | 12 |
 | Teoría III: comparación de métodos (3.7) | docencia | 10 |

@@ -202,10 +202,13 @@ end
 e_der = brazo(αb)                # θ = 0, brazo derecho
 e_izq = brazo(π - αb)            # θ = 0, brazo izquierdo (simétrico)
 
-# Contraste 1: solo pesos puntuales = resultados de ADR-012 §4 (B-22)
+# Contraste 1: solo pesos puntuales = B-22 (b22.json, verificado en FIM.jl)
 b22 = brazo(αb; q = 0.0)
-@assert isapprox(b22.delta, 2.487e-3; rtol = 2e-4)        # ADR-012: 2,487·10⁻³ m (4 cifras)
-@assert isapprox(b22.M, -4567.8; rtol = 1e-5)              # ADR-012: −4567,8 N·m
+ref22 = leer_referencia(joinpath(RAIZ, "data", "referencia", "b22.json"))
+@assert ref22["datos"]["L"] == Lb && ref22["datos"]["I"] == Ib && ref22["datos"]["P"] == Pk[1]
+@assert cerca(ref22["datos"]["alpha"], αb; rtol = 1e-15)
+@assert cerca(b22.delta, ref22["analitica"]["delta_normal_punta"]; rtol = 1e-12)
+@assert cerca(b22.M, ref22["analitica"]["M_empotramiento"]; rtol = 1e-12)
 
 # Contraste 2: método directo de rigidez con FIM.jl (4 elementos inclinados,
 # peso propio proyectado en ejes locales y pesos en los nudos 3 y 5)
@@ -254,6 +257,11 @@ s_arco = 2 * sum(gauss3(ds, a, a + W / 2 / 200) for a in range(0, W / 2; length 
 u_ = W / (4fo)
 s_cerrada = 2fo * (u_ * sqrt(1 + u_^2) + asinh(u_))
 @assert cerca(s_arco, s_cerrada; rtol = 1e-12)
+# Contraste: centroide de la línea en forma cerrada. Con t = ξ/(2f):
+# ∫η ds = 2·(2f²)·∫₀^u t²√(1+t²) dt, con ∫t²√(1+t²) dt = [t(2t²+1)√(1+t²) − arsinh t]/8
+I2(t) = (t * (2t^2 + 1) * sqrt(1 + t^2) - asinh(t)) / 8
+η_arco_cerrada = 2 * 2fo^2 * I2(u_) / s_cerrada
+@assert cerca(η_arco, η_arco_cerrada; rtol = 1e-12)
 @assert η_arco < h_p && η_arco > 0
 @assert cerca(φ_r, 2atan(W / (4fo)))
 
@@ -287,7 +295,13 @@ doble = [c.nombre == "tubo de torsión" ? merge(c, (m = 2c.m,)) : c for c in com
 @assert cerca(par_por_g(doble, η_t, π / 2), par_por_g(componentes, η_t, π / 2); rtol = 1e-12)
 @assert centro(doble).eta < G.eta
 η_G_sin_tubo = centro(componentes[1:3]).eta
-@assert G.eta > 0 > η_t                # con estas masas, G queda delante del vértice
+# R1: con el tubo en el eje (η_t = e_g) el par nulo exige que el centroide del
+# resto de masas esté en η_t; como reflector, receptor y brazos están todos por
+# encima del tubo, eso es imposible si el tubo está detrás del vértice, con
+# cualesquiera masas positivas. Las tres hipótesis (tubo en el eje, tubo detrás
+# del vértice y e_g = η_G) son incompatibles.
+@assert all(c.eta > η_t for c in componentes[1:3])
+@assert η_G_sin_tubo > η_t && G.eta > η_t
 
 # =====================================================================
 documento = (
@@ -313,6 +327,7 @@ documento = (
         error_q_extremo_mm = δ_q_carga_en_extremo / mm,
         error_q_centro_mm = δ_q_carga_en_centro / mm,
         theta = θ_P + θ_q,
+        I_cm4 = I / 1e-8,
         M_emp_solo_P_kNm = -P * L / kN,
         error_M_sin_mitad_kNm = -(P * L + q * L^2) / kN,
         U_sin_cruce = U_P + U_q,
@@ -328,7 +343,7 @@ documento = (
     ),
     celosia = (
         clase = "SIN; resultados NUM",
-        L = Lc, alpha_deg = rad2deg(αc), A = Ac, P_kN = Pc / kN, a = a, h = hc,
+        L = Lc, alpha_deg = rad2deg(αc), A = Ac, A_cm2 = Ac / 1e-4, P_kN = Pc / kN, a = a, h = hc,
         N_kN = Nc / kN, n = nc, delta_mm = δc_unidad / mm, delta_matricial_mm = δc_matricial / mm,
         U = Uc, error_sen_simple_mm = δc_sen_simple / mm,
     ),
@@ -338,12 +353,13 @@ documento = (
     ),
     brazo_sin = (
         clase = "SIN (geometría, sección y pesos de ADR-012 §4 / B-22); NOR (E, ρ); HIP (g); resultados NUM. No es el brazo del colector",
-        L = Lb, alpha_deg = rad2deg(αb), A = Ab, I = Ib, EI = E * Ib, P = Pk, a = ak,
+        L = Lb, alpha_deg = rad2deg(αb), A = Ab, I = Ib, A_cm2 = Ab / 1e-4, I_cm4 = Ib / 1e-8, EI = E * Ib, P = Pk, a = ak,
         q = qb, rho = ρ, g = g,
         der = (delta_mm = e_der.delta / mm, phi_mrad = e_der.phi / mrad, M_kNm = e_der.M / kN,
                V_kN = e_der.V / kN, N_kN = e_der.N / kN),
         izq = (delta_mm = e_izq.delta / mm, M_kNm = e_izq.M / kN, N_kN = e_izq.N / kN),
-        solo_puntuales_delta_mm = b22.delta / mm, solo_puntuales_M_kNm = b22.M / kN,
+        solo_puntuales_delta_mm = b22.delta / mm,
+        error_sin_cos_mm = e_der.delta / cos(αb) / mm, solo_puntuales_M_kNm = b22.M / kN,
         peso_propio_delta_pct = 100 * (e_der.delta - b22.delta) / e_der.delta,
         delta_matricial_mm = δb_matricial / mm,
         theta_deg = θs_deg,

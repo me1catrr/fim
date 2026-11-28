@@ -36,5 +36,5 @@
 </svg>
 ```
 
-Guía para elegir método. No es una regla rígida: en el problema común del apartado 3.6 los cuatro métodos dan la misma flecha, y conviene saber hacerlo con al menos dos para **verificar**.
+Guía para elegir método. No es una regla rígida: en el problema común del apartado 3.7 los cuatro métodos dan la misma flecha, y conviene saber hacerlo con al menos dos para **verificar**.
 :::

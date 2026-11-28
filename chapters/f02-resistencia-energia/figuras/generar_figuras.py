@@ -390,7 +390,7 @@ c.append(T(200, 52, "del peso normal al brazo", anchor="middle", cls="fim-fig-te
 c.append('</g>')
 bloque("e02-brazo", "0 0 400 360", "Modelo E02: brazo aislado en voladizo inclinado",
        "Sección transversal del colector. A la izquierda, el eje de seguimiento O_g, perpendicular al dibujo y hacia el lector, en el tubo de torsión. De él sale hacia la derecha y hacia arriba el brazo, una barra de longitud L inclinada un ángulo β sobre la horizontal, empotrada en el tubo. Actúan el peso propio q, repartido a lo largo del brazo y vertical hacia abajo, y dos pesos de espejo verticales, P₁ en el centro y P₂ en el extremo. En discontinuo, la deformada exagerada, perpendicular al brazo, con la flecha δ en el extremo. Ejes locales x̄ a lo largo del brazo, alejándose del eje, e ȳ girado 90° antihorario. Abajo, los ejes computacionales 2D (X₂D a la derecha, Y₂D hacia arriba, φ antihorario) y los globales de la sección (y hacia arriba, z hacia la izquierda, x hacia el lector). Para el brazo derecho, β = α + θ.",
-       c, "Modelo E02 (especificación §7 y §10): empotramiento en el tubo de torsión (HIP), Euler–Bernoulli, peso propio y pesos de espejo verticales. Solo la componente de la gravedad **normal** al brazo, proporcional a $\\cos\\beta$, lo flecta; la componente axial, proporcional a $\\sin\\beta$, lo comprime. Los ejes siguen ADR-012: el brazo se orienta alejándose del eje de seguimiento.",
+       c, "Modelo E02 (especificación §7 y §10): empotramiento en el tubo de torsión (HIP), Euler–Bernoulli, peso propio y pesos de espejo verticales. Solo la componente de la gravedad **normal** al brazo, proporcional a $\\cos\\beta$, lo flecta; la componente axial, proporcional a $\\sin\\beta$, lo comprime si $\\beta > 0$ y lo tracciona si $\\beta < 0$. Los ejes siguen ADR-012: el brazo se orienta alejándose del eje de seguimiento.",
        niveles="tecnica")
 
 # ---------------------------------------------------------- E00 centros
@@ -498,6 +498,6 @@ c.append(T(200, 340, "los cuatro dan la misma flecha", anchor="middle", cls="fim
 c.append('</g>')
 bloque("metodos", "0 0 400 350", "Cuándo usar cada método",
        "Diagrama de decisión. Arriba, «¿Qué necesito?». Tres ramas: si se necesita toda la deformada v(x), la elástica, EI v″ = M; si se necesita un movimiento en un punto, la fuerza unidad o Castigliano; si hay muchas barras o nudos, el método de rigidez de F04. Debajo, dos notas: si la estructura es hiperestática, hace falta la compatibilidad de F03; los cuatro métodos dan la misma flecha.",
-       c, "Guía para elegir método. No es una regla rígida: en el problema común del apartado 3.6 los cuatro métodos dan la misma flecha, y conviene saber hacerlo con al menos dos para **verificar**.",
+       c, "Guía para elegir método. No es una regla rígida: en el problema común del apartado 3.7 los cuatro métodos dan la misma flecha, y conviene saber hacerlo con al menos dos para **verificar**.",
        niveles="tecnica")
 print("figuras escritas en", OUT)
