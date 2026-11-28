@@ -24,7 +24,9 @@ resultados(s) = (u_local = (u = s.ul[:, 1], v = s.ul[:, 2], phi = s.ul[:, 3]),
                  u_fisicos = (u_y = [f[1] for f in s.fis], u_z = [f[2] for f in s.fis]),
                  N = [e.N[1] for e in s.esf], V = [e.V[1] for e in s.esf],
                  M_i = [e.M[1] for e in s.esf], M_j = [e.M[2] for e in s.esf],
-                 R = s.r[s.gdl[1, :]])
+                 # R_X es nula en teoría (solo pesos verticales): no se guarda,
+                 # sería ruido de redondeo.
+                 R = (Y = s.r[s.gdl[1, 2]], M = s.r[s.gdl[1, 3]]))
 destino = escribir_benchmark("b22", "Brazo inclinado en el plano y–z con pesos verticales (B-22) y conectividad invertida (B-23)";
     hipotesis = HIPOTESIS_B22,
     modelo = (sistema = "geometría y cargas en el sistema global físico (plano y–z), cálculo en el computacional 2D (ADR-012)",
@@ -33,8 +35,10 @@ destino = escribir_benchmark("b22", "Brazo inclinado en el plano y–z con pesos
               carga = "pesos (0, −P, 0) en s = L/2 y s = L"),
     datos = d,
     unidades = (L = "m", alpha = "rad", E = "Pa", A = "m²", I = "m⁴", P = "N", n = "elementos",
-                s = "m", u = "m", v = "m", phi = "rad", u_y = "m", u_z = "m", N = "N", V = "N", M = "N·m",
-                R = "N, N, N·m"),
+                s = "m", u = "m", v = "m", phi = "rad", u_X = "m", u_Y = "m", u_y = "m", u_z = "m",
+                N_tramo = "N", V_tramo = "N", N = "N", V = "N", M = "N·m", M_i = "N·m", M_j = "N·m",
+                M_empotramiento = "N·m", salto_V = "N", V_punta = "N",
+                R = (X = "N", Y = "N", M = "N·m"), delta_normal_punta = "m"),
     analitica = merge((s = sd.s,), a),
     matricial = (s = sd.s, directa = resultados(sd), invertida = resultados(si)),
     comprobaciones = vcat(comprobar_b22(sd, a; d...), comprobar_b22(si, a; d...)),

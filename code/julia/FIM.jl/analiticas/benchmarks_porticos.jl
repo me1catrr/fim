@@ -31,6 +31,10 @@ lo mismo (Δ). Con k = (Ib/b)/(Ic/h), la pendiente-deflexión da
   24EIc/h³ cuando el dintel es infinitamente rígido (k → ∞) y a 6EIc/h³
   cuando no tiene rigidez (dos voladizos).
 
+Los pilares no se acortan (u_Y de cabeza impedido), así que su axil en el
+modelo es nulo; el axil físico de los pilares, ∓12EIbθ/b² (∓4500 N con los
+datos de B-14), lo transmiten esos apoyos de cabeza (R_cabeza_Y).
+
 Momentos de extremo (antihorarios sobre la barra): pilar en la base
 M_b = (2EIc/h)(θ + 3Δ/h), en cabeza M_c = (2EIc/h)(2θ + 3Δ/h); dintel
 M_d = 6EIbθ/b en los dos extremos. Esfuerzos (ADR-010, pilares con x̄ hacia
@@ -103,43 +107,51 @@ girar_2d(q, θ) = (cos(θ) * q[1] - sin(θ) * q[2], sin(θ) * q[1] + cos(θ) * q
 # ---------------------------------------------------------------------------
 
 """
-    b22(; L, alpha, E, A, I, P, s, x) -> NamedTuple
+    b22(; L, alpha, E, A, I, P, s, x, Fz = 0.0) -> NamedTuple
 
 Brazo recto de longitud L, empotrado en el eje de seguimiento (origen) y
 orientado según (cos α, sen α) en el sistema 2D (X₂D = −z, Y₂D = y),
-alejándose del eje (ADR-012 §4). Pesos verticales P (hacia −Y) en las
-abscisas s_k (m, a lo largo del brazo). En ejes locales cada peso tiene una
-componente transversal P_t = P cos α (hacia −ȳ) y otra axial P_a = P sen α
-(hacia −x̄, hacia el eje).
+alejándose del eje (ADR-012 §4). Pesos verticales P (fuerza física
+(0, −P, 0)) en las abscisas s_k (m, a lo largo del brazo) y, opcionalmente,
+una fuerza horizontal física (0, 0, Fz) en la punta (según z; en 2D,
+(−Fz, 0)).
+
+Cada carga se descompone en ejes locales: transversal P_t (positiva hacia
+−ȳ) y axial P_a (positiva hacia −x̄, hacia el eje). Peso: P_t = P cos α,
+P_a = P sen α. Fuerza Fz: P_t = −Fz sen α, P_a = Fz cos α.
 
 Superposición de voladizos, en las abscisas x:
 - v̄(x) = −Σ P_t·[x ≤ a: x²(3a − x); x > a: a²(3x − a)]/(6EI);
 - φ(x) = −Σ P_t·[x ≤ a: x(2a − x); x > a: a²]/(2EI);
 - ū(x) = −Σ P_a·min(x, a)/(EA);
 - en el tramo que empieza en x: N = −Σ_{a>x} P_a, V = −Σ_{a>x} P_t,
-  M(x) = −Σ_{a>x} P_t (a − x); M en el empotramiento = −Σ P d_k, con
-  d_k = a_k cos α el brazo horizontal.
-Reacciones en el empotramiento: R_X = 0, R_Y = ΣP y momento ΣP d_k
-(antihorario). Desplazamientos en globales: u_X = ū cos α − v̄ sen α,
+  M(x) = −Σ_{a>x} P_t (a − x); con solo pesos, M en el empotramiento es
+  −Σ P d_k, con d_k = a_k cos α el brazo horizontal.
+Reacciones en el empotramiento (2D): R = −Σ F y momento −Σ (X F_Y − Y F_X)
+(antihorario > 0). Desplazamientos en globales: u_X = ū cos α − v̄ sen α,
 u_Y = ū sen α + v̄ cos α; en físicos, u_y = u_Y, u_z = −u_X.
 """
-function b22(; L, alpha, E, A, I, P, s, x)
+function b22(; L, alpha, E, A, I, P, s, x, Fz = 0.0)
     c, sn = cos(alpha), sin(alpha)
-    Pt, Pa = P * c, P * sn
-    v(ξ) = -sum(Pt * (ξ <= a ? ξ^2 * (3a - ξ) : a^2 * (3ξ - a)) for a in s) / (6 * E * I)
-    φ(ξ) = -sum(Pt * (ξ <= a ? ξ * (2a - ξ) : a^2) for a in s) / (2 * E * I)
-    u(ξ) = -sum(Pa * min(ξ, a) for a in s) / (E * A)
-    tramo(f, ξ) = sum((a > ξ + 1e-12 * L ? f(a) : 0.0) for a in s)
+    cargas = [(a, P * c, P * sn) for a in s]                 # (abscisa, P_t, P_a)
+    Fz != 0 && push!(cargas, (L, -Fz * sn, Fz * c))
+    v(ξ) = -sum(Pt * (ξ <= a ? ξ^2 * (3a - ξ) : a^2 * (3ξ - a)) for (a, Pt, _) in cargas) / (6 * E * I)
+    φ(ξ) = -sum(Pt * (ξ <= a ? ξ * (2a - ξ) : a^2) for (a, Pt, _) in cargas) / (2 * E * I)
+    u(ξ) = -sum(Pa * min(ξ, a) for (a, _, Pa) in cargas) / (E * A)
+    tramo(f, ξ) = sum((a > ξ + 1e-12 * L ? f(a, Pt, Pa) : 0.0) for (a, Pt, Pa) in cargas)
     vb, φb, ub = v.(x), φ.(x), u.(x)
     uX = ub .* c .- vb .* sn
     uY = ub .* sn .+ vb .* c
+    RM = sum(P * a * c for a in s) - Fz * L * sn
     return (v = vb, phi = φb, u = ub, u_X = uX, u_Y = uY, u_y = uY, u_z = -uX,
-            N_tramo = [-tramo(a -> Pa, ξ) for ξ in x], V_tramo = [-tramo(a -> Pt, ξ) for ξ in x],
-            M = [-tramo(a -> Pt * (a - ξ), ξ) for ξ in x],
-            M_empotramiento = -sum(P * a * c for a in s),
-            salto_V = Pt,
-            R = (X = 0.0, Y = P * length(s), M = sum(P * a * c for a in s)),
-            delta_normal_punta = sum(Pt * a^2 * (3L - a) for a in s) / (6 * E * I))
+            N_tramo = [-tramo((a, Pt, Pa) -> Pa, ξ) for ξ in x],
+            V_tramo = [-tramo((a, Pt, Pa) -> Pt, ξ) for ξ in x],
+            M = [-tramo((a, Pt, Pa) -> Pt * (a - ξ), ξ) for ξ in x],
+            M_empotramiento = -RM,
+            salto_V = P * c,
+            V_punta = -sum(Pt for (a, Pt, _) in cargas if a >= L * (1 - 1e-12)),
+            R = (X = Fz, Y = P * length(s), M = RM),
+            delta_normal_punta = sum(Pt * a^2 * (3L - a) for (a, Pt, _) in cargas) / (6 * E * I))
 end
 
 end # module AnaliticaPorticos

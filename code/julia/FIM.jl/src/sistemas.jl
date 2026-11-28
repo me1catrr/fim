@@ -9,7 +9,12 @@
 #   antihorario en el dibujo). X₂D × Y₂D = +x, así que el sistema 2D es
 #   dextrógiro y un giro θ alrededor de +x es un giro antihorario θ en el
 #   plano X₂D–Y₂D. Gravedad (0, −g).
-# - Desplazamientos: u_X = −u_z, u_Y = u_y, φ = θ_x.
+# - Desplazamientos: u_X = −u_z, u_Y = u_y, φ = θ_x. Las fuerzas y los
+#   momentos nodales se transforman con las mismas funciones:
+#   (F_X, F_Y, M) = (−F_z, F_y, M_x).
+# - Fuera del modelo 2D quedan u_x (desplazamiento según el eje de
+#   seguimiento) y los giros θ_y y θ_z: el modelo plano los supone nulos o
+#   no los calcula.
 
 """
     coordenadas_2d(y, z) -> (X, Y)
@@ -30,7 +35,9 @@ coordenadas_fisicas(X::Real, Y::Real) = (Float64(Y), -Float64(X))
     desplazamientos_2d(u_y, u_z, theta_x) -> (u_X, u_Y, phi)
 
 Desplazamientos y giro de un nudo del sistema global físico al
-computacional 2D: u_X = −u_z, u_Y = u_y [m], φ = θ_x [rad] (ADR-012).
+computacional 2D: u_X = −u_z, u_Y = u_y [m], φ = θ_x [rad] (ADR-012). Sirve
+igual para fuerzas y momentos nodales: (F_y, F_z, M_x) ↦ (−F_z, F_y, M_x)
+[N, N·m]. u_x, θ_y y θ_z quedan fuera del modelo plano.
 """
 desplazamientos_2d(u_y::Real, u_z::Real, theta_x::Real) = (-Float64(u_z), Float64(u_y), Float64(theta_x))
 

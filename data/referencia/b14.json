@@ -8,18 +8,18 @@
     "julia": "1.12.3",
     "condicion": 1199.7362695151116,
     "huellas": {
-      "code/julia/referencia/generar_b14.jl": "sha256:f8cf65349f8c3f5265e003c9106ec59ccbf15c189f48af356444cdca9efef61a",
-      "code/julia/FIM.jl/analiticas/benchmarks_porticos.jl": "sha256:c752fe7a07283f4f4f4954176880a581b5edbba2ee7d569f9defa3426d6966f5",
+      "code/julia/referencia/generar_b14.jl": "sha256:f13a2af847256841d44b36bf200ae74c72ba139a98a5da3151981d0debaa20e8",
+      "code/julia/FIM.jl/analiticas/benchmarks_porticos.jl": "sha256:70aa08a9a06ff4445ee39895f6130177fb681e60ac1184005e9c7097294a989d",
       "code/julia/FIM.jl/analiticas/benchmarks_distribuidas.jl": "sha256:4a1171686ecef30eb16f5cb58f9c3d2cb8380d20077c00caeba50e9277c1fad4",
-      "code/julia/FIM.jl/ejemplos/benchmarks_porticos.jl": "sha256:e106019da1bba6621cf92fcb45247601ef0a03eb67672dd3388b977553469d7d",
+      "code/julia/FIM.jl/ejemplos/benchmarks_porticos.jl": "sha256:9c822091d3ab6c0343d46f46c504a0d7dae9316f629c7e97643538a8ecfb88fe",
       "code/julia/FIM.jl/ejemplos/benchmarks_distribuidas.jl": "sha256:89368a428661594d84458e5ece953066b060c81676fcf121c45f5330c0ac4e28",
-      "code/julia/FIM.jl/ejemplos/benchmarks_basicos.jl": "sha256:95521862c3e8fdc18f321b5a44b6c45c99cf12656eae2030437ce9d919ce20c9",
+      "code/julia/FIM.jl/ejemplos/benchmarks_basicos.jl": "sha256:c422852db8a9df9bda9c60f5cfaffc41f73bfa6ae209e470404b5517743b4680",
       "code/julia/FIM.jl/src/FIM.jl": "sha256:5ba65edd634a29dca6d21beb8dc0eff7a685f781ce6a5d0114d46c2a69c7c43c",
       "code/julia/FIM.jl/src/elementos.jl": "sha256:9714868d0f7ff800fa5aaae83302c27df3768a65f577e8752fd606d9be66e036",
       "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:dfa01b2f194c8487c5f421fff6a8cbd5e97114b8b273ab9bf7425a983f079c32",
       "code/julia/FIM.jl/src/referencia.jl": "sha256:85f5ed1c0ca7c635adb02abc5cbaaf0e96665045c7f194f6ca6157290037a9f5",
       "code/julia/FIM.jl/src/resolucion.jl": "sha256:38ca105e6b766eb5a52ab5143cd23452aa7865e669d4703e9ca30b60ce6c305a",
-      "code/julia/FIM.jl/src/sistemas.jl": "sha256:7dcdd1c483f249e8207619a7d97c7066447d183cd65a45ead09b8c3e42064aa0",
+      "code/julia/FIM.jl/src/sistemas.jl": "sha256:fd9c493af4103f8ba6ed446ca4ac909be3fe3649b7f5daebbd022f280e7e8b84",
       "code/julia/FIM.jl/src/tensiones.jl": "sha256:79ebfcbaed27eaa568914201da75c46c9b83dc45b40652a9d321e903b2559433",
       "code/julia/FIM.jl/src/topologia.jl": "sha256:fe3c3c14163c13782f172e02139e32525cbc6cf0a4ecee1b12098661909bec32",
       "code/julia/FIM.jl/src/verificacion.jl": "sha256:95bb4b539c246f4f8017dce2a5a1ecb78e70ccc3082ddec430a3b78541f61642",
@@ -119,10 +119,31 @@
     "relacion_limite": "1",
     "Delta": "m",
     "theta": "rad",
-    "M": "N·m",
-    "V": "N",
-    "R": "N, N·m",
-    "U": "J"
+    "M_pilar": "N·m",
+    "M_dintel": "N·m",
+    "M_pilar_izquierdo": "N·m",
+    "M_pilar_derecho": "N·m",
+    "V_pilar": "N",
+    "V_pilares": "N",
+    "R_base": {
+      "X": "N",
+      "M": "N·m"
+    },
+    "R_bases": {
+      "X": "N",
+      "M": "N·m"
+    },
+    "R_cabeza_Y": "N",
+    "U": "J",
+    "limite": {
+      "Ib": "m⁴",
+      "k": "1",
+      "K_matricial": "N/m",
+      "K_limite": "N/m",
+      "relacion_matricial": "1",
+      "relacion_analitica": "1",
+      "uno_menos_relacion": "1"
+    }
   },
   "analitica": {
     "k": 1.5,
@@ -206,7 +227,7 @@
       "cumple": true
     },
     {
-      "nombre": "V de los pilares = −H/2 (estática y simetría; no depende de k)",
+      "nombre": "V de los pilares = −H/2 (estática y simetría del modelo; no depende de k)",
       "categoria": "consistencia_interna",
       "cumple": true
     },
@@ -221,7 +242,7 @@
       "cumple": true
     },
     {
-      "nombre": "reacciones horizontales en las bases = −H/2 (estática y simetría)",
+      "nombre": "reacciones horizontales en las bases = −H/2 (estática y simetría del modelo)",
       "categoria": "consistencia_interna",
       "cumple": true
     },
@@ -231,7 +252,7 @@
       "cumple": true
     },
     {
-      "nombre": "axil nulo en pilares y dintel",
+      "nombre": "axil de los elementos nulo en el modelo (pilares sin acortamiento por el apoyo de cabeza; el axil físico ∓12EIbθ/b² lo dan esos apoyos)",
       "categoria": "consistencia_interna",
       "cumple": true
     },
@@ -301,7 +322,7 @@
       "cumple": true
     },
     {
-      "nombre": "límite Ib × 10⁴: V de los pilares = −H/2 (estática y simetría; no depende de k)",
+      "nombre": "límite Ib × 10⁴: V de los pilares = −H/2 (estática y simetría del modelo; no depende de k)",
       "categoria": "consistencia_interna",
       "cumple": true
     },
@@ -316,7 +337,7 @@
       "cumple": true
     },
     {
-      "nombre": "límite Ib × 10⁴: reacciones horizontales en las bases = −H/2 (estática y simetría)",
+      "nombre": "límite Ib × 10⁴: reacciones horizontales en las bases = −H/2 (estática y simetría del modelo)",
       "categoria": "consistencia_interna",
       "cumple": true
     },
@@ -326,7 +347,7 @@
       "cumple": true
     },
     {
-      "nombre": "límite Ib × 10⁴: axil nulo en pilares y dintel",
+      "nombre": "límite Ib × 10⁴: axil de los elementos nulo en el modelo (pilares sin acortamiento por el apoyo de cabeza; el axil físico ∓12EIbθ/b² lo dan esos apoyos)",
       "categoria": "consistencia_interna",
       "cumple": true
     },
@@ -378,5 +399,14 @@
     "signos": 2,
     "rigidez": 4,
     "contorno": 2
+  },
+  "limite": {
+    "Ib": 2.4,
+    "k": 14999.999999999996,
+    "K_matricial": 1.4932835577677952e7,
+    "K_limite": 1.4933333333333336e7,
+    "relacion_matricial": 0.999966668148077,
+    "relacion_analitica": 0.9999666681480823,
+    "uno_menos_relacion": 3.3331851917692555e-5
   }
 }

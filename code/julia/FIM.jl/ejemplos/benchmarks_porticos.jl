@@ -11,14 +11,18 @@
 #   verticales dependen del reparto de rigideces (k) y son verificación
 #   independiente; las reacciones horizontales y el cortante de los pilares
 #   (H/2 por estática y simetría, sin depender de k: lo detectó el
-#   metatest), los axiles nulos y la igualdad de desplazamientos de los dos
-#   nudos superiores son consistencia interna. Metatests: duplicar Ib, o E
+#   metatest), los axiles del modelo y la igualdad de desplazamientos de los
+#   dos nudos superiores son consistencia interna. Que el reparto sea H/2 es
+#   consecuencia de la SIMETRÍA DEL MODELO (pilares iguales): con pilares
+#   distintos, V y las reacciones horizontales dependerían de las rigideces. Metatests: duplicar Ib, o E
 #   de los dos pilares, solo en el motor (conservan la simetría y cambian k);
 #   un E uniforme no sirve, porque K y los momentos son homogéneos en E.
-# - B-22 es isostático: solo los desplazamientos (en 2D, en locales y en
-#   físicos) son verificación independiente; esfuerzos y reacciones salen
-#   de la estática. Metatests: E perturbado en el primer elemento y la
-#   transformación a físicos mutada (z = +X₂D en lugar de −X₂D).
+# - B-22 es isostático: solo los desplazamientos y giros (en 2D, en locales
+#   y en físicos) son verificación independiente; esfuerzos y reacciones
+#   salen de la estática. Metatests: E perturbado en el primer elemento; la
+#   vuelta a físicos mutada (z = +X₂D); y el mapeo mutado en todo el camino
+#   del motor (geometría, cargas y vuelta con X₂D = +z), un espejo
+#   coherente que no altera u_y ni u_z pero sí v̄, φ y θ_x.
 # - B-23 (conectividad invertida) contrasta con la misma analítica: N y V
 #   iguales, M con el signo cambiado y la misma fibra traccionada en globales.
 
@@ -101,18 +105,18 @@ function comprobar_b14(sol, ref; h, b, E, Ic, H, kw...)
                   repeat([ref.M_pilar.base, ref.M_pilar.cabeza], 2); atol = rtol .* cMp .+ t.atol_momento, rtol),
         contraste("M del dintel (extremos) frente a ∓6EIbθ/b", VI, sol.esf[2].M, [ref.M_dintel.i, ref.M_dintel.j];
                   atol = rtol .* cot[2].M .+ t.atol_momento, rtol),
-        contraste("V de los pilares = −H/2 (estática y simetría; no depende de k)", CI, [sol.esf[1].V[1], sol.esf[3].V[1]],
+        contraste("V de los pilares = −H/2 (estática y simetría del modelo; no depende de k)", CI, [sol.esf[1].V[1], sol.esf[3].V[1]],
                   fill(ref.V_pilar, 2); atol = rtol .* [cot[1].V[1], cot[3].V[1]] .+ t.atol_fuerza, rtol),
         contraste("reacciones verticales en cabeza frente a ∓12EIbθ/b²", VI, sol.r[[g[2, 2], g[3, 2]]],
                   [ref.R_cabeza_Y.izquierda, ref.R_cabeza_Y.derecha]; atol = rtol .* cota_r[[g[2, 2], g[3, 2]]], rtol),
         contraste("momentos de reacción en las bases frente a M_b", VI, sol.r[[g[1, 3], g[4, 3]]],
                   fill(ref.R_base.M, 2); atol = rtol .* cota_r[[g[1, 3], g[4, 3]]], rtol),
-        contraste("reacciones horizontales en las bases = −H/2 (estática y simetría)", CI, sol.r[[g[1, 1], g[4, 1]]],
+        contraste("reacciones horizontales en las bases = −H/2 (estática y simetría del modelo)", CI, sol.r[[g[1, 1], g[4, 1]]],
                   fill(ref.R_base.X, 2); atol = rtol .* cota_r[[g[1, 1], g[4, 1]]], rtol),
         contraste("los dos nudos superiores se desplazan igual (dintel sin axil)", CI, sol.u[g[3, 1]], sol.u[g[2, 1]];
                   atol = t.atol_desplazamiento, rtol),
-        contraste("axil nulo en pilares y dintel", CI, [s.N[1] for s in sol.esf], zeros(3);
-                  atol = t.atol_fuerza, rtol = 0.0),
+        contraste("axil de los elementos nulo en el modelo (pilares sin acortamiento por el apoyo de cabeza; el axil físico ∓12EIbθ/b² lo dan esos apoyos)",
+                  CI, [s.N[1] for s in sol.esf], zeros(3); atol = t.atol_fuerza, rtol = 0.0),
         booleana("el pórtico se desplaza hacia +X y los nudos giran en sentido horario", "signos",
                  sol.u[g[2, 1]] > 0 && sol.u[g[2, 3]] < 0)]
     append!(c, comprobaciones_comunes(sol.K, sol.u, sol.r, sol.f, sol.prescritos;
@@ -124,29 +128,42 @@ end
 # B-22 y B-23 · Brazo inclinado en el plano y–z con pesos verticales
 # ---------------------------------------------------------------------------
 
-# Datos de la verificación de ADR-012 §4: brazo de 2,8 m a 25°, dos pesos de
-# 1200 N en la mitad y en la punta (M_emp = −4567,8 N·m; flecha normal en la
-# punta 2,487·10⁻³ m).
-const DATOS_B22 = (L = 2.8, alpha = deg2rad(25), E = 210e9, A = 5e-3, I = 2e-5, P = 1200.0, n = 4)
+# ADR-012 §4 (datos): brazo de 2,8 m a 25° ascendente, dos pesos de 1200 N en
+# la mitad y en la punta, E = 210 GPa, A = 4·10⁻³ m², I = 2·10⁻⁵ m⁴ (script
+# original de la verificación, recuperado por la coordinadora en el PR #19).
+# Resultados de esa verificación: M_emp = −4567,8 N·m; flecha normal en la
+# punta 2,487·10⁻³ m.
+const DATOS_B22 = (L = 2.8, alpha = deg2rad(25), E = 210e9, A = 4e-3, I = 2e-5, P = 1200.0, n = 4)
 const HIPOTESIS_B22 = ["pequeños desplazamientos", "material elástico lineal", "Euler–Bernoulli con axil",
                        "brazo empotrado en el eje de seguimiento y orientado alejándose de él (ADR-012 §4)",
                        "pesos verticales concentrados en la mitad y en la punta", "sin pandeo (axil pequeño)"]
 
 """
-    resolver_b22(; L, alpha, E, A, I, P, n, invertir = false, fE1 = 1.0, mutacion = :ninguna)
+    resolver_b22(; L, alpha, E, A, I, P, n, Fz = 0.0, invertir = false, fE1 = 1.0, mutacion = :ninguna)
 
 Brazo del plano y–z: la geometría se define en coordenadas físicas
 (y = s sen α, z = −s cos α) y se pasa al sistema 2D con `coordenadas_2d`;
 los pesos (0, −P, 0) con `desplazamientos_2d`, y los resultados vuelven a
-físicos con `desplazamientos_fisicos` (B-21). `invertir = true` define cada
-elemento de j a i (B-23). `mutacion = :mapeo_z` usa z = +X₂D al volver a
-físicos (solo en el metatest).
+físicos con `desplazamientos_fisicos` (B-21). Las FUERZAS se transforman con
+las mismas funciones que los desplazamientos: (F_y, F_z, M_x) ↦
+(F_X, F_Y, M) = (−F_z, F_y, M_x). `Fz` es una fuerza física según z en la
+punta (en 2D, (−Fz, 0)). `invertir = true` define cada elemento de j a i
+(B-23). Mutaciones (solo en los metatests): `:mapeo_z` usa z = +X₂D al
+volver a físicos; `:mapeo_espejo` usa X₂D = +z en la geometría, las cargas
+y la vuelta. `n` debe ser par (hay un peso en la mitad del brazo).
 """
-function resolver_b22(; L, alpha, E, A, I, P, n, invertir = false, fE1 = 1.0, mutacion = :ninguna)
+function resolver_b22(; L, alpha, E, A, I, P, n, Fz = 0.0, invertir = false, fE1 = 1.0, mutacion = :ninguna)
+    iseven(n) || throw(ArgumentError("n = $n: debe ser par para que haya un nudo en la mitad del brazo (peso en L/2)"))
+    mutacion in (:ninguna, :mapeo_z, :mapeo_espejo) || throw(ArgumentError("mutación desconocida: $mutacion"))
+    a2d(y, z) = mutacion === :mapeo_espejo ? (Float64(z), Float64(y)) : coordenadas_2d(y, z)
+    f2d(Fy, Fz_, M) = mutacion === :mapeo_espejo ? (Float64(Fz_), Float64(Fy), Float64(M)) :
+                      desplazamientos_2d(Fy, Fz_, M)
+    afis(uX, uY, φ) = mutacion === :mapeo_espejo ? (Float64(uY), Float64(uX), Float64(φ)) :
+                      desplazamientos_fisicos(uX, uY, φ)
     #region b22
     s_ = collect(range(0.0, L; length = n + 1))
     fisicas = [(s * sin(alpha), -s * cos(alpha)) for s in s_]          # (y, z) de cada nudo
-    coord = reduce(vcat, [collect(coordenadas_2d(y, z))' for (y, z) in fisicas])
+    coord = reduce(vcat, [collect(a2d(y, z))' for (y, z) in fisicas])
     gdl = numerar_gdl(n + 1, 3)
     elementos = [invertir ? (e + 1, e) : (e, e + 1) for e in 1:n]
     Es = [e == 1 ? fE1 * E : E for e in 1:n]
@@ -158,12 +175,13 @@ function resolver_b22(; L, alpha, E, A, I, P, n, invertir = false, fE1 = 1.0, mu
     f = zeros(3(n + 1))
     cargados = [findfirst(≈(L / 2), s_), n + 1]                         # mitad y punta
     for k in cargados
-        f[gdl[k, :]] .+= desplazamientos_2d(-P, 0.0, 0.0)                # peso (0, −P, 0) en físicos
+        f[gdl[k, :]] .+= f2d(-P, 0.0, 0.0)                              # peso (0, −P, 0) en físicos
     end
+    f[gdl[n+1, :]] .+= f2d(0.0, Fz, 0.0)                                # fuerza (0, 0, Fz) en la punta
     u, r = resolver(K, f, gdl[1, :]; gdl = gdl, coord = coord)
     esf = [esfuerzos_viga2d(coordenadas_elemento(coord, el)..., u[gdl_elemento(gdl, el)];
                             E = Es[e], A = A, I = I) for (e, el) in enumerate(elementos)]
-    fis = [desplazamientos_fisicos(u[gdl[k, :]]...) for k in 1:n+1]     # (u_y, u_z, θ_x)
+    fis = [afis(u[gdl[k, :]]...) for k in 1:n+1]                       # (u_y, u_z, θ_x)
     #endregion
     if mutacion === :mapeo_z
         fis = [(uy, -uz, θ) for (uy, uz, θ) in fis]                     # z = +X₂D (error)
@@ -208,6 +226,8 @@ function comprobar_b22(sol, ref; L, alpha, E, I, A, P, kw...)
                   atol = t.atol_desplazamiento, rtol),
         contraste("desplazamientos físicos u_z de los nudos (B-21)", VI, [f_[2] for f_ in sol.fis], ref.u_z;
                   atol = t.atol_desplazamiento, rtol),
+        contraste("giros físicos θ_x de los nudos (B-21)", VI, [f_[3] for f_ in sol.fis], ref.phi;
+                  atol = t.atol_giro, rtol),
         contraste("N por tramos = −ΣP sen α (estática)" * sufijo, CI, Ns, ref.N_tramo[1:n];
                   atol = t.atol_fuerza, rtol),
         contraste("V por tramos = −ΣP cos α (estática)" * sufijo, CI, Vs, ref.V_tramo[1:n];
@@ -220,7 +240,14 @@ function comprobar_b22(sol, ref; L, alpha, E, I, A, P, kw...)
                   Vs[sol.cargados[1]] - Vs[sol.cargados[1]-1], ref.salto_V; atol = rtol * 2maximum(cV) + t.atol_fuerza, rtol),
         contraste("reacciones del empotramiento (R_X, R_Y, M) (estática)", CI, sol.r[g[1, :]], [ref.R.X, ref.R.Y, ref.R.M];
                   atol = rtol .* cota_r[g[1, :]] .+ t.atol_fuerza .* [1, 1, L], rtol),
-        booleana("brazo comprimido (N < 0) por los pesos", "signos", all(<(0), Ns)),
+        contraste("dM/dx̄ = −V en cada elemento" * sufijo, CI,
+                  [(s_.M[2] - s_.M[1]) / s_.x[2] for s_ in sol.esf], -Vs;
+                  atol = rtol .* (cV .+ [(c_.M[1] + c_.M[2]) / s_.x[2] for (c_, s_) in zip(cot, sol.esf)]) .+ t.atol_fuerza, rtol),
+        contraste("M = 0 en la punta (extremo libre)", "contorno", sol.esf[n].M[sol.invertir ? 1 : 2], 0.0;
+                  atol = rtol * cot[n].M[sol.invertir ? 1 : 2] + t.atol_momento, rtol = 0.0),
+        contraste("V junto a la punta = carga transversal de la punta (contorno natural)", "contorno",
+                  Vs[n], ref.V_punta; atol = rtol * cV[n] + t.atol_fuerza, rtol),
+        booleana("brazo comprimido (N < 0) por los pesos", "signos", all(<(0), Ns) || ref.R.X != 0),
         booleana("la punta baja (u_y < 0)", "signos", sol.fis[end][1] < 0)]
     # Fibra traccionada en globales (dirección −signo(M)·ȳ): no depende del
     # sentido del elemento (ADR-012 §4).
@@ -238,11 +265,12 @@ end
 # ---------------------------------------------------------------------------
 
 """
-    amplificacion_bloque_momentos(sol, I_de) -> Float64
+    amplificacion_bloque_momentos(sol, Es, I_de) -> Float64
 
-Amplificación por bloques del redondeo de M recuperado:
-max(cota)/max|M| sobre todos los elementos (`I_de(e)` da la inercia del
-elemento e). Multiplica el κ declarado para la reproducibilidad.
+Amplificación por bloques del redondeo de M y V recuperados:
+max(cotas)/max(|M|, |V|) sobre todos los elementos, con `Es[e]` el módulo y
+`I_de(e)` la inercia del elemento e. Multiplica el κ declarado para la
+reproducibilidad.
 """
 function amplificacion_bloque_momentos(sol, Es, I_de)
     Ub = cota_bloque_u(sol)
