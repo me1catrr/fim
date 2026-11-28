@@ -50,7 +50,7 @@ export concuerda, cota_residuo, rtol_resolucion
 # Sistemas de referencia (ADR-012)
 export coordenadas_2d, coordenadas_fisicas, desplazamientos_2d, desplazamientos_fisicos
 # Secciones, masas y geometría del colector (N3; especificación §3–§5)
-export CLASES_DATO, propiedades_seccion, centroide_geometrico, centro_gravedad,
+export CLASES_DATO, propiedades_seccion, centroide_geometrico, centro_gravedad, par_gravitatorio,
        longitud_arco_parabola, geometria_colector
 
 # Tensiones, deformaciones y constitutivas (F01, N1b; ADR-011)

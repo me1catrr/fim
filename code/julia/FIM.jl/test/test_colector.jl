@@ -209,15 +209,23 @@ const AC = AnaliticaColector
         partes = [(medida = 1.0, xi = 0.0, eta = 0.0), (medida = 1.0, xi = 0.0, eta = 1.0)]
         @test centroide_geometrico(partes) == (2.0, 0.0, 0.5)
         @test centro_gravedad([(m = 3.0, xi = 0.0, eta = 0.0), (m = 1.0, xi = 0.0, eta = 1.0)]) == (4.0, 0.0, 0.25)
-        # e_g = η_G anula el par gravitatorio M_g(θ) = −g Σ m_k X_k(θ) para todo θ
-        # (especificación §3.2), con X_k = cos θ ξ_k − sen θ (η_k − e_g).
-        g = 9.81
+        # Momento gravitatorio respecto del eje (especificación §3.2): el de cada
+        # componente, −g m_k X_k(θ) con X_k = cos θ ξ_k − sen θ (η_k − e_g),
+        # sumado, es par_gravitatorio con (m, ξ_G, η_G). Eje del tubo de
+        # torsión detrás del vértice (e_g < 0, HIP de prueba).
+        g = 9.81; e_g = -0.3
         Mg(θ, e) = -g * sum(c.m * (cos(θ) * c.xi - sin(θ) * (c.eta - e)) for c in comp)
-        escala = g * sum(c.m * hypot(c.xi, c.eta) for c in comp)
-        for θ in (-1.2, -0.3, 0.4, 1.5)
-            @test abs(Mg(θ, ηG)) <= 20eps() * escala
-            @test abs(Mg(θ, 0.0)) > 1e-3 * escala                              # con e_g = 0, no
+        escala = g * sum(c.m * (abs(c.xi) + abs(c.eta) + abs(e_g)) for c in comp)
+        for θ in (-1.2, -0.3, 0.0, 0.4, 1.5)
+            @test abs(par_gravitatorio(θ; m = mt, xi_G = ξG, eta_G = ηG, e_g, g) - Mg(θ, e_g)) <= 20eps() * escala
+            # G sobre el eje óptico: M_g = m g (η_G − e_g) sen θ.
+            @test isapprox(par_gravitatorio(θ; m = mt, eta_G = ηG, e_g, g), mt * g * (ηG - e_g) * sin(θ);
+                           atol = 10eps() * escala)
         end
+        @test par_gravitatorio(0.0; m = mt, eta_G = ηG, e_g) == 0                # apertura al cénit
+        @test par_gravitatorio(0.4; m = mt, eta_G = ηG, e_g) > 0                 # G delante del eje: antihorario
+        @test_throws ArgumentError par_gravitatorio(0.1; m = -1.0, eta_G = ηG, e_g)
+        @test_throws ArgumentError par_gravitatorio(NaN; m = mt, eta_G = ηG, e_g)
         @test_throws ArgumentError centro_gravedad(NamedTuple[])
         @test_throws ArgumentError centro_gravedad([(m = -1.0, xi = 0.0, eta = 0.0)])
         @test_throws ArgumentError centro_gravedad([(m = 0.0, xi = 0.0, eta = 0.0)])
@@ -225,7 +233,7 @@ const AC = AnaliticaColector
 
     @testset "geometria_colector (especificación §3.2 y §4)" begin
         W, f = 5.76, 1.71
-        e_g = 0.5                                                         # HIP de prueba
+        e_g = -0.3                                     # eje del tubo de torsión detrás del vértice (HIP de prueba)
         for topologia in (:radial, :cadena), n_e in (1, 2, 4)
             G = geometria_colector(; e_g, n_e, topologia)
             np = 2n_e + 1

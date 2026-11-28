@@ -26,11 +26,35 @@ cada uno. Es la media ponderada por las **masas**; coincide con el
 centroide geométrico solo si la masa por unidad de medida es la misma en
 todas las partes.
 
-Con el resultado, la especificación (§3.2) adopta como hipótesis docente
-e_g = η_G (eje de seguimiento por el centro de gravedad, ξ_G = 0 por
-simetría), que anula el par gravitatorio M_g(θ) = −m g X_G(θ) para todo θ.
+El eje de seguimiento **no** pasa por el centro de gravedad: coincide con
+el eje del tubo de torsión, detrás del vértice (e_g < 0, HIP; decisión del
+profesor del 2026-11-28, especificación §3.2). Con (ξ_G, η_G), el momento
+gravitatorio respecto del eje lo da [`par_gravitatorio`](@ref).
 """
 centro_gravedad(componentes) = _media_ponderada(componentes, :m)
+
+"""
+    par_gravitatorio(theta; m, eta_G, e_g, xi_G = 0.0, g = 9.81) -> M_g
+
+Momento [N·m] del peso del conjunto giratorio (masa `m` [kg], centro de
+gravedad (ξ_G, η_G) en ejes propios [m]) respecto del eje de seguimiento,
+situado en (0, e_g), para el ángulo de seguimiento θ [rad]. Positivo
+antihorario, alrededor de +x (ADR-012):
+
+    M_g(θ) = −m g X_G(θ),   X_G(θ) = ξ_G cos θ − (η_G − e_g) sen θ,
+
+y, con G sobre el eje óptico (ξ_G = 0) y d = η_G − e_g,
+M_g(θ) = m g d sen θ (especificación §3.2). Es una acción exterior sobre el
+conjunto giratorio; no es la rigidez k_φ del modelo ni el par del
+accionamiento, que la equilibra junto con el resto de cargas.
+"""
+function par_gravitatorio(theta; m, eta_G, e_g, xi_G = 0.0, g = 9.81)
+    vals = Float64.((theta, eta_G, e_g, xi_G))
+    all(isfinite, vals) || throw(ArgumentError("theta, eta_G, e_g y xi_G deben ser finitos"))
+    m = _positivo("m", m); g = _positivo("g", g)
+    θ, ηG, eg, ξG = vals
+    return -m * g * (ξG * cos(θ) - (ηG - eg) * sin(θ))
+end
 
 function _media_ponderada(partes, campo)
     isempty(partes) && throw(ArgumentError("se necesita al menos una parte"))
@@ -72,8 +96,10 @@ Parámetros y clases de dato (ADR-007):
   G-03); ángulo de borde φ_r = 2 atan(W/(4f)) y profundidad
   h_p = W²/(16f), derivadas exactas (heredan DOC-OP);
 - `e_g` [m]: posición del eje de seguimiento sobre el eje óptico, medida
-  desde el vértice (> 0 hacia el foco), HIP (§3.2: e_g = η_G con
-  [`centro_gravedad`](@ref));
+  desde el vértice (> 0 hacia el foco). Caso base: el eje del tubo de
+  torsión, detrás del vértice (e_g < 0), HIP (§3.2, decisión del
+  2026-11-28; ya no se impone e_g = η_G). e_g = 0 solo vale como
+  ilustración geométrica;
 - `n_e`: apoyos de espejo por semiapertura, HIP. El apoyo k está en el
   centro de su franja de reflector, ξ_k = (k − ½)·W/(2n_e), sobre la
   parábola (HIP);
@@ -93,9 +119,9 @@ Devuelve:
   matrices (2n_e + 1) × 2 en m;
 - `topologia`: matriz de conectividad (n_elementos × 2, base 1, sin
   columna de número de elemento, como CALFEM Python);
-- `arco_tributario`: longitud de arco de reflector asignada a cada nudo
-  [m] (0 en el eje); multiplicada por la separación entre costillas s_c y
-  por m_e g da el peso de espejos en cada apoyo (§7, m_e SIN);
+- `arco_tributario`: ancho tributario b_k de cada nudo [m], medido como
+  longitud de arco de reflector de su franja (0 en el eje); el peso de
+  espejos en el apoyo k es P_k = m_e g b_k s_c (§8; m_e SIN, s_c HIP);
 - `foco` (X₂D, Y₂D) para el ángulo θ, `parametros` y `clases`.
 """
 function geometria_colector(; W = 5.76, f = 1.71, e_g, n_e::Integer, theta = 0.0, topologia::Symbol = :radial)
