@@ -33,7 +33,17 @@ fallos0 = [c.nombre for c in comprobar_b13(sol0, ana0; estatica = X -> Analitica
 isempty(fallos0) || error("B-13 sin tirante: comprobaciones no superadas: $(join(fallos0, "; "))")
 
 t = tolerancias_b13(sol)
+t0 = tolerancias_b13(sol0)
 P = DATOS_B13.P
+
+# κ declarado para la reproducibilidad del JSON (no para la verificación):
+# el mayor de todas las resoluciones guardadas, multiplicado por el factor de
+# amplificación P/F de la cancelación F = P − X sen α en las magnitudes que
+# el motor obtiene a partir de F: V, M(0) = M_A, M(L/2) y R_A,Y. La flecha y
+# el giro de B salen directamente de la resolución y no sufren esa
+# amplificación.
+amplificacion = P / (P - ana.X * ana.sen_alfa)
+condicion_reproducibilidad = max(t.condicion * amplificacion, t0.condicion)
 
 documento = (
     benchmark = "B-13",
@@ -69,6 +79,15 @@ documento = (
         N_brazo = "N", V_brazo = "N", M_A = "N·m", M_centro = "N·m", N_tirante = "N",
         R_A = "N, N, N·m", R_C = "N", U = "J", energia = "J", trabajo = "J",
         k_brazo = "N/m", k_tirante = "N/m",
+        derivados = (fraccion_carga_tirante = "1", delta_sin_tirante = "m",
+                     delta_sin_tirante_matricial = "m", reduccion_flecha = "1",
+                     k_brazo = "N/m", k_tirante = "N/m", delta_brazo_axil_rigido = "m"),
+        tolerancias = (condicion_K_reducida_escalada = "1", rtol = "1",
+                       atol_desplazamiento = "m", atol_axil = "m", atol_giro = "rad",
+                       atol_fuerza = "N", atol_momento = "N·m", atol_energia = "J"),
+        reproducibilidad = (condicion_declarada = "1", condicion_base = "1",
+                            condicion_sin_tirante = "1", amplificacion_P_F = "1"),
+        metadatos_condicion = "1 (adimensional)",
     ),
     datos = DATOS_B13,
     geometria = (Lt = ana.Lt, sen_alfa = ana.sen_alfa, cos_alfa = ana.cos_alfa),
@@ -97,6 +116,14 @@ documento = (
         k_tirante = ana.k_tirante,
         delta_brazo_axil_rigido = ana.delta_brazo_axil_rigido,
     ),
+    reproducibilidad = (
+        condicion_declarada = condicion_reproducibilidad,
+        condicion_base = t.condicion,
+        condicion_sin_tirante = t0.condicion,
+        amplificacion_P_F = amplificacion,
+        magnitudes_amplificadas = ["V_brazo", "M_A", "M_centro", "R_A.Y"],
+        nota = "metadatos.condicion = max(κ₂(K̃)·P/F, κ₂(K̃) sin tirante), con K̃ la rigidez reducida escalada por su diagonal y F = P − X sen α. Solo fija la tolerancia de reproducibilidad del JSON (rtol = 100·κ·eps en scripts/comprobar_referencias.jl); no es el número de condición de ninguna matriz ni la tolerancia de verificación, que es tolerancias.rtol.",
+    ),
     tolerancias = (
         criterio = "|a − b| ≤ atol + rtol·|b| (b: referencia analítica)",
         condicion_K_reducida_escalada = t.condicion,
@@ -119,13 +146,9 @@ documento = (
     ),
 )
 
-# κ declarado (tolerancia de reproducibilidad): el de la rigidez reducida
-# escalada, multiplicado por el factor de amplificación de la cancelación
-# F = P − X sen α (P/F ≈ 17), que afecta a V, M_A, R_A,Y, δ y φ_B.
-amplificacion = P / (P - ana.X * ana.sen_alfa)
 destino = escribir_referencia(joinpath(RAIZ, "data", "referencia", "b13.json"), documento;
                               generador = @__FILE__, fecha = FECHA, raiz = RAIZ,
-                              condicion = t.condicion * amplificacion,
+                              condicion = condicion_reproducibilidad,
                               entradas = [joinpath(pkgdir(FIM), "analiticas", "b13_brazo_tirante.jl"),
                                           joinpath(pkgdir(FIM), "ejemplos", "b13_brazo_tirante.jl")])
 println("escrito ", relpath(destino, RAIZ), " (", length(comprobaciones), " comprobaciones superadas)")

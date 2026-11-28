@@ -148,12 +148,12 @@ Comprueba la solución matricial `sol`. Cada elemento del resultado es
   - la solución analítica `ref` (flexibilidad), recibida como dato;
   - si se da `estatica` (función X ↦ resultados de la estructura base con
     un tirante de esfuerzo X, por ejemplo `AnaliticaB13.estatica`), la
-    estática y la teoría del voladizo evaluadas con el X que calcula el
-    motor: reacciones, esfuerzos del brazo, flecha, acortamiento, giro y
-    energía de Menabrea frente a ½fᵀu;
+    teoría del voladizo evaluada con el X que calcula el motor: flecha,
+    acortamiento y giro de B y energía de Menabrea frente a ½fᵀu;
 - `consistencia_interna`: identidades que el motor cumple por construcción
-  (equilibrio global Σ(K u) = 0, residuo nodal, alargamiento del tirante con
-  la misma expresión que `esfuerzos_barra2d`, ½uᵀKu = ½fᵀu, energías
+  (equilibrio global Σ(K u) = 0, residuo nodal, reacciones y esfuerzos del
+  brazo frente a la estática con el X del motor, alargamiento del tirante
+  con la misma expresión que `esfuerzos_barra2d`, ½uᵀKu = ½fᵀu, energías
   elementales, dM/dx̄ = −V de la interpolación de Hermite). Detectan
   errores de programación o de redondeo, pero **no verifican el modelo**;
 - `consistencia_analitica`: Clapeyron en la propia solución analítica;
@@ -190,17 +190,23 @@ function comprobar_b13(sol, ref; estatica = nothing)
     cmp!("reacción Y en C frente a la analítica", VI, sol.R_C.Y, ref.R_C.Y, t.atol_fuerza)
     cmp!("energía ½uᵀKu frente a U analítica", VI, sol.energia, ref.U, t.atol_energia)
 
-    # 1b. Verificación independiente: estática y voladizo con el X del motor.
+    # 1b. Con el X del motor y la teoría del voladizo de la estructura base
+    #     (flexibilidades L³/3EI, L²/2EI y L/EA, que el motor no usa):
+    #     verificación independiente de los desplazamientos de B y de la
+    #     energía. Las reacciones y los esfuerzos frente a la estática con el
+    #     X del motor se cumplen por construcción (r = Ku − f equilibra
+    #     cualquier u y la viga de Hermite sin carga en el vano tiene V y N
+    #     constantes): van a consistencia interna (H14 de la segunda revisión).
     if estatica !== nothing
         e = estatica(sol.N_tirante)
-        cmp!("reacción X en A frente a la estática con X del motor", VI, sol.R_A.X, e.R_A.X, t.atol_fuerza)
-        cmp!("reacción Y en A frente a la estática con X del motor", VI, sol.R_A.Y, e.R_A.Y, t.atol_fuerza)
-        cmp!("reacción M en A frente a la estática con X del motor", VI, sol.R_A.M, e.R_A.M, t.atol_momento)
-        cmp!("reacción X en C frente a la estática con X del motor", VI, sol.R_C.X, e.R_C.X, t.atol_fuerza)
-        cmp!("reacción Y en C frente a la estática con X del motor", VI, sol.R_C.Y, e.R_C.Y, t.atol_fuerza)
-        cmp!("N del brazo frente a la estática con X del motor", VI, sol.brazo.N[1], e.N_brazo, t.atol_fuerza)
-        cmp!("V del brazo frente a la estática con X del motor", VI, sol.brazo.V[1], e.V_brazo, t.atol_fuerza)
-        cmp!("M en A frente a la estática con X del motor", VI, sol.brazo.M[1], e.M_A, t.atol_momento)
+        cmp!("reacción X en A frente a la estática con X del motor", CI, sol.R_A.X, e.R_A.X, t.atol_fuerza)
+        cmp!("reacción Y en A frente a la estática con X del motor", CI, sol.R_A.Y, e.R_A.Y, t.atol_fuerza)
+        cmp!("reacción M en A frente a la estática con X del motor", CI, sol.R_A.M, e.R_A.M, t.atol_momento)
+        cmp!("reacción X en C frente a la estática con X del motor", CI, sol.R_C.X, e.R_C.X, t.atol_fuerza)
+        cmp!("reacción Y en C frente a la estática con X del motor", CI, sol.R_C.Y, e.R_C.Y, t.atol_fuerza)
+        cmp!("N del brazo frente a la estática con X del motor", CI, sol.brazo.N[1], e.N_brazo, t.atol_fuerza)
+        cmp!("V del brazo frente a la estática con X del motor", CI, sol.brazo.V[1], e.V_brazo, t.atol_fuerza)
+        cmp!("M en A frente a la estática con X del motor", CI, sol.brazo.M[1], e.M_A, t.atol_momento)
         cmp!("delta frente a (P − X sen α)L³/(3EI) con X del motor", VI, -sol.v_B, e.delta, t.atol_desplazamiento)
         cmp!("u_B frente a −X cos α·L/(EA) con X del motor", VI, sol.u_B, e.u_B, t.atol_axil)
         cmp!("phi_B frente a −(P − X sen α)L²/(2EI) con X del motor", VI, sol.phi_B, e.phi_B, t.atol_giro)

@@ -35,11 +35,32 @@ est(d) = X -> AnaliticaB13.estatica(X; d...)
         cats = Set(x.categoria for x in c)
         @test cats == Set(["verificacion_independiente", "consistencia_interna",
                            "consistencia_analitica", "contorno", "signos", "rigidez"])
-        # H1: las comprobaciones independientes del motor son mayoría y no
-        # incluyen identidades que el motor cumple por construcción.
-        vi = [x.nombre for x in c if x.categoria == "verificacion_independiente"]
-        @test length(vi) == 25
-        @test !any(contains("Clapeyron"), vi) && !any(contains("suma de fuerzas"), vi)
+        # H1/H14: lista exacta de nombres por categoría. Las independientes
+        # usan información que el motor no usa (analítica completa o teoría
+        # del voladizo con el X del motor); las internas se cumplen por
+        # construcción.
+        por_categoria(cat) = [x.nombre for x in c if x.categoria == cat]
+        analitica = ["X (esfuerzo del tirante)", "delta (flecha de B)", "u_B", "phi_B",
+                     "N del brazo", "V del brazo", "M en A", "reacción X en A",
+                     "reacción Y en A", "reacción M en A", "reacción X en C",
+                     "reacción Y en C"] .* " frente a la analítica"
+        @test por_categoria("verificacion_independiente") == vcat(
+            analitica, "energía ½uᵀKu frente a U analítica",
+            "delta frente a (P − X sen α)L³/(3EI) con X del motor",
+            "u_B frente a −X cos α·L/(EA) con X del motor",
+            "phi_B frente a −(P − X sen α)L²/(2EI) con X del motor",
+            "½fᵀu frente a U de Menabrea con X del motor")
+        estatica_fe = ["reacción X en A", "reacción Y en A", "reacción M en A", "reacción X en C",
+                       "reacción Y en C", "N del brazo", "V del brazo", "M en A"] .*
+                      " frente a la estática con X del motor"
+        @test por_categoria("consistencia_interna") == vcat(
+            estatica_fe, "residuo nodal en los gdl libres ≤ cota de resolución estable",
+            "suma de fuerzas X (= Σ(Ku)_X)", "suma de fuerzas Y (= Σ(Ku)_Y)",
+            "suma de momentos en A", "dM/dx̄ = −V en el brazo (Hermite)",
+            "alargamiento del tirante = N·Lt/(Et·At)", "Clapeyron: ½uᵀKu = ½fᵀu",
+            "suma de energías elementales = ½uᵀKu")
+        @test length(por_categoria("verificacion_independiente")) == 17
+        @test length(por_categoria("consistencia_interna")) == 16
         # Condicionamiento y tolerancia relativa resultante (registro).
         t = tolerancias_b13(sol)
         @test 1 < t.condicion < 10
@@ -49,12 +70,14 @@ est(d) = X -> AnaliticaB13.estatica(X; d...)
     @testset "Contraste con la verificación preliminar de la derivación (§6)" begin
         # Cifras publicadas con 11 cifras significativas en
         # planificacion/derivaciones/b13-brazo-tirante.md (script externo de
-        # 2026-11-27): se exige coincidencia hasta la última cifra escrita
-        # (rtol = 5e-11, media unidad en la undécima cifra).
-        @test isapprox(sol.N_tirante, 1.0528601558e4; rtol = 5e-11)
-        @test isapprox(-sol.v_B, 9.2528965559e-4; rtol = 5e-11)
-        @test isapprox(sol.u_B, -4.4843178652e-5; rtol = 5e-11)
-        @test isapprox(sol.energia, 2.3132241390; rtol = 5e-11)
+        # 2026-11-27): se exige coincidencia hasta la última cifra escrita, con
+        # una tolerancia absoluta de media unidad en la undécima cifra de cada
+        # valor (H17: su peso relativo depende de la mantisa).
+        media_unidad(v) = 0.5 * 10.0^(floor(log10(abs(v))) - 10)
+        for (calc, pub) in ((sol.N_tirante, 1.0528601558e4), (-sol.v_B, 9.2528965559e-4),
+                            (sol.u_B, -4.4843178652e-5), (sol.energia, 2.3132241390))
+            @test abs(calc - pub) <= media_unidad(pub)
+        end
     end
 
     @testset "Rigidez global: simétrica, semidefinida, modos de sólido rígido" begin
@@ -197,8 +220,9 @@ end
 
 @testset "data/referencia/b13.json coincide con el motor" begin
     # El JSON versionado (ADR-002) contiene lo que calcula hoy el motor. La
-    # tolerancia es la de reproducibilidad entre plataformas (1e-10, ver
-    # scripts/comprobar_referencias.jl), no una tolerancia científica.
+    # tolerancia es la de reproducibilidad entre plataformas, la misma de
+    # scripts/comprobar_referencias.jl (rtol = 100·κ·eps, con κ =
+    # metadatos.condicion), no una tolerancia científica.
     ruta = joinpath(FIM.raiz_repositorio(), "data", "referencia", "b13.json")
     if isfile(ruta)
         doc = leer_referencia(ruta)
@@ -208,7 +232,8 @@ end
         @test doc["datos"]["P"] == DATOS_B13.P && doc["datos"]["I"] == DATOS_B13.I
         for (clave, valor) in (("X", sol.N_tirante), ("delta", -sol.v_B), ("u_B", sol.u_B),
                                ("phi_B", sol.phi_B), ("M_A", sol.brazo.M[1]), ("energia", sol.energia))
-            @test isapprox(doc["matricial"][clave], valor; rtol = 1e-10)
+            @test isapprox(doc["matricial"][clave], valor;
+                           rtol = 100 * doc["metadatos"]["condicion"] * eps())
         end
         @test all(c["cumple"] for c in doc["comprobaciones"])
     else

@@ -83,8 +83,12 @@ end
         Kl = rigidez_local_viga2d(E, A, I, L)
         # Coeficientes de Euler–Bernoulli escritos aparte.
         @test Kl[1, 1] == E * A / L && Kl[1, 4] == -E * A / L
-        @test Kl[2, 2] ≈ 12E * I / L^3 && Kl[2, 3] ≈ 6E * I / L^2
-        @test Kl[3, 3] ≈ 4E * I / L && Kl[3, 6] ≈ 2E * I / L
+        # Cada coeficiente tiene sus unidades (N/m, N, N·m/rad): la escala del
+        # atol es el propio coeficiente (≤ 5 operaciones, redondeo ≤ 5·eps).
+        for (k, ref) in ((Kl[2, 2], 12E * I / L^3), (Kl[2, 3], 6E * I / L^2),
+                         (Kl[3, 3], 4E * I / L), (Kl[3, 6], 2E * I / L))
+            @test isapprox(k, ref; atol = 100eps() * abs(ref), rtol = 0)
+        end
         @test Kl == Kl'
         # Horizontal de i a j: global = local.
         @test rigidez_viga2d([0.0, L], [0.0, 0.0]; E, A, I) ≈ Kl atol = 100eps() * maximum(abs, Kl)
