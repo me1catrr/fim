@@ -346,7 +346,7 @@ recuperadas con cancelación.
 """
 function escribir_benchmark(id, titulo; hipotesis, modelo, datos, unidades, analitica, matricial,
                             comprobaciones, tolerancias, condicion, generador, raiz, fecha,
-                            entradas = ["benchmarks_basicos.jl"])
+                            entradas = ["benchmarks_basicos.jl"], extra = NamedTuple())
     fallos = [c.nombre for c in comprobaciones if !c.cumple]
     isempty(fallos) || error("$id: comprobaciones no superadas: $(join(fallos, "; "))")
     # Analíticas y ejemplos de los que dependen los datos (sus huellas van a
@@ -376,6 +376,7 @@ function escribir_benchmark(id, titulo; hipotesis, modelo, datos, unidades, anal
                           for c in comprobaciones],
         resumen_comprobaciones = [cat => count(c -> c.categoria == cat, comprobaciones) for cat in categorias],
     )
+    documento = merge(documento, extra)          # bloques propios del benchmark (p. ej., `limite`)
     return escribir_referencia(joinpath(raiz, "data", "referencia", id * ".json"), documento;
                                generador = generador, fecha = fecha, raiz = raiz,
                                condicion = condicion, entradas = ficheros)
