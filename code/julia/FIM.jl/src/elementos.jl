@@ -247,8 +247,8 @@ end
     cargas_nodales_equivalentes_barra2d(ex, ey; qx) -> fe::Vector{Float64}  (4)
 
 Cargas nodales equivalentes (consistentes) de una carga axial uniforme `qx`
-[N/m] en una barra articulada plana, positiva según el eje local x̄ (de i a
-j). En ejes locales, f̄e = (qx L/2, 0, qx L/2, 0); el resultado está en el
+[N/m, fuerza por unidad de longitud del elemento] en una barra articulada
+plana prismática, positiva según el eje local x̄ (de i a j). Resultado en N. En ejes locales, f̄e = (qx L/2, 0, qx L/2, 0); el resultado está en el
 sistema computacional 2D: fe = Tᵀ f̄e (ADR-012). Con elementos lineales, los
 desplazamientos nodales resultantes son exactos (B-05).
 
@@ -265,14 +265,19 @@ end
     cargas_nodales_equivalentes_viga2d(ex, ey; qx = 0, qy = 0) -> fe::Vector{Float64}  (6)
 
 Cargas nodales equivalentes (consistentes) de cargas uniformes en un
-elemento viga-pórtico plano: `qx` [N/m] según el eje local x̄ (axil) y `qy`
-[N/m] según ȳ (transversal), ambas en **ejes locales** (como `eq` en CALFEM).
+elemento viga-pórtico plano prismático (Euler–Bernoulli): `qx` [N/m] según
+el eje local x̄ (axil) y `qy` [N/m] según ȳ (transversal), ambas por unidad
+de longitud del elemento y en **ejes locales** (como `eq` en CALFEM).
+Resultado: fuerzas en N y momentos en N·m, positivos según X₂D, Y₂D y el
+giro antihorario.
 En ejes locales:
 
     f̄e = (qx L/2, qy L/2, qy L²/12, qx L/2, qy L/2, −qy L²/12)
 
-y el resultado está en el sistema computacional 2D: fe = Tᵀ f̄e. Son las
-reacciones de empotramiento perfecto cambiadas de signo. Con elementos de
+y el resultado está en el sistema computacional 2D: fe = Tᵀ f̄e (los
+momentos no cambian con el giro). Son las reacciones de empotramiento
+perfecto cambiadas de signo: con qy < 0 (carga hacia −ȳ), el momento en i es
+horario (fe[3] < 0) y en j antihorario (fe[6] > 0). Con elementos de
 Hermite y carga uniforme, los desplazamientos nodales resultantes son
 exactos (B-09 a B-12). Una carga vertical en globales (por ejemplo, el peso)
 debe proyectarse antes sobre x̄ e ȳ.

@@ -23,13 +23,15 @@ destino = escribir_benchmark("b05", "Barra empotrada–libre con carga axial uni
               contorno = "nudo 1 fijo; u_Y de todos los nudos impedido", carga = "q uniforme según +X"),
     datos = d,
     unidades = (L = "m", E = "Pa", A = "m²", q = "N/m", n = "elementos", x = "m", u = "m", u_L = "m",
-                N_i = "N", N_j = "N", N = "N", R = "N", U = "J"),
+                N_i = "N", N_j = "N", N = "N", R = "N", U = "J", U_h = "J"),
     analitica = merge((x = s.x,), a),
     matricial = (x = s.x, u = s.u[g[:, 1]], N_i = [N[1] for N in s.N], N_j = [N[2] for N in s.N],
-                 R = s.r[g[1, 1]]),
+                 R = s.r[g[1, 1]], U_h = s.f' * s.u / 2),
     comprobaciones = comprobar_b05(s, a; d...),
     tolerancias = tolerancias_b05(s; d...),
-    condicion = s.diagnostico.condicion,
+    # κ de reproducibilidad: el de K reducida por la amplificación de la
+    # recuperación de N (m-7 de la revisión de N2b).
+    condicion = s.diagnostico.condicion * amplificacion_bloque_barra(s; E = d.E, A = d.A, q = d.q),
     generador = @__FILE__, raiz = RAIZ, fecha = FECHA,
     entradas = ["benchmarks_distribuidas.jl"])
 println("escrito ", relpath(destino, RAIZ))

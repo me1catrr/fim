@@ -12,21 +12,44 @@
 # hacia abajo (qȳ = −w en los elementos horizontales). Datos sintéticos de
 # prueba (clase SIN, ADR-007).
 #
-# Clasificación (revisión de N2a, R1): en las estructuras isostáticas (B-05,
-# B-09, B-10) solo los desplazamientos son verificación independiente; los
-# esfuerzos y las reacciones los da la estática (consistencia interna). En
-# las hiperestáticas (B-11, B-12) las reacciones y los esfuerzos dependen de
-# la compatibilidad y también son verificación independiente. El metatest
-# perturba E solo en el PRIMER elemento: en una hiperestática, un E uniforme
-# no cambia las reacciones (dependen del reparto de rigideces, no de su
-# escala). La energía del modelo matricial es una cota inferior de la exacta
-# (energía potencial mínima: los desplazamientos solo son exactos en los
-# nudos), en la categoría `cota_energetica`, fuera del metatest.
+# Clasificación (revisión de N2a, R1; revisión de N2b, I-1, I-2 y m-8):
+# - isostáticas (B-05, B-09, B-10): son verificación independiente los
+#   desplazamientos y la energía; los esfuerzos y las reacciones los da la
+#   estática (consistencia interna). Los M y V interiores contrastan además
+#   la coherencia entre las cargas nodales equivalentes y la solución
+#   particular, y fallan si se altera una de las dos;
+# - hiperestáticas (B-11, B-12): las reacciones y los esfuerzos dependen de
+#   la compatibilidad (son homogéneos de grado 0 en la rigidez y verifican
+#   su reparto) y también son verificación independiente.
+# - Energía: con cargas consistentes, el error del modelo en cada elemento
+#   es la solución particular del biempotrado, ortogonal en energía a la
+#   aproximación; por eso U − U_h es exactamente Σ q²L_e⁵/(1440 E I) en las
+#   vigas y Σ q²L_e³/(24 E A) en las barras, con U_h = ½fᵀu.
+# - Metatests: (1) E perturbado solo en el PRIMER elemento (en una
+#   hiperestática, un E uniforme no cambia las reacciones); (2) mutaciones
+#   de lo que añade N2b: cargas nodales equivalentes sin momentos o con el
+#   signo cambiado, y solución particular de M y V con el signo cambiado.
 
 using FIM
 using LinearAlgebra: dot
 
-const CE = "cota_energetica"
+"""
+    cota_bloque_u(sol) -> Vector{Float64}
+
+Escala de error de cada desplazamiento coherente con la cota en norma de
+`rtol_resolucion` (en las variables escaladas ũ_j = u_j √K_jj): para los
+gdl libres, U_j = max(|u_j|, ‖ũ‖∞/√K_jj); para los prescritos, |u_j| (= 0).
+Multiplicada por rtol acota el error de u_j; propagada con |coeficientes|
+acota el de M, V y las reacciones (I-4 de la revisión de N2b).
+"""
+function cota_bloque_u(sol)
+    libres = sol.diagnostico.libres
+    d = [sol.K[j, j] for j in libres]
+    s = maximum(abs.(sol.u[libres]) .* sqrt.(d))
+    U = abs.(sol.u)
+    U[libres] = max.(abs.(sol.u[libres]), s ./ sqrt.(d))
+    return U
+end
 
 # ---------------------------------------------------------------------------
 # B-05 · Barra con carga axial uniforme (elementos lineales)
@@ -58,6 +81,22 @@ function resolver_b05(; L, E, A, q, n, fE1 = 1.0)
     return (; x, coord, gdl, K, f, u, r, N, prescritos, diagnostico = diagnosticar_rigidez(K, prescritos))
 end
 
+"""
+    amplificacion_bloque_barra(sol; E, A, q) -> Float64
+
+Amplificación por bloques del redondeo de N recuperado en B-05:
+max(Σ|términos|)/max|N|, con N = (EA/L)(u_j − u_i) + q(L/2 − x̄) (m-7).
+"""
+function amplificacion_bloque_barra(sol; E, A, q)
+    cotas = Float64[]
+    for e in eachindex(sol.N)
+        L = sol.x[e+1] - sol.x[e]
+        ui, uj = sol.u[sol.gdl[e, 1]], sol.u[sol.gdl[e+1, 1]]
+        push!(cotas, E * A / L * (abs(ui) + abs(uj)) + abs(q) * L / 2)
+    end
+    return max(maximum(cotas) / maximum(abs, reduce(vcat, sol.N)), 1.0)
+end
+
 tolerancias_b05(sol; L, E, A, q, kw...) =
     tolerancias_benchmark(sol.diagnostico.condicion; desplazamiento = abs(q) * L^2 / (E * A),
                           fuerza = abs(q) * L, energia = q^2 * L^3 / (E * A))
@@ -77,7 +116,9 @@ function comprobar_b05(sol, ref; L, E, A, q, kw...)
                    atol = t.atol_fuerza, rtol),
          contraste("reacción en el empotramiento = −qL (estática)", CI, sol.r[g[1, 1]], ref.R;
                    atol = t.atol_fuerza, rtol),
-         booleana("energía ½fᵀu ≤ U exacta (energía potencial mínima)", CE, U <= ref.U * (1 + rtol)),
+         contraste("energía: U − ½fᵀu = Σ q²L_e³/(24EA) (error de la solución particular)", VI,
+                   U, ref.U - sum(q^2 * (sol.x[e+1] - sol.x[e])^3 / (24 * E * A) for e in 1:n);
+                   atol = t.atol_energia, rtol),
          booleana("barra traccionada (N > 0) con q > 0", "signos", all(>(0), Ni)),
          contraste("N = 0 en el extremo libre", "contorno", Nj[end], 0.0; atol = t.atol_fuerza, rtol = 0.0)]
     append!(c, comprobaciones_comunes(sol.K, sol.u, sol.r, sol.f, sol.prescritos;
@@ -99,7 +140,9 @@ pares `x => tipo`, con tipo `:empotramiento` (u_X, u_Y, φ), `:articulacion`
 elemento (metatest). Los esfuerzos se calculan en los extremos y el centro
 de cada elemento.
 """
-function resolver_viga_uniforme(; tramos, n, E, A, I, w, apoyos, fE1 = 1.0)
+function resolver_viga_uniforme(; tramos, n, E, A, I, w, apoyos, fE1 = 1.0, mutacion = :ninguna)
+    mutacion in (:ninguna, :fe_sin_momentos, :fe_momentos_signo, :Mp_signo) ||
+        throw(ArgumentError("mutación desconocida: $mutacion"))
     #region viga_uniforme
     x = [0.0]
     for Lt in tramos, _ in 1:n
@@ -112,8 +155,10 @@ function resolver_viga_uniforme(; tramos, n, E, A, I, w, apoyos, fE1 = 1.0)
     Es = [e == 1 ? fE1 * E : E for e in 1:nn-1]
     for e in 1:nn-1
         ex, ey = coordenadas_elemento(coord, (e, e + 1))
-        ensamblar!(K, f, gdl_elemento(gdl, (e, e + 1)), rigidez_viga2d(ex, ey; E = Es[e], A = A, I = I),
-                   cargas_nodales_equivalentes_viga2d(ex, ey; qy = -w))   # carga hacia abajo
+        fe = cargas_nodales_equivalentes_viga2d(ex, ey; qy = -w)        # carga hacia abajo
+        mutacion === :fe_sin_momentos && (fe[[3, 6]] .= 0.0)            # solo en el metatest
+        mutacion === :fe_momentos_signo && (fe[[3, 6]] .*= -1)
+        ensamblar!(K, f, gdl_elemento(gdl, (e, e + 1)), rigidez_viga2d(ex, ey; E = Es[e], A = A, I = I), fe)
     end
     componentes = Dict(:empotramiento => 1:3, :articulacion => 1:2, :deslizadera => 2:2)
     prescritos = Int[]
@@ -126,6 +171,13 @@ function resolver_viga_uniforme(; tramos, n, E, A, I, w, apoyos, fE1 = 1.0)
     esf = [esfuerzos_viga2d(coordenadas_elemento(coord, (e, e + 1))..., u[gdl_elemento(gdl, (e, e + 1))];
                             E = Es[e], A = A, I = I, qy = -w, n = 3) for e in 1:nn-1]
     #endregion
+    if mutacion === :Mp_signo                # solo en el metatest: −(solución particular)
+        esf = map(enumerate(esf)) do (e, s)
+            L = x[e+1] - x[e]; q = -w
+            Vp = q .* (L / 2 .- s.x); Mp = q .* (6 .* s.x .^ 2 .- 6L .* s.x .+ L^2) ./ 12
+            (x = s.x, N = s.N, V = s.V .- 2Vp, M = s.M .- 2Mp)
+        end
+    end
     return (; x, coord, gdl, K, f, u, r, esf, Es, prescritos, w,
             diagnostico = diagnosticar_rigidez(K, prescritos))
 end
@@ -134,12 +186,13 @@ end
     cotas_esfuerzos_viga(sol, e; I) -> (V, M)
 
 Cota, punto a punto, del redondeo de V y M recuperados en el elemento `e`:
-Σ|términos| de la expresión de Hermite más la solución particular. Se usa
-como escala del atol (rtol × cota): cubre la cancelación sin un factor
-global (R3 de la revisión de N2a).
+Σ|coeficientes|·U_j de la expresión de Hermite, con U_j la escala de error
+de cada desplazamiento coherente con la cota en norma (`cota_bloque_u`),
+más |solución particular|. Se usa como escala del atol (rtol × cota):
+cubre la cancelación sin un factor global (R3 de N2a; I-4 de N2b).
 """
-function cotas_esfuerzos_viga(sol, e; I)
-    ue = sol.u[gdl_elemento(sol.gdl, (e, e + 1))]
+function cotas_esfuerzos_viga(sol, e; I, Ub = cota_bloque_u(sol))
+    ue = Ub[gdl_elemento(sol.gdl, (e, e + 1))]
     L = sol.x[e+1] - sol.x[e]
     EI = sol.Es[e] * I
     v1, φ1, v2, φ2 = ue[2], ue[3], ue[5], ue[6]          # elementos horizontales: locales = globales
@@ -160,15 +213,15 @@ const HIPOTESIS_VIGA = ["pequeños desplazamientos", "material elástico lineal"
                         "Euler–Bernoulli (sin deformación por cortante)", "sección constante",
                         "carga uniforme w hacia abajo en ejes locales (qȳ = −w)", "sin carga axial"]
 
-resolver_b09(; L, n, E, A, I, w, fE1 = 1.0) =
-    resolver_viga_uniforme(; tramos = [L], n, E, A, I, w, apoyos = [0.0 => :empotramiento], fE1)
-resolver_b10(; L, n, E, A, I, w, fE1 = 1.0) =
-    resolver_viga_uniforme(; tramos = [L], n, E, A, I, w, apoyos = [0.0 => :articulacion, L => :deslizadera], fE1)
-resolver_b11(; L, n, E, A, I, w, fE1 = 1.0) =
-    resolver_viga_uniforme(; tramos = [L], n, E, A, I, w, apoyos = [0.0 => :empotramiento, L => :deslizadera], fE1)
-resolver_b12(; L, n, E, A, I, w, fE1 = 1.0) =
+resolver_b09(; L, n, E, A, I, w, fE1 = 1.0, mutacion = :ninguna) =
+    resolver_viga_uniforme(; tramos = [L], n, E, A, I, w, apoyos = [0.0 => :empotramiento], fE1, mutacion)
+resolver_b10(; L, n, E, A, I, w, fE1 = 1.0, mutacion = :ninguna) =
+    resolver_viga_uniforme(; tramos = [L], n, E, A, I, w, apoyos = [0.0 => :articulacion, L => :deslizadera], fE1, mutacion)
+resolver_b11(; L, n, E, A, I, w, fE1 = 1.0, mutacion = :ninguna) =
+    resolver_viga_uniforme(; tramos = [L], n, E, A, I, w, apoyos = [0.0 => :empotramiento, L => :deslizadera], fE1, mutacion)
+resolver_b12(; L, n, E, A, I, w, fE1 = 1.0, mutacion = :ninguna) =
     resolver_viga_uniforme(; tramos = [L, L], n, E, A, I, w,
-                           apoyos = [0.0 => :articulacion, L => :deslizadera, 2L => :deslizadera], fE1)
+                           apoyos = [0.0 => :articulacion, L => :deslizadera, 2L => :deslizadera], fE1, mutacion)
 
 tolerancias_viga(sol; L, E, I, w, kw...) =
     tolerancias_benchmark(sol.diagnostico.condicion; desplazamiento = abs(w) * L^4 / (E * I),
@@ -196,7 +249,9 @@ function comprobar_viga(sol, ref; hiperestatica::Bool, reacciones, nulos_M, sign
     xs = reduce(vcat, [s.x .+ sol.x[e] for (e, s) in enumerate(sol.esf)])
     medios = reduce(vcat, [fill(sol.x[e] + s.x[end] / 2, length(s.x)) for (e, s) in enumerate(sol.esf)])
     Ms = reduce(vcat, [s.M for s in sol.esf]); Vs = reduce(vcat, [s.V for s in sol.esf])
-    cotas = [cotas_esfuerzos_viga(sol, e; I) for e in 1:ne]
+    Ub = cota_bloque_u(sol)
+    cotas = [cotas_esfuerzos_viga(sol, e; I, Ub) for e in 1:ne]
+    cota_r = abs.(sol.K) * Ub .+ abs.(sol.f)
     cM = reduce(vcat, [cc.M for cc in cotas]); cV = reduce(vcat, [cc.V for cc in cotas])
     U = dot(sol.f, sol.u) / 2
     c = NamedTuple[contraste("flechas nodales frente a la analítica", VI, sol.u[g[:, 2]], ref.v;
@@ -208,11 +263,13 @@ function comprobar_viga(sol, ref; hiperestatica::Bool, reacciones, nulos_M, sign
          contraste("V en extremos y centro de los elementos frente a la analítica" * sufijo, cat_esf, Vs, ref.V_en(xs, medios);
                    atol = rtol .* cV .+ t.atol_fuerza, rtol)]
     for (nombre, gd, val) in reacciones
-        push!(c, contraste(nombre * sufijo, cat_esf, sol.r[gd], val; atol = t.atol_fuerza * (gd % 3 == 0 ? L : 1), rtol))
+        push!(c, contraste(nombre * sufijo, cat_esf, sol.r[gd], val; atol = rtol * cota_r[gd], rtol))
     end
     push!(c, contraste("u_X = 0 en todos los nudos (sin carga axial)", CI, sol.u[g[:, 1]], zeros(size(g, 1));
                        atol = t.atol_desplazamiento, rtol = 0.0))
-    push!(c, booleana("energía ½fᵀu ≤ U exacta (energía potencial mínima)", CE, U <= ref.U * (1 + rtol)))
+    salto = sum(w^2 * (sol.x[e+1] - sol.x[e])^5 / (1440 * E * I) for e in 1:ne)
+    push!(c, contraste("energía: U − ½fᵀu = Σ w²L_e⁵/(1440EI) (error de la solución particular)", VI,
+                       U, ref.U - salto; atol = t.atol_energia, rtol))
     for xa in nulos_M
         k = argmin(abs.(xs .- xa))
         push!(c, contraste("M = 0 en x = $(xa) m (extremo articulado o libre)", "contorno", Ms[k], 0.0;
@@ -317,9 +374,11 @@ function escribir_viga_uniforme(id, titulo, res, comp, f, d; apoyos, generador, 
     xs = reduce(vcat, [e.x .+ s.x[k] for (k, e) in enumerate(s.esf)])
     am = amplificacion_bloque_viga(s; I = d.I)
     t = merge(tolerancias_viga(s; d...), (amplificacion_esfuerzos = am,))
+    medios = reduce(vcat, [fill(s.x[k] + e.x[end] / 2, length(e.x)) for (k, e) in enumerate(s.esf)])
+    salto = sum(d.w^2 * (s.x[k+1] - s.x[k])^5 / (1440 * d.E * d.I) for k in eachindex(s.esf))
     analitica = (x = s.x, v = ref.v, phi = ref.phi, x_esfuerzos = xs,
-                 M = ref.M_en(xs, reduce(vcat, [fill(s.x[k] + e.x[end] / 2, length(e.x)) for (k, e) in enumerate(s.esf)])),
-                 R = ref.R, U = ref.U)
+                 M = ref.M_en(xs, medios), V = ref.V_en(xs, medios),
+                 R = ref.R, U = ref.U, U_h = ref.U - salto)
     return escribir_benchmark(id, titulo;
         hipotesis = HIPOTESIS_VIGA,
         modelo = (sistema = "computacional 2D (ADR-012)",
@@ -328,15 +387,53 @@ function escribir_viga_uniforme(id, titulo, res, comp, f, d; apoyos, generador, 
         datos = d,
         unidades = (E = "Pa", A = "m²", I = "m⁴", w = "N/m", n = "elementos por vano", L = "m",
                     x = "m", v = "m", phi = "rad", x_esfuerzos = "m", M = "N·m", V = "N",
-                    R = "N (reacciones verticales); N·m (momentos)", U = "J", amplificacion_esfuerzos = "1"),
+                    R = "N (reacciones verticales); N·m (momentos)", U = "J", U_h = "J",
+                    reacciones_Y = "N", reacciones_M = "N·m", amplificacion_esfuerzos = "1"),
         analitica = analitica,
         # u_X es nulo en teoría (sin carga axial): no se guarda.
         matricial = (x = s.x, v = s.u[g[:, 2]], phi = s.u[g[:, 3]], x_esfuerzos = xs,
                      M = reduce(vcat, [e.M for e in s.esf]), V = reduce(vcat, [e.V for e in s.esf]),
                      reacciones_Y = [s.r[p] for p in s.prescritos if p % 3 == 2],
-                     reacciones_M = [s.r[p] for p in s.prescritos if p % 3 == 0]),
+                     reacciones_M = [s.r[p] for p in s.prescritos if p % 3 == 0],
+                     U_h = dot(s.f, s.u) / 2),
         comprobaciones = c, tolerancias = t,
         condicion = s.diagnostico.condicion * am,
         generador = generador, raiz = raiz, fecha = fecha,
         entradas = ["benchmarks_distribuidas.jl"])
+end
+
+# ---------------------------------------------------------------------------
+# Voladizo inclinado con carga repartida (I-3 de la revisión de N2b): el caso
+# de los brazos del colector
+# ---------------------------------------------------------------------------
+
+"""
+    resolver_voladizo_inclinado(; L, n, E, A, I, beta, qx, qy)
+
+Voladizo de longitud L empotrado en el origen y orientado un ángulo `beta`
+respecto de X₂D (el eje local x̄ se aleja del empotramiento, ADR-012 §4),
+con cargas uniformes `qx` y `qy` [N/m] en ejes locales. Devuelve además los
+desplazamientos nodales en ejes locales (ū = T u) para contrastarlos con
+las soluciones de la barra (B-05) y del voladizo (B-09), que no dependen
+de β.
+"""
+function resolver_voladizo_inclinado(; L, n, E, A, I, beta, qx, qy)
+    #region voladizo_inclinado
+    s_ = collect(range(0.0, L; length = n + 1))
+    coord = [s_ .* cos(beta) s_ .* sin(beta)]
+    gdl = numerar_gdl(n + 1, 3)
+    K = zeros(3(n + 1), 3(n + 1)); f = zeros(3(n + 1))
+    for e in 1:n
+        ex, ey = coordenadas_elemento(coord, (e, e + 1))
+        ensamblar!(K, f, gdl_elemento(gdl, (e, e + 1)), rigidez_viga2d(ex, ey; E = E, A = A, I = I),
+                   cargas_nodales_equivalentes_viga2d(ex, ey; qx = qx, qy = qy))
+    end
+    u, r = resolver(K, f, gdl[1, :]; gdl = gdl, coord = coord)
+    esf = [esfuerzos_viga2d(coordenadas_elemento(coord, (e, e + 1))..., u[gdl_elemento(gdl, (e, e + 1))];
+                            E = E, A = A, I = I, qx = qx, qy = qy, n = 3) for e in 1:n]
+    #endregion
+    T = transformacion_viga2d(coord[1:2, 1], coord[1:2, 2])[1:3, 1:3]   # misma orientación en todos
+    ul = reduce(hcat, [T * u[gdl[k, :]] for k in 1:n+1])'                # filas: (ū, v̄, φ) por nudo
+    return (; x = s_, coord, gdl, K, f, u, r, esf, ul, prescritos = gdl[1, :],
+            diagnostico = diagnosticar_rigidez(K, gdl[1, :]))
 end

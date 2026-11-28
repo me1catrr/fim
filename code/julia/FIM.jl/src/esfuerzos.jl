@@ -25,8 +25,9 @@ qx (L/2 − x̄), que es exacta.
 
 Correspondencia con CALFEM: `bar2s(ex, ey, [E A], ed)` (ADR-011).
 """
-function esfuerzos_barra2d(ex, ey, ue; E, A, qx = 0.0, n = nothing)
+function esfuerzos_barra2d(ex, ey, ue; E, A, qx = 0.0, n::Union{Nothing,Integer} = nothing)
     length(ue) == 4 || throw(DimensionMismatch("ue debe tener 4 componentes (u_Xi, u_Yi, u_Xj, u_Yj)"))
+    isfinite(qx) || throw(ArgumentError("qx debe ser finita"))
     L, _, _ = geometria_barra2d(ex, ey)
     ub = transformacion_barra2d(ex, ey) * ue
     N0 = _positivo("E", E) * _positivo("A", A) / L * (ub[3] - ub[1])
@@ -68,10 +69,12 @@ que antes (no se suma nada).
 # Resultado (vectores de longitud `n`)
 
 - `x`: abscisas locales x̄ [m];
-- `N` [N] = EA ū′ (constante);
-- `V` [N] = −EI v̄‴ (constante);
-- `M` [N·m] = EI v̄″ (lineal), con v̄ la interpolación de Hermite de
-  (v̄_i, φ_i, v̄_j, φ_j).
+- `N` [N] = EA ū′;
+- `V` [N] = −EI v̄‴;
+- `M` [N·m] = EI v̄″, con v̄ la interpolación de Hermite de
+  (v̄_i, φ_i, v̄_j, φ_j) más, si hay carga, la solución particular.
+- Sin carga en el vano, N y V son constantes y M lineal; con carga
+  uniforme, N y V son lineales y M parabólico.
 
 Signos de ADR-010: N > 0 a tracción; M > 0 si tracciona la fibra ȳ < 0;
 V > 0 según +ȳ en la cara de normal +x̄; se cumple dM/dx̄ = −V. Coincide con
@@ -84,6 +87,7 @@ Correspondencia con CALFEM: `beam2s(ex, ey, [E A I], ed, eq, n)` (ADR-011).
 function esfuerzos_viga2d(ex, ey, ue; E, A, I, n::Integer = 2, qx = 0.0, qy = 0.0)
     length(ue) == 6 || throw(DimensionMismatch("ue debe tener 6 componentes (u_Xi, u_Yi, φ_i, u_Xj, u_Yj, φ_j)"))
     n >= 2 || throw(ArgumentError("n debe ser al menos 2"))
+    (isfinite(qx) && isfinite(qy)) || throw(ArgumentError("qx y qy deben ser finitas"))
     E = _positivo("E", E); A = _positivo("A", A); I = _positivo("I", I)
     L, _, _ = geometria_barra2d(ex, ey)
     u1, v1, φ1, u2, v2, φ2 = transformacion_viga2d(ex, ey) * ue
