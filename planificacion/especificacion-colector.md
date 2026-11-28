@@ -45,39 +45,62 @@ DOC no esté verificado, se usa como **SIN** con el mismo orden de magnitud.
 
 ### 3.1 Ejes globales
 
-Triedro dextrógiro ligado al terreno (HIP):
+Triedro dextrógiro ligado al terreno (HIP; ADR-010 y ADR-012, decisión del
+profesor del 2026-11-28):
 
-- **z**: eje longitudinal del colector (eje de giro, paralelo al tubo
-  receptor).
+- **x**: eje longitudinal del colector: eje de seguimiento, paralelo al tubo
+  receptor. En la sección apunta hacia el lector.
 - **y**: vertical, positivo hacia arriba (opuesto a la gravedad).
-- **x**: horizontal, perpendicular a z, tal que (x, y, z) sea dextrógiro.
+- **z**: horizontal en la sección, hacia la izquierda del dibujo, de modo que
+  (x, y, z) sea dextrógiro.
 
-Los modelos planos (E02–E05) se formulan en el **plano transversal x–y**
+Los modelos planos (E02–E05) se formulan en el **plano transversal y–z**
 (sección del colector). La gravedad es **g = (0, −g, 0)**.
+
+**Tres sistemas de referencia** (ADR-012):
+
+| Sistema | Ejes | Uso |
+|:--|:--|:--|
+| Global físico | (x, y, z) | Geometría tridimensional, datos y resultados que se comunican |
+| Computacional 2D | X₂D = −z, Y₂D = y; giro positivo alrededor de +x (antihorario en el dibujo) | Cálculo matricial de los modelos planos (`FIM.jl`) |
+| Local de barra | x̄ de i a j, ȳ = x̄ girado +90° en el plano X₂D–Y₂D | Matriz elemental y esfuerzos (ADR-010) |
+
+Correspondencia de grados de libertad:
+
+- u_X = −u_z;
+- u_Y = u_y;
+- φ = θ_x.
+
+La gravedad en 2D es (0, −g).
 
 ### 3.2 Ejes propios del colector y ángulo de seguimiento
 
 - Ejes (ξ, η) solidarios con la parábola: origen en el vértice, η según el
   eje óptico (hacia el foco), ξ en la sección transversal.
-- **Eje de seguimiento:** recta paralela a z que pasa por el punto O_g del eje
+- **Eje de seguimiento:** recta paralela a x que pasa por el punto O_g del eje
   óptico situado a una distancia e_g del vértice (e_g > 0 hacia el foco).
   **El origen de los ejes globales se sitúa en el eje de seguimiento**; su
   altura sobre el terreno, H_g, es un parámetro aparte (HIP).
 - **Ángulo de seguimiento θ:** giro del conjunto giratorio (reflector,
   brazos, estructura central) alrededor del eje de seguimiento, positivo
-  antihorario visto desde +z. θ = 0: apertura al cénit (eje óptico
+  según la regla de la mano derecha alrededor de +x (antihorario en el dibujo
+  de la sección). θ = 0: apertura al cénit (eje óptico
   vertical). Rango de estudio y posición de abrigo: HIP, a fijar con fuentes
   (§11).
-- **Cinemática del giro.** Un punto de coordenadas propias p = (ξ, η) ocupa
-  la posición global
+- **Cinemática del giro.** Un punto de coordenadas propias p = (ξ, η), con ξ
+  según +X₂D (−z) y η según el eje óptico, ocupa en el sistema computacional
+  2D la posición
 
-  r(θ) = R(θ) · (p − (0, e_g)),  con R(θ) = [[cos θ, −sen θ], [sen θ, cos θ]].
+  r(θ) = (X, Y) = R(θ) · (p − (0, e_g)),  con R(θ) = [[cos θ, −sen θ], [sen θ, cos θ]],
 
-  Por ejemplo, el foco está en r_F = (−(f − e_g) sen θ, (f − e_g) cos θ): con
-  θ > 0 el eje óptico se inclina hacia −x.
+  y en globales (y, z) = (Y, −X). Se ha comprobado numéricamente que girar θ
+  alrededor de +x equivale a girar θ antihorario en el plano X₂D–Y₂D
+  (ADR-012). Por ejemplo, el foco está en r_F = (−(f − e_g) sen θ, (f − e_g)
+  cos θ): con θ > 0 el eje óptico se inclina hacia −X₂D, es decir, hacia +z.
 - **Elección de e_g.** e_g no cambia la geometría del reflector, pero sí:
   (i) el punto de apoyo de la estructura transversal en los modelos E04–E05,
-  (ii) el par gravitatorio respecto del eje, M_g(θ) = −m g x_G(θ), que debe
+  (ii) el par gravitatorio respecto del eje (+x), M_g(θ) = −m g X_G(θ) con
+  X_G = −z_G, que debe
   equilibrar el accionamiento. En E00 se calcula el centro de gravedad
   (ξ_G, η_G) del conjunto giratorio y se adopta **e_g = η_G (HIP)**, que
   anula el par gravitatorio para cualquier θ. Situar el eje cerca del centro
@@ -89,17 +112,25 @@ Los modelos planos (E02–E05) se formulan en el **plano transversal x–y**
 
 El convenio completo, con figura, relaciones entre acciones nodales y
 esfuerzos internos y correspondencia con CALFEM, está en
-[convenio-signos.md](convenio-signos.md) (ADR-010, **pendiente de
-aprobación docente**). Resumen:
+[convenio-signos.md](convenio-signos.md) (ADR-010, **aceptada el
+2026-11-28**). Resumen:
 
 - Eje local x̄ del nodo i al j; ȳ = x̄ girado 90° antihorario.
 - Desplazamientos, giros, fuerzas y momentos nodales: positivos según los
   ejes (globales o locales, según el contexto); giro antihorario positivo.
 - Esfuerzos internos: N positivo a tracción; M positivo si tracciona la fibra
-  ȳ < 0; V con dM/dx̄ = V (por confirmar con ERM-I/ERM-II). Al comparar con
-  CALFEM: V_FIM = −V_CALFEM.
-- Grados de libertad por nodo: barra articulada 2D (u_x, u_y); viga-pórtico 2D
-  (u_x, u_y, φ_z). Numeración global nodo a nodo, en este orden, base 1.
+  ȳ < 0; V positivo según +ȳ en la cara de normal +x̄, con dM/dx̄ = −V
+  (decisión del profesor, 2026-11-28). Coincide con CALFEM en N, V y M.
+- Ejes de dibujo (2026-11-28): y hacia arriba y z hacia la izquierda en la
+  sección, con x hacia el lector. La estructura transversal se modela en el
+  plano y–z, con x como eje de seguimiento (ADR-012).
+- Grados de libertad por nodo en el sistema computacional 2D: barra
+  articulada (u_X, u_Y); viga-pórtico (u_X, u_Y, φ), con φ = θ_x. Numeración
+  global nodo a nodo, en este orden, base 1.
+- **El signo de M depende del sentido i→j del elemento,** porque al
+  invertirlo se invierte ȳ; N y V no cambian. En los diagramas, M se dibuja
+  del lado de la fibra traccionada, que no depende del sentido (ADR-012). Por
+  convenio, los brazos se orientan alejándose del eje de seguimiento.
 
 ### 3.4 Componentes estructurales (terminología común)
 
@@ -178,8 +209,9 @@ la Fase 2. La estructura de torsión central se idealiza en el plano como
    lineal; material homogéneo e isótropo.
 2. Análisis estático; las cargas de viento se tratan como estáticas
    equivalentes (la respuesta dinámica queda fuera; ver `resonancia`).
-3. Modelos planos en x–y (E02–E05); el comportamiento longitudinal y la
-   torsión del tubo central son ampliación.
+3. Modelos planos en el plano transversal y–z, calculados en el sistema
+   computacional 2D (X₂D = −z, Y₂D = y; ADR-012) (E02–E05). El comportamiento
+   longitudinal y la torsión del tubo central son ampliación.
 4. Euler–Bernoulli en vigas (Timoshenko como ampliación); barras de celosía
    articuladas cuando se indique.
 5. Uniones: rígidas o articuladas según el modelo, siempre declaradas.
@@ -193,7 +225,7 @@ la Fase 2. La estructura de torsión central se idealiza en el plano como
 |:--|:--|:--|:--|
 | E02 brazo aislado | Unión con la estructura de torsión | Empotramiento | HIP |
 | E03 brazo reforzado | Unión con la estructura de torsión + tirante articulado anclado a un punto fijo | Empotramiento + articulación | HIP |
-| E04 estructura transversal | Nudo central en el eje de seguimiento | u_x = u_y = 0; giro φ_z restringido por un muelle k_φ que representa la rigidez a torsión de la estructura central hasta el accionamiento (k_φ ≈ GJ/ℓ, HIP; J se da como dato de sección, sin desarrollar la teoría de torsión, por decisión del profesor del 2026-11-28). Caso base: sección del accionamiento, k_φ → ∞ (giro impedido) | HIP |
+| E04 estructura transversal | Nudo central en el eje de seguimiento | u_y = u_z = 0 (u_X = u_Y = 0 en 2D); giro θ_x (φ en 2D) restringido por un muelle k_φ que representa la rigidez a torsión de la estructura central hasta el accionamiento (k_φ ≈ GJ/ℓ, HIP; J se da como dato de sección, sin desarrollar la teoría de torsión, por decisión del profesor del 2026-11-28). Caso base: sección del accionamiento, k_φ → ∞ (giro impedido) | HIP |
 | E05 modelo integrador | Igual que E04, con k_φ finito y estudio de sensibilidad | Igual que E04 | HIP |
 
 Antes de resolver, cada modelo comprueba que no hay mecanismos (rango de la
@@ -212,8 +244,8 @@ ocasión para distinguir mecanismo y carga compatible.
 |:--|:--|:--|:--|
 | Peso propio | ρ g A por unidad de longitud de barra | NOR + HIP | E02–E05 |
 | Peso de los espejos | m_e g × ancho tributario, aplicado en los nudos de apoyo de los espejos | SIN | E02–E05 |
-| Orientación | Componentes de la gravedad en ejes propios (ξ, η): (−g sen θ, −g cos θ), con e_ξ = (cos θ, sen θ) y e_η = (−sen θ, cos θ) en globales | derivado | E02–E05 |
-| Viento idealizado | Dirección horizontal (±x) en ejes globales; los coeficientes dependen del ángulo relativo entre viento y apertura, que se obtiene de θ. q = ½ ρ_a v²; fuerzas y momentos mediante coeficientes adimensionales de ensayos en túnel (Hosoya et al., 2008, D-04). Contraste de órdenes de magnitud con las medidas de Nevada Solar One (D-01, D-02; colector distinto, W = 5 m). Referencia normativa de presión dinámica: CTE DB SE-AE (D-08; densidad del aire 1,25 kg/m³; zona de Posadas pendiente) | DOC-OP + MED + NOR + HIP | E05 (E04 opcional) |
+| Orientación | Componentes de la gravedad en ejes propios (ξ, η): (−g sen θ, −g cos θ), con e_ξ = (cos θ, sen θ) y e_η = (−sen θ, cos θ) en el sistema computacional 2D (X₂D, Y₂D) | derivado | E02–E05 |
+| Viento idealizado | Dirección horizontal en la sección (±z en globales, ∓X₂D en 2D); los coeficientes dependen del ángulo relativo entre viento y apertura, que se obtiene de θ. q = ½ ρ_a v²; fuerzas y momentos mediante coeficientes adimensionales de ensayos en túnel (Hosoya et al., 2008, D-04). Contraste de órdenes de magnitud con las medidas de Nevada Solar One (D-01, D-02; colector distinto, W = 5 m). Referencia normativa de presión dinámica: CTE DB SE-AE (D-08; densidad del aire 1,25 kg/m³; zona de Posadas pendiente) | DOC-OP + MED + NOR + HIP | E05 (E04 opcional) |
 | Temperatura | ΔT uniforme en barras | HIP | Itinerario C |
 
 No se emplean combinaciones normativas: los casos son docentes. Cuando se use

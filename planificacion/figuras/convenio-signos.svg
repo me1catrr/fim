@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img" aria-labelledby="titulo desc" font-family="Helvetica, Arial, sans-serif" font-size="15">
-  <title id="titulo">Convenio de signos propuesto para FIM (pendiente de aprobación)</title>
-  <desc id="desc">Cinco paneles. a) Ejes globales x a la derecha, y hacia arriba, z hacia el lector; giros positivos antihorarios; gravedad según menos y. b) Ejes locales de una barra: x barra de i a j, y barra girado noventa grados antihorario. c) Fuerzas y desplazamientos nodales en ejes locales: positivos según x barra, y barra y giro antihorario en ambos extremos. d) Esfuerzos internos positivos: axil de tracción; cortante hacia arriba en la cara izquierda y hacia abajo en la derecha; flector que tracciona la fibra inferior. e) Relaciones entre fuerzas nodales y esfuerzos, ecuaciones de equilibrio y correspondencia con CALFEM.</desc>
+  <title id="titulo">Convenio de signos y ejes de FIM (ADR-010)</title>
+  <desc id="desc">Cinco paneles. a) Triedro dextrógiro: en la sección, y hacia arriba, z hacia la izquierda y x (eje de la pieza) hacia el lector; en alzado, x a la derecha, y hacia arriba y z hacia el lector; giros positivos antihorarios; gravedad según menos y. b) Ejes locales de una barra: x barra de i a j, y barra girado noventa grados antihorario. c) Fuerzas y desplazamientos nodales en ejes locales: positivos según x barra, y barra y giro antihorario en ambos extremos. d) Esfuerzos internos positivos: axil de tracción; cortante hacia abajo en la cara izquierda y hacia arriba en la derecha; flector que tracciona la fibra inferior. e) Relaciones entre fuerzas nodales y esfuerzos, ecuaciones de equilibrio y coincidencia con CALFEM.</desc>
   <defs>
     <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#17354b"/>
@@ -14,27 +14,35 @@
   </defs>
   <rect width="960" height="720" fill="#ffffff"/>
   <g fill="#17354b" stroke="none">
-    <text x="20" y="28" font-size="18" font-weight="bold">Convenio de signos de FIM · propuesta pendiente de aprobación docente</text>
+    <text x="20" y="28" font-size="18" font-weight="bold">Convenio de signos y ejes de FIM · ADR-010 aceptado (2026-11-28)</text>
   </g>
 
-  <!-- a) Ejes globales -->
+  <!-- a) Ejes: sección y alzado (mismo triedro dextrógiro) -->
   <g stroke="#17354b" stroke-width="2" fill="none">
     <rect x="15" y="45" width="290" height="225" rx="8" stroke="#b6cad4" stroke-width="1"/>
-    <line x1="80" y1="220" x2="200" y2="220" marker-end="url(#flecha)"/>
-    <line x1="80" y1="220" x2="80" y2="100" marker-end="url(#flecha)"/>
-    <circle cx="80" cy="220" r="8"/>
-    <circle cx="80" cy="220" r="2.5" fill="#17354b"/>
-    <path d="M 127 203 A 50 50 0 0 0 97 173" stroke="#12665c" marker-end="url(#flecha-acento)"/>
-    <line x1="250" y1="110" x2="250" y2="175" stroke="#8a3b12" marker-end="url(#flecha-carga)"/>
+    <line x1="100" y1="185" x2="100" y2="100" marker-end="url(#flecha)"/>
+    <line x1="100" y1="185" x2="42" y2="185" marker-end="url(#flecha)"/>
+    <circle cx="100" cy="185" r="8"/>
+    <circle cx="100" cy="185" r="2.5" fill="#17354b"/>
+    <line x1="200" y1="185" x2="270" y2="185" marker-end="url(#flecha)"/>
+    <line x1="200" y1="185" x2="200" y2="100" marker-end="url(#flecha)"/>
+    <circle cx="200" cy="185" r="8"/>
+    <circle cx="200" cy="185" r="2.5" fill="#17354b"/>
+    <path d="M 237.6 171.3 A 40 40 0 0 0 213.7 147.4" stroke="#12665c" marker-end="url(#flecha-acento)"/>
+    <line x1="285" y1="100" x2="285" y2="150" stroke="#8a3b12" marker-end="url(#flecha-carga)"/>
   </g>
   <g fill="#17354b">
-    <text x="25" y="68" font-weight="bold">a) Ejes globales</text>
-    <text x="205" y="225">x</text>
-    <text x="88" y="105">y</text>
-    <text x="30" y="250">z (hacia el lector)</text>
-    <text x="132" y="170" fill="#12665c">φ, θ &gt; 0</text>
-    <text x="132" y="187" fill="#12665c">antihorario</text>
-    <text x="258" y="150" fill="#8a3b12">g</text>
+    <text x="25" y="68" font-weight="bold">a) Ejes (triedro dextrógiro)</text>
+    <text x="108" y="106">y</text>
+    <text x="34" y="176">z</text>
+    <text x="108" y="206" font-size="13">x</text>
+    <text x="275" y="180">x</text>
+    <text x="208" y="106">y</text>
+    <text x="208" y="206" font-size="13">z</text>
+    <text x="232" y="141" fill="#12665c" font-size="13">φ &gt; 0</text>
+    <text x="270" y="96" fill="#8a3b12" font-size="13">g</text>
+    <text x="25" y="236" font-size="13">Sección: y ↑, z ←, x (eje de la pieza) ⊙</text>
+    <text x="25" y="254" font-size="13">Alzado: x →, y ↑, z ⊙ (hacia el lector)</text>
   </g>
 
   <!-- b) Ejes locales -->
@@ -91,8 +99,8 @@
     <line x1="310" y1="365" x2="365" y2="365" marker-end="url(#flecha)"/>
     <!-- V -->
     <rect x="150" y="462" width="160" height="36" fill="#eef5f8"/>
-    <line x1="138" y1="515" x2="138" y2="450" marker-end="url(#flecha)"/>
-    <line x1="322" y1="445" x2="322" y2="510" marker-end="url(#flecha)"/>
+    <line x1="138" y1="445" x2="138" y2="510" marker-end="url(#flecha)"/>
+    <line x1="322" y1="515" x2="322" y2="450" marker-end="url(#flecha)"/>
     <!-- M -->
     <rect x="150" y="597" width="160" height="36" fill="#eef5f8"/>
     <path d="M 150 647 A 32 32 0 0 1 150 583" marker-end="url(#flecha)"/>
@@ -100,15 +108,15 @@
     <path d="M 165 627 Q 230 645 295 627" stroke="#8a3b12" stroke-dasharray="5 4"/>
   </g>
   <g fill="#17354b">
-    <text x="25" y="308" font-weight="bold">d) Esfuerzos internos positivos (propuesta ERM-I/ERM-II)</text>
+    <text x="25" y="308" font-weight="bold">d) Esfuerzos internos positivos</text>
     <text x="25" y="330" font-size="13">Cara izquierda = cara de normal exterior −x̄ · cara derecha = normal +x̄</text>
     <text x="100" y="355">N</text>
     <text x="350" y="355">N</text>
     <text x="25" y="410" font-size="14">N &gt; 0: tracción (ambas caras «tiran» hacia fuera)</text>
-    <text x="115" y="470">V</text>
-    <text x="332" y="505">V</text>
-    <text x="25" y="527" font-size="14">V &gt; 0: sube en la cara izquierda y baja en la derecha</text>
-    <text x="25" y="545" font-size="14">(par horario sobre la rebanada) ⇒ dM/dx̄ = V</text>
+    <text x="115" y="505">V</text>
+    <text x="332" y="470">V</text>
+    <text x="25" y="527" font-size="14">V &gt; 0: baja en la cara izquierda y sube en la derecha</text>
+    <text x="25" y="545" font-size="14">(par antihorario sobre la rebanada) ⇒ dM/dx̄ = −V</text>
     <text x="100" y="585">M</text>
     <text x="350" y="585">M</text>
     <text x="25" y="677" font-size="14">M &gt; 0: tracciona la fibra inferior (ȳ &lt; 0);</text>
@@ -121,18 +129,18 @@
     <rect x="485" y="285" width="460" height="420" rx="8" fill="none" stroke="#b6cad4" stroke-width="1"/>
     <text x="495" y="308" font-weight="bold">e) Relaciones y correspondencias</text>
     <text x="495" y="340">Extremo i (cara izquierda):</text>
-    <text x="515" y="362">N = −f̄₁ · V = f̄₂ · M = −f̄₃</text>
+    <text x="515" y="362">N = −f̄₁ · V = −f̄₂ · M = −f̄₃</text>
     <text x="495" y="392">Extremo j (cara derecha):</text>
-    <text x="515" y="414">N = f̄₄ · V = −f̄₅ · M = f̄₆</text>
+    <text x="515" y="414">N = f̄₄ · V = f̄₅ · M = f̄₆</text>
     <text x="495" y="448">Equilibrio de la rebanada (cargas q en ejes locales):</text>
-    <text x="515" y="470">dN/dx̄ = −q_x̄ · dV/dx̄ = q_ȳ · dM/dx̄ = V</text>
+    <text x="515" y="470">dN/dx̄ = −q_x̄ · dV/dx̄ = −q_ȳ · dM/dx̄ = −V</text>
     <text x="495" y="504">Tensión normal (tracción positiva, como en ERM-I):</text>
     <text x="515" y="526">σ_x̄ = N/A − M ȳ / I</text>
     <text x="495" y="560">CALFEM (beam2s: M = EI v″, V = −EI v‴):</text>
-    <text x="515" y="582">N y M coinciden · V_CALFEM = −V</text>
-    <text x="495" y="602" font-size="13">(CALFEM usa el criterio de la cara positiva: V según +ȳ en la cara derecha)</text>
-    <text x="495" y="640" font-size="13">Estado: propuesta. Debe contrastarse con el convenio del material</text>
-    <text x="495" y="656" font-size="13">de ERM-I/ERM-II antes de aprobarse (ADR-010).</text>
-    <text x="495" y="684" font-size="12">Comprobación: voladizo con carga P hacia abajo en j ⇒ V = P, M_i = −PL.</text>
+    <text x="515" y="582">N, V y M coinciden con FIM</text>
+    <text x="495" y="602" font-size="13">(criterio de la cara positiva: V según +ȳ en la cara derecha)</text>
+    <text x="495" y="640" font-size="13">Cortante y ejes fijados por el profesor;</text>
+    <text x="495" y="656" font-size="13">ADR-010 aceptado el 2026-11-28.</text>
+    <text x="495" y="684" font-size="12">Comprobación: voladizo con carga P hacia abajo en j ⇒ V = −P, M_i = −PL.</text>
   </g>
 </svg>

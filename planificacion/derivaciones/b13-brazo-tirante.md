@@ -117,9 +117,9 @@ I = 4·10⁻⁶ m⁴, A_t = 3·10⁻⁴ m², P = 5 kN.
 ## 7. Pendiente
 
 1. Contraste con resultados de CALFEM 3.6 (`beam2e` + `bar2e`), usados como
-   documentación de referencia (ADR-001) y obtenidos por el equipo docente, con la
-   conversión de signos de cortante documentada en el
-   [convenio de signos](../convenio-signos.md).
+   documentación de referencia (ADR-001) y obtenidos por el equipo docente.
+   Desde el 2026-11-28 FIM y CALFEM comparten el convenio de N, V y M
+   ([convenio de signos](../convenio-signos.md)), así que no hay conversión.
 2. Revisión científica del profesor (hipótesis, signos de reacciones,
    interpretación).
 3. Valores numéricos definitivos ligados a la especificación del colector

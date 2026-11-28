@@ -54,6 +54,10 @@ interactivos. **Estado de todos: especificado (sin implementar).**
 | B-18 | F05 | Viga con elementos de Hermite y carga uniforme con vector consistente | Desplazamientos y giros nodales exactos | Analítica | analítica |
 | B-19 | F04/F05 | Costilla transversal del colector idealizado (modelo E04) | Desplazamientos, esfuerzos, reacciones | Propia frente a CALFEM Python | independiente |
 | B-20 | F05 | Modelo integrador del colector (E05) con cargas de la especificación | Sensibilidad de la flecha ante orientación y viento idealizado | Propia; contraste de órdenes de magnitud con datos D-xx | propia |
+| B-21 | F04 | Transformación global físico ↔ computacional 2D (ADR-012): X₂D = −z, Y₂D = y | Sistema dextrógiro con normal +x; gravedad (0, −g); girar θ alrededor de +x = giro antihorario θ en 2D; ida y vuelta de desplazamientos (u_X = −u_z, u_Y = u_y, φ = θ_x) | Analítica (identidades vectoriales) | analítica |
+| B-22 | F04 | Brazo inclinado α en el plano y–z, empotrado en el eje, con pesos verticales | Flecha normal por superposición del voladizo; M_emp = −ΣP·d; V = −ΣP·cos α y N = −ΣP·sen α por tramos; salto de V en nudos cargados; equilibrio global de fuerzas y momentos alrededor de +x | Analítica | analítica |
+| B-23 | F04 | Mismo brazo con la conectividad invertida (i↔j) | N y V se conservan; M cambia de signo; la fibra traccionada en globales no cambia | Analítica (ADR-012 §4) | analítica |
+| B-24 | F04 | Esfuerzos de FIM frente a `beam2s` de CALFEM en elementos inclinados de B-22 | N, V y M iguales sin conversión (ADR-010) | Resultados de CALFEM 3.6 como documentación (ADR-001) | independiente |
 
 ## Reglas de implementación (Fases 2 y 3)
 
