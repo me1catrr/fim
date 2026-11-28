@@ -45,7 +45,7 @@ Cada fichero tiene un único escritor.
 | Coordinadora | `_quarto.yml`, `_versiones.yml`, `temario.toml`, `_extensions/fim/`, `assets/css/`, `AGENTS.md`, `README.md`, `planificacion/` (salvo `fichas/b13.md`), `.github/workflows/publish.yml`, `.claude/agents/` |
 | Núcleo (**único escritor de `FIM.jl` y de su API**) | `code/julia/FIM.jl/**`, `code/julia/referencia/generar_b*.jl`, `data/referencia/b*.json`, el trabajo Julia de `.github/workflows/pruebas.yml`, `planificacion/fichas/b13.md` |
 | F01 | `chapters/f01-elasticidad/**`; propuesta en `code/julia/propuestas/f01/` (no toca `FIM.jl`); `code/julia/referencia/generar_f01.jl`; `data/referencia/f01.json`; `assets/js/tensiones*.js` y sus tests |
-| F00 | `chapters/f00-preparacion/**`, `code/julia/f00/**` (con `test/runtests.jl`) |
+| F00 | `chapters/f00-preparacion/**`, `code/julia/f00/**` (con `test/runtests.jl`), `code/julia/referencia/generar_f00.jl`, `data/referencia/f00.json` |
 
 **Excepción controlada:** cada línea de capítulo puede añadir **una sola
 línea** con su capítulo en `book.chapters` (`_quarto.yml`). La coordinadora
@@ -236,11 +236,11 @@ Nunca hay más de un capítulo esperando la revisión científica del profesor.
 
 | Línea | Rama | Estado | Pruebas | Estado científico | Bloqueos | Siguiente acción |
 |:--|:--|:--|:--|:--|:--|:--|
-| Coordinación | `coord/oleada-1-integracion-n1` | C0 (#1) y ajustes de N0/N1 (#5, `a243905`) fusionados. ADR-013 (CDN) y tablero en PR propio | CI | — | — | Aprobación del profesor |
-| Núcleo · N0 | PR #2 | **Fusionado** (`85afbf9`) con aprobación del profesor | CI verde | — | — | — |
-| Núcleo · N1 + B-13 | PR #4 | **Fusionado** (`262834e`) con aprobación del profesor. Dos revisiones científicas sin críticos; H1–H20 cerrados | CI verde; 354 tests | Revisado por el profesor antes de fusionar | — | — |
-| Núcleo · N1b | PR #6 | **Fusionado** (`d174a3f`) con aprobación del profesor. H-01–H-12 cerrados (H-10: R-16) | CI verde; 607 tests | Revisión ligera | — | — |
-| Núcleo · N2 | Rama nueva desde `main` | Sin empezar | — | — | — | B-01 (test de F01) y cobertura B-02…B-24 |
-| F01 · propuesta | PR #3 | Integrada en N1b; obsoleta | — | — | — | Cerrar sin fusionar |
-| F01 | `claude/f01-elasticidad-ac27e8` (sin publicar) | Capítulo escrito. Revisión científica de la coordinadora: sin críticos, 5 importantes, corregidos salvo H-01 | Batería local en verde | `borrador-ia` | — | H-01 (`using FIM`), PR en borrador, revisión docente |
-| F00 | `feat/f00-preparacion` (PR #7, borrador) | Entregado | CI | `borrador-ia` | Revisión de F01 | Revisor científico tras cerrar F01 |
+| Coordinación | `coord/integracion-visual` | Fusionados C0 (#1), ajustes (#5, #8, #11, #12, #14, #16, #19), ADR-013 y ADR-014 (#13). `main` protegida; Pages activo | CI | — | — | Integración visual (este PR) |
+| Núcleo · N0, N1 + B-13, N1b | #2, #4, #6 | **Fusionados** con aprobación del profesor | CI verde | Revisados (científica) | — | — |
+| Núcleo · N2a, N2b | #10, #15 | **Fusionados** (`ffafc5b`, `6db9a1c`). B-01–B-06, B-08–B-13 | 1125 tests | Revisión científica sin críticos | — | — |
+| Núcleo · N2c | #18 | B-14, B-21, B-22 y B-23. Revisión científica sin críticos; I-1 resuelto (#19) | CI | — | Menores m-1–m-11 | Corregir y traer `main` |
+| Núcleo · CALFEM | — | B-07 y B-24 en espera | — | — | Decidir quién genera las salidas de CALFEM | Decisión del profesor |
+| F01 | #9 | **Fusionado** (`a928ddb`) tras dos revisiones científicas; publicado en Pages | CI verde | `borrador-ia` | — | Figuras con el sistema común (ADR-014) |
+| Visual | #17 | Entrega 1 **fusionada** (`a0da7fc`): tokens, símbolos SVG, cadena TikZ y registro de FigureLabs | 68 + 74 tests; navegador 29/29 | — | — | Entrega 2: roseta interactiva de E01; después, portada y navegación |
+| F00 | #7 (borrador) | Entregado; revisor científico propio en curso | CI | `borrador-ia` | — | Revisión de la coordinadora y presentación al profesor |

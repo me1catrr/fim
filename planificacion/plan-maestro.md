@@ -139,8 +139,13 @@ Cabecera: *«F0x · Título — 4 h presenciales · N h de trabajo posterior»*.
       cálculo · Ingeniería en el mundo real · ¿Sabías que…? · Cuando la
       ingeniería falla.
 13. **Apoyo visual** (decisión del profesor, 2026-11-28; ADR-014):
-    - cada bloque conceptual importante tiene una figura o una interacción
-      que ayuda a comprenderlo, sin figuras decorativas;
+    - **directiva de máxima densidad gráfica** (profesor, 2026-11-28):
+      todas las sesiones, secciones y subsecciones, de teoría y de prácticas,
+      llevan **tantas figuras y gráficos explicativos como sea posible**.
+      Incluye esquemas, diagramas, gráficas de resultados, figuras de
+      enunciado y de solución, e interactivos;
+    - cada figura tiene una función didáctica concreta (explicar, plantear,
+      comparar, verificar); no se añaden figuras decorativas;
     - figuras de ejercicios, problemas y autoevaluación propias, con
       geometría, cargas, apoyos, cotas y signos coherentes con ADR-010 y
       ADR-012;
@@ -172,7 +177,7 @@ Cabecera: *«F0x · Título — 4 h presenciales · N h de trabajo posterior»*.
 
 Progresión: F00 Geometría → F02 Resistencia y energía (brazo aislado) → F03 Hiperestaticidad (refuerzo) → F04 Cálculo matricial (estructura transversal completa) → F05 Elementos finitos (generalizar, discretizar, comparar, verificar). En cada capítulo, los apartados 03–07 de la plantilla se apoyan en este problema común. La especificación común (§9, punto 12) es previa a cualquier capítulo.
 
-- **Plantilla.** Desde F00, el alumnado recibe una plantilla Quarto (`proyecto/plantilla-informe.qmd`) con secciones E00–E05 que va completando. Resultado: **un único informe técnico reproducible** (formulación, código Julia, resultados, verificaciones). No hay trabajos independientes.
+- **Plantilla.** Desde F00, el alumnado recibe una plantilla Quarto (`proyecto/plantilla-informe.qmd`, creada el 2026-11-28 por decisión del profesor; fuera del libro hasta que se decida su publicación) con secciones E00–E05, convenios, cuaderno de seguimiento y tabla de verificaciones, que va completando. Resultado: **un único informe técnico reproducible** (formulación, código Julia, resultados, verificaciones). No hay trabajos independientes.
 - **Evaluación (guía de FIM 655002; decisión del 2026-11-28).** El bloque no tiene examen y cuenta un tercio de la nota de FIM. Las secciones E00–E05 del informe son los **medios de ejecución práctica** (16 %). Su presentación y defensa en clase, en el tramo «Verificación, interpretación y presentación del trabajo posterior» de cada sesión, son los **medios orales** (17 %). La nota mínima es 5 en cada instrumento. La ponderación interna de cada sección queda a criterio del profesor. **E00–E04 son individuales; E05 se elabora y se presenta en grupo** (exposición de trabajos en grupo de la metodología oficial). Cada grupo parte de los informes individuales de sus miembros; en la defensa se pregunta a cada integrante para asegurar la autoría y la comprensión individuales. El tamaño de los grupos lo fija el profesor.
 - **Progresión:**
   - E00: geometría y datos;

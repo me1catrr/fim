@@ -9,10 +9,9 @@ caso está en `code/julia/FIM.jl/` y en `data/referencia/`):
 
 | Estado | Benchmarks |
 |:--|:--|
-| Implementado en `main`, con solución analítica independiente | B-01 y B-02 (N1b), B-03, B-04, B-06 y B-08 (N2a), B-13 (N1) |
-| Implementado en parte | B-23: solo el sentido i→j (N1) |
-| En PR #15 (N2b), pendiente de fusionar | B-05, B-09, B-10, B-11 y B-12. B-18 queda cubierto en la práctica por B-09–B-12 con n = 1, 2 y 4 |
-| Especificado, sin implementar | B-07, B-14 a B-17, B-19 a B-22 y B-24 |
+| Implementado en `main`, con solución analítica independiente | B-01 y B-02 (N1b), B-03, B-04, B-06 y B-08 (N2a), B-05 y B-09 a B-12 (N2b), B-13 (N1), B-14 y B-21 a B-23 (N2c). B-18 queda cubierto en la práctica por B-09–B-12 con n = 1, 2 y 4 |
+| Contraste externo preliminar (datos de CALFEM 3.6.16 en `data/externos/calfem/`, 44/44 coincidencias) | B-07 y B-24: pendientes de los tests definitivos de Núcleo (N2d) |
+| Especificado, sin implementar | B-15 a B-17, B-19 y B-20 |
 
 ## Criterios generales
 
