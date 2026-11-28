@@ -31,6 +31,12 @@ const GPa = 1e9
 const mm = 1e-3
 const mm2 = 1e-6
 
+# Los datos de entrada se repiten en el JSON en unidades de presentación. La
+# conversión desde SI puede dejar un error de representación (400e-6/1e-6 =
+# 400.00000000000006); como son datos exactos por definición, se redondean a
+# 12 cifras significativas. Los resultados NO se redondean.
+dato(x) = round(Float64(x); sigdigits = 12)
+
 # --- Diagnóstico (SIN) --------------------------------------------------------
 Lm, Pm = 1.5, 4.0e3                       # ménsula: m, N
 Nb, Ab, Lb, Eb = 20.0e3, 400e-6, 2.0, 200e9 # barra: N, m², m, Pa
@@ -65,39 +71,39 @@ documento = (
     ),
     diagnostico = (
         mensula = (
-            L_m = Lm, P_kN = Pm / kN,
+            L_m = dato(Lm), P_kN = dato(Pm / kN),
             R_kN = Pm / kN,
             M_empotramiento_kNm = momento_empotramiento_mensula(Lm, Pm) / kN,
         ),
         barra = (
-            N_kN = Nb / kN, A_mm2 = Ab / mm2, L_m = Lb, E_GPa = Eb / GPa,
+            N_kN = dato(Nb / kN), A_mm2 = dato(Ab / mm2), L_m = dato(Lb), E_GPa = dato(Eb / GPa),
             sigma_MPa = tension_normal(Nb, Ab) / MPa,
             alargamiento_mm = alargamiento_barra(Nb, Lb, Eb, Ab) / mm,
         ),
         flexion = (
-            b_mm = bf / mm, h_mm = hf / mm, M_kNm = Mf / kN,
+            b_mm = dato(bf / mm), h_mm = dato(hf / mm), M_kNm = dato(Mf / kN),
             sigma_max_MPa = tension_maxima_rectangular(Mf, bf, hf) / MPa,
         ),
         muelles = (
-            k1_kN_mm = k1 / (kN / mm), k2_kN_mm = k2 / (kN / mm), F_kN = Fk / kN,
+            k1_kN_mm = dato(k1 / (kN / mm)), k2_kN_mm = dato(k2 / (kN / mm)), F_kN = dato(Fk / kN),
             u1_mm = u[1] / mm, u2_mm = u[2] / mm,
-            u2_solo_k1_mm = Fk / k1 / mm, u2_solo_k2_mm = Fk / k2 / mm,
+            F_sobre_k1_mm = Fk / k1 / mm, F_sobre_k2_mm = Fk / k2 / mm,   # errores esperados del diagnóstico
         ),
     ),
     recuperacion = (
         biapoyada = (
-            L_m = Lv, P_kN = Pv / kN,
+            L_m = dato(Lv), P_kN = dato(Pv / kN),
             M_max_kNm = momento_maximo_biapoyada(Lv, Pv) / kN,
         ),
         mohr = (
-            sigma_x_MPa = σx / MPa, sigma_y_MPa = σy / MPa, tau_xy_MPa = τ / MPa,
+            sigma_x_MPa = dato(σx / MPa), sigma_y_MPa = dato(σy / MPa), tau_xy_MPa = dato(τ / MPa),
             centro_MPa = mohr.centro / MPa, radio_MPa = mohr.radio / MPa,
             sigma_1_MPa = mohr.σ1 / MPa, sigma_2_MPa = mohr.σ2 / MPa,
         ),
     ),
     primer_ejercicio = (
-        L_m = d.L, h_m = d.h, P_kN = d.P / kN,
-        A2_mm2 = d.area_tirante / mm2,
+        L_m = dato(d.L), h_m = dato(d.h), P_kN = dato(d.P / kN),
+        A2_mm2 = dato(d.area_tirante / mm2),
         alfa_grados = rad2deg(α),
         N1_kN = N[1] / kN, N2_kN = N[2] / kN,
         sigma2_MPa = tension_normal(N[2], d.area_tirante) / MPa,

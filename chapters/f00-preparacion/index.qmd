@@ -32,14 +32,14 @@ Al terminar F00 deberías ser capaz de:
 5. **Plantear en forma simbólica** la sección E00 del informe técnico:
    geometría del colector, ejes, parámetros y clases de dato.
 
-| Paso | Actividad | min |
-|:--|:--|--:|
-| 1 | [Diagnóstico de conocimientos previos](#sec-diagnostico) | 20 |
-| 2 | [Recuperación personalizada](#sec-recuperacion) | 60 |
-| 3 | [Entorno: Julia, VS Code y Claude Code](#sec-entorno) | 40 |
-| 4 | [Primer ejercicio en Julia](#sec-primer-ejercicio) | 40 |
-| 5 | [Introducción al proyecto, tipologías y E00 simbólico (geometría, ejes y parámetros)](#sec-colector) | 20 |
-| | **Total** | **180** |
+| Paso | Actividad | Reparto interno (min) | min |
+|:--|:--|:--|--:|
+| 1 | [Diagnóstico de conocimientos previos](#sec-diagnostico) | 8 cuestiones (suma de sus duraciones) | 20 |
+| 2 | [Recuperación personalizada](#sec-recuperacion) | 2.1: 15 · 2.2: 10 · 2.3: 10 · 2.4: 10 · 2.5: 15 (lectura + cuestión) | 60 |
+| 3 | [Entorno: Julia, VS Code y Claude Code](#sec-entorno) | 3.1: 22 · 3.2: 10 · 3.3: 8 | 40 |
+| 4 | [Primer ejercicio en Julia](#sec-primer-ejercicio) | 4.1: 10 · 4.2: 23 · 4.3: 7 | 40 |
+| 5 | [Introducción al proyecto, tipologías y E00 simbólico (geometría, ejes y parámetros)](#sec-colector) | 5.1: 5 · 5.2: 5 · 5.3: 10 | 20 |
+| | **Total** | | **180** |
 
 Los tiempos son orientativos. Si el diagnóstico sale bien, dedica parte de los
 60 minutos de recuperación a adelantar el entorno o el primer ejercicio; si sale
@@ -201,12 +201,12 @@ vertical vale {{< num f00 diagnostico.mensula.R_kN dec=0 unidad=kN >}}, hacia ar
 ```{=html}
 <svg class="fim-fig" id="f00-barra" viewBox="0 0 400 175">
   <title>Barra a tracción y su alargamiento</title>
-  <desc>Barra horizontal de longitud L, sección A y módulo de Young E, empotrada a la izquierda y traccionada por un axil N hacia la derecha en el extremo libre. El contorno discontinuo muestra, exagerado, el alargamiento ΔL.</desc>
+  <desc>Barra horizontal de longitud L, sección A y módulo de Young E, empotrada a la izquierda y traccionada por una fuerza F hacia la derecha en el extremo libre; el axil vale N = F en toda la barra. El contorno discontinuo muestra, exagerado, el alargamiento ΔL.</desc>
   <rect class="fim-fig-cuerpo" x="60" y="75" width="230" height="20"/>
   <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(60,85)"/>
   <path class="fim-fig-deformada" d="M290,75 H320 V95 H290"/>
   <path class="fim-fig-carga" d="M322,85 H385" marker-end="url(#fim-m-carga)"/>
-  <text class="fim-fig-carga fim-fig-mat" x="362" y="70">N</text>
+  <text class="fim-fig-carga fim-fig-mat" x="362" y="70">F</text>
   <text class="fim-fig-mat" x="175" y="64" text-anchor="middle">A, E</text>
   <path class="fim-fig-guia" d="M60,118 V150 M290,100 V150 M320,100 V150"/>
   <path class="fim-fig-cota" d="M60,142 H290" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
@@ -216,7 +216,7 @@ vertical vale {{< num f00 diagnostico.mensula.R_kN dec=0 unidad=kN >}}, hacia ar
 </svg>
 ```
 
-Barra de las cuestiones de tensión y alargamiento (el alargamiento está exagerado).
+Barra de las cuestiones de tensión y alargamiento: la fuerza exterior $F$ produce un axil $N = F$ (el alargamiento está exagerado).
 :::
 
 ::: {#f00-diag-tension .ejercicio tipo="numerico" nivel="1" fuente="f00 diagnostico.barra.sigma_MPa" tolrel="0.01" unidad="MPa" duracion="2"}
@@ -440,13 +440,16 @@ Antes de resolver hay que detectarlos; el primer ejercicio en Julia lo hace.
 
 ### Tu mapa de recuperación {.agrupada motivo="resumen del diagnóstico; las cuestiones están en 1.1–1.4"}
 
-| Si has fallado… | Repasa | min orientativos |
+| Si has fallado… | Repasa | Lectura + cuestión (min) |
 |:--|:--|--:|
-| 1.1 (hiperestaticidad, signo del momento) | [2.1 · Equilibrio, enlaces y esfuerzos](#sec-rec-equilibrio) | 15 |
-| 1.2 (tensión, alargamiento, unidades) | [2.2 · Tensión, deformación y ley de Hooke](#sec-rec-tension) | 10 |
-| 1.3 (flexión) | [2.3 · Flexión simple](#sec-rec-flexion) | 10 |
-| Ninguno en concreto, pero el estado tensional te resulta lejano | [2.4 · Estado tensional y círculo de Mohr](#sec-rec-mohr) | 10 |
-| 1.4 (sistemas, matrices singulares) | [2.5 · Álgebra matricial](#sec-rec-algebra) | 15 |
+| 1.1 (hiperestaticidad, signo del momento) | [2.1 · Equilibrio, enlaces y esfuerzos](#sec-rec-equilibrio) | 12 + 3 |
+| 1.2 (tensión, alargamiento, unidades) | [2.2 · Tensión, deformación y ley de Hooke](#sec-rec-tension) | 8 + 2 |
+| 1.3 (flexión) | [2.3 · Flexión simple](#sec-rec-flexion) | 8 + 2 |
+| Ninguno en concreto, pero el estado tensional te resulta lejano | [2.4 · Estado tensional y círculo de Mohr](#sec-rec-mohr) | 6 + 4 |
+| 1.4 (sistemas, matrices singulares) | [2.5 · Álgebra matricial](#sec-rec-algebra) | 12 + 3 |
+
+Si todo el diagnóstico sale bien, los 60 minutos de recuperación quedan
+libres; si fallas en todos los bloques, la suma es exactamente 60.
 
 ## 2 · Recuperación personalizada (60 min) {#sec-recuperacion}
 
@@ -468,9 +471,10 @@ leyes de esfuerzos ($N$, $V$, $M$) con sus diagramas.
 
 - **Tus apuntes de ERM-I**, que deberían usar el mismo convenio de signos
   que FIM; si no es así, traduce sus resultados (recuadro anterior).
-- M. Cervera y E. Blanco, *Resistencia de Materiales* (Ediciones CIMNE,
-  2015), en los temas de equilibrio, enlaces y leyes de esfuerzos. La guía
-  docente de FIM cita los textos de estos autores, que los enumeran en su
+- Un texto de Resistencia de Materiales en el que repasar equilibrio,
+  enlaces y leyes de esfuerzos; por ejemplo, M. Cervera y E. Blanco,
+  *Resistencia de Materiales* (Ediciones CIMNE, 2015; registro BD-01). La
+  guía docente de FIM cita los textos de estos autores, que los enumeran en su
   [página personal en la UPC](https://cervera.rmee.upc.edu/) (consultada el
   2026-11-28; edición y licencia de distribución no verificadas). **Su
   convenio de signos para $V$ y $M$ no se ha contrastado con el de FIM:**
@@ -561,8 +565,9 @@ Tensión normal media en una barra, deformación unitaria, ley de Hooke
 unidimensional y alargamiento $\Delta L = N L/(E A)$.
 
 - **Tus apuntes de ERM-I** (tracción y compresión).
-- Cervera y Blanco (2015), en los temas de tensión, deformación y esfuerzo
-  axil ([página de los autores](https://cervera.rmee.upc.edu/)).
+- Cervera y Blanco (2015, registro BD-01) u otro texto de Resistencia de
+  Materiales: tensión, deformación y esfuerzo axil
+  ([página de los autores](https://cervera.rmee.upc.edu/)).
 
 ::: {#fig-f00-hooke}
 ```{=html}
@@ -615,7 +620,8 @@ Hipótesis de Navier (secciones planas), fibra neutra, ley
 $\sigma = M y / I$ y momento de inercia de secciones sencillas.
 
 - **Tus apuntes de ERM-I** (flexión de secciones simétricas).
-- Cervera y Blanco (2015), en el tema de flexión
+- Cervera y Blanco (2015, registro BD-01) u otro texto de Resistencia de
+  Materiales: flexión simple
   ([página de los autores](https://cervera.rmee.upc.edu/)).
 
 ::: {#f00-rec-navier .ejercicio tipo="opcion" nivel="1" respuesta="2" duracion="2"}
@@ -747,9 +753,11 @@ Producto de matrices, sistemas lineales, determinante, matrices simétricas y
 singulares, y por qué se resuelve el sistema en lugar de invertir la matriz.
 La guía de FIM recomienda expresamente repasar este contenido.
 
-- JuliaDo, unidad J3.3,
-  [Álgebra lineal numérica](https://me1catrr.github.io/juliado/j3-computacion/j3-3-algebra-numerica/index.html):
-  sistemas lineales sin inversa y condicionamiento, con código Julia.
+- JuliaDo, unidad J3.3, solo el apartado
+  [J3.3.1 LU con pivoteo](https://me1catrr.github.io/juliado/j3-computacion/j3-3-algebra-numerica/index.html#j3-3-1)
+  (qué hace `A \ b`) y el recuadro de errores frecuentes de la misma unidad
+  (`inv(A) * b` frente a `A \ b`; `det` frente a `cond`). El resto de la
+  unidad está en «Para profundizar».
 
 ::: {#fig-f00-sistemas}
 ```{=html}
@@ -850,10 +858,15 @@ Ciclo de trabajo: editar, ejecutar, probar y confirmar. El asistente de IA es op
 
 ### 3.1 · Julia y VS Code
 
-Sigue la unidad J1.1 de JuliaDo,
-[Instalación y entorno](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html):
-instalación con `juliaup`, modos del REPL, entornos de proyecto con
-`--project=.`, VS Code con la extensión de Julia y Pluto.
+Sigue estos apartados de la unidad J1.1 de JuliaDo (unos 20 minutos con la
+instalación):
+
+- [J1.1.1 Instalar Julia con `juliaup`](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html#j1-1-1);
+- [J1.1.2 Los cuatro modos del REPL](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html#j1-1-2);
+- [J1.1.3 Scripts y `--project=.`](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html#j1-1-3);
+- [J1.1.4 VS Code con la extensión de Julia](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html#j1-1-4).
+
+Pluto y la práctica guiada de la unidad quedan para «Para profundizar».
 
 Comprueba la instalación con estas órdenes en una terminal:
 
@@ -891,11 +904,16 @@ informe usa las mismas versiones de los paquetes.
 ### 3.2 · Terminal y Git
 
 El informe del curso es un proyecto versionado con Git. Si no has trabajado
-con la terminal o con Git, sigue en ClaudeDo:
+con la terminal o con Git, lee solo estos apartados de ClaudeDo (unos
+8 minutos):
 
-- C2, [Preparación del entorno y terminal](https://me1catrr.github.io/claudedo/c2-terminal/index.html);
-- C3, [Git, GitHub y worktrees](https://me1catrr.github.io/claudedo/c3-git/index.html)
-  (lo esencial: `git status`, `git add`, `git commit` y `git diff`).
+- [C2.1 Terminal, shell y sistema operativo](https://me1catrr.github.io/claudedo/c2-terminal/index.html#c2-1)
+  y [C2.2 Rutas absolutas y relativas](https://me1catrr.github.io/claudedo/c2-terminal/index.html#c2-2);
+- [C3.2 Repositorio, área de preparación y commits](https://me1catrr.github.io/claudedo/c3-git/index.html#c3-2)
+  y [C3.3 Flujo básico](https://me1catrr.github.io/claudedo/c3-git/index.html#c3-3)
+  (`git status`, `git add`, `git commit` y `git diff`).
+
+El resto de C2 y C3 (ramas, GitHub, worktrees) no hace falta para empezar.
 
 ::: {#f00-entorno-git .ejercicio tipo="opcion" nivel="1" respuesta="1" duracion="2"}
 Vas a pedir a un asistente de IA que modifique tu código. ¿Qué te permite
@@ -929,12 +947,13 @@ revisa después `git diff`. Si el cambio no te convence, vuelves al último
 Claude Code es un asistente que trabaja en la terminal y en VS Code sobre los
 ficheros de tu proyecto. Su uso en el curso es **opcional** y está sujeto a
 las condiciones del servicio, que pueden requerir una suscripción de pago.
-Para aprender a usarlo con criterio:
+Para empezar a usarlo con criterio bastan estos apartados de ClaudeDo (unos
+5 minutos):
 
-- C4, [Claude Code: fundamentos y trabajo cotidiano](https://me1catrr.github.io/claudedo/c4-claude-code/index.html);
-- C5, [Programación profesional asistida por IA](https://me1catrr.github.io/claudedo/c5-programar/index.html):
-  ciclo explorar → planificar → implementar → probar → revisar, y tests como
-  contrato.
+- [C4.1 Qué es Claude Code y cómo funciona](https://me1catrr.github.io/claudedo/c4-claude-code/index.html#c4-1)
+  y [C4.3 Permisos, modos y confirmaciones](https://me1catrr.github.io/claudedo/c4-claude-code/index.html#c4-3);
+- [C5.3 Tests como contrato](https://me1catrr.github.io/claudedo/c5-programar/index.html#c5-3)
+  y [C5.9 Cuándo confiar y cuándo verificar a mano](https://me1catrr.github.io/claudedo/c5-programar/index.html#c5-9).
 
 ::: idea-clave
 **Vía sin IA de pago.** Todos los laboratorios se pueden hacer con Julia, VS
@@ -1114,12 +1133,13 @@ componentes del equilibrio dan
 
 $$
 \begin{aligned}
-\textstyle\sum F_Y = 0:&\quad N_2\operatorname{sen}\alpha - P = 0
-  &&\Rightarrow\quad N_2 = \frac{P}{\operatorname{sen}\alpha},\\
-\textstyle\sum F_X = 0:&\quad -N_1 - N_2\cos\alpha = 0
-  &&\Rightarrow\quad N_1 = -\frac{P}{\tan\alpha}.
+\textstyle\sum F_Y = 0:&\quad N_2\operatorname{sen}\alpha - P = 0,\\
+\textstyle\sum F_X = 0:&\quad -N_1 - N_2\cos\alpha = 0,
 \end{aligned}
 $$
+
+de donde $N_2 = P/\operatorname{sen}\alpha$ y
+$N_1 = -N_2\cos\alpha = -P/\tan\alpha$.
 
 Los signos confirman la predicción. Observa que $N_1$ y $N_2$ no dependen
 de $E$ ni de las áreas: el nudo es **isostático** y el equilibrio basta. El
@@ -1315,7 +1335,7 @@ Las fotografías documentan la tipología observada en La Africana
 ```{=html}
 <svg class="fim-fig" id="f00-colector" viewBox="0 0 400 348">
   <title>Sección transversal esquemática del colector docente</title>
-  <desc>Sección del colector con la apertura hacia arriba. El reflector es una parábola de espejos; un rayo solar vertical se refleja en él hacia el receptor, un tubo situado en el foco. Debajo del vértice está el tubo de torsión (estructura central), del que salen dos brazos inclinados, uno a cada lado, que sostienen el reflector mediante apoyos de espejo puntuales. El tubo de torsión descansa sobre un pilono anclado al terreno. El tirante de E03 no se dibuja: su disposición la fija el modelo de E03. Esquema docente sin escala, sin cotas del colector real.</desc>
+  <desc>Sección del colector con la apertura hacia arriba. El reflector es una parábola de espejos; un rayo solar vertical se refleja en él hacia el receptor, un tubo situado en el foco. Debajo del vértice está el tubo de torsión (estructura central), cuyo eje es el eje de seguimiento O_g, alrededor del cual gira el conjunto; de él salen dos brazos inclinados, uno a cada lado, que sostienen el reflector mediante apoyos de espejo puntuales. El tubo de torsión descansa sobre un pilono anclado al terreno. El tirante de E03 no se dibuja: su disposición la fija el modelo de E03. Esquema docente sin escala, sin cotas del colector real.</desc>
   <path class="fim-fig-guia" d="M310,18 V158.2 L200,95"/>
   <path class="fim-fig-trazo" d="M40,122.6 Q200,257.4 360,122.6"/>
   <path class="fim-fig-cuerpo" d="M202.1,238.4 L352.1,143.4 L347.9,136.6 L197.9,231.6 Z"/>
@@ -1336,7 +1356,9 @@ Las fotografías documentan la tipología observada en La Africana
   <text x="8" y="105">reflector</text>
   <path class="fim-fig-guia" d="M30,110 L44,124"/>
   <text x="290" y="212">brazo</text>
+  <circle class="fim-fig-punto" cx="200" cy="235" r="4"/>
   <text x="232" y="242">tubo de torsión</text>
+  <text class="fim-fig-nota" x="232" y="264">en el eje de giro</text>
   <text x="222" y="300">pilono</text>
   <text x="14" y="228">apoyos de espejo</text>
   <path class="fim-fig-guia" d="M60,210 L51,146 M130,210 L139,202"/>
@@ -1344,7 +1366,7 @@ Las fotografías documentan la tipología observada en La Africana
 </svg>
 ```
 
-Componentes del colector docente en una sección transversal (esquema sin escala; no reproduce planos de La Africana).
+Componentes del colector docente en una sección transversal (esquema sin escala; no reproduce planos de La Africana). El brazo está empotrado en el tubo de torsión, cuyo eje es el eje de seguimiento (ADR-012).
 :::
 
 ::: {#fig-f00-longitudinal}
@@ -1379,7 +1401,7 @@ Vista longitudinal (esquema sin escala): el tubo de torsión, los pilonos, el ac
 En el modelo docente se distinguen estos componentes. La columna «Clase»
 indica la clase de dato (ADR-007): casi todo es hipótesis docente (HIP); la
 tipología de tubo de torsión con brazos está documentada para La Africana
-(DOC-LA, fuente secundaria), aunque sus cotas no.
+(DOC-LA, fuente secundaria: registros T-07 y G-05), aunque sus cotas no.
 
 | Componente | Qué es en el modelo | Cómo trabaja | Clase |
 |:--|:--|:--|:--|
@@ -1388,7 +1410,7 @@ tipología de tubo de torsión con brazos está documentada para La Africana
 | Brazo | Voladizo desde la estructura central hasta los apoyos de espejo | Viga a flexión y axil (E02, E03) | HIP |
 | Tirante | Refuerzo articulado del brazo | Barra a axil (E03) | HIP |
 | Estructura transversal (costilla) | Brazos de ambos lados unidos a la estructura central en una sección | Pórtico o celosía plana (E04, E05) | HIP |
-| Estructura central | Tubo de torsión longitudinal | En el plano, un nudo central con un muelle de giro | Tipología DOC-LA; modelo HIP |
+| Estructura central | Tubo de torsión longitudinal | En el plano, un nudo central con un muelle de giro | Tipología DOC-LA (T-07, G-05); modelo HIP |
 | Pilonos y accionamiento | Soportes del tubo de torsión; uno lleva el accionamiento | Impiden las traslaciones; el accionamiento bloquea el giro | HIP |
 
 ::: {.mundo-real titulo="De los primeros campos comerciales a La Africana"}
@@ -1504,19 +1526,32 @@ $(\xi, \eta) = (0, f)$. El **ángulo de borde** $\varphi_r$ es el ángulo,
 medido en el foco, entre el eje óptico (hacia el vértice) y la recta que va
 al borde del reflector; cumple $\tan(\varphi_r/2) = W/(4f)$.
 
+Tres parámetros más fijan la posición del reflector y su repetición a lo
+largo del colector:
+
+- **$e_g$**: distancia del vértice $V$ al eje de seguimiento $O_g$, medida
+  según $\eta$ y positiva hacia el foco. $O_g$ es el eje del tubo de torsión,
+  en el que se empotran los brazos (ADR-012). Es una hipótesis docente (HIP)
+  que **se fija en F02**, a partir del centro de gravedad del conjunto
+  giratorio.
+- **$L_m$**: longitud de un módulo del colector a lo largo de $x$.
+- **$s_c$**: separación entre dos costillas (estructuras transversales)
+  consecutivas, a lo largo de $x$.
+
 ::: {#fig-f00-parabola}
 ```{=html}
-<svg class="fim-fig" id="f00-parabola" viewBox="0 0 400 286">
+<svg class="fim-fig" id="f00-parabola" viewBox="0 0 400 334">
   <title>Parábola del reflector en ejes propios</title>
-  <desc>Parábola de vértice V con el eje óptico η vertical hacia el foco F y el eje ξ horizontal hacia la derecha (+X2D = −z cuando θ = 0). Se acotan la apertura W entre los bordes, la distancia focal f del vértice al foco y la profundidad h_p del vértice al plano de los bordes. El ángulo de borde φ_r se mide en el foco entre el eje óptico, hacia el vértice, y la recta que va al borde. En el eje óptico, entre V y F, está el punto O_g del eje de seguimiento, origen de los ejes globales, con el sentido positivo del giro de seguimiento θ (antihorario, alrededor de +x). Esquema sin escala y sin valores.</desc>
+  <desc>Parábola de vértice V con el eje óptico η vertical hacia el foco F y el eje ξ horizontal hacia la derecha (+X2D = −z cuando θ = 0). Se acotan la apertura W entre los bordes, la distancia focal f del vértice al foco y la profundidad h_p del vértice al plano de los bordes. El ángulo de borde φ_r se mide en el foco entre el eje óptico, hacia el vértice, y la recta que va al borde. En el eje óptico está O_g, el eje de seguimiento, que coincide con el eje del tubo de torsión (dibujado como un círculo) y es el origen de los ejes globales; el sentido positivo del giro de seguimiento θ es antihorario, alrededor de +x. La distancia e_g de V a O_g se mide según η, positiva hacia el foco; es una hipótesis docente que se fija en F02, y en el esquema O_g aparece, a título ilustrativo, por debajo del vértice (e_g negativa). Esquema sin escala y sin valores.</desc>
+  <text class="fim-fig-nota" x="8" y="24">posición de O<tspan dy="4">g</tspan><tspan dy="-4"> ilustrativa</tspan></text>
   <path class="fim-fig-eje" d="M30,250 H385" marker-end="url(#fim-m-eje)"/>
-  <path class="fim-fig-eje" d="M200,262 V40" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-eje" d="M200,318 V40" marker-end="url(#fim-m-eje)"/>
   <text class="fim-fig-eje fim-fig-mat" x="374" y="274">ξ</text>
   <text class="fim-fig-eje fim-fig-mat" x="208" y="50">η</text>
   <path class="fim-fig-trazo" d="M40,182.6 Q200,317.4 360,182.6"/>
   <circle class="fim-fig-trazo" cx="200" cy="155" r="6" style="fill:var(--fim-fig-fondo)"/>
   <text class="fim-fig-mat" x="212" y="150">F</text>
-  <text class="fim-fig-mat" x="210" y="274">V</text>
+  <text class="fim-fig-mat fim-fig-halo" x="180" y="272" text-anchor="end">V</text>
   <path class="fim-fig-guia" d="M200,155 L360,182.6"/>
   <path class="fim-fig-cota" d="M200,195 A40,40 0 0 0 239.4,161.8"/>
   <text class="fim-fig-cota fim-fig-mat fim-fig-halo" x="236" y="204">φ<tspan class="fim-fig-sub" dy="5">r</tspan><tspan dy="-5"></tspan></text>
@@ -1529,21 +1564,28 @@ al borde del reflector; cumple $\tan(\varphi_r/2) = W/(4f)$.
   <path class="fim-fig-guia" d="M36,182.6 H14"/>
   <path class="fim-fig-cota" d="M22,182.6 V250" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
   <text class="fim-fig-cota fim-fig-mat" x="30" y="232">h<tspan class="fim-fig-sub" dy="5">p</tspan><tspan dy="-5"></tspan></text>
-  <circle class="fim-fig-punto" cx="200" cy="222" r="4"/>
-  <text class="fim-fig-mat fim-fig-halo" x="178" y="220" text-anchor="end">O<tspan class="fim-fig-sub" dy="5">g</tspan><tspan dy="-5"></tspan></text>
-  <use href="#fim-s-momento" class="fim-fig-eje" transform="translate(200,222) scale(0.8)"/>
-  <text class="fim-fig-eje fim-fig-mat fim-fig-halo" x="226" y="236">θ</text>
+  <circle class="fim-fig-cuerpo" cx="200" cy="292" r="12"/>
+  <circle class="fim-fig-punto" cx="200" cy="292" r="3.5"/>
+  <use href="#fim-s-momento" class="fim-fig-eje" transform="translate(200,292)"/>
+  <text class="fim-fig-mat fim-fig-halo" x="170" y="300" text-anchor="end">O<tspan class="fim-fig-sub" dy="5">g</tspan><tspan dy="-5"></tspan></text>
+  <text class="fim-fig-eje fim-fig-mat fim-fig-halo" x="228" y="326">θ</text>
+  <path class="fim-fig-guia" d="M214,292 H272"/>
+  <path class="fim-fig-cota" d="M264,250 V292" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat" x="272" y="278">e<tspan class="fim-fig-sub" dy="5">g</tspan><tspan dy="-5"></tspan></text>
 </svg>
 ```
 
-Geometría del reflector en ejes propios $(\xi, \eta)$: $W$, $f$, $h_p$, $\varphi_r$ y el eje de seguimiento $O_g$ con el giro $\theta$ (esquema sin valores; las cifras llegarán de `geometria_colector`).
+Geometría del reflector en ejes propios $(\xi, \eta)$: $W$, $f$, $h_p$, $\varphi_r$ y el eje de seguimiento $O_g$ (eje del tubo de torsión) con el giro $\theta$. Esquema sin valores: la posición de $O_g$ es ilustrativa, porque $e_g$ es una hipótesis docente que se fija en F02.
 :::
 
 ::: {.clase-dato clase="DOC-OP"}
-El colector docente adopta la apertura y la focal **documentadas de los
-colectores LS-3 y EuroTrough** (otras plantas), porque no se ha encontrado
-fuente pública con las cotas de SENERtrough ni de La Africana. **Valores pendientes:** las
-cifras de $W$, $f$ y las magnitudes derivadas llegarán de la función
+El colector docente adopta la apertura, la focal y la longitud de módulo
+**documentadas de los colectores LS-3 y EuroTrough** (otras plantas): Price
+*et al.* (2002), tabla 2 (registros G-02 y G-03 de las fuentes del curso).
+No se ha encontrado fuente pública con las cotas de SENERtrough ni de La
+Africana (registros T-07 y G-05: solo la tipología). Las magnitudes
+derivadas ($h_p$, $\varphi_r$, foco) heredan la clase de sus datos.
+**Valores pendientes:** las cifras llegarán de la función
 `geometria_colector` de `FIM.jl`; este capítulo no las escribe a mano.
 :::
 
@@ -1577,7 +1619,8 @@ comprobaciones de E00: tu tabla de geometría debe cumplirla.
 **E00 es individual** y forma parte de los medios de ejecución práctica del
 bloque. Es la primera sección del informe técnico reproducible (Quarto) que
 completarás de E00 a E05. Se presenta y defiende en clase con las secciones
-siguientes.
+siguientes. **La plantilla del informe E00–E05 se publicará más adelante;**
+de momento, trabaja en un documento propio.
 :::
 
 ::: {#fig-f00-recorrido}
@@ -1627,37 +1670,46 @@ Recorrido del ejercicio vertebrador: cada sección del informe hereda las anteri
 :::
 
 **Objetivo.** Fijar, en forma simbólica y con la clase de dato de cada
-parámetro, la geometría del colector docente y sus ejes, que leerán todos los
-modelos posteriores. En F00 no se trabaja con propiedades de secciones ni con
-centros de gravedad: no hay que suponer masas, áreas ni secciones.
+parámetro, la geometría del colector docente, sus ejes y la numeración de la
+costilla, que leerán todos los modelos posteriores. En F00 no hay valores
+numéricos ni se trabaja con secciones, masas o centros de gravedad: no hay
+que suponer masas, áreas ni secciones.
 
-**Tareas:**
+**Tareas en F00 (unos 10 minutos con la cuestión final):**
 
-1. **Tabla de parámetros** (apertura, focal, profundidad, ángulo de borde,
-   posición del receptor, longitud de módulo, separación entre costillas y
-   posición del eje de seguimiento $e_g$): símbolo, definición, unidad SI,
-   **clase de dato** y fuente. Los valores numéricos se añadirán cuando se
-   publique `geometria_colector`.
-2. **Figura de la sección transversal** con los ejes globales $(x, y, z)$,
-   los ejes propios $(\xi, \eta)$, el foco y el sentido positivo del ángulo de
-   seguimiento $\theta$ (giro alrededor de $+x$).
-3. **Nudos y conectividad** de la costilla transversal (apoyos de espejo,
-   unión con el tubo de torsión), generados con `geometria_colector`.
-   **Se resuelve en F02, junto con E02.**
-4. **Centro de gravedad** del conjunto giratorio y elección del eje de
-   seguimiento en él (hipótesis docente), que anula el par gravitatorio para
-   cualquier $\theta$. Necesita masas y secciones que todavía no están
-   fijadas. **Se resuelve en F02, junto con E02.**
-5. **Comprobaciones:** $h_p = W^2/(16f)$, $\tan(\varphi_r/2) = W/(4f)$ y
-   foco en $(0, f)$, con tolerancias declaradas.
-6. **Registro del uso de IA**, si lo has usado.
+1. **Clase de dato** (3 min). Copia la tabla siguiente y completa la columna
+   «Clase» con las clases de ADR-007 (las magnitudes derivadas heredan la
+   clase de sus datos).
 
-**Qué haces en F00.** En los 20 minutos de este paso trabajas las tareas 1,
-2 y 5 en forma simbólica: tabla de parámetros con su definición y su clase de
-dato, figura de la sección con los ejes y relaciones geométricas
-comprobables. Las tareas 3 y 4 forman parte de E00, pero **se resuelven en
-F02, junto con E02**, cuando estén disponibles `geometria_colector` y los
-datos de masas y secciones.
+   | Parámetro | Símbolo | Definición | Fuente | Clase |
+   |:--|:--|:--|:--|:--|
+   | Apertura | $W$ | Anchura del reflector entre bordes | Price *et al.* (2002), tabla 2 | … |
+   | Distancia focal | $f$ | Del vértice al foco, según $\eta$ | Price *et al.* (2002), tabla 2 | … |
+   | Profundidad | $h_p$ | Del vértice al plano de los bordes | Derivada de $W$ y $f$ | … |
+   | Ángulo de borde | $\varphi_r$ | En el foco, del eje óptico al borde | Derivado de $W$ y $f$ | … |
+   | Longitud de módulo | $L_m$ | Módulo del colector a lo largo de $x$ | Price *et al.* (2002), tabla 2 | … |
+   | Separación entre costillas | $s_c$ | Entre costillas consecutivas, a lo largo de $x$ | — | … |
+   | Posición del eje de seguimiento | $e_g$ | De $V$ a $O_g$ según $\eta$ (positiva hacia el foco) | Se fija en F02 | … |
+
+2. **Ejes** (2 min). Sobre un esbozo de la sección de la @fig-f00-colector,
+   marca los ejes globales $(x, y, z)$ con origen en $O_g$, los ejes propios
+   $(\xi, \eta)$, el foco $F$ y el sentido positivo de $\theta$.
+3. **Nudos y conectividad, en forma simbólica** (2 min). En el mismo esbozo,
+   numera los nudos de la costilla ($O_g$ y los apoyos de espejo de cada
+   brazo, de dentro afuera) y escribe la lista de barras como pares de nudos.
+   Las coordenadas llegarán con `geometria_colector`.
+4. **Comprobación simbólica** (1 min). Comprueba que $h_p = W^2/(16f)$ y
+   $\tan(\varphi_r/2) = W/(4f)$ son dimensionalmente coherentes y que juntas
+   dan $\tan(\varphi_r/2) = 4\,h_p/W$. Las comprobaciones numéricas, con sus
+   tolerancias, se harán cuando haya valores.
+5. **Registro del uso de IA**, si lo has usado.
+
+**Lo que se resuelve en F02, junto con E02.** Las secciones y masas de los
+elementos, la diferencia entre centroide y centro de masas, el centro de
+gravedad del conjunto giratorio, la elección de $e_g$ (hipótesis docente:
+el eje de seguimiento en ese centro de gravedad, que anula el par
+gravitatorio para cualquier $\theta$) y el peso propio. Forman parte de E00,
+pero necesitan datos que en F00 todavía no existen.
 
 ::: {#f00-col-clase .ejercicio tipo="opcion" nivel="1" respuesta="2" duracion="2"}
 En tu tabla de E00, ¿qué clase de dato corresponde a la apertura $W$ del
@@ -1688,6 +1740,13 @@ encontrado fuente pública.
 ## Para profundizar
 
 ::: {.profundizar titulo="Más Julia y más IA (voluntario)"}
+- Las unidades completas de las que el paso 3 solo enlaza apartados:
+  JuliaDo [J1.1](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html)
+  (incluido Pluto) y [J3.3](https://me1catrr.github.io/juliado/j3-computacion/j3-3-algebra-numerica/index.html),
+  y ClaudeDo [C2](https://me1catrr.github.io/claudedo/c2-terminal/index.html),
+  [C3](https://me1catrr.github.io/claudedo/c3-git/index.html),
+  [C4](https://me1catrr.github.io/claudedo/c4-claude-code/index.html) y
+  [C5](https://me1catrr.github.io/claudedo/c5-programar/index.html).
 - JuliaDo J1.2, [Paquetes y reproducibilidad](https://me1catrr.github.io/juliado/j1-esencial/j1-2-paquetes/index.html),
   y J2.1, [Organización de proyectos de análisis](https://me1catrr.github.io/juliado/j2-datos/j2-1-proyectos/index.html),
   profundizan en paquetes y entornos de proyecto.
@@ -1695,10 +1754,14 @@ encontrado fuente pública.
   trata los informes con Quarto, útiles para el informe E00–E05.
 - Si quieres adelantar F03, plantea el nudo con **tres** barras: quedan tres
   incógnitas y solo dos ecuaciones de equilibrio. ¿Qué te dice eso sobre la
-  hiperestaticidad? Cuidado: si quitas la comprobación de tamaño de
-  `esfuerzos_nudo`, `A \ (-F)` con una matriz 2 × 3 devuelve la solución de
-  **norma mínima**, que cumple el equilibrio pero no es la física: falta la
-  compatibilidad de desplazamientos, que es justo lo que añade F03.
+  hiperestaticidad? Cuidado con dos trampas. `esfuerzos_nudo` no sirve tal
+  cual: además de la comprobación de tamaño, `det` exige una matriz cuadrada.
+  Y si resuelves directamente `A \ (-F)` con una matriz 2 × 3, Julia
+  devuelve la solución de **norma mínima**: cumple el equilibrio, pero
+  reparte los axiles como si todas las barras tuvieran la misma flexibilidad
+  $L/(EA)$, lo que en general no es cierto. Falta la compatibilidad de
+  desplazamientos, con la flexibilidad de cada barra, que es justo lo que
+  añade F03.
 :::
 
 ## Referencias

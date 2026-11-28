@@ -10,11 +10,17 @@
 # (Test, LinearAlgebra), Julia ≥ 1.10: el alumnado escribe este código sin
 # FIM.jl.
 #
-# Tolerancias: los sistemas son 2 × 2, bien condicionados (cond(A) < 10) y con
-# muy pocas operaciones, así que el error relativo esperado es de unas pocas
-# eps(). Se usa rtol = 1e3·eps() ≈ 2e-13 (holgura de tres órdenes sobre ese
-# error) y, para los residuos de equilibrio, atol = 1e3·eps()·|P| (escalada a
-# la magnitud de la carga, en N).
+# Tolerancias (todas las comparaciones en coma flotante usan una de estas):
+#   - RTOL = 1e3·eps() ≈ 2e-13, relativa. Los sistemas son 2 × 2 y bien
+#     condicionados (cond₂ = 3 en el nudo y ≈ 5,8 en los muelles) y las
+#     fórmulas tienen muy pocas operaciones: el error esperado es de unas
+#     pocas eps(), y se deja una holgura de tres órdenes. Se usa también al
+#     contrastar el JSON, que guarda los Float64 sin redondear.
+#   - Residuos y cantidades que deben anularse: atol = RTOL·(magnitud de
+#     referencia), es decir, |P| para el equilibrio del nudo, σx² para el
+#     producto de tensiones principales y σx para σ₂ = 0.
+#   - Igualdades exactas (==) solo donde no hay redondeo: el caso límite
+#     E → ∞, la simetría de |M| y los valores tecleados frente al JSON.
 # =============================================================================
 
 using Test
@@ -25,13 +31,31 @@ const RAIZ = normpath(joinpath(DIR, "..", "..", ".."))
 include(joinpath(DIR, "primer_ejercicio.jl"))
 include(joinpath(DIR, "diagnostico.jl"))
 
-# Lectura mínima del JSON de referencia sin dependencias: el valor numérico de
-# una clave que aparece una sola vez en el fichero.
+# Lectura mínima del JSON de referencia sin dependencias (el alumnado no usa
+# FIM.jl): `valor_json("a.b.c")` baja por los objetos "a" y "b" y devuelve el
+# número de la clave "c".
 const JSON_F00 = read(joinpath(RAIZ, "data", "referencia", "f00.json"), String)
-function valor_unico(clave)
-    ms = collect(eachmatch(Regex("\"" * clave * "\": (-?[0-9.eE+-]+)"), JSON_F00))
-    length(ms) == 1 || error("la clave $clave aparece $(length(ms)) veces en f00.json")
-    return parse(Float64, ms[1][1])
+function objeto_json(texto, clave)
+    m = match(Regex("\"" * clave * "\": \\{"), texto)
+    m === nothing && error("no existe el objeto $clave en f00.json")
+    i = m.offset + length(m.match) - 1          # posición de la llave «{»
+    nivel = 0
+    for k in i:lastindex(texto)
+        c = texto[k]
+        nivel += c == '{' ? 1 : c == '}' ? -1 : 0
+        nivel == 0 && return texto[i:k]
+    end
+    error("objeto $clave sin cerrar")
+end
+function valor_json(ruta)
+    partes = split(ruta, ".")
+    texto = JSON_F00
+    for p in partes[1:end-1]
+        texto = objeto_json(texto, p)
+    end
+    m = match(Regex("\"" * partes[end] * "\": (-?[0-9.eE+-]+)"), texto)
+    m === nothing && error("no existe la clave $ruta en f00.json")
+    return parse(Float64, m[1])
 end
 
 const RTOL = 1e3 * eps()
@@ -54,7 +78,7 @@ const RTOL = 1e3 * eps()
     @test N[1] < 0
 
     # Equilibrio del nudo con la geometría inicial.
-    @test norm(residuo_equilibrio(d.C, [d.A, d.B], d.fuerza, N)) ≤ 1e3 * eps() * d.P
+    @test norm(residuo_equilibrio(d.C, [d.A, d.B], d.fuerza, N)) ≤ RTOL * d.P
 
     # Linealidad: duplicar la carga duplica los axiles.
     @test isapprox(esfuerzos_nudo(d.C, [d.A, d.B], 2 .* d.fuerza), 2 .* N; rtol = RTOL)
@@ -93,12 +117,12 @@ end
 
 @testset "diagnostico.jl · problemas de ERM-I y álgebra" begin
     # Ménsula: M(0) = −P L (tracciona la fibra superior, ADR-010).
-    @test momento_empotramiento_mensula(1.5, 4.0e3) ≈ -6.0e3
+    @test isapprox(momento_empotramiento_mensula(1.5, 4.0e3), -6.0e3; rtol = RTOL)
     # Biapoyada con carga centrada: P L / 4 > 0.
-    @test momento_maximo_biapoyada(3.0, 8.0e3) ≈ 6.0e3
+    @test isapprox(momento_maximo_biapoyada(3.0, 8.0e3), 6.0e3; rtol = RTOL)
     # Barra: σ = N/A y ΔL = N L/(E A), con el caso límite E → ∞ ⇒ ΔL → 0.
-    @test tension_normal(20e3, 400e-6) ≈ 50e6
-    @test alargamiento_barra(20e3, 2.0, 200e9, 400e-6) ≈ 0.5e-3
+    @test isapprox(tension_normal(20e3, 400e-6), 50e6; rtol = RTOL)
+    @test isapprox(alargamiento_barra(20e3, 2.0, 200e9, 400e-6), 0.5e-3; rtol = RTOL)
     @test alargamiento_barra(20e3, 2.0, Inf, 400e-6) == 0.0
     # Flexión: σmax = 6 M / (b h²), comprobado con el módulo resistente.
     @test isapprox(tension_maxima_rectangular(2.0e3, 0.05, 0.10), 6 * 2.0e3 / (0.05 * 0.10^2); rtol = RTOL)
@@ -110,32 +134,67 @@ end
     # Mohr: invariantes σ1 + σ2 = σx + σy y σ1 σ2 = σx σy − τ².
     m = tensiones_principales_planas(80e6, 20e6, 40e6)
     @test isapprox(m.σ1 + m.σ2, 100e6; rtol = RTOL)
-    @test isapprox(m.σ1 * m.σ2, 80e6 * 20e6 - 40e6^2; atol = 1e3 * eps() * 80e6^2)
+    @test isapprox(m.σ1 * m.σ2, 80e6 * 20e6 - 40e6^2; atol = RTOL * 80e6^2)
     @test m.σ1 ≥ m.σ2
 end
 
-@testset "data/referencia/f00.json · valores publicados" begin
-    # Contraste independiente: soluciones manuales con los datos del ejercicio.
+@testset "data/referencia/f00.json · contraste completo" begin
+    # Cada valor publicado se contrasta con una solución manual escrita aquí,
+    # independiente de las funciones del capítulo.
+    v = valor_json
+    # Diagnóstico
+    @test v("diagnostico.mensula.L_m") == 1.5 && v("diagnostico.mensula.P_kN") == 4.0
+    @test isapprox(v("diagnostico.mensula.R_kN"), 4.0; rtol = RTOL)
+    @test isapprox(v("diagnostico.mensula.M_empotramiento_kNm"), -1.5 * 4.0; rtol = RTOL)
+    @test v("diagnostico.barra.N_kN") == 20 && v("diagnostico.barra.A_mm2") == 400
+    @test v("diagnostico.barra.L_m") == 2 && v("diagnostico.barra.E_GPa") == 200
+    @test isapprox(v("diagnostico.barra.sigma_MPa"), 20e3 / 400; rtol = RTOL)            # N/mm² = MPa
+    @test isapprox(v("diagnostico.barra.alargamiento_mm"), 20e3 * 2000 / (200e3 * 400); rtol = RTOL)  # N·mm/(N/mm²·mm²)
+    @test v("diagnostico.flexion.b_mm") == 50 && v("diagnostico.flexion.h_mm") == 100 && v("diagnostico.flexion.M_kNm") == 2
+    @test isapprox(v("diagnostico.flexion.sigma_max_MPa"), 6 * 2e6 / (50 * 100^2); rtol = RTOL) # N·mm/mm³
+    @test v("diagnostico.muelles.k1_kN_mm") == 2 && v("diagnostico.muelles.k2_kN_mm") == 1 && v("diagnostico.muelles.F_kN") == 3
+    @test isapprox(v("diagnostico.muelles.u1_mm"), 3 / 2; rtol = RTOL)
+    @test isapprox(v("diagnostico.muelles.u2_mm"), 3 / 2 + 3 / 1; rtol = RTOL)
+    @test isapprox(v("diagnostico.muelles.F_sobre_k1_mm"), 3 / 2; rtol = RTOL)
+    @test isapprox(v("diagnostico.muelles.F_sobre_k2_mm"), 3 / 1; rtol = RTOL)
+    # Recuperación
+    @test v("recuperacion.biapoyada.L_m") == 3 && v("recuperacion.biapoyada.P_kN") == 8
+    @test isapprox(v("recuperacion.biapoyada.M_max_kNm"), 8 * 3 / 4; rtol = RTOL)
+    @test v("recuperacion.mohr.sigma_x_MPa") == 80 && v("recuperacion.mohr.sigma_y_MPa") == 20 && v("recuperacion.mohr.tau_xy_MPa") == 40
+    @test isapprox(v("recuperacion.mohr.centro_MPa"), 50; rtol = RTOL)
+    @test isapprox(v("recuperacion.mohr.radio_MPa"), hypot(30, 40); rtol = RTOL)
+    @test isapprox(v("recuperacion.mohr.sigma_1_MPa"), 100; rtol = RTOL)
+    @test isapprox(v("recuperacion.mohr.sigma_2_MPa"), 0; atol = RTOL * 80)
+    # Primer ejercicio
+    @test v("primer_ejercicio.L_m") == 2 && v("primer_ejercicio.h_m") == 1.5
+    @test v("primer_ejercicio.P_kN") == 10 && v("primer_ejercicio.A2_mm2") == 200
     α = atan(1.5, 2.0)
-    @test isapprox(valor_unico("N2_kN"), 10.0 / sin(α); rtol = 1e-12)
-    @test isapprox(valor_unico("N1_kN"), -10.0 / tan(α); rtol = 1e-12)
-    @test isapprox(valor_unico("sigma2_MPa"), 10e3 / sin(α) / 200e-6 / 1e6; rtol = 1e-12)
-    @test isapprox(valor_unico("M_empotramiento_kNm"), -1.5 * 4.0; rtol = 1e-12)
-    @test isapprox(valor_unico("sigma_max_MPa"), 6 * 2.0e3 / (0.05 * 0.10^2) / 1e6; rtol = 1e-12)
-    @test isapprox(valor_unico("u2_mm"), 3.0e3 * (1 / 2.0e6 + 1 / 1.0e6) * 1e3; rtol = 1e-12)
-    @test isapprox(valor_unico("M_max_kNm"), 8.0 * 3.0 / 4; rtol = 1e-12)
-    @test isapprox(valor_unico("sigma_1_MPa"), 50 + hypot(30, 40); rtol = 1e-12)
+    @test isapprox(v("primer_ejercicio.alfa_grados"), rad2deg(α); rtol = RTOL)
+    @test isapprox(v("primer_ejercicio.N2_kN"), 10 / sin(α); rtol = RTOL)
+    @test isapprox(v("primer_ejercicio.N1_kN"), -10 / tan(α); rtol = RTOL)
+    @test isapprox(v("primer_ejercicio.sigma2_MPa"), 10e3 / sin(α) / 200; rtol = RTOL)
+end
+
+@testset "index.qmd · relaciones escritas en el texto (H-11)" begin
+    # El capítulo afirma, sin {{< num >}}, estas relaciones entre los datos;
+    # si cambian los datos, este test avisa de que hay que revisar el texto.
+    v = valor_json
+    @test v("diagnostico.flexion.h_mm") == 2 * v("diagnostico.flexion.b_mm")      # «h = 2b» (flexión)
+    @test v("primer_ejercicio.h_m") / v("primer_ejercicio.L_m") == 0.75           # «h/L = 0,75» (figura del nudo)
+    @test abs(v("recuperacion.mohr.sigma_2_MPa")) ≤ RTOL * 80                      # «σ₂ resulta nula» (figura de Mohr)
 end
 
 @testset "index.qmd · valores de diagnóstico tecleados" begin
     # El componente .diagnostico obliga hoy a escribir `valor="…"` a mano. Este
     # test comprueba que esos valores coinciden con las claves del JSON que los
-    # justifican (u2 con un solo muelle), para que no queden desfasados.
+    # justifican (F/k1 y F/k2: el alargamiento de un solo muelle), para que
+    # no queden desfasados.
     qmd = read(joinpath(RAIZ, "chapters", "f00-preparacion", "index.qmd"), String)
     bloque = match(r"\{#f00-diag-muelles .*?\n:::\n:::"s, qmd)
     @test bloque !== nothing
     valores = [parse(Float64, m[1]) for m in eachmatch(r"caso=\"valor\" valor=\"([^\"]+)\"", bloque.match)]
-    @test sort(valores) == sort([valor_unico("u2_solo_k1_mm"), valor_unico("u2_solo_k2_mm")])
+    @test sort(valores) == sort([valor_json("diagnostico.muelles.F_sobre_k1_mm"),
+                                 valor_json("diagnostico.muelles.F_sobre_k2_mm")])
 end
 
 end
