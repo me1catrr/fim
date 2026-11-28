@@ -185,7 +185,7 @@ Un ejercicio estructural acumulativo, del brazo aislado al MEF.
 
 ::: {.callout-note title="Estado del proyecto"}
 La planificación del libro está cerrada y los capítulos se desarrollarán por
-fases. La web no está publicada en GitHub Pages y el repositorio no tiene
-todavía licencia asignada. Los borradores generados con IA requieren revisión
+fases. La web no está publicada en GitHub Pages. El código se distribuye con
+licencia MIT y el contenido original, con CC BY-SA 4.0. Los borradores generados con IA requieren revisión
 del profesorado. Este material no sustituye a la guía docente oficial.
 :::

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Si usas este material, cítalo con estos datos."
+title: "FIM · Bloque III: Fundamentos de Ingeniería Estructural. Del sólido deformable al Método de los Elementos Finitos"
+type: software
+version: 0.1.0
+authors:
+  - family-names: "Castro Triguero"
+    given-names: "Rafael"
+    affiliation: "Universidad de Córdoba, Escuela Politécnica Superior de Córdoba, Departamento de Mecánica"
+license:
+  - MIT
+  - CC-BY-SA-4.0
+repository-code: "https://github.com/me1catrr/fim"
+keywords:
+  - ingeniería estructural
+  - método de los elementos finitos
+  - cálculo matricial
+  - docencia universitaria
+  - Julia
+  - Quarto
+language: es

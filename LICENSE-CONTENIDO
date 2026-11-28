@@ -1,0 +1,27 @@
+Contenidos de FIM · Bloque III (Fundamentos de Ingeniería Estructural)
+Licencia Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)
+
+Copyright (c) 2026 Rafael Castro Triguero
+
+Salvo que se indique lo contrario, los textos, figuras originales, ejercicios,
+cuestionarios y demás contenidos docentes originales de este repositorio (todo
+lo que no es código fuente) se publican bajo la licencia CC BY-SA 4.0.
+
+  Resumen legible:  https://creativecommons.org/licenses/by-sa/4.0/deed.es
+  Texto legal:      https://creativecommons.org/licenses/by-sa/4.0/legalcode.es
+
+Puedes compartir y adaptar el material para cualquier fin, incluso comercial,
+siempre que des el crédito adecuado, indiques si has hecho cambios y
+distribuyas tus contribuciones bajo la misma licencia.
+
+El código fuente (Julia, Python, JavaScript/TypeScript, Lua, Lean 4, scripts,
+filtros y configuración) se rige por la licencia MIT del archivo LICENSE.
+
+Excluidos de esta licencia:
+
+- Material de terceros (figuras, textos, datos, normas): conserva su licencia
+  o sus derechos, indicados en su pie o en planificacion/procedencia.md.
+- Fotografías propias de la central termosolar La Africana (FOT-xx): no están
+  en este repositorio, no se publican bajo CC BY-SA y no se redistribuyen;
+  solo se muestran en los renders locales para uso docente.
+- Guías docentes y documentos de privado/: no forman parte del repositorio.
