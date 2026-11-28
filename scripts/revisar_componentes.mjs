@@ -326,7 +326,28 @@ async function main() {
     // ---- portada del libro ----
     await cdp.enviar("Page.navigate", { url: `${origen}/index.html` }, s);
     await dormir(1200);
-    comprobar("consola sin errores (componentes y portada)", errores.length === 0, errores.join(" | "));
+
+    // ---- Observable JS con execute.enabled: false (ADR-002, ADR-013) ----
+    await cdp.enviar("Page.navigate", { url: `${origen}/pruebas/ojs-minima.html` }, s);
+    let ojs = { texto: false, svg: 0 };
+    for (let i = 0; i < 40 && !(ojs.texto && ojs.svg); i++) {
+      await dormir(250);
+      ojs = await ev(`({ texto: /Doble:\\s*80/.test(document.body.innerText),
+        svg: document.querySelectorAll('.cell-output-display svg, .observablehq svg').length })`);
+    }
+    comprobar("OJS reactivo: el valor derivado y el gráfico de Plot aparecen", ojs.texto && ojs.svg > 0, JSON.stringify(ojs));
+    comprobar("consola sin errores (componentes, portada y OJS)", errores.length === 0, errores.join(" | "));
+
+    // ---- recursos externos: solo los admitidos por ADR-013 ----
+    const admitidos = [
+      /^https:\/\/cdn\.jsdelivr\.net\/npm\/(@observablehq\/|d3@|htl@|marked@|mathjax@|@mathjax\/)/,  // OJS y MathJax (con sus fuentes matemáticas)
+      /^https:\/\/cdnjs\.cloudflare\.com\/polyfill\//,
+    ];
+    const externas = [...new Set(peticiones.map((p) => p.url))]
+      .filter((u) => /^https?:/.test(u) && !u.startsWith(origen));
+    const noAdmitidas = externas.filter((u) => !admitidos.some((r) => r.test(u)));
+    comprobar("recursos externos solo del runtime de Quarto (ADR-013); ninguna fuente remota",
+      noAdmitidas.length === 0, JSON.stringify(noAdmitidas));
   } finally {
     try { cdp.sock?.close(); } catch { /* nada */ }
     proc.kill("SIGKILL");

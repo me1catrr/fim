@@ -391,6 +391,30 @@ img, svg, video, canvas {
   font-variant-numeric: tabular-nums;
 }
 
+/* Ecuaciones largas en bloque: desplazamiento horizontal propio, sin
+   ensanchar la página en móvil (propuesta de F01). */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+/* Migas de la cabecera: con títulos largos, una sola línea con elipsis
+   (a 375 px la cabecera llegaba a 503 px de alto; propuesta de F01). */
+.quarto-page-breadcrumbs {
+  min-width: 0;
+}
+.quarto-page-breadcrumbs .breadcrumb {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+.quarto-page-breadcrumbs .breadcrumb-item {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 /* ---------- Móvil ---------- */
 
 @media (max-width: 767.98px) {

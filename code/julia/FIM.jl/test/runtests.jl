@@ -16,4 +16,5 @@ using Test
     include("test_resolucion.jl")
     include("test_esfuerzos.jl")
     include("test_b13.jl")
+    include("test_benchmarks_basicos.jl")
 end

@@ -18,6 +18,9 @@
 | `FIM.jl` | CALFEM | Función |
 |:--|:--|:--|
 | `rigidez_muelle` | `spring1e` | Rigidez de muelle |
+| `fuerza_muelle` | `spring1s` | Esfuerzo del muelle, k(u_j − u_i) |
+| `cargas_nodales_equivalentes_barra2d` | `fe` de `bar2e` | Cargas nodales consistentes de una carga axial repartida (ejes locales) |
+| `cargas_nodales_equivalentes_viga2d` | `fe` de `beam2e` | Cargas nodales consistentes de cargas repartidas qx̄, qȳ (ejes locales) |
 | `rigidez_barra2d` | `bar2e` | Matriz de rigidez de barra plana |
 | `esfuerzos_barra2d` | `bar2s` | Esfuerzo axil de barra plana |
 | `rigidez_viga2d` | `beam2e` | Rigidez de elemento de viga-pórtico plano (axil + flexión, 6×6) |

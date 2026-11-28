@@ -7,11 +7,34 @@ Máster Universitario en Ingeniería Industrial · Universidad de Córdoba.
 Profesor: Rafael Castro Triguero.
 
 Repositorio público: <https://github.com/me1catrr/fim>.
-**GitHub Pages no está activado.** La planificación conceptual está cerrada
-(Plan Maestro v3) y la **Fase 1 (infraestructura)** está implementada y
-pendiente de revisión: componentes comunes, pruebas y CI. Todavía no hay
-capítulos, laboratorios ni código científico. No sustituye a la guía docente
-oficial.
+**Sitio publicado en GitHub Pages:** <https://me1catrr.github.io/fim/>
+(desde el 2026-11-28; se actualiza solo al lanzar a mano la publicación).
+`main` está protegida: solo admite
+cambios por PR con la CI en verde ([`planificacion/proteccion-main.md`](planificacion/proteccion-main.md)).
+No sustituye a la guía docente oficial.
+
+## Estado actual
+
+Desarrollo en **oleadas** (Plan Maestro §8; coordinación en
+[`planificacion/oleada-1.md`](planificacion/oleada-1.md)). Cada pieza se
+integra en `main` por PR, con CI en verde, revisión científica independiente
+(subagente de solo lectura) y **aprobación expresa del profesor para
+fusionar**. Fusionar no equivale a aprobar el contenido: el estado científico
+y editorial de cada capítulo lo fija solo el profesor en
+[`_versiones.yml`](_versiones.yml).
+
+| Pieza | Estado en `main` | Estado científico y editorial |
+|:--|:--|:--|
+| Infraestructura (Fase 1): extensión `_extensions/fim/`, temas, pruebas y CI | Integrada | — |
+| **F01** · Elasticidad y Mecánica del Medio Continuo, con E01 y el interactivo P01 | Integrado (PR #9) tras dos revisiones científicas | `borrador-ia` (v0.1) |
+| F00 · Preparación autónoma | En PR, pendiente de revisión | `borrador-ia` (v0.1) |
+| F02–F05 | Sin desarrollar | — |
+| **`FIM.jl`** (Julia): escritor de referencias JSON (N0), barra y viga-pórtico 2D, transformación, topología, ensamblaje, resolución con detección de mecanismos y esfuerzos (N1), tensiones, deformaciones y constitutivas (N1b) | Integrado; 607 pruebas | Revisión científica independiente sin hallazgos críticos abiertos |
+| Benchmarks | B-02 y B-13 (brazo con tirante, de extremo a extremo) en `main`; B-01, B-03, B-04, B-06 y B-08 en PR (N2a) | Ver [`planificacion/benchmarks.md`](planificacion/benchmarks.md) |
+
+Los resultados que cita el libro salen de `data/referencia/*.json`, generados
+por `code/julia/referencia/` con `FIM.jl` (ADR-002); la CI comprueba que se
+regeneran idénticos.
 
 ## Objetivo
 
@@ -54,23 +77,27 @@ La asociación con las sesiones 1–5 y las dedicaciones son provisionales.
 fim/
 ├── .github/workflows/
 │   ├── pruebas.yml                 # pruebas en cada push (sin despliegue)
-│   └── publish.yml                 # publicación manual y bloqueada (ENABLE_PAGES)
+│   └── publish.yml                 # publicación manual en Pages (ENABLE_PAGES)
 ├── AGENTS.md · CLAUDE.md · README.md · LICENSE · LICENSE-CONTENIDO · CITATION.cff
-├── _quarto.yml · _quarto-pruebas.yml · index.qmd   # index.qmd: única página del libro
+├── _quarto.yml · _quarto-pruebas.yml · _versiones.yml · index.qmd   # portada y estado de capítulos
 ├── _extensions/fim/                # cajas, código, ejercicios, cifras, estado, fotos
 ├── assets/{css,js,figures}/        # estilos (temas claro/oscuro) y módulos JS con tests
 ├── data/fotos.yml                  # catálogo público de fotos (sin imágenes)
 ├── temario.toml                    # sesiones de 240 min y 30 h autónomas
 ├── plantillas/_capitulo.qmd        # plantilla de 10 apartados (no se publica)
-├── pruebas/                        # página de componentes del perfil de pruebas
+├── chapters/f01-elasticidad/       # F01 (borrador-ia); f00 y f02…f05 reservados
+├── code/julia/FIM.jl/              # biblioteca docente en Julia (src/, test/, analiticas/, ejemplos/)
+├── code/julia/referencia/          # generadores de los JSON de referencia
+├── data/referencia/                # resultados de referencia (b13.json, f01.json…)
+├── pruebas/                        # páginas del perfil de pruebas (no se publican)
 ├── planificacion/                  # Plan Maestro, ADR, informes (no se publica)
-├── chapters/f00…f05/ · practicas/ · ejercicios/ · interactive/ · references/ · code/
+├── practicas/ · ejercicios/ · interactive/ · references/   # reservadas
 ├── scripts/                        # comprobaciones, fotos, temario, navegador
 └── tests/                          # pruebas de infraestructura
 ```
 
-Las carpetas reservadas se conservan con `.gitkeep`; los capítulos se
-añadirán a `book.chapters` solo cuando existan y estén autorizados. Las
+Las carpetas reservadas se conservan con `.gitkeep`; cada capítulo entra en
+`book.chapters` solo cuando existe y se ha autorizado su fusión. Las
 salidas `_book/` y `_book-pruebas/` no se versionan.
 
 ## Requisitos
@@ -80,7 +107,9 @@ salidas `_book/` y `_book-pruebas/` no se versionan.
   con su biblioteca estándar (sin paquetes de pip ni de npm).
 - **Revisión en navegador:** Chrome o Chromium.
 - **Fotos locales:** derivarlas requiere macOS (`sips`).
-- **Julia** será el lenguaje científico principal y llegará con `FIM.jl`.
+- **Julia ≥ 1.10** (la CI usa 1.10 y 1.12.3). `FIM.jl` solo depende de la
+  biblioteca estándar (`LinearAlgebra`, `SHA`; `Test` y `Random` para las
+  pruebas), con `Manifest.toml` versionado.
 
 ## Desarrollo local
 
@@ -97,6 +126,9 @@ Para validar desde la raíz:
 python3 -m unittest discover -s tests -v
 npm test
 python3 scripts/comprobar_temario.py
+python3 scripts/comprobar_microevaluacion.py
+julia --project=code/julia/FIM.jl -e 'using Pkg; Pkg.test()'
+julia --project=code/julia/FIM.jl code/julia/FIM.jl/scripts/comprobar_referencias.jl
 quarto render && python3 scripts/check_site.py
 quarto render --profile pruebas && python3 scripts/check_site.py _book-pruebas
 node scripts/revisar_componentes.mjs
@@ -112,37 +144,42 @@ externas ni ejecuta JavaScript; no sustituye la revisión visual, de teclado y
 de consola del navegador.
 
 `execute.enabled: false` impide ejecutar código durante el render: las cifras
-del libro procederán de resultados de referencia generados y probados en Julia
-(ver `planificacion/adr/002-resultados-json-sin-ejecucion.md`).
+del libro proceden de resultados de referencia generados y probados en Julia
+(ver `planificacion/adr/002-resultados-json-sin-ejecucion.md`). El código que
+se muestra en el libro sale de ficheros probados.
 
 ## Reutilización
 
-FIM reutilizará infraestructura de
+FIM reutiliza infraestructura de
 [resistencia](https://github.com/me1catrr/resistencia) y
 [resonancia](https://github.com/me1catrr/resonancia) (y, como referencia,
 [juliado](https://github.com/me1catrr/juliado),
 [claudedo](https://github.com/me1catrr/claudedo) y
 [leanlab](https://github.com/me1catrr/leanlab)), registrando la procedencia
-de cada componente. Todavía no se ha copiado nada y FIM no depende de esos
-repositorios.
+de cada componente en
+[`planificacion/procedencia.md`](planificacion/procedencia.md) (repositorio,
+commit, archivo, licencia y cambios). FIM es autónomo: no depende de esos
+repositorios en tiempo de construcción ni de ejecución.
 
-## Publicación futura: desactivada
+## Publicación en GitHub Pages
 
-`.github/workflows/publish.yml` contiene el workflow de publicación,
-**bloqueado por condición**: solo admite ejecución manual
-(`workflow_dispatch`), desde `main` y con la variable de repositorio
-`ENABLE_PAGES` igual a `true`. Si la variable no existe o tiene otro valor,
-ambos trabajos se omiten. No hay disparador por push ni por pull request. No
-se ha habilitado la variable. Con autorización expresa, habrá que:
+Activada el 2026-11-28 por autorización expresa del profesor:
+<https://me1catrr.github.io/fim/>.
 
-1. Revisar materiales, permisos y licencias antes de publicar el HTML.
-2. Revisar el workflow y configurar Pages con origen GitHub Actions.
-3. Crear la variable de repositorio `ENABLE_PAGES` con valor `true` en
-   Settings → Secrets and variables → Actions → Variables.
-4. Lanzar manualmente el workflow desde `main` y revisar el sitio resultante.
-
-Para volver a bloquear futuras publicaciones, eliminar la variable o cambiarla
-a `false`; esto no retira un sitio que ya se haya publicado.
+- **Configuración:** Pages con origen GitHub Actions y la variable de
+  repositorio `ENABLE_PAGES = true`.
+- **Funcionamiento:** `.github/workflows/publish.yml` solo admite ejecución
+  manual (`workflow_dispatch`) desde `main`. No hay disparador por push ni
+  por pull request. Antes de desplegar repite la batería (Python, JS,
+  temario, microevaluación, navegador) y valida el sitio con `check_site.py`.
+- **Qué no se publica:**
+  - las fotografías de La Africana (se muestra su alternativa textual);
+  - `planificacion/`;
+  - `privado/`.
+- **Publicar una versión nueva:** Actions → «Publicar libro en GitHub Pages»
+  → Run workflow, desde `main`.
+- **Dejar de publicar:** poner `ENABLE_PAGES` a `false`. Esto no retira el
+  sitio ya publicado; para eso hay que desactivar Pages en Settings → Pages.
 
 ## Licencias
 

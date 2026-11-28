@@ -22,7 +22,10 @@ cargaba desde el mismo CDN en todo el libro.
 ## Decisión
 
 - **Se acepta** que el libro cargue desde CDN las bibliotecas que gestiona el
-  propio runtime de Quarto: OJS y sus dependencias, y MathJax.
+  propio runtime de Quarto: OJS y sus dependencias, y MathJax con sus
+  fuentes matemáticas (`@mathjax/…`). Incluye el
+  *polyfill* que Quarto añade junto a MathJax
+  (`cdnjs.cloudflare.com/polyfill/`).
 - **Versiones:** las fija la versión de Quarto (`_versiones.yml`); FIM no
   las cambia a mano.
 - **Condición obligatoria:** toda página con un interactivo sigue siendo útil
@@ -45,10 +48,11 @@ cargaba desde el mismo CDN en todo el libro.
 - El verificador técnico sigue listando los recursos externos de cada
   página: los de este tipo son un aviso conocido; cualquier otro, un
   hallazgo.
-- **Queda fuera de esta decisión** la fuente remota (Source Sans Pro desde
-  `fonts.googleapis.com`) que pide el tema Bootstrap. Contradice la regla de
-  `AGENTS.md` «tipografía del sistema, sin fuentes remotas» y se trata
-  aparte.
+- **Queda fuera de esta decisión** cualquier fuente remota. El tema Cosmo
+  pedía Source Sans Pro a `fonts.googleapis.com`, en contra de la regla de
+  `AGENTS.md` «tipografía del sistema, sin fuentes remotas». Se desactiva con
+  `$web-font-path: false` en los dos temas, y `revisar_componentes.mjs`
+  falla si aparece cualquier recurso externo no admitido.
 
 ## Criterios de revisión
 
