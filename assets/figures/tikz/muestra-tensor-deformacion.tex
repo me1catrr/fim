@@ -1,0 +1,21 @@
+% Muestra de la cadena TikZ de FIM (ADR-014): tensor de deformaciones plano.
+% Código original de FIM (MIT). Diagrama matemático (familia TikZ): fondo
+% transparente y colores del tema; la diagonal en el color de los
+% desplazamientos y los términos cruzados en el de los esfuerzos, con rótulo
+% propio para no depender del color.
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}
+  \node[cuerpo, rounded corners=3pt, inner sep=6pt] (M) {%
+    $\boldsymbol{\varepsilon} =
+    \begin{bmatrix}
+      \textcolor{fimdesplazamiento}{\varepsilon_x} & \textcolor{fimesfuerzo}{\tfrac{1}{2}\gamma_{xy}} \\[4pt]
+      \textcolor{fimesfuerzo}{\tfrac{1}{2}\gamma_{xy}} & \textcolor{fimdesplazamiento}{\varepsilon_y}
+    \end{bmatrix}$};
+  \node[text=fimdesplazamiento, anchor=north west, align=left] (D) at ($(M.south west)+(0,-0.35)$)
+    {diagonal: alargamientos\\unitarios ($\varepsilon_x$, $\varepsilon_y$)};
+  \node[text=fimesfuerzo, anchor=north west, align=left] (C) at ($(D.south west)+(0,-0.15)$)
+    {fuera de la diagonal: mitad de\\la distorsión angular ($\gamma_{xy}$)};
+\end{tikzpicture}
+\end{document}
