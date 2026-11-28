@@ -250,6 +250,72 @@ async function main() {
       img: document.querySelectorAll('img[src*="fotos-privadas"]').length })`);
     comprobar("foto: alternativa textual y ninguna imagen privada", foto.alt === 1 && foto.img === 0, JSON.stringify(foto));
 
+    // ---- figuras (ADR-014): accesibilidad, símbolos, vistas, escala y tema ----
+    const fig = await ev(`(() => {
+      const figs = [...document.querySelectorAll('svg.fim-fig')];
+      const accesibles = figs.every((f) => f.getAttribute('role') === 'img' && (f.getAttribute('aria-labelledby') || '')
+        .split(/\\s+/).filter(Boolean).length === 2 && f.getAttribute('aria-labelledby').split(/\\s+/)
+        .every((id) => (document.getElementById(id)?.textContent || '').trim().length > 0));
+      const refs = [...document.querySelectorAll('svg.fim-fig use')].map((u) => u.getAttribute('href'));
+      const rotas = refs.filter((h) => !document.getElementById(h.slice(1)));
+      return { n: figs.length, accesibles, biblioteca: document.querySelectorAll('svg.fim-fig-simbolos').length,
+        usos: refs.length, rotas };
+    })()`);
+    comprobar("figuras accesibles (role, título y descripción) y símbolos resueltos",
+      fig.n === 3 && fig.accesibles && fig.biblioteca === 1 && fig.usos > 10 && fig.rotas.length === 0, JSON.stringify(fig));
+
+    const vistas = () => ev(`(() => {
+      const s = document.getElementById('prueba-voladizo');
+      const tec = s.querySelector('.fim-fig-tecnica'), con = s.querySelector('.fim-fig-solo-conceptual');
+      return { vista: s.getAttribute('data-vista'),
+        pulsados: [...document.querySelectorAll('#fig-prueba-voladizo .fim-fig-vista')].map((b) => b.getAttribute('aria-pressed')),
+        tecnica: getComputedStyle(tec).display !== 'none', conceptual: getComputedStyle(con).display !== 'none' };
+    })()`);
+    const v0 = await vistas();
+    comprobar("figura con niveles: arranca en la vista conceptual", v0.vista === "conceptual" && !v0.tecnica && v0.conceptual
+      && v0.pulsados.join() === "true,false", JSON.stringify(v0));
+    await ev("document.querySelectorAll('#fig-prueba-voladizo .fim-fig-vista')[0].focus(); true");
+    await tecla("Tab");
+    const focoVista = await ev(`(() => { const a = document.activeElement; const st = getComputedStyle(a);
+      return { texto: a.textContent, contorno: st.outlineStyle !== 'none' && parseFloat(st.outlineWidth) > 0 }; })()`);
+    await tecla(" ");
+    const v1 = await vistas();
+    comprobar("teclado: Tab y Espacio pasan a la vista técnica con foco visible", focoVista.texto === "Técnica"
+      && focoVista.contorno && v1.vista === "tecnica" && v1.tecnica && !v1.conceptual && v1.pulsados.join() === "false,true",
+      JSON.stringify({ focoVista, v1 }));
+
+    // Escala a 375 px: ningún rótulo por debajo del texto secundario (0,82 rem) ni desbordamiento.
+    await cdp.enviar("Emulation.setDeviceMetricsOverride", { width: 375, height: 812, deviceScaleFactor: 2, mobile: true }, s);
+    await ev("location.reload(); true");
+    await dormir(1500);
+    await ev("document.querySelectorAll('#fig-prueba-voladizo .fim-fig-vista')[1]?.click(); true");
+    const escala = await ev(`(() => {
+      const min = 0.82 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const px = [...document.querySelectorAll('svg.fim-fig:not(.fim-fig-tikz) :is(text, tspan)')]
+        .filter((x) => x.getBoundingClientRect().height > 0).map((x) => { const sv = x.closest('svg');
+          return parseFloat(getComputedStyle(x).fontSize) * sv.getBoundingClientRect().width / sv.viewBox.baseVal.width; });
+      const tk = document.querySelector('svg.fim-fig-tikz');
+      const tikz = 12 * tk.getBoundingClientRect().width / tk.viewBox.baseVal.width;
+      return { min: +min.toFixed(2), rotulo: +Math.min(...px).toFixed(2), tikz: +tikz.toFixed(2),
+        desborde: document.documentElement.scrollWidth - innerWidth };
+    })()`);
+    comprobar("375 px: rótulos ≥ texto secundario y sin desbordamiento horizontal",
+      escala.rotulo >= escala.min && escala.tikz >= escala.min && escala.desborde <= 0, JSON.stringify(escala));
+
+    // Tema oscuro: las figuras toman los tokens del tema (también la de TikZ).
+    await cdp.enviar("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] }, s);
+    await ev("location.reload(); true");
+    await dormir(1500);
+    const tema = await ev(`(() => {
+      const carga = getComputedStyle(document.querySelector('#prueba-voladizo text.fim-fig-carga')).fill;
+      const tk = [...document.querySelectorAll('svg.fim-fig-tikz [style*="--fim-fig-esfuerzo"]')][0];
+      return { oscuro: document.body.classList.contains('quarto-dark'), carga, tikz: getComputedStyle(tk).fill };
+    })()`);
+    comprobar("tema oscuro: figuras SVG y TikZ con los tokens oscuros", tema.oscuro && tema.carga === "rgb(255, 155, 122)"
+      && tema.tikz === "rgb(185, 164, 245)", JSON.stringify(tema));
+    await cdp.enviar("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] }, s);
+    await cdp.enviar("Emulation.clearDeviceMetricsOverride", {}, s);
+
     // ---- recursos: los componentes locales no piden nada fuera ----
     const propias = peticiones.filter((p) => /\/assets\/js\//.test(p.url) || /\/assets\/js\//.test(p.iniciador));
     const externasPropias = propias.filter((p) => !p.url.startsWith(origen) && !p.url.startsWith("data:"));

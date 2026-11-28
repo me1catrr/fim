@@ -6,6 +6,7 @@ contributes:
   filters:
     - estado_capitulo.lua
     - bloques.lua
+    - figura.lua
     - path: ejercicios.lua
       at: post-quarto
   shortcodes:
@@ -13,3 +14,4 @@ contributes:
     - num.lua
     - pregunta.lua
     - foto.lua
+    - tikz.lua

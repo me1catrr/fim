@@ -61,3 +61,33 @@ for (const archivo of ["fim-claro.scss", "fim-oscuro.scss"]) {
     assert.ok(contraste(t["fim-border"], t["fim-card"]) >= 1.2);
   });
 }
+
+// Lenguaje gráfico de las figuras (ADR-014, _extensions/fim/README.md).
+const FIG_TRAZOS = ["fim-fig-trazo", "fim-fig-texto", "fim-fig-tenue", "fim-fig-carga", "fim-fig-reaccion",
+  "fim-fig-desplazamiento", "fim-fig-esfuerzo", "fim-fig-apoyo", "fim-fig-cota", "fim-fig-eje"];
+const FIG_FONDOS = ["fim-fig-fondo", "fim-fig-relleno", "fim-surface", "fim-card"];
+
+for (const archivo of ["fim-claro.scss", "fim-oscuro.scss"]) {
+  const t = tokens(archivo);
+  test(`${archivo}: define los tokens de figura`, () => {
+    for (const k of [...FIG_TRAZOS, "fim-fig-fondo", "fim-fig-relleno"]) assert.ok(t[k], `falta --${k}`);
+  });
+  test(`${archivo}: trazos y rótulos de figura legibles como texto (≥ 4,5) sobre cualquier fondo`, () => {
+    for (const fondo of FIG_FONDOS) {
+      for (const fg of FIG_TRAZOS) {
+        const c = contraste(t[fg], t[fondo]);
+        assert.ok(c >= 4.5, `${archivo}: ${fg} sobre ${fondo} = ${c.toFixed(2)}`);
+      }
+    }
+  });
+  test(`${archivo}: el relleno de los cuerpos se distingue del fondo sin tapar los trazos`, () => {
+    const c = contraste(t["fim-fig-relleno"], t["fim-fig-fondo"]);
+    assert.ok(c >= 1.1 && c < 1.6, `relleno/fondo = ${c.toFixed(2)}`);
+  });
+}
+
+test("fim-claro.scss: colores de figura distintos entre sí (compilar_tikz.py los identifica por su valor)", () => {
+  const t = tokens("fim-claro.scss");
+  const valores = [...FIG_TRAZOS, "fim-fig-fondo", "fim-fig-relleno"].map((k) => t[k].toLowerCase());
+  assert.equal(new Set(valores).size, valores.length, valores.join(", "));
+});
