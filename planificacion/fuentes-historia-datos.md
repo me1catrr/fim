@@ -110,7 +110,12 @@ Capítulos: F01 elasticidad · F02 vigas y energía · F03 flexibilidad e hipere
 Fotografías del profesor de una visita a la planta. Están en `privado/`: Git
 las ignora y **no se versionan** (decisión del profesor, 2026-11-28).
 
-- **Uso:** se pueden emplear en el libro, a través del mecanismo de §E.2.
+- **Uso (decisiones del profesor, 2026-11-28):**
+  - se pueden mostrar en el libro, siempre con referencia a la central;
+  - nunca deben estar en el repositorio, ni en ninguna rama ni en el
+    historial;
+  - solo se guardan en la carpeta local `privado/`, por lo que solo
+    aparecen en los renders locales (§E.2).
 - **Clase de dato:** DOC-LA, como observación visual. No tienen escala, así
   que **no se miden cotas sobre ellas**.
 - **Metadatos EXIF** (comprobados con `mdls`): cámara Panasonic DMC-FZ18;
@@ -132,23 +137,55 @@ las ignora y **no se versionan** (decisión del profesor, 2026-11-28).
 - Respaldan el modelo de brazo aislado de E02 y la idea de refuerzo de E03.
 - Los pilonos son celosías de perfiles sobre cimentación puntual.
 
-### E.2 Uso en el libro sin versionar las fotos (propuesta para la Fase 1)
+### E.2 Publicación en el libro sin que las fotos estén en el repositorio
 
-1. Los **originales** permanecen en `privado/` y nunca se copian tal cual.
-2. Un script genera **derivados web** en una carpeta ignorada por Git:
-   anchura ≤ 1600 px, sin metadatos EXIF, comprimidos y con texto
-   alternativo.
-3. Los capítulos los insertan con un componente que muestra la foto si
-   existe y, si no, una alternativa textual. Así el render sin fotos (por
-   ejemplo, en CI) sigue siendo correcto y útil.
-4. Pie fijo de cada foto: «Fotografía: R. Castro Triguero, visita a La
-   Africana (2013). Uso docente; no se redistribuye».
-5. `check_site.py` comprobará que ningún original de `privado/` llega al
-   sitio. Si las fotos pueden publicarse en la web, la publicación tendrá que
-   hacerse desde un render local, porque CI no dispone de ellas.
+**Decisiones del profesor (2026-11-28):**
 
-**Pendiente de decisión del profesor:** si las fotos pueden aparecer en la web
-publicada (Pages) o solo en renders locales y en clase.
+- las fotos se pueden renderizar con referencia a la central;
+- **no pueden estar disponibles para descarga en el repositorio**;
+- **se guardan solo en la carpeta local**, sin repositorio privado ni
+  servidor externo.
+
+Reglas (se implementan en la Fase 1):
+
+1. **Originales.** Permanecen en `privado/`, fuera de Git, y nunca se copian
+   tal cual al sitio.
+2. **Derivados web.** Un script los genera en `assets/fotos-privadas/`,
+   carpeta ignorada por Git:
+   - anchura ≤ 1600 px;
+   - sin metadatos EXIF;
+   - comprimidos;
+   - con texto alternativo.
+3. **Componente de figura.** Muestra la foto si el derivado existe y, si no,
+   una alternativa textual. Así un render sin fotos sigue siendo correcto y
+   útil.
+4. **Pie obligatorio, que identifica la central:** «Central termosolar La
+   Africana (Posadas, Córdoba). Fotografía: R. Castro Triguero, abril de
+   2013». La ubicación procede de T-10.
+5. **Comprobaciones:**
+   - `check_site.py` verificará que en el sitio no hay originales ni
+     imágenes con EXIF;
+   - **ya activo:** `tests/test_privacidad.py` falla si Git versiona algo de
+     `privado/` o de `assets/fotos-privadas/`, y `.gitignore` ignora ambas
+     carpetas.
+
+**Dónde se guardan (decisión del profesor, 2026-11-28).** Solo en la carpeta
+local `privado/` del ordenador del profesor. No se usará repositorio privado,
+servidor externo ni rama `gh-pages`.
+
+**Consecuencias:**
+
+- **Renders locales.** Las fotos aparecen en las vistas previas y en el
+  material proyectado en clase.
+- **Sitio de GitHub Pages.** Se construye en GitHub Actions desde el
+  repositorio público, donde las fotos no existen. Allí el componente de
+  figura muestra la **alternativa textual**: descripción y pie con la
+  referencia a la central. Ninguna página queda rota.
+- **Única forma de tener las fotos en Pages manteniéndolas en local:**
+  ejecutar la publicación en el propio ordenador con un *runner*
+  autoalojado de GitHub Actions. **No se recomienda**, porque un *runner*
+  autoalojado en un repositorio público expone ese ordenador a código de
+  terceros. No se adopta salvo decisión expresa del profesor.
 
 ---
 

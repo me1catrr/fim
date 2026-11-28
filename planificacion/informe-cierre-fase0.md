@@ -82,8 +82,14 @@ dependencias y no se ha modificado ningún otro repositorio.
     Reparto: F00 3 h, preparación 5 × 30 min y trabajo posterior
     3,5 + 4,5 + 4,5 + 6 + 6 h. Actualizados el Plan §1, `AGENTS.md`, la
     portada y la correspondencia §6.
-11. (2026-11-28) Fotografías propias de La Africana (FOT-01…05): nunca se
-    versionan; pueden usarse en el libro mediante derivados no versionados.
+11. (2026-11-28) Fotografías propias de La Africana (FOT-01…05):
+    - se renderizan con referencia a la central;
+    - **nunca deben estar en el repositorio** ni poder descargarse desde él;
+    - **se guardan solo en la carpeta local** (sin repositorio privado ni
+      servidor externo).
+
+    Por tanto, aparecen en los renders locales y en clase. En Pages se ve la
+    alternativa textual.
 12. (2026-11-28) Se mantienen F01 (Elasticidad y Medio Continuo) y F05
     (introducción al MEF), aunque amplían el programa oficial. Las
     tipologías estructurales se hacen explícitas en F00 y F02.
@@ -109,11 +115,12 @@ dependencias y no se ha modificado ningún otro repositorio.
      ejecución práctica (16 %) y su defensa en clase, los medios orales
      (17 %).
    - ~~Trabajo en grupo~~: resuelta el 2026-11-28; solo E05 en grupo.
-2. **Fotografías propias de La Africana** (FOT-01…05, en `privado/`, nunca
-   versionadas; [fuentes-historia-datos.md](fuentes-historia-datos.md),
-   parte E). Hay que decidir si pueden publicarse en la web o solo usarse en
-   renders locales y en clase. El mecanismo de derivados sin EXIF se hará en
-   la Fase 1.
+2. **Fotografías propias de La Africana** (FOT-01…05;
+   [fuentes-historia-datos.md](fuentes-historia-datos.md), parte E).
+   - ~~Publicación~~: resuelta el 2026-11-28. Solo en local: en Pages se
+     muestra la alternativa textual. Nunca en el repositorio.
+   - Los derivados sin EXIF, el componente de figura y las comprobaciones se
+     implementan en la Fase 1.
 3. Decisiones derivadas de las guías
    ([correspondencia-curricular.md](correspondencia-curricular.md) §7):
    - ~~asignatura previa del alumnado~~: resuelta el 2026-11-28, ERM-I

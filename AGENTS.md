@@ -231,12 +231,21 @@ Siempre debe existir una vía equivalente sin servicios de IA de pago.
   (`.gitignore`), no se renderiza (`project.render`) y
   `scripts/check_site.py` falla si aparece en `_book/`. No reproducir su
   contenido; solo resumirlo.
-- Las **fotografías propias de La Africana** (FOT-xx, en `privado/`) **nunca
-  se versionan**, ni como original ni como derivado. Pueden usarse en el libro
-  mediante derivados web sin EXIF generados en una carpeta ignorada, con
-  alternativa textual si faltan
-  (`planificacion/fuentes-historia-datos.md`, parte E). No se miden cotas
-  sobre ellas. Su publicación en Pages está pendiente de decisión.
+- Las **fotografías propias de La Africana** (FOT-xx, en `privado/`):
+  - **Nunca entran en el repositorio**, ni originales ni derivados, en
+    ninguna rama ni en el historial: no deben poder descargarse desde él.
+    Por eso no se usa una rama `gh-pages`.
+  - Solo se guardan en la carpeta local `privado/`: nada de repositorio
+    privado, servidor externo ni *runner* autoalojado.
+  - Aparecen en los renders locales. En el sitio de Pages, construido en CI
+    sin ellas, se muestra la alternativa textual.
+  - Pie obligatorio que identifica la central: «Central termosolar La
+    Africana (Posadas, Córdoba). Fotografía: R. Castro Triguero, abril de
+    2013».
+  - Se usan mediante derivados web sin EXIF en `assets/fotos-privadas/`
+    (ignorada por Git), con alternativa textual si faltan.
+  - No se miden cotas sobre ellas.
+  - Detalle en `planificacion/fuentes-historia-datos.md`, parte E.
 - `planificacion/` no se publica en Pages, pero **es visible en el repositorio
   público**: no incluir material de terceros ni citas extensas de guías.
 
