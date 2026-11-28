@@ -845,3 +845,16 @@ svg.fim-fig[data-vista="conceptual"] .fim-fig-solo-conceptual { display: inline;
   svg.fim-fig[data-vista] .fim-fig-tecnica { display: inline; }
   svg.fim-fig[data-vista] .fim-fig-solo-conceptual { display: none; }
 }
+
+/* Roseta interactiva de E01 (assets/js/roseta.js): controles bajo la figura. */
+.fim-roseta-controles { max-width: 28rem; margin: 0.4rem auto 0; }
+.fim-roseta-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin-bottom: 0.4rem; }
+.fim-roseta-fila label { font-weight: 600; }
+.fim-roseta-fila input[type="range"] { flex: 1 1 10rem; min-width: 0; accent-color: var(--fim-accent); }
+.fim-roseta-psi { min-width: 3.5ch; font-variant-numeric: tabular-nums; font-weight: 700; }
+.fim-roseta-check { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 400 !important; }
+.fim-roseta-estado { min-height: 1.5em; margin: 0.2rem 0; color: var(--fim-text); font-size: 0.92rem; }
+svg.fim-roseta-curva { margin-top: 0.2rem; }
+.fim-fig .fim-roseta-solo-js { display: none; }
+svg.fim-fig.fim-roseta-js .fim-roseta-solo-js { display: inline; }
+svg.fim-fig.fim-roseta-js[data-vista="conceptual"] .fim-fig-tecnica .fim-roseta-solo-js { display: none; }
