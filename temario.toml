@@ -27,8 +27,11 @@ autonomo = [
   { actividad = "Recuperación personalizada", minutos = 60 },
   { actividad = "Entorno Julia, VS Code y Claude Code", minutos = 40 },
   { actividad = "Primer ejercicio Julia", minutos = 40 },
-  { actividad = "Introducción al proyecto y a sus tipologías estructurales", minutos = 20 },
+  { actividad = "Introducción al proyecto, tipologías y E00 simbólico (geometría, ejes y parámetros)", minutos = 20 },
 ]
+# E00 en F00 es solo simbólico. Sus tareas 3 y 4 (secciones, masas, centro de
+# gravedad y peso propio) se resuelven en F02 (ver «despues» de F02).
+# Decisión del profesor del 2026-11-28.
 
 [[unidad]]
 id = "F01"
@@ -53,6 +56,11 @@ entregable = "E02"
 grupo = false
 antes_minutos = 30
 despues_minutos = 270
+# Reparto orientativo del trabajo posterior (debe sumar despues_minutos).
+despues = [
+  { actividad = "E02 · brazo aislado: modelo, flecha, giro y energía", minutos = 210 },
+  { actividad = "E00 · tareas 3 y 4: secciones, masas, centroide frente a centro de masas y peso propio", minutos = 60, ejercicio = "E00" },
+]
 sesion = [
   { tipo = "evaluacion-formativa", minutos = 10 },
   { tipo = "docencia", minutos = 65 },
