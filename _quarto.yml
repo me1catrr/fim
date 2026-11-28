@@ -33,6 +33,7 @@ book:
   favicon: assets/figures/favicon.svg
   chapters:
     - index.qmd
+    - chapters/f01-elasticidad/index.qmd
   search: true
   sidebar:
     title: "FIM · Bloque III"
