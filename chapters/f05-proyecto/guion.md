@@ -4,7 +4,8 @@ Estado: `borrador-ia` · oleada 2, línea **F05 · preparación** · 2026-11-28.
 Documento interno en Markdown (no se publica). **No es el capítulo**: fija
 el guion, los criterios de E05, las figuras previstas y las dependencias. El
 desarrollo empieza cuando F02, F03 y F04 tengan resultados validados y Núcleo
-haya entregado N4 (`planificacion/oleada-2.md` §2 y §5).
+haya entregado N4 (`planificacion/oleada-2.md` §2 y §5, todavía en la rama
+`coord/oleada-2`, PR #29, sin fusionar en `main`).
 
 Fuentes de verdad: Plan Maestro §1 (fila F05), §2 (criterios 1–13) y §3;
 `temario.toml` (F05); `especificacion-colector.md` §7–§10;
@@ -44,7 +45,7 @@ Resultados de aprendizaje (observables; cada uno con su evidencia):
 | Actividad | min |
 |:--|--:|
 | Lectura breve: de los trabajos virtuales (F02) a la «mejor aproximación»; la pregunta de la sesión | 12 |
-| Ficha histórica (Courant, Turner et al.; §6) | 8 |
+| Ficha histórica (Courant y el elemento finito; §6) | 8 |
 | Test diagnóstico (5 preguntas: PTV, energía, **K** de barra de F04, integral de un polinomio, error relativo) | 10 |
 | **Total** | **30** |
 
@@ -59,7 +60,7 @@ problemas 40 · descanso 20 · práctica Julia 100 · defensa 30.
 | 2 | Teoría I: 5.1 aproximación de campos y funciones de forma; 5.2 forma débil y Galerkin desde el PTV (2 microevaluaciones) | docencia | 20 |
 | 3 | Problema resuelto 1: barra con carga lineal q₀x/L con 1 y 2 elementos, a mano (B-17) | problemas | 15 |
 | 4 | Interactivo I1: aproximación de campos (predecir → experimentar → interpretar) | problemas | 8 |
-| 5 | Teoría II: 5.3 matrices elementales por integración (barra; Hermite como resultado); 5.4 convergencia y error de energía (2 microevaluaciones) | docencia | 20 |
+| 5 | Teoría II: 5.3 matrices elementales por integración (barra; para Hermite se dan las Nᵢ y **B** = d²**N**/dx² sin deducirlas, porque las usa el trabajo posterior); 5.4 convergencia y error de energía (2 microevaluaciones) | docencia | 20 |
 | 6 | Interactivo I2: convergencia log–log | problemas | 7 |
 | 7 | Problema resuelto 2 (E05): brazo de canto variable, ¿cuántos elementos? | problemas | 10 |
 | 8 | Descanso | descanso | 20 |
@@ -73,22 +74,50 @@ Comprobación por tipo: 2 + 8 = 10; 20 + 20 = 40; 15 + 8 + 7 + 10 = 40; 20;
 
 Microevaluación prevista (1–5 min, dentro de los minutos anteriores):
 5.1 «¿qué Nᵢ no es válida?» (partición de la unidad); 5.2 «detecta el error
-del ingeniero»: término de contorno con signo cambiado o condición esencial
-puesta en la forma débil; 5.3 cálculo con unidades de un término de **K**ₑ;
-5.4 predicción de la pendiente antes de I2. Valores esperados desde el JSON
+del ingeniero»: término de contorno con signo cambiado, o mantenido en Γ_u
+(las funciones de prueba se anulan donde u está prescrito, así que el
+término de contorno solo actúa donde la condición es natural), o u
+prescrito tratado como fuerza; 5.3 cálculo con unidades de un término de **K**ₑ;
+5.4 predicción de la pendiente antes de I2, declarando la magnitud
+(U − U_h, pendiente 2). Valores esperados desde el JSON
 (`fuente=`), sin puntuación.
 
 ### 2.3 Trabajo posterior (6 h = 360 min, en grupo)
 
 | Bloque | Contenido | min |
 |:--|:--|--:|
-| Gauss–Legendre | Puntos y pesos para n = 1–3; exactitud 2n − 1; integrar **K** de barra con A(x) lineal (1 punto exacto) y de viga con I(x) cúbica (BᵀB cuadrático × I cúbico = grado 5 → 3 puntos); tests frente a la integral exacta | 60 |
-| Convergencia aplicada | Brazo de canto variable: n elementos prismáticos frente a elementos con integración de Gauss; pendiente observada | 45 |
-| Análisis final del colector | Modelo E05 sobre la malla de `geometria_colector`: peso propio, espejos, orientación θ (barrido), viento idealizado (si hay coeficientes D-04 seleccionados), sensibilidad a k_φ; giros en los apoyos de espejo y desviación 2δ (§9 de la especificación) | 105 |
+| Gauss–Legendre | Puntos y pesos para n = 1–3; exactitud 2n − 1; integrar **K** de barra con A(x) lineal (1 punto exacto) y de viga con I(x) cúbica (BᵀB cuadrático × I cúbico = grado 5 → 3 puntos); vector de peso propio ρgA(x): barra N lineal × A lineal = grado 2 → 2 puntos, Hermite N cúbica × A lineal = grado 4 → 3 puntos; tests frente a la integral exacta | 60 |
+| Convergencia aplicada | Brazo de canto variable: n elementos prismáticos (I evaluada en el centro de cada elemento) frente a elementos con integración de Gauss; referencia por malla muy fina o extrapolación de Richardson, porque no hay solución analítica; pendiente observada | 45 |
+| Análisis final del colector | Modelo E05 sobre la malla de `geometria_colector`: peso propio, espejos, orientación θ (barrido), viento idealizado (si hay coeficientes D-04 seleccionados), sensibilidad a k_φ; precisión óptica: error de pendiente relativo δ = φ_apoyo − φ_central con desviación ≈ 2δ (§9 de la especificación) y, aparte, el giro φ_central del conjunto como error de seguimiento (desviación ≈ φ, porque el receptor gira con él; factor pendiente de fuente) | 105 |
 | Comprobaciones | Equilibrio global; simetría y rango; mecanismo con k_φ = 0; E05 → E04 al refinar; límites de E03; unidades; signos ADR-010 y ejes ADR-012; órdenes de magnitud frente a D-01/D-02 | 60 |
 | Conclusiones e informe | Sección E05 de la plantilla, render reproducible, tabla de verificaciones, registro del uso de IA y de la autoría de cada parte | 60 |
 | Preparación de la defensa | Ensayo de la exposición; cada integrante prepara las preguntas del §4.3 | 30 |
 | **Total** | | **360** |
+
+### 2.4 Correspondencia con la plantilla de 10 apartados
+
+| # | Apartado | Contenido previsto en F05 |
+|:--|:--|:--|
+| 01 | Objetivos | RA-1 a RA-7 (§1) |
+| 02 | Antes de clase | §2.1; ficha histórica 1 (§6) |
+| 03 | Fundamentos y formulación | 5.1 aproximación de campos y funciones de forma · 5.2 forma débil y Galerkin · 5.3 matrices elementales por integración · 5.4 convergencia |
+| 04 | Experimentación interactiva | I1 (aproximación), I2 (convergencia); I3 y F05-07 como apoyo del trabajo posterior |
+| 05 | Problemas resueltos | PR1 barra con carga lineal (B-17); PR2 brazo de canto variable (E05) |
+| 06 | Programación científica | Práctica 6.1–6.5 (§2.2) |
+| 07 | Trabajo posterior | §2.3 y sección E05 de la plantilla, en grupo |
+| 08 | Autoevaluación | 8 min al final; preguntas conceptuales y numéricas con valores del JSON |
+| 09 | Para profundizar | Ver abajo |
+| 10 | Referencias | H-18, H-19, H-21–H-26, T-06; CALFEM (`exs_bar2`, `exs_beambar2`, `plante`); Ferrite.jl y Gridap.jl (versiones del estudio de CALFEM) |
+
+**Para profundizar** (voluntario, no computa en la carga): deducción
+completa de la matriz de Hermite y de su vector de carga consistente
+(B-18); viga de Timoshenko y bloqueo por cortante; triángulo CST
+(`rigidez_cst`) como avance de la elasticidad plana de F01; el mismo bucle
+de elementos en Ferrite.jl (`DofHandler`, `CellValues`, `assemble!`) y la
+forma débil literal en Gridap.jl, solo como horizonte; Lean 4 (L-10
+partición de la unidad, L-11 Hermite, L-12 **K** de barra como integral,
+L-13 ensamblaje); pandeo como problema de autovalores (H-05; decisión del
+2026-11-28: solo profundización).
 
 ## 3. Mapa de dependencias (estado comprobado el 2026-11-28)
 
@@ -98,7 +127,7 @@ Comprobado con `git fetch`, `git worktree list`, `gh pr list` y búsqueda en
 | Necesita F05 | De | Estado comprobado |
 |:--|:--|:--|
 | Trabajos virtuales y energía potencial (base de 5.2); Rayleigh–Ritz como puente | F02 | Worktree `claude/f02-energia-9f640d` sin commits sobre `main`; sin rama remota; `chapters/f02-resistencia-energia/` solo tiene `.gitkeep` |
-| Números de E02 (brazo aislado) para comparar modelos | F02 + N3 | No existen (bloqueado por N3 según oleada-2 §2) |
+| Números de E02 (brazo aislado) para comparar modelos | F02 + N3 | No existen (bloqueado por N3 según oleada-2 §2, PR #29) |
 | Dualidad flexibilidad–rigidez; E03; B-13 | F03 | B-13 en `main` (`data/referencia/b13.json`). Capítulo: worktree sin commits |
 | Método directo, ensamblaje, contorno, E04, figuras de malla y deformada | F04 | Worktree `claude/f04-rigidez-7aac4e` sin commits; capítulo vacío |
 | `rigidez_local_barra2d`, `rigidez_local_viga2d`, `cargas_nodales_equivalentes_*` (carga **uniforme** solo), `resolver` con diagnóstico de mecanismo, `rigidez_muelle` (k_φ), esfuerzos, `escribir_referencia`, `concuerda` | Núcleo | En `main` |
@@ -117,13 +146,16 @@ decide): `funciones_forma_barra`, `funciones_forma_hermite`,
 `rigidez_viga2d_integrada` (A(x), I(x) variables), `error_energia`.
 Cargas consistentes no uniformes (q lineal, para B-17).
 
-**Advertencia para B-17 y E05.** En barra con EA constante y elementos
-lineales, y en viga de Hermite con cargas consistentes, los desplazamientos
-nodales ya son exactos. La convergencia debe medirse en energía (U − U_h ∝
-h²; la norma energía del error ∝ h) o en el interior/esfuerzos, nunca en
-desplazamientos nodales. Por la misma razón, «E05 converge a E04» es trivial
-en pórticos prismáticos: la convergencia real aparece con sección variable o
-cargas no polinómicas (decisión D2).
+**Advertencia para B-17 y E05.** En barra con EA constante por elemento y
+elementos lineales, y en viga de Hermite con EI constante por elemento, los
+desplazamientos nodales son exactos **para cualquier carga** si el vector
+consistente se integra con exactitud. El error nodal solo aparece con
+sección variable o con cargas concentradas o integradas de forma
+aproximada. En elementos prismáticos la convergencia se mide en energía
+(U − U_h = ½‖e‖²_E ∝ h², pendiente 2; ‖e‖_E ∝ h, pendiente 1) o en el
+interior y los esfuerzos, nunca en desplazamientos nodales. Por eso «E05
+converge a E04» es trivial en pórticos prismáticos, y para E05 se propone
+la sección variable (decisión D2).
 
 ## 4. Criterios de evaluación de E05 (en grupo)
 
@@ -153,16 +185,20 @@ Código: ¿qué hace `ensamblar!` con la tabla de conectividad? ¿Dónde
 aparece el jacobiano L/2 en vuestra integración y qué pasa si se olvida?
 ¿Cuántos puntos de Gauss usáis y por qué? ¿Cómo imponéis el contorno sin
 calcular una inversa? ¿Qué ocurre si k_φ = 0 y cómo lo detecta `resolver`?
+¿Por qué la matriz sigue siendo singular aunque una carga simétrica no
+active el mecanismo (especificación §7)?
 
 Resultados: ¿por qué la flecha depende de θ? ¿Qué nudo controla la
-precisión óptica y qué desviación del rayo implica? ¿Qué cambia entre E02,
-E03, E04 y E05 y por qué? ¿Qué signo tiene M en el empotramiento del brazo
-y qué fibra tracciona (ADR-010)?
+precisión óptica, qué parte del giro es error de pendiente relativo y qué
+parte es error de seguimiento? ¿Qué cambia entre E02, E03, E04 y E05 y por
+qué? Con el brazo orientado del eje hacia fuera, ¿qué signo tiene M en el
+empotramiento y qué fibra (según ȳ) tracciona? ¿Qué cambia si se invierte
+i↔j (B-23; ADR-010 y ADR-012)?
 
 Verificación: ¿cómo sabéis que el modelo está bien y no solo que se
-ejecuta? ¿Qué pendiente de convergencia esperabais y cuál habéis medido?
-¿Por qué los desplazamientos nodales no convergen al refinar una barra
-prismática? ¿Qué tolerancia usáis y de qué depende? ¿Qué datos son
+ejecuta? ¿Qué pendiente de convergencia esperabais, en qué magnitud
+(U − U_h o ‖e‖_E), y cuál habéis medido? ¿Por qué los desplazamientos
+nodales no cambian al refinar una barra prismática (ya son exactos)? ¿Qué tolerancia usáis y de qué depende? ¿Qué datos son
 hipótesis y cuáles documentados?
 
 ## 5. Figuras e interactivos previstos (ADR-014)
@@ -174,11 +210,11 @@ hipótesis y cuáles documentados?
 | I1 | Aproximación de campos: u exacta frente a u_h con n elementos; error nodal frente a interior | JS + SVG (`assets/js/f05-*.js`), datos JSON | N4 |
 | F05-03 | Cadena forma fuerte → débil → Galerkin → sistema discreto | TikZ | — |
 | F05-04 | **K**ₑ como integral de **B**ᵀ EA **B** | TikZ | — |
-| F05-05 | Cuadratura de Gauss–Legendre: puntos, pesos y cambio a [−1, 1] | TikZ (estática) | N4 |
-| I2 | Convergencia log–log del error de energía con triángulo de pendiente (B-17) | Observable Plot desde JSON | N4 |
+| F05-05 | Cuadratura de Gauss–Legendre: puntos, pesos y cambio a [−1, 1] | TikZ (estática) | — |
+| I2 | Convergencia log–log de U − U_h (eje rotulado) con triángulo de pendiente 2 (B-17) | Observable Plot desde JSON | N4 |
 | F05-06 | Malla del colector con numeración de nudos y niveles de refinado | SVG generado desde JSON | N3 |
 | I3 | Deformada y diagramas N, V, M frente a θ (valores discretos precalculados, ADR-002) | JS + SVG | N3, N4, F04 |
-| F05-07 | Precisión óptica: giro δ en el apoyo, rayo desviado 2δ y receptor (umbrales HIP) | SVG interactivo | I3 |
+| F05-07 | Precisión óptica: error de pendiente relativo δ (rayo ≈ 2δ) frente a error de seguimiento φ_central, y receptor (umbrales HIP) | SVG interactivo | I3 |
 | F05-08 | Herencia de modelos E00 → E05 | SVG propio | — |
 | F05-09 | Cronología breve del MEF | SVG propio | §6 verificado |
 | F05-10 | Figuras de los problemas 1 y 2 y de la autoevaluación | SVG propio | — |
@@ -190,7 +226,8 @@ y ADR-010/012 en lo mecánico.
 ## 6. Historia prevista (fuentes por verificar; nada se afirma aún)
 
 Ficha 1 · «La idea que cambió el cálculo»: de Ritz y Galerkin a Courant y
-al elemento finito. Ficha 2 · «Ingeniería en el mundo real» o «Cuando la
+al elemento finito. Turner–Clough–Martin–Topp es la ficha de F04 (Plan
+Maestro §5): en F05 solo se cita, para no duplicarla (coordinar con F04). Ficha 2 · «Ingeniería en el mundo real» o «Cuando la
 ingeniería falla».
 
 | Afirmación que habría que comprobar | Fuente registrada | Estado actual |
@@ -216,7 +253,10 @@ Decisiones:
   (parámetro sintético) para que la convergencia y Gauss tengan sentido;
   Timoshenko y CST quedan en «Profundizar».
 - **D3 · Evaluación formativa de 10 min:** 2 min de activación y 8 de
-  autoevaluación. ¿Se acepta?
+  autoevaluación. ¿Se acepta? Hay una tensión entre documentos: el Plan
+  Maestro §2 sitúa el apartado 08 en «Después» y su tabla §1 llama a esos
+  10 min «activación», mientras AGENTS.md pide 8–10 min de autoevaluación
+  en la sesión. Conviene que la coordinadora armonice ambos textos.
 - **D4 · Grupos:** tamaño y formación **antes** de F05, para usar los 30 min
   de arranque de 6.5.
 - **D5 · Ponderaciones** del §4 y nota oral individual frente a grupal.
@@ -226,8 +266,12 @@ Decisiones:
   usan como parámetros sintéticos declarados.
 - **D8 · I3** con valores precalculados (recomendado) frente a un
   resolvedor JS (exigiría contraste JS ↔ Julia).
-- **D9 · Fichas históricas:** Courant/TCMT (recomendada) y EuroTrough o
-  Sleipner, según se verifiquen las fuentes.
+- **D9 · Fichas históricas:** Courant (recomendada; TCMT queda en F04) y
+  EuroTrough o Sleipner, según se verifiquen las fuentes.
+- **D10 · Precisión óptica (§9 de la especificación).** Distinguir el error
+  de pendiente relativo (≈ 2δ) del giro rígido del conjunto por k_φ finito
+  (error de seguimiento, ≈ φ). Propuesta a la coordinadora para precisar la
+  §9, con fuente para ambos factores.
 
 Riesgos:
 
