@@ -27,7 +27,10 @@ Castro Triguero). Cambios en FIM (ADR-014):
   que queda a 375 px).
 
 Cada figura lleva un sello SHA-256 (assets/figures/tikz/sellos.json) de su .tex,
-del estilo fim.sty, de las tablas ``datos/*.dat`` y de los JSON que cita.
+del estilo fim.sty, de las tablas ``datos/*.dat`` y de **los valores que cita**
+con ``\\fimdato`` (clave = valor), no del JSON entero: regenerar el JSON sin
+cambiar esos números (por ejemplo, solo ``metadatos.huellas``) no desfasa el
+SVG; cambiar un valor citado, sí.
 Requiere pdflatex y pdftocairo (poppler); el texto queda convertido a trazos.
 Solo biblioteca estándar de Python.
 """
@@ -47,7 +50,7 @@ TIKZ = "assets/figures/tikz"          # fuentes .tex, estilo, SVG generados y se
 ESTILO = "fim.sty"
 DATOS = "assets/figures/tikz/datos"   # tablas que genera Julia (FIM.jl)
 REFERENCIA = "data/referencia"        # JSON de referencia (ADR-002)
-VERSION_SCRIPT = "fim-1"              # súbela si cambia la forma de compilar o tematizar
+VERSION_SCRIPT = "fim-2"              # súbela si cambia la forma de compilar, tematizar o sellar
 
 ANCHO_MAX_PT = 277.0                  # 12 pt · 324 px (columna a 375 px) / 14 px
 TAMANOS_PROHIBIDOS = ("tiny", "scriptsize", "footnotesize", "small")
@@ -62,15 +65,37 @@ def datos_de(tex: Path, raiz: Path) -> list[Path]:
     return [raiz / DATOS / n for n in nombres]
 
 
+def claves_fimdato(tex: Path) -> list[str]:
+    """Claves «archivo.ruta» citadas con \\fimdato{…} (sin contar los comentarios)."""
+    texto = re.sub(r"(?<!\\)%.*", "", tex.read_text(encoding="utf-8"))
+    return sorted(set(re.findall(r"\\fimdato\{([\w\-]+\.[\w.\-]+)\}", texto)))
+
+
 def json_de(tex: Path, raiz: Path) -> list[Path]:
     """JSON de referencia que cita la figura con \\fimdato{archivo.ruta}."""
-    nombres = sorted(set(re.findall(r"\\fimdato\{([\w\-]+)\.", tex.read_text(encoding="utf-8"))))
+    nombres = sorted({c.split(".", 1)[0] for c in claves_fimdato(tex)})
     return [raiz / REFERENCIA / f"{n}.json" for n in nombres]
 
 
+def valor_citado(raiz: Path, clave: str) -> float:
+    """Número de data/referencia para «archivo.ruta» (listas desde 1)."""
+    archivo, ruta = clave.split(".", 1)
+    actual = json.loads((raiz / REFERENCIA / f"{archivo}.json").read_text(encoding="utf-8"))
+    for parte in ruta.split("."):
+        if isinstance(actual, list) and parte.isdigit() and 1 <= int(parte) <= len(actual):
+            actual = actual[int(parte) - 1]
+        elif isinstance(actual, dict) and parte in actual:
+            actual = actual[parte]
+        else:
+            raise KeyError(f"\\fimdato{{{clave}}}: no existe en {archivo}.json")
+    if isinstance(actual, bool) or not isinstance(actual, (int, float)):
+        raise KeyError(f"\\fimdato{{{clave}}}: no es un número")
+    return float(actual)
+
+
 def entradas(tex: Path, raiz: Path) -> list[Path]:
-    """Archivos de los que depende el SVG de ``tex``."""
-    return [tex, raiz / TIKZ / ESTILO, *datos_de(tex, raiz), *json_de(tex, raiz)]
+    """Archivos de los que depende el SVG de ``tex`` (los JSON, solo por sus valores citados)."""
+    return [tex, raiz / TIKZ / ESTILO, *datos_de(tex, raiz)]
 
 
 def sello(tex: Path, raiz: Path) -> str:
@@ -78,6 +103,8 @@ def sello(tex: Path, raiz: Path) -> str:
     for p in entradas(tex, raiz):
         h.update(p.name.encode())
         h.update(p.read_bytes())
+    for clave in claves_fimdato(tex):
+        h.update(f"{clave}={valor_citado(raiz, clave)!r}\n".encode())
     return h.hexdigest()
 
 
@@ -250,11 +277,16 @@ def comprobar(raiz: Path = RAIZ) -> list[str]:
         if not svg.exists():
             errores.append(f"{nombre}: falta {TIKZ}/{nombre}.svg (compila con scripts/compilar_tikz.py)")
             continue
-        faltan = [str(p.relative_to(raiz)) for p in entradas(tex, raiz) if not p.exists()]
+        faltan = [str(p.relative_to(raiz)) for p in [*entradas(tex, raiz), *json_de(tex, raiz)] if not p.exists()]
         if faltan:
             errores.append(f"{nombre}: faltan fuentes {', '.join(faltan)}")
             continue
-        if sellos.get(nombre) != sello(tex, raiz):
+        try:
+            actual = sello(tex, raiz)
+        except KeyError as e:
+            errores.append(f"{nombre}: {e.args[0]}")
+            continue
+        if sellos.get(nombre) != actual:
             errores.append(f"{nombre}: el SVG está desfasado respecto a sus fuentes (recompila)")
         errores.extend(revisar_svg(svg.read_text(encoding="utf-8"), nombre))
     for nombre in sellos:

@@ -826,6 +826,7 @@ svg.fim-fig.fim-fig-ancha { max-width: 100%; }
 .fim-fig .fim-fig-cuerpo { fill: var(--fim-fig-relleno); stroke: var(--fim-fig-trazo); stroke-width: 2; }
 .fim-fig .fim-fig-diagrama { fill: currentColor; fill-opacity: 0.16; stroke: currentColor; stroke-width: 2; }
 .fim-fig .fim-fig-punto { fill: var(--fim-fig-trazo); stroke: none; }
+.fim-fig .fim-fig-diagrama.fim-fig-rayado { fill: url(#fim-p-rayado-esfuerzo); fill-opacity: 1; }
 
 /* Dos niveles de detalle. Sin JavaScript se ve la vista técnica completa;
    assets/js/figuras.js añade el selector y cambia data-vista. */
