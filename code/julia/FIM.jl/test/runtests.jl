@@ -10,4 +10,8 @@ using Test
 
 @testset "FIM.jl" begin
     include("test_referencia.jl")
+    include("test_elementos.jl")
+    include("test_resolucion.jl")
+    include("test_esfuerzos.jl")
+    include("test_b13.jl")
 end
