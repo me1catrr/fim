@@ -270,7 +270,10 @@ I2(t) = (t * (2t^2 + 1) * sqrt(1 + t^2) - asinh(t)) / 8
 # DOC-OP); tubo de torsión detrás del vértice, en η_t (HIP, ilustrativa, como en
 # la figura de F00); brazos concentrados en el punto medio entre el tubo y la
 # media profundidad del reflector (HIP). NO son masas del colector (N3).
+# Eje de seguimiento = eje del tubo de torsión, e_g = η_t < 0 (especificación
+# §3.2, decisión del profesor del 2026-11-28; ya no se impone e_g = η_G).
 η_t = -0.30                            # m (HIP, posición ilustrativa del tubo)
+e_g = η_t
 #region cdg
 componentes = [
     (nombre = "reflector", m = 1.00, eta = η_arco),
@@ -280,28 +283,41 @@ componentes = [
 ]
 centro(c) = (m = sum(x.m for x in c), eta = sum(x.m * x.eta for x in c) / sum(x.m for x in c))
 G = centro(componentes)
-# Par gravitatorio alrededor del eje (especificación §3.2, ξ_G = 0):
-# M_g(θ) = m g (η_G − e_g) sen θ. Con e_g = η_G se anula para todo θ.
-par_por_g(c, e_g, θ) = centro(c).m * (centro(c).eta - e_g) * sin(θ)
+# Par gravitatorio respecto de +x dividido por g (especificación §3.2):
+# r_G(θ) = R(θ)·((ξ_G, η_G) − (0, e_g)) y M_g = −m g X_G(θ), es decir,
+# M_g/g = m·[(η_G − e_g)·sen θ − ξ_G·cos θ]   (antihorario positivo, ADR-012)
+function par_por_g(m, ξ_G, η_G, e_g, θ)
+    X_G = cos(θ) * ξ_G - sin(θ) * (η_G - e_g)
+    return -m * X_G
+end
 #endregion
-e_g = G.eta                            # convención e_g = η_G (especificación §3.2)
-@assert abs(par_por_g(componentes, e_g, 0.7)) <= 1e-15
+# Contraste del producto vectorial con la fórmula de G sobre el eje óptico
+@assert cerca(par_por_g(G.m, 0.0, G.eta, e_g, 0.7), G.m * (G.eta - e_g) * sin(0.7); rtol = 1e-14)
+@assert par_por_g(G.m, 0.0, G.eta, e_g, 0.0) == 0.0                 # nulo en θ = 0
+@assert par_por_g(G.m, 0.0, G.eta, e_g, 0.5) > 0 > par_por_g(G.m, 0.0, G.eta, e_g, -0.5)  # cambia de signo
 # Una masa añadida en G no mueve G
 G_masa_en_G = centro(vcat(componentes, [(nombre = "extra", m = 0.5, eta = G.eta)]))
 @assert cerca(G_masa_en_G.eta, G.eta; rtol = 1e-14)
-# Con el eje en el tubo, el peso del tubo no produce par: duplicar su masa
-# acerca G al eje, pero el par m g (η_G − η_t) no cambia
+# El peso del tubo, en el eje, no produce par: duplicar su masa acerca G al
+# eje, pero m (η_G − e_g) no cambia
 doble = [c.nombre == "tubo de torsión" ? merge(c, (m = 2c.m,)) : c for c in componentes]
-@assert cerca(par_por_g(doble, η_t, π / 2), par_por_g(componentes, η_t, π / 2); rtol = 1e-12)
-@assert centro(doble).eta < G.eta
+Gd = centro(doble)
+@assert cerca(par_por_g(Gd.m, 0.0, Gd.eta, e_g, π / 2), par_por_g(G.m, 0.0, G.eta, e_g, π / 2); rtol = 1e-12)
+@assert Gd.eta < G.eta
 η_G_sin_tubo = centro(componentes[1:3]).eta
-# R1: con el tubo en el eje (η_t = e_g) el par nulo exige que el centroide del
-# resto de masas esté en η_t; como reflector, receptor y brazos están todos por
-# encima del tubo, eso es imposible si el tubo está detrás del vértice, con
-# cualesquiera masas positivas. Las tres hipótesis (tubo en el eje, tubo detrás
-# del vértice y e_g = η_G) son incompatibles.
-@assert all(c.eta > η_t for c in componentes[1:3])
-@assert η_G_sin_tubo > η_t && G.eta > η_t
+# Con el tubo en el eje y detrás del vértice, todas las demás masas quedan por
+# encima del eje: G está siempre por encima (d = η_G − e_g > 0) y el par no
+# puede anularse para todo θ (motivo de la decisión del profesor).
+@assert all(c.eta > η_t for c in componentes[1:3]) && G.eta > e_g
+# Barrido en θ para la tabla sin JavaScript y el contraste del JS; caso con G
+# desplazado lateralmente (ξ_G sintético, SIN) para el caso general
+ξ_lateral = 0.05                       # m (SIN)
+θs_cdg = collect(-90.0:30.0:90.0)
+par_barrido = [par_por_g(G.m, 0.0, G.eta, e_g, deg2rad(t)) for t in θs_cdg]
+par_lateral = [par_por_g(G.m, ξ_lateral, G.eta, e_g, deg2rad(t)) for t in θs_cdg]
+# Con G desplazado, el par se anula en tan θ = ξ_G/(η_G − e_g), no en θ = 0
+θ_cero_lateral = atan(ξ_lateral / (G.eta - e_g))
+@assert abs(par_por_g(G.m, ξ_lateral, G.eta, e_g, θ_cero_lateral)) <= 1e-15
 
 # =====================================================================
 documento = (
@@ -379,18 +395,20 @@ documento = (
         eta_mitad = h_p / 2,
     ),
     cdg = (
-        clase = "SIN (masas relativas ficticias); HIP (posiciones del tubo y de los brazos); posiciones del reflector y del receptor derivadas de DOC-OP",
+        clase = "SIN (masas relativas ficticias y ξ_G lateral); HIP (posiciones del tubo y de los brazos; eje en el tubo); posiciones del reflector y del receptor derivadas de DOC-OP",
         nombres = [c.nombre for c in componentes],
         m = [c.m for c in componentes],
         eta = [c.eta for c in componentes],
-        eta_t = η_t,
-        m_total = G.m, eta_G = G.eta, e_g = e_g,
+        eta_t = η_t, e_g = e_g,
+        m_total = G.m, eta_G = G.eta, d = G.eta - e_g,
         eta_G_masa_en_G = G_masa_en_G.eta,
         eta_G_sin_tubo = η_G_sin_tubo,
-        eta_G_tubo_doble = centro(doble).eta,
-        par_tubo_por_g = par_por_g(componentes, η_t, π / 2),
-        par_tubo_doble_por_g = par_por_g(doble, η_t, π / 2),
-        par_vertice_por_g = par_por_g(componentes, 0.0, π / 2),
+        eta_G_tubo_doble = Gd.eta,
+        par_max_por_g = par_por_g(G.m, 0.0, G.eta, e_g, π / 2),
+        par_tubo_doble_por_g = par_por_g(Gd.m, 0.0, Gd.eta, e_g, π / 2),
+        theta_deg = θs_cdg, par_por_g = par_barrido,
+        xi_lateral = ξ_lateral, par_lateral_por_g = par_lateral,
+        theta_cero_lateral_deg = rad2deg(θ_cero_lateral),
     ),
 )
 

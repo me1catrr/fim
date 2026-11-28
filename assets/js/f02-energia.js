@@ -57,14 +57,15 @@ export function centroGravedad(componentes) {
 }
 
 /**
- * Par gravitatorio alrededor del eje de seguimiento dividido por g (masa ×
- * longitud), M_g/g = m·(η_G − e_g)·sen θ (especificación §3.2, con ξ_G = 0).
- * Positivo, antihorario: con η_G > e_g el peso tiende a aumentar el giro.
- * Una masa situada en el eje (η = e_g) no aporta par.
+ * Par gravitatorio respecto del eje de seguimiento (+x) dividido por g, en
+ * masa × longitud (especificación §3.2, decisión del 2026-11-28): con
+ * r_G(θ) = R(θ)·((ξ_G, η_G) − (0, e_g)), M_g = −m g X_G(θ), es decir,
+ * M_g/g = m·[(η_G − e_g)·sen θ − ξ_G·cos θ]. Positivo, antihorario (ADR-012).
+ * Con G sobre el eje óptico (ξ_G = 0) es nulo en θ = 0 y cambia de signo con θ.
  */
-export function parPorG(componentes, eg, theta) {
-  const G = centroGravedad(componentes);
-  return G.m * (G.eta - eg) * Math.sin(theta);
+export function parPorG(m, xiG, etaG, eg, theta) {
+  const XG = Math.cos(theta) * xiG - Math.sin(theta) * (etaG - eg);
+  return -m * XG;
 }
 
 /** Número con coma decimal y `dec` decimales (sin separador de miles). */

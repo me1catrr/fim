@@ -429,7 +429,7 @@ def marca(eta, lab, forma):
 c += marca(e["eta_area"], sub("C", "A"), "cuadrado")
 c += marca(e["eta_arco"], sub("C", "s"), "circulo")
 c += marca(cg["eta_G"], "G", "rombo")
-c += marca(cg["eta_t"], "tubo", "anillo")
+c += marca(cg["eta_t"], "eje", "anillo")
 c.append('<g class="fim-fig-tecnica">')
 c.append(f'<path class="fim-fig-cota" d="M{f(vx-esc*W/2-10)},{vy} V{f(vy-esc*hp)}" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>')
 c.append(T(vx - esc * W / 2 - 2, vy - esc * hp / 2 + 8, sub("h", "p"), cls="fim-fig-cota fim-fig-mat fim-fig-halo"))
@@ -443,8 +443,8 @@ c.append('<g class="fim-fig-solo-conceptual">')
 c.append(T(xd - 30, Y(e["eta_arco"]) + 32, "espejo", anchor="end", cls="fim-fig-tenue", extra=' font-size="15"'))
 c.append('</g>')
 bloque("e00-centros", "0 0 400 345", "Centroide del arco, centroide de la superficie y centro de gravedad",
-       "A la izquierda, la sección del reflector parabólico a escala, con el vértice V abajo, el eje óptico η vertical, el receptor en el foco F a la distancia f del vértice, la apertura W y la profundidad h_p, y el tubo de torsión detrás del vértice. A la derecha, un detalle ampliado del eje óptico, graduado en metros entre −0,25 y 0,75, con cuatro puntos: el tubo de torsión, por debajo de cero; G, centro de gravedad del ejemplo con masas ficticias, poco por encima de cero; C_s, centroide de la línea parabólica del espejo; y C_A, centroide de la superficie entre la parábola y la cuerda, el más alto.",
-       c, "Tres «centros» distintos sobre el eje óptico, con la geometría DOC-OP de LS-3/EuroTrough a escala y un detalle ampliado a la derecha: el centroide de la **línea** del espejo ($C_s$), el de la **superficie** de la apertura ($C_A$, a $3h_p/5$) y el **centro de gravedad** $G$ de un conjunto con masas relativas ficticias (SIN) y el tubo de torsión en una posición ilustrativa (HIP). Solo $G$ decide el par gravitatorio.",
+       "A la izquierda, la sección del reflector parabólico a escala, con el vértice V abajo, el eje óptico η vertical, el receptor en el foco F a la distancia f del vértice, la apertura W y la profundidad h_p, y el tubo de torsión detrás del vértice. A la derecha, un detalle ampliado del eje óptico, graduado en metros entre −0,25 y 0,75, con cuatro puntos: el tubo de torsión, por cuyo centro pasa el eje de seguimiento, por debajo de cero; G, centro de gravedad del ejemplo con masas ficticias, poco por encima de cero; C_s, centroide de la línea parabólica del espejo; y C_A, centroide de la superficie entre la parábola y la cuerda, el más alto.",
+       c, "Tres «centros» distintos sobre el eje óptico, con la geometría DOC-OP de LS-3/EuroTrough a escala y un detalle ampliado a la derecha: el centroide de la **línea** del espejo ($C_s$), el de la **superficie** de la apertura ($C_A$, a $3h_p/5$) y el **centro de gravedad** $G$ de un conjunto con masas relativas ficticias (SIN) y el tubo de torsión, por cuyo centro pasa el eje de seguimiento, en una posición ilustrativa detrás del vértice ($e_g < 0$, HIP). El par gravitatorio depende de la distancia de $G$ al eje del tubo.",
        niveles="tecnica")
 
 # ---------------------------------------------------------- Galileo

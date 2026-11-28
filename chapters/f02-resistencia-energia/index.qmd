@@ -24,7 +24,7 @@ Al terminar la sesión y el trabajo posterior serás capaz de:
 3. **Integrar** la ecuación de la elástica con sus condiciones de contorno para obtener flechas y giros.
 4. **Calcular** la energía de deformación de barras y vigas y **aplicar** el principio de los trabajos virtuales (fuerza unidad) y el teorema de Castigliano para hallar un desplazamiento concreto.
 5. **Comparar** los métodos en un problema común y **verificar** un resultado por dos vías independientes, una de ellas en Julia.
-6. **Formular** E02 (brazo aislado inclinado con peso propio, pesos de espejo y orientación θ) y las tareas 3 y 4 de E00 (centroide frente a centro de masas, centro de gravedad del conjunto giratorio y elección de $e_g$).
+6. **Formular** E02 (brazo aislado inclinado con peso propio, pesos de espejo y orientación θ) y las tareas 3 y 4 de E00 (centroide frente a centro de masas, centro de gravedad del conjunto giratorio y par gravitatorio respecto al eje del tubo de torsión).
 
 Competencias de la guía de FIM a las que contribuye: cálculo de estructuras, tipologías estructurales (programa oficial) y uso de las TIC. Corresponde a los temas de flexión, deformaciones y teoremas energéticos de ERM-II y de Cálculo y Diseño de Estructuras.
 
@@ -567,116 +567,138 @@ La 2. Este cambio de signo con $\theta$ es una de las razones por las que E05 es
 :::
 :::
 
-### 4.2 · Centro de gravedad del conjunto giratorio (E00, tareas 3 y 4)
+### 4.2 · Centro de gravedad y par gravitatorio (E00, tareas 3 y 4)
 
-¿Dónde conviene poner el eje de seguimiento? Si no pasa por el centro de gravedad $G$ del conjunto giratorio, el peso produce un **par** que el accionamiento debe equilibrar, $M_g(\theta) = m g\,(\eta_G - e_g)\sin\theta$ (especificación §3.2). El interactivo te deja cambiar las masas de los componentes y la posición del eje, y ver moverse $G$ y el par. Antes, una advertencia que el interactivo permite comprobar: si el eje pasa por el centro del tubo de torsión y el tubo está detrás del vértice, el par **no puede anularse** con ninguna combinación de masas (problema resuelto 3).
+El eje de seguimiento coincide con el **eje del tubo de torsión**, detrás del vértice del reflector ($e_g < 0$, HIP; especificación §3.2, decisión del profesor del 2026-11-28). El centro de gravedad $G$ del conjunto giratorio no está en ese eje, así que el peso produce un **par gravitatorio** respecto de $+x$:
+
+$$
+\frac{M_g(\theta)}{g} = -m\,X_G(\theta) = m\left[(\eta_G - e_g)\sin\theta - \xi_G\cos\theta\right],
+$$ {#eq-par-gravitatorio}
+
+con $\mathbf r_G(\theta) = \mathbf R(\theta)\big((\xi_G, \eta_G) - (0, e_g)\big)$ y el sentido antihorario positivo (ADR-012). Con $G$ sobre el eje óptico ($\xi_G = 0$) y $d = \eta_G - e_g > 0$, $M_g = m g\,d\sin\theta$: **nulo con la apertura al cénit y de signo contrario a un lado y a otro**. Una estructura equilibrada en una orientación necesita par en otra, sin cambiar su masa ni su geometría.
 
 ::: {.clase-dato clase="SIN"}
-**Masas relativas ficticias.** Las masas del interactivo son números sin unidades, elegidos para practicar: **no son masas del colector**, que esperan a N3. Las posiciones del reflector (centroide de su línea) y del receptor (foco) se derivan de la geometría DOC-OP de LS-3/EuroTrough; la del tubo de torsión, detrás del vértice en $\eta_t =$ {{< num f02 cdg.eta_t dec=2 unidad=m >}}, y la de los brazos son hipótesis docentes ilustrativas (HIP).
+**Masas relativas ficticias.** Las masas del interactivo son números sin unidades, elegidos para practicar: **no son masas del colector**, que esperan a N3. Las posiciones del reflector (centroide de su línea) y del receptor (foco) se derivan de la geometría DOC-OP de LS-3/EuroTrough; la del tubo de torsión y del eje, $e_g = \eta_t =$ {{< num f02 cdg.eta_t dec=2 unidad=m >}}, y la de los brazos son hipótesis docentes ilustrativas (HIP). El desplazamiento lateral $\xi_G$ es sintético (SIN).
 :::
 
-::: {#f02-i2-prediccion .ejercicio tipo="prediccion" nivel="2" clase="si" duracion="2" desbloquea="cdg-interactivo" respuesta="3"}
-**Predice antes de experimentar.** El eje de seguimiento pasa por el centro del tubo de torsión. Si **duplicas la masa del tubo**, ¿qué le pasa al par gravitatorio máximo, el de $\theta = 90°$?
+::: {#f02-i2-prediccion .ejercicio tipo="prediccion" nivel="2" clase="si" duracion="2" desbloquea="cdg-interactivo" respuesta="2"}
+**Predice antes de experimentar.** $G$ está sobre el eje óptico y por encima del eje de giro ($d > 0$). ¿Cómo es el par gravitatorio al girar el colector?
 
 ::: opciones
-1. Aumenta, porque el conjunto pesa más
-   - Es tu predicción: compruébala. Pista: ¿qué brazo de palanca tiene el peso del tubo respecto al eje?
-2. Disminuye, porque $G$ se acerca al eje
-   - Es tu predicción: compruébala. Fíjate en lo que hace $G$ y en lo que hace el producto $m(\eta_G - e_g)$.
-3. No cambia, porque el peso del tubo pasa por el eje y no da momento
-   - Es tu predicción: compruébala con el interactivo y explica por qué $G$ sí se mueve.
+1. Constante: el peso no cambia al girar
+   - Es tu predicción: compruébala. Pista: el peso no cambia, pero ¿y su brazo de palanca respecto al eje?
+2. Nulo con la apertura al cénit ($\theta = 0$), positivo para $\theta > 0$ y negativo para $\theta < 0$
+   - Es tu predicción: compruébala con el interactivo y fíjate en dónde queda $G$ respecto a la vertical del eje.
+3. Nulo para cualquier $\theta$, porque el eje pasa por el tubo
+   - Es tu predicción: compruébala. Pista: el tubo no aporta par, pero el resto de las masas sí.
 :::
 
 ::: solucion
-No cambia. $M_g = g\sum_i m_i(\eta_i - e_g)\sin\theta$, y el término del tubo es nulo si $\eta_t = e_g$. $G$ se acerca al eje, pero la masa total crece en la misma proporción: el producto $m(\eta_G - e_g)$ se conserva (con los datos del ejemplo, {{< num f02 cdg.par_tubo_por_g dec=3 >}} antes y {{< num f02 cdg.par_tubo_doble_por_g dec=3 >}} después, en masa relativa × m).
+La 2. $M_g = m g\,d\sin\theta$: con $\theta = 0$, $G$ está en la vertical del eje y el peso no tiene brazo de palanca; al girar, $G$ se desplaza a un lado y el peso tiende a aumentar el giro (antihorario si $\theta > 0$). El máximo, en $\theta = \pm 90°$, vale $m g\,d$ ({{< num f02 cdg.par_max_por_g dec=3 >}} por $g$, en masa relativa × m, con los datos del ejemplo).
 :::
 :::
 
 ::: {#cdg-interactivo}
-**Instrucciones.** Cambia las masas relativas y la posición del eje. Después:
+**Instrucciones.** Cambia las masas, el desplazamiento lateral de $G$ y el ángulo de seguimiento. Después:
 
-1. con el eje en el tubo, duplica la masa del tubo y comprueba tu predicción;
-2. pon el eje en $G$: ¿cuánto vale el par?, ¿dónde queda el eje respecto al espejo?;
-3. aumenta la masa del receptor: ¿hacia dónde se mueve $G$?
+1. con $\xi_G = 0$, comprueba tu predicción en $\theta = 0$ y a un lado y a otro;
+2. duplica la masa del tubo: ¿se mueve $G$?, ¿cambia el par?;
+3. da a $G$ un pequeño desplazamiento lateral: ¿dónde se anula ahora el par?
 
 ```{ojs}
 //| echo: false
 viewof i2_mr = Inputs.range([0, 2], {value: f02.cdg.m[0], step: 0.05, label: "m reflector"})
 viewof i2_mrec = Inputs.range([0, 1], {value: f02.cdg.m[1], step: 0.01, label: "m receptor"})
 viewof i2_mb = Inputs.range([0, 2], {value: f02.cdg.m[2], step: 0.05, label: "m brazos"})
-viewof i2_mt = Inputs.range([0, 4], {value: f02.cdg.m[3], step: 0.05, label: "m tubo"})
-viewof i2_eje = Inputs.radio(new Map([["En el tubo (η = η_t)", "T"], ["En G: eje separado del tubo (e_g = η_G)", "G"], ["En el vértice (e_g = 0)", "V"]]), {value: "T", label: "Eje de seguimiento"})
+viewof i2_mt = Inputs.range([0, 4], {value: f02.cdg.m[3], step: 0.05, label: "m tubo (en el eje)"})
+viewof i2_xi = Inputs.range([-0.2, 0.2], {value: 0, step: 0.01, label: "ξ_G lateral (m)"})
+viewof i2_theta = Inputs.range([-90, 90], {value: 30, step: 1, label: "θ (°)"})
 ```
 
 ```{ojs}
 //| echo: false
 i2 = {
-  const c = f02.cdg, e = f02.e00;
+  const c = f02.cdg, e = f02.e00, eg = c.e_g;
   const comps = [i2_mr, i2_mrec, i2_mb, i2_mt].map((m, i) => ({m, eta: c.eta[i]}));
   const total = comps.reduce((s, x) => s + x.m, 0);
-  const G = total > 0 ? centroGravedad(comps) : {m: 0, eta: 0};
-  const eg = i2_eje === "G" ? G.eta : i2_eje === "V" ? 0 : c.eta_t;
-  const par = [];
-  for (let t = -90; t <= 90; t += 2) par.push({t, M: total > 0 ? parPorG(comps, eg, t * Math.PI / 180) : 0});
-  return {G, eg, par, e, c, maximo: total > 0 ? parPorG(comps, eg, Math.PI / 2) : 0};
+  const G = total > 0 ? centroGravedad(comps) : {m: 0, eta: eg};
+  const th = i2_theta * Math.PI / 180;
+  const curva = [];
+  for (let t = -90; t <= 90; t += 2) curva.push({t, M: parPorG(G.m, i2_xi, G.eta, eg, t * Math.PI / 180)});
+  const M = parPorG(G.m, i2_xi, G.eta, eg, th);
+  const cero = G.eta - eg > 0 ? Math.atan(i2_xi / (G.eta - eg)) * 180 / Math.PI : NaN;
+  // Geometría girada en el sistema computacional 2D, con origen en el eje
+  const giro = ([xi, eta]) => [Math.cos(th) * xi - Math.sin(th) * (eta - eg), Math.sin(th) * xi + Math.cos(th) * (eta - eg)];
+  const parab = [];
+  for (let i = 0; i <= 60; i++) { const xi = -e.W / 2 + i * e.W / 60; const [X, Y] = giro([xi, xi * xi / (4 * e.f)]); parab.push({X, Y}); }
+  const [XG, YG] = giro([i2_xi, G.eta]);
+  const [XF, YF] = giro([0, e.eta_foco]);
+  return {G, eg, M, curva, cero, parab, XG, YG, XF, YF};
 }
 i2_grafico = {
-  const e = i2.e, n = 60, pts = [];
-  for (let i = 0; i <= n; i++) { const xi = -e.W / 2 + i * e.W / n; pts.push({xi, eta: xi * xi / (4 * e.f)}); }
-  const puntos = [
-    {xi: 0, eta: e.eta_foco, n: "F"}, {xi: 0, eta: i2.c.eta_t, n: "tubo"},
-    {xi: 0, eta: i2.G.eta, n: "G"}, {xi: 0, eta: i2.eg, n: "eje"}];
-  const svg = Plot.plot({
-    width: 360, height: 320, marginLeft: 46, marginBottom: 40,
+  const escena = Plot.plot({
+    width: 340, height: 340, marginLeft: 44, marginBottom: 40,
     style: {fontSize: "14px", background: "transparent"},
-    x: {label: "ξ (m)", domain: [-3.1, 3.1]}, y: {label: "η (m)", domain: [-0.6, 2.0], grid: true},
+    x: {label: "X₂D (m)", domain: [-3.2, 3.2]}, y: {label: "Y₂D (m)", domain: [-3.2, 3.2], grid: true},
     marks: [
-      Plot.line(pts, {x: "xi", y: "eta", stroke: "currentColor", strokeWidth: 3}),
-      Plot.ruleX([0], {stroke: "currentColor", strokeOpacity: 0.3}),
-      Plot.dot([{xi: 0, eta: i2.c.eta_t}], {x: "xi", y: "eta", r: 11, stroke: "currentColor", strokeWidth: 2}),
-      Plot.dot(puntos.filter(p => p.n === "eje"), {x: "xi", y: "eta", r: 5, symbol: "cross", stroke: "currentColor", strokeWidth: 2.5}),
-      Plot.dot(puntos.filter(p => p.n === "G"), {x: "xi", y: "eta", r: 7, symbol: "diamond", fill: "var(--fim-accent)"}),
-      Plot.dot(puntos.filter(p => p.n === "F"), {x: "xi", y: "eta", r: 4, fill: "currentColor"}),
-      Plot.text(puntos.filter(p => p.n !== "eje"), {x: "xi", y: "eta", text: "n", dx: 18, textAnchor: "start", fill: "currentColor"}),
-      Plot.text(puntos.filter(p => p.n === "eje"), {x: "xi", y: "eta", text: "n", dx: -16, textAnchor: "end", fill: "currentColor"}),
+      Plot.line(i2.parab, {x: "X", y: "Y", stroke: "currentColor", strokeWidth: 3}),
+      Plot.ruleX([0], {stroke: "currentColor", strokeOpacity: 0.3, strokeDasharray: "4 4"}),
+      Plot.dot([{X: 0, Y: 0}], {x: "X", y: "Y", r: 11, stroke: "currentColor", strokeWidth: 2}),
+      Plot.dot([{X: i2.XF, Y: i2.YF}], {x: "X", y: "Y", r: 4, fill: "currentColor"}),
+      Plot.link([{x1: i2.XG, y1: i2.YG, x2: i2.XG, y2: i2.YG - 0.9}], {x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: "var(--fim-fig-carga)", strokeWidth: 3, markerEnd: "arrow"}),
+      Plot.dot([{X: i2.XG, Y: i2.YG}], {x: "X", y: "Y", r: 7, symbol: "diamond", fill: "var(--fim-accent)"}),
+      Plot.text([{X: i2.XG, Y: i2.YG, n: "G"}, {X: 0, Y: 0, n: "eje"}, {X: i2.XF, Y: i2.YF, n: "F"}], {x: "X", y: "Y", text: "n", dx: 16, dy: -10, textAnchor: "start", fill: "currentColor"}),
     ],
   });
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", `Parábola del reflector con G en η = ${fmt(i2.G.eta, 3)} m, el tubo en η = ${fmt(i2.c.eta_t, 2)} m y el eje en η = ${fmt(i2.eg, 3)} m.`);
+  escena.setAttribute("role", "img");
+  escena.setAttribute("aria-label", `Sección girada θ = ${i2_theta}°: G en X = ${fmt(i2.XG, 3)} m respecto al eje; el peso cuelga de G.`);
+  const lim = Math.max(0.5, 1.1 * Math.max(...i2.curva.map(p => Math.abs(p.M))));
   const par = Plot.plot({
-    width: 360, height: 320, marginLeft: 56, marginBottom: 40,
+    width: 340, height: 340, marginLeft: 56, marginBottom: 40,
     style: {fontSize: "14px", background: "transparent"},
-    x: {label: "θ (°)", domain: [-90, 90], grid: true}, y: {label: "M_g / g (masa relativa · m)", domain: [-Math.max(0.5, 1.1 * Math.abs(i2.maximo)), Math.max(0.5, 1.1 * Math.abs(i2.maximo))], grid: true},
-    marks: [Plot.ruleY([0], {stroke: "currentColor"}), Plot.line(i2.par, {x: "t", y: "M", stroke: "var(--fim-accent)", strokeWidth: 3})],
+    x: {label: "θ (°)", domain: [-90, 90], grid: true}, y: {label: "M_g / g (masa relativa · m)", domain: [-lim, lim], grid: true},
+    marks: [
+      Plot.ruleY([0], {stroke: "currentColor"}),
+      Plot.line(i2.curva, {x: "t", y: "M", stroke: "var(--fim-accent)", strokeWidth: 3}),
+      Plot.dot([{t: i2_theta, M: i2.M}], {x: "t", y: "M", r: 6, fill: "var(--fim-accent)"}),
+    ],
   });
   par.setAttribute("role", "img");
-  par.setAttribute("aria-label", `Par gravitatorio dividido por g frente a θ: máximo ${fmt(i2.maximo, 3)} en θ = 90°.`);
-  return html`<div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center">${svg}${par}</div>`;
+  par.setAttribute("aria-label", `Par gravitatorio dividido por g frente a θ; en θ = ${i2_theta}° vale ${fmt(i2.M, 3)}.`);
+  return html`<div style="display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center">${escena}${par}</div>`;
 }
 html`<div class="sim-lectura" aria-live="polite">
-<p><strong>η<sub>G</sub> = ${fmt(i2.G.eta, 3)} m</strong> (masa relativa total ${fmt(i2.G.m, 2)}); eje en e<sub>g</sub> = ${fmt(i2.eg, 3)} m. Par máximo (θ = 90°): M<sub>g</sub>/g = ${fmt(i2.maximo, 3)}.</p>
-<p>${Math.abs(i2.G.eta - i2.eg) < 1e-9 ? "El eje pasa por G: el par gravitatorio es nulo para cualquier θ." : i2.G.eta > i2.eg ? "G está por encima del eje: el peso tiende a aumentar el giro (equilibrio inestable) y el accionamiento debe sostenerlo." : "G está por debajo del eje: el peso tiende a devolver el colector a θ = 0 y el accionamiento debe vencer ese par."}
-${i2_eje === "G" ? " El eje no pasa por el tubo de torsión: con el tubo centrado en el eje y detrás del vértice, e_g = η_G es imposible para cualesquiera masas." : ""}</p>
-<p>Leyenda: rombo, G; círculo grande, tubo de torsión; aspa, eje de giro; punto, foco F.</p></div>`
+<p><strong>η<sub>G</sub> = ${fmt(i2.G.eta, 3)} m</strong>, ξ<sub>G</sub> = ${fmt(i2_xi, 2)} m (masa relativa total ${fmt(i2.G.m, 2)}); eje en e<sub>g</sub> = ${fmt(i2.eg, 2)} m, d = η<sub>G</sub> − e<sub>g</sub> = ${fmt(i2.G.eta - i2.eg, 3)} m.</p>
+<p>θ = ${i2_theta}°: <strong>M<sub>g</sub>/g = ${fmt(i2.M, 3)}</strong> (${Math.abs(i2.M) < 5e-4 ? "nulo" : i2.M > 0 ? "antihorario: el peso tiende a aumentar θ" : "horario: el peso tiende a disminuir θ"}). ${Number.isFinite(i2.cero) ? `El par se anula en θ = ${fmt(i2.cero, 1)}°.` : ""}</p>
+<p>Lo equilibra el accionamiento; la rigidez de giro k<sub>φ</sub> del modelo no lo compensa. Leyenda: rombo, G con la flecha de su peso; círculo, tubo de torsión y eje; punto, foco F.</p></div>`
 ```
 :::
 
-**Sin JavaScript**, el caso de partida (Julia, `f02.json`): con las masas relativas {{< num f02 cdg.m.1 dec=2 >}} (reflector, en $\eta =$ {{< num f02 cdg.eta.1 dec=3 unidad=m >}}), {{< num f02 cdg.m.2 dec=2 >}} (receptor, en el foco), {{< num f02 cdg.m.3 dec=2 >}} (brazos, en $\eta =$ {{< num f02 cdg.eta.3 dec=3 unidad=m >}}, HIP) y {{< num f02 cdg.m.4 dec=2 >}} (tubo, en $\eta_t$), el centro de gravedad está en $\eta_G =$ {{< num f02 cdg.eta_G dec=3 unidad=m >}}, delante del vértice. Sin el tubo estaría en {{< num f02 cdg.eta_G_sin_tubo dec=3 unidad=m >}}; con el tubo el doble de pesado, en {{< num f02 cdg.eta_G_tubo_doble dec=3 unidad=m >}}. Con el eje en el tubo, el par máximo dividido por $g$ es {{< num f02 cdg.par_tubo_por_g dec=3 >}} (masa relativa × m) en los dos casos; con el eje en el vértice, {{< num f02 cdg.par_vertice_por_g dec=3 >}}; con el eje en $G$, cero.
+**Sin JavaScript**, el caso de partida (Julia, `f02.json`): con las masas relativas {{< num f02 cdg.m.1 dec=2 >}} (reflector, en $\eta =$ {{< num f02 cdg.eta.1 dec=3 unidad=m >}}), {{< num f02 cdg.m.2 dec=2 >}} (receptor, en el foco), {{< num f02 cdg.m.3 dec=2 >}} (brazos, en $\eta =$ {{< num f02 cdg.eta.3 dec=3 unidad=m >}}, HIP) y {{< num f02 cdg.m.4 dec=2 >}} (tubo, en el eje), el centro de gravedad está en $\eta_G =$ {{< num f02 cdg.eta_G dec=3 unidad=m >}}, a $d =$ {{< num f02 cdg.d dec=3 unidad=m >}} por encima del eje. Con el tubo el doble de pesado, $G$ baja a {{< num f02 cdg.eta_G_tubo_doble dec=3 unidad=m >}}, pero el par máximo no cambia: {{< num f02 cdg.par_max_por_g dec=3 >}} y {{< num f02 cdg.par_tubo_doble_por_g dec=3 >}} (masa relativa × m).
 
-::: {#f02-i2-interpreta .ejercicio tipo="opcion" nivel="2" clase="si" duracion="2" respuesta="3"}
-**Interpreta.** ¿Por qué la especificación adopta $e_g = \eta_G$ (HIP) y qué queda abierto?
+::: {.table-responsive}
+| $\theta$ (°) | {{< num f02 cdg.theta_deg.1 dec=0 >}} | {{< num f02 cdg.theta_deg.2 dec=0 >}} | {{< num f02 cdg.theta_deg.3 dec=0 >}} | {{< num f02 cdg.theta_deg.4 dec=0 >}} | {{< num f02 cdg.theta_deg.5 dec=0 >}} | {{< num f02 cdg.theta_deg.6 dec=0 >}} | {{< num f02 cdg.theta_deg.7 dec=0 >}} |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| $M_g/g$, $\xi_G = 0$ | {{< num f02 cdg.par_por_g.1 dec=3 >}} | {{< num f02 cdg.par_por_g.2 dec=3 >}} | {{< num f02 cdg.par_por_g.3 dec=3 >}} | {{< num f02 cdg.par_por_g.4 dec=3 >}} | {{< num f02 cdg.par_por_g.5 dec=3 >}} | {{< num f02 cdg.par_por_g.6 dec=3 >}} | {{< num f02 cdg.par_por_g.7 dec=3 >}} |
+| $M_g/g$, $\xi_G =$ {{< num f02 cdg.xi_lateral dec=2 >}}&nbsp;m | {{< num f02 cdg.par_lateral_por_g.1 dec=3 >}} | {{< num f02 cdg.par_lateral_por_g.2 dec=3 >}} | {{< num f02 cdg.par_lateral_por_g.3 dec=3 >}} | {{< num f02 cdg.par_lateral_por_g.4 dec=3 >}} | {{< num f02 cdg.par_lateral_por_g.5 dec=3 >}} | {{< num f02 cdg.par_lateral_por_g.6 dec=3 >}} | {{< num f02 cdg.par_lateral_por_g.7 dec=3 >}} |
+
+: Par gravitatorio dividido por $g$ (masa relativa × m) frente al ángulo de seguimiento, con el eje en el tubo. Con $G$ desplazado lateralmente, el par ya no se anula en $\theta = 0$, sino en $\theta =$ {{< num f02 cdg.theta_cero_lateral_deg dec=1 >}}°. {.striped}
+:::
+
+::: {#f02-i2-interpreta .ejercicio tipo="opcion" nivel="2" clase="si" duracion="2" respuesta="2"}
+**Interpreta.** Con $\theta = 30°$ el par gravitatorio no es nulo y el colector está en reposo. ¿Qué lo equilibra?
 
 ::: opciones
-1. Porque así el colector es más rígido; no queda nada abierto
-   - La posición del eje no cambia la rigidez de los brazos; cambia el par gravitatorio y el punto de apoyo de la costilla.
-2. Porque el centroide de la superficie de la apertura es el centro de masas del conjunto
-   - No: el centro de masas pondera cada componente con su masa; el espejo, además, es una **línea**, y su centroide $C_s$ está más cerca del vértice que $C_A$.
-3. Porque con el eje en $G$ el par gravitatorio es nulo para todo $\theta$; pero esa hipótesis es incompatible con un tubo de torsión centrado en el eje y situado detrás del vértice
-   - Correcto. Pero las tres hipótesis «tubo en el eje», «tubo detrás del vértice» (FOT-03) y «$e_g = \eta_G$» son incompatibles para cualesquiera masas (problema resuelto 3): con $e_g = \eta_G$ el eje queda separado del tubo. Que los colectores reales sitúen el eje cerca de $G$ está pendiente de fuente (especificación §11.6).
+1. La rigidez de giro $k_\varphi$ del modelo elástico de E04
+   - No: $k_\varphi$ relaciona un giro con un momento en el modelo elástico. La parte de $M_g$ que no equilibra el accionamiento produce un giro $\varphi = M/k_\varphi$, es decir, un error de seguimiento; no se supone que $k_\varphi$ compense el peso.
+2. El par del accionamiento (motor o freno), que es una acción distinta del momento gravitatorio
+   - Correcto. Son tres magnitudes distintas: el momento gravitatorio $M_g$ (acción), la rigidez $k_\varphi$ (modelo) y el par del accionamiento. En equilibrio, la suma de momentos respecto al eje es nula.
+3. Nada: el par gravitatorio siempre es nulo si el eje pasa por el tubo
+   - El tubo no aporta par, pero el resto de las masas está por encima del eje: $M_g = m g\,d\sin\theta \neq 0$ para $\theta \neq 0$.
 :::
 
 ::: solucion
-La 3. Es un buen ejemplo de hipótesis docente que hay que revisar: cuál de las tres hipótesis se abandona es una decisión de la especificación, pendiente del profesor.
+La 2. Situar el eje cerca de $G$ reduciría ese par (afirmación pendiente de fuente, especificación §3.2), pero con el tubo detrás del vértice $d > 0$ siempre.
 :::
 :::
 
@@ -760,13 +782,13 @@ $\delta = 5qL^4/(384EI) =$ {{< num f02 biapoyada.delta_mm dec=3 unidad=mm >}}.
 :::
 :::
 
-### Problema resuelto 3 · E00 (tareas 3 y 4): centroide, centro de masas y eje de seguimiento
+### Problema resuelto 3 · E00 (tareas 3 y 4): centroide, centro de masas y par gravitatorio
 
 ::: {.advertencia}
 **Aviso fijo del ejercicio vertebrador.** Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles.
 :::
 
-**Enunciado.** Para el peso propio de E02 hace falta saber cuánto pesa cada componente y dónde está el centro de gravedad del conjunto giratorio (especificación §3.2). (a) Distingue el centroide de la línea del espejo, el de la superficie de la apertura y el centro de masas del conjunto. (b) Formula $\eta_G$ y la elección de $e_g$. (c) Formula el peso propio de las piezas.
+**Enunciado.** Para el peso propio de E02 hace falta saber cuánto pesa cada componente y dónde está el centro de gravedad del conjunto giratorio (especificación §3.2). (a) Distingue el centroide de la línea del espejo, el de la superficie de la apertura y el centro de masas del conjunto. (b) Formula $\eta_G$ y el par gravitatorio respecto al eje de seguimiento. (c) Formula el peso propio de las piezas.
 
 {{< include figuras/_fig-e00-centros.qmd >}}
 
@@ -779,15 +801,21 @@ Geometría del reflector de LS-3 y EuroTrough (registros G-02 y G-03): $W =$ {{<
 
 **2. El espejo es una línea, no una superficie.** Con espesor uniforme, su masa se reparte a lo largo de la parábola $\eta = \xi^2/(4f)$, con $\mathrm ds = \sqrt{1 + (\xi/2f)^2}\,\mathrm d\xi$. Su longitud es $s =$ {{< num f02 e00.s_arco dec=3 unidad=m >}}, {{< num f02 e00.s_sobre_W dec=3 >}} veces la apertura (lo que importa para la masa de vidrio por metro de colector), y su centroide está en $\eta_s =$ {{< num f02 e00.eta_arco dec=3 unidad=m >}}. El centroide de la superficie entre la parábola y la cuerda está mucho más alto, en $3h_p/5 =$ {{< num f02 e00.eta_area dec=3 unidad=m >}}, con $h_p = W^2/(16f) =$ {{< num f02 e00.h_p dec=3 unidad=m >}}.
 
-**3. Centro de gravedad y elección de $e_g$.** Por simetría, $\xi_G = 0$ y
+**3. Centro de gravedad.** Por simetría del reflector, en ausencia de cargas asimétricas $\xi_G = 0$ y
 
 $$
 \eta_G = \frac{\sum_i m_i\,\eta_i}{\sum_i m_i},
 $$
 
-con $i$ = reflector, receptor y soportes, brazos y tubo de torsión. Con $e_g = \eta_G$ (HIP, especificación §3.2) el par gravitatorio $M_g = m g(\eta_G - e_g)\sin\theta = g\sum_i m_i(\eta_i - e_g)\sin\theta$ se anula para todo $\theta$. Una masa situada en el eje no aporta par, aunque sí desplaza $G$ (interactivo 4.2). Las masas $m_i$ **no** se inventan: llegarán con N3.
+con $i$ = reflector, receptor y soportes, brazos y tubo de torsión. Las masas $m_i$ **no** se inventan: saldrán de secciones, masas y posiciones justificadas (N3).
 
-**4. Una incompatibilidad que no depende de las masas.** Si el tubo de torsión está centrado en el eje, $\eta_t = e_g$, su término del sumatorio se anula, y $M_g = 0$ para todo $\theta$ exige $\sum_{i\neq t} m_i(\eta_i - \eta_t) = 0$: el centroide del resto de masas tiene que estar en el eje. Pero el reflector, el receptor y los brazos (que van del tubo al espejo) están todos por encima del tubo, $\eta_i > \eta_t$, así que con masas positivas la suma es estrictamente positiva. Por tanto, **«tubo en el eje», «tubo detrás del vértice» y «$e_g = \eta_G$» son incompatibles**: si se mantienen las dos primeras, el accionamiento soporta un par; si se adopta $e_g = \eta_G$, el eje queda separado del tubo. Qué hipótesis cambia en la especificación (§3.2) es una decisión del profesor.
+**4. Eje de seguimiento y par gravitatorio.** El eje coincide con el del tubo de torsión, detrás del vértice: $e_g = \eta_t < 0$ (HIP, especificación §3.2; su valor saldrá de la geometría de N3). El par respecto de $+x$ es @eq-par-gravitatorio; con $\xi_G = 0$,
+
+$$
+M_g(\theta) = m g\,(\eta_G - e_g)\sin\theta = g\sum_i m_i\,(\eta_i - e_g)\sin\theta .
+$$
+
+El término del tubo es nulo: una masa situada en el eje desplaza $G$, pero no aporta par. El resto de las masas (reflector, receptor y brazos, que van del tubo al espejo) está por encima del eje, así que $d = \eta_G - e_g > 0$ y el par **no puede anularse para todo $\theta$**: es nulo con la apertura al cénit y cambia de signo con $\theta$. Hay que distinguir tres magnitudes: el **momento gravitatorio** $M_g$ (una acción), la **rigidez de giro** $k_\varphi$ del modelo elástico de E04 y el **par del accionamiento**, que es el que lo equilibra. No se supone que $k_\varphi$ compense el peso: la parte que no equilibra el accionamiento produce un giro $M/k_\varphi$, un error de seguimiento.
 
 **5. Peso propio de cada pieza.** Una barra de sección $A$ y densidad $\rho$ pesa $q = \rho g A$ por unidad de longitud, vertical en el sistema computacional 2D: $(0, -q)$. En ejes locales de una barra que forma $\beta$ con $+X_{2D}$: $q_{\bar x} = -q\sin\beta$ y $q_{\bar y} = -q\cos\beta$. Los espejos se cargan en sus apoyos como $P_k = m_e\,g\,b_k\,s_c$ (en N), con $b_k$ el ancho tributario medido **a lo largo de la parábola**, $s_c$ la separación entre costillas (HIP, especificación §4.1) y $m_e$ la masa superficial (SIN mientras no tenga fuente, especificación §5).
 :::
@@ -971,7 +999,7 @@ Como mínimo: (1) el **sistema de referencia** (ángulo $\beta$ desde $+X_{2D}$,
 | E02.4 · Influencia de las dimensiones y de θ | Gráficas de $\delta(\theta)$ de los dos brazos y de $\delta$ frente a $L$ e $I$ (forma adimensional mientras no haya datos de N3) | 35 |
 | E02.5 · Sección E02 del informe | Formulación, código, resultados, verificaciones y registro del uso de IA | 30 |
 | E00.3 · Secciones y masas | Tabla de componentes con su clase de dato (lo que llegue con N3) y propiedades $A$, $I$, $\rho A$; centroide de la línea del espejo con Julia | 30 |
-| E00.4 · Centro de gravedad, $e_g$ y peso propio | $\eta_G$ del conjunto, elección de $e_g$ y cargas de peso propio en ejes locales de cada brazo | 30 |
+| E00.4 · Centro de gravedad, par gravitatorio y peso propio | $\eta_G$ del conjunto, $M_g(\theta)$ respecto al eje del tubo y cargas de peso propio en ejes locales de cada brazo | 30 |
 | **Total** | | **270** |
 
 : Trabajo posterior de F02 (minutos orientativos; total y reparto de `temario.toml`: 210 min de E02 y 60 min de las tareas 3 y 4 de E00). {.striped}
@@ -1076,7 +1104,7 @@ Con esbelteces de 10 o más, el cortante es despreciable: es el ámbito de valid
 | Problema resuelto 1: celosía por la fuerza unidad | problemas | 12 |
 | Problema resuelto 2: biapoyada por la fuerza unidad y Castigliano | problemas | 12 |
 | Teoría III: comparación de métodos (3.7) | docencia | 10 |
-| Problema resuelto 3 (E00): centroide, centro de masas y $e_g$ | problemas | 13 |
+| Problema resuelto 3 (E00): centroide, centro de masas y par gravitatorio | problemas | 13 |
 | Interactivo 4.2: centro de gravedad del conjunto giratorio | problemas | 10 |
 | Problema resuelto 4 (E02): el brazo aislado, en forma simbólica | problemas | 8 |
 | Programación Julia guiada (6.1–6.4) | practica-julia | 60 |

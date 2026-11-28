@@ -8,7 +8,7 @@
     "julia": "1.12.3",
     "condicion": 5539.848172671701,
     "huellas": {
-      "code/julia/referencia/generar_f02.jl": "sha256:21a2251bf646a68aa0e61ed9194528e19954caceead1cb83ccf5d54d7cfcf66c",
+      "code/julia/referencia/generar_f02.jl": "sha256:b713df27b149bad7e95646dcf78984de8fcbb434fff8e89796a139388c94901a",
       "code/julia/FIM.jl/src/FIM.jl": "sha256:5ba65edd634a29dca6d21beb8dc0eff7a685f781ce6a5d0114d46c2a69c7c43c",
       "code/julia/FIM.jl/src/elementos.jl": "sha256:9714868d0f7ff800fa5aaae83302c27df3768a65f577e8752fd606d9be66e036",
       "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:dfa01b2f194c8487c5f421fff6a8cbd5e97114b8b273ab9bf7425a983f079c32",
@@ -209,19 +209,24 @@
     "eta_mitad": 0.6063157894736841
   },
   "cdg": {
-    "clase": "SIN (masas relativas ficticias); HIP (posiciones del tubo y de los brazos); posiciones del reflector y del receptor derivadas de DOC-OP",
+    "clase": "SIN (masas relativas ficticias y ξ_G lateral); HIP (posiciones del tubo y de los brazos; eje en el tubo); posiciones del reflector y del receptor derivadas de DOC-OP",
     "nombres": ["reflector", "receptor y soportes", "brazos", "tubo de torsión"],
     "m": [1.0, 0.1, 0.4, 0.8],
     "eta": [0.4346000849714152, 1.71, 0.15315789473684208, -0.3],
     "eta_t": -0.3,
+    "e_g": -0.3,
     "m_total": 2.3,
     "eta_G": 0.18559271428963134,
-    "e_g": 0.18559271428963134,
+    "d": 0.48559271428963136,
     "eta_G_masa_en_G": 0.18559271428963137,
     "eta_G_sin_tubo": 0.4445754952441014,
     "eta_G_tubo_doble": 0.06027846544069422,
-    "par_tubo_por_g": 1.116863242866152,
+    "par_max_por_g": 1.116863242866152,
     "par_tubo_doble_por_g": 1.116863242866152,
-    "par_vertice_por_g": 0.42686324286615207
+    "theta_deg": [-90.0, -60.0, -30.0, 0.0, 30.0, 60.0, 90.0],
+    "par_por_g": [-1.116863242866152, -0.9672319408751568, -0.5584316214330759, 0.0, 0.5584316214330759, 0.9672319408751568, 1.116863242866152],
+    "xi_lateral": 0.05,
+    "par_lateral_por_g": [-1.116863242866152, -1.024731940875157, -0.6580245428682864, -0.11499999999999999, 0.4588386999978655, 0.9097319408751567, 1.116863242866152],
+    "theta_cero_lateral_deg": 5.878853747241338
   }
 }

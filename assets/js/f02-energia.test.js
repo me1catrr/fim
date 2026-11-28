@@ -81,15 +81,22 @@ test("centro de gravedad: ejemplo del JSON, masa en G y errores", () => {
   assert.throws(() => F.centroGravedad([{ m: 0, eta: 0 }]), RangeError);
 });
 
-test("par gravitatorio: nulo con e_g = η_G; el tubo en el eje no aporta par", () => {
+test("par gravitatorio con el eje en el tubo: barrido en θ, caso lateral y tubo doble", () => {
   const c = ref.cdg;
   const comps = c.m.map((m, i) => ({ m, eta: c.eta[i] }));
-  for (const t of [-1, -0.3, 0.4, 1.2]) cerca(F.parPorG(comps, c.e_g, t), 0, { atol: 1e-15 }, "e_g = η_G");
-  cerca(F.parPorG(comps, c.eta_t, Math.PI / 2), c.par_tubo_por_g, {}, "eje en el tubo");
-  cerca(F.parPorG(comps, 0, Math.PI / 2), c.par_vertice_por_g, {}, "eje en el vértice");
+  const G = F.centroGravedad(comps);
+  const esc = { atol: 1e-14 * c.par_max_por_g };
+  c.theta_deg.forEach((t, i) => {
+    const th = (t * Math.PI) / 180;
+    cerca(F.parPorG(G.m, 0, G.eta, c.e_g, th), c.par_por_g[i], esc, `ξ_G = 0, θ=${t}`);
+    cerca(F.parPorG(G.m, c.xi_lateral, G.eta, c.e_g, th), c.par_lateral_por_g[i], esc, `lateral, θ=${t}`);
+  });
+  assert.equal(Math.abs(F.parPorG(G.m, 0, G.eta, c.e_g, 0)), 0, "nulo en θ = 0");
+  cerca(F.parPorG(G.m, c.xi_lateral, G.eta, c.e_g, (c.theta_cero_lateral_deg * Math.PI) / 180), 0, esc, "cero desplazado");
   const doble = comps.map((x, i) => (i === 3 ? { ...x, m: 2 * x.m } : x));
-  cerca(F.parPorG(doble, c.eta_t, Math.PI / 2), c.par_tubo_doble_por_g, {}, "tubo doble");
-  cerca(F.centroGravedad(doble).eta, c.eta_G_tubo_doble, {}, "G con tubo doble");
+  const Gd = F.centroGravedad(doble);
+  cerca(Gd.eta, c.eta_G_tubo_doble, {}, "G con tubo doble");
+  cerca(F.parPorG(Gd.m, 0, Gd.eta, c.e_g, Math.PI / 2), c.par_tubo_doble_por_g, {}, "el tubo en el eje no aporta par");
 });
 
 test("geometría del reflector: centroides de la línea y de la superficie", () => {
