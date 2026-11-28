@@ -15,7 +15,7 @@
 --   respuesta (vf: v|f; numerico: número) o `fuente: "archivo ruta.json"` (toma el número del JSON
 --   de referencia, así no se teclea), tol, tolrel, unidad,
 --   pistas: [markdown, …], solucion (markdown), razonamiento (markdown, vf razonado).
---   diagnosticos: [{caso: signo|unidades|factor|valor|otro, factor, valor, texto}]  (numerico)
+--   diagnosticos: [{caso: signo|unidades|factor|valor|otro, factor, valor|fuente, texto}]  (numerico)
 -- Se leen como metadatos de Pandoc, así que fórmulas y markdown funcionan.
 -- Este shortcode genera el MISMO div que se escribiría a mano; el resto lo hace ejercicios.lua.
 -- Una clave desconocida hace fallar el render (contrato en _extensions/fim/README.md).
@@ -85,7 +85,7 @@ local CLAVES = {
   razonamiento = 1, diagnosticos = 1, duracion = 1, desbloquea = 1,
 }
 local CLAVES_OPCION = { texto = 1, correcta = 1, feedback = 1 }
-local CLAVES_DIAG = { caso = 1, factor = 1, valor = 1, texto = 1 }
+local CLAVES_DIAG = { caso = 1, factor = 1, valor = 1, fuente = 1, texto = 1 }
 
 local function comprobar_claves(tabla, permitidas, donde)
   for k, _ in pairs(tabla) do
@@ -163,6 +163,7 @@ local function construir(q)
       local a = { caso = str(d.caso) }
       if d.factor ~= nil then a.factor = str(d.factor) end
       if d.valor ~= nil then a.valor = str(d.valor) end
+      if d.fuente ~= nil then a.fuente = str(d.fuente) end
       contenido:insert(pandoc.Div(bloques(d.texto), pandoc.Attr("", { "diagnostico" }, a)))
     end
   end

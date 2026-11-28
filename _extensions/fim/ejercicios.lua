@@ -213,8 +213,21 @@ local function Div(el)
         if numero(b.attributes["factor"]) == nil then fallar(id, "diagnóstico «factor» sin factor numérico") end
         attrs["data-factor"] = b.attributes["factor"]
       elseif caso == "valor" then
-        if numero(b.attributes["valor"]) == nil then fallar(id, "diagnóstico «valor» sin valor numérico") end
-        attrs["data-valor"] = b.attributes["valor"]
+        -- El valor erróneo esperado sale del JSON (fuente=) o, fuera de los capítulos, de valor=.
+        local vfuente = b.attributes["fuente"]
+        if vfuente ~= nil and b.attributes["valor"] ~= nil then
+          fallar(id, "diagnóstico «valor»: usa fuente= o valor=, no ambos")
+        end
+        if vfuente ~= nil then
+          attrs["data-valor"] = string.format("%.15g", valor_referencia(id, vfuente))
+          attrs["data-fuente"] = vfuente
+        else
+          if capitulo then
+            fallar(id, "en los capítulos el diagnóstico «valor» toma el valor del JSON: usa fuente= (ADR-002)")
+          end
+          if numero(b.attributes["valor"]) == nil then fallar(id, "diagnóstico «valor» sin valor numérico") end
+          attrs["data-valor"] = b.attributes["valor"]
+        end
       end
       local rotulo = pandoc.Para({ pandoc.Strong({ pandoc.Str("Diagnóstico:") }), pandoc.Space() })
       local cont = pandoc.List({ rotulo })

@@ -106,7 +106,7 @@ muestra el primero que coincide, con la misma tolerancia):
 | `signo` | es −(esperado): convenio u orientación |
 | `unidades` | es esperado·10^(±3k): mm/m, kN/N, MPa/Pa… |
 | `factor` con `factor="2"` | es esperado·factor |
-| `valor` con `valor="…"` | coincide con un resultado erróneo concreto (ejes local y global intercambiados…) |
+| `valor` con `fuente="archivo ruta"` o `valor="…"` | coincide con un resultado erróneo concreto (ejes local y global intercambiados…). **En `chapters/` es obligatorio `fuente=`**: el valor erróneo esperado también sale del JSON de Julia (ADR-002); `valor=` solo se admite fuera de los capítulos |
 | `otro` | no coincide con ninguno de los anteriores |
 
 **Reglas de microevaluación en `chapters/`**, comprobadas en el render
@@ -139,7 +139,7 @@ La página declara `preguntas: archivo.yml`.
   referencia;
 - `tol`, `tolrel`, `unidad`, `razonado`, `multiple`;
 - `pistas`, `solucion`, `razonamiento`;
-- `diagnosticos: [{caso, factor, valor, texto}]`;
+- `diagnosticos: [{caso, factor, valor | fuente, texto}]`;
 - `duracion`, `desbloquea`.
 
 ## Estado del capítulo (`estado_capitulo.lua`)
