@@ -1,0 +1,326 @@
+# Plan Maestro FIM
+
+**Fundamentos de Ingeniería Mecánica — Bloque II: Mecánica de los Medios Continuos**
+*Del sólido deformable al Método de los Elementos Finitos*
+
+| Campo | Valor |
+|:--|:--|
+| Versión | v3 (definitiva; planificación conceptual cerrada) |
+| Aprobación | Profesor responsable, 2026-11-27, con tres correcciones finales |
+| Estado | Fase 0 documental en ejecución; fases posteriores requieren autorización expresa |
+| Responsable | Rafael Castro Triguero (Universidad de Córdoba) |
+| Visibilidad | Documento interno: no se publica en Pages, pero es visible en el repositorio público |
+
+> **Un libro Quarto, cinco sesiones, un ejercicio industrial vertebrador y una progresión desde la Elasticidad hasta los Elementos Finitos.**
+> Cinco acciones que se repiten durante todo el curso: **Comprender · Formular · Programar · Verificar · Aplicar.**
+
+Documentos de desarrollo de este plan: [ADR](adr/), [correspondencia curricular](correspondencia-curricular.md),
+[especificación del colector](especificacion-colector.md), [benchmarks](benchmarks.md),
+[estudio de CALFEM y referencias](estudio-calfem-y-referencias.md),
+[inventario de reutilización](inventario-reutilizacion.md),
+[fuentes históricas y de datos](fuentes-historia-datos.md),
+[formalizaciones en Lean](lean-formalizaciones.md), [procedencia](procedencia.md),
+[convenio de signos](convenio-signos.md), [derivación de B-13](derivaciones/b13-brazo-tirante.md)
+e [informe de cierre de la Fase 0](informe-cierre-fase0.md).
+
+## Decisiones finales (corrección de la v3)
+
+1. **El colector es el ejercicio vertebrador del curso**, no un proyecto complementario. Explicaciones, ejemplos resueltos, interactivos, programación en Julia y trabajo autónomo de cada capítulo contribuyen a resolver ese problema común. El código Julia es acumulativo: cada modelo reutiliza datos, funciones y resultados anteriores.
+2. **Especificación común del colector antes de F04.** Aunque F04 sea el primer capítulo que se desarrolle, antes se fija la especificación documental del colector docente ([especificacion-colector.md](especificacion-colector.md)). Nunca se atribuyen al colector real dimensiones o propiedades no documentadas.
+3. **Lean 4 + Mathlib** como profundización opcional integrada en los capítulos, con un catálogo documental de formalizaciones posibles ([lean-formalizaciones.md](lean-formalizaciones.md)). No se implementan teoremas en la Fase 0 y Lean no es obligatorio para el alumnado.
+
+## Historial de versiones
+
+| Versión | Contenido |
+|:--|:--|
+| v1 | Estructura técnica inicial: módulos F00–F05, plantilla única de sesión, prototipos, reutilización de resistencia y resonancia. |
+| v2 | Itinerarios A/B/C, proyecto transversal desde F00, estudio de CALFEM, benchmarks, metodología de programación asistida, historia y datos, gobernanza con `AGENTS.md`. |
+| v3 | Simplificación: la sesión de 240 min como unidad de diseño; capítulos en Antes · Durante · Después · Profundizar; sin marcas ni aplicaciones independientes; plantilla de capítulo y criterios de aceptación; carga autónoma estimada; tres correcciones finales. |
+
+---
+
+## Contexto
+
+- **Destinatarios.** Asignatura de nivelación del Máster Universitario en Ingeniería Industrial (UCO). El alumnado procede sobre todo de grados de Electricidad y Electrónica y ya ha cursado **Elasticidad y Resistencia de Materiales I (280002)**.
+- **Contenidos que hay que cubrir.** Lo esencial de **ERM-II (280003)** y de **Cálculo y Diseño de Estructuras (101251)**.
+- **Destino.** **Cálculo Avanzado de Estructuras (655013)**, centrada en el MEF con MATLAB, cuyo fundamento explícito es el método directo de rigidez.
+- **Solape con el Bloque I.** El Bloque I cubre tensión plana y tridimensional, Mohr, Hooke, tracción, flexión, torsión y seguridad; después da Tresca/von Mises, concentración de tensiones y fatiga. Se trata como conocimiento previo (F00 y «Antes de clase»), no se repite.
+- **Principio rector.** El diseño parte de **la realidad de las cinco sesiones y del trabajo autónomo**, no de las posibilidades de la tecnología. El objetivo es un excelente libro docente Quarto, no una plataforma.
+- **Fase actual.** Tras aprobar la v3 **solo se ejecuta la Fase 0 documental** (§9).
+
+---
+
+## 1. Estructura docente: un libro, seis unidades
+
+| Unidad | Pregunta de la sesión | Durante la clase (4 h) | Trabajo posterior | Entregable | Profundizar |
+|:--|:--|:--|:--|:--|:--|
+| **F00** Preparación autónoma (3 h) | — | — | Diagnóstico 20 min · recuperación personalizada 60 · entorno Julia, VS Code y Claude Code 40 · primer ejercicio Julia 40 · introducción al proyecto 20 | **E00** Geometría y datos (coordenadas, dimensiones, procedencia) | — |
+| **F01** Elasticidad y Mecánica del Medio Continuo | ¿Cómo describir matemáticamente la deformación de un sólido y relacionarla con su estado tensional? | Cinemática, tensor de deformaciones, constitutivas, equilibrio, contorno esencial y natural, tensión y deformación plana; Julia: tensores y autovalores | 2 h 30 min: problema de elasticidad; principales en Julia; comprobación constitutiva; test | **E01** Materiales y comportamiento elástico | Positividad de la energía elástica (Lean 4) |
+| **F02** Modelos estructurales y métodos energéticos | ¿Cómo calcular desplazamientos sin resolver todas las ecuaciones diferenciales? | Barra y viga, elástica, energía, trabajos virtuales, fuerza unidad, Castigliano; comparación de métodos en un problema común | 3 h: flecha del brazo, analítica y en Julia; influencia de las dimensiones; gráficas | **E02** Brazo resistente aislado | Maxwell–Betti, Rayleigh–Ritz, Timoshenko |
+| **F03** Hiperestaticidad, flexibilidad y equilibrio | ¿Qué ocurre cuando el equilibrio no basta? | Hiperestaticidad, compatibilidad, flexibilidad, matriz de flexibilidad, introducción al método de equilibrio | 3 h: hiperestática sencilla; compatibilidad en Julia; configuraciones de refuerzo | **E03** Brazo reforzado con tirante | Apoyos elásticos, movimientos impuestos, efectos térmicos, reciprocidad (Lean) |
+| **F04** Método directo de rigidez | ¿Cómo programar un ordenador para resolver una estructura de muchas barras? | GDL, matriz elemental, transformación local-global, ensamblaje, contorno, resolución, reacciones; metodología CALFEM adaptada a Julia | 4 h: completar las funciones Julia de clase; tests; costilla transversal; contraste con referencias independientes | **E04** Primer modelo matricial funcional | Matrices dispersas, propiedades de **K**, verificación formal del ensamblaje (Lean 4) |
+| **F05** Introducción al MEF | ¿Cómo obtener **K** sin una expresión analítica previa? | Funciones de forma, aproximación de campos, formulación débil, matrices elementales, convergencia; aplicación al proyecto | 4 h: análisis final del colector; cargas y orientaciones; comprobaciones; conclusiones | **E05** Informe final reproducible en Quarto | Hermite, CST, Ferrite.jl, Gridap.jl, Lean 4 |
+
+- **Itinerarios A/B/C.** Se conservan como etiquetas de contenido dentro de cada capítulo, no como recorridos separados:
+  - **A** = recuperación (Antes y F00);
+  - **B** = esencial (Durante y Después);
+  - **C** = profundizar (pandeo, deformaciones impuestas y térmicas, límites de la teoría de vigas, estabilidad).
+- **Ajuste a las guías.** Los contenidos se contrastan en la Fase 0 con las guías de ERM-I, ERM-II, CDE y CAE (y la de FIM, para la carga oficial).
+
+### Distribución presencial orientativa (min)
+
+| Actividad | F01 | F02 | F03 | F04 | F05 | Total |
+|:--|--:|--:|--:|--:|--:|--:|
+| Activación de conocimientos previos | 15 | 10 | 10 | 10 | 10 | 55 |
+| Teoría y formulación (pizarra) | 75 | 65 | 60 | 45 | 40 | 285 (4 h 45 min) |
+| Problemas resueltos e interactivos | 50 | 65 | 65 | 45 | 40 | 265 (4 h 25 min) |
+| Descanso | 20 | 20 | 20 | 20 | 20 | 100 |
+| Programación Julia guiada | 60 | 60 | 65 | 100 | 100 | 385 (6 h 25 min) |
+| Verificación, interpretación y presentación del trabajo posterior | 20 | 20 | 20 | 20 | 30 | 110 |
+| **Total** | **240** | **240** | **240** | **240** | **240** | **1200 (20 h)** |
+
+### Carga de trabajo del alumnado (orientativa; contrastar con la guía oficial de FIM)
+
+- **Presencial:** 20 h.
+- **Autónoma:** F00 3 h + preparación 25 min × 5 (≈ 2,1 h) + trabajo posterior 2,5 + 3 + 3 + 4 + 4 = 16,5 h, en total **≈ 21,6 h**.
+- **Total:** **≈ 41,6 h**.
+- Las ampliaciones voluntarias no computan.
+
+---
+
+## 2. Plantilla de capítulo (idéntica en F01–F05)
+
+Cabecera: *«F0x · Título — 4 h presenciales · N h de trabajo posterior»*. Cada apartado lleva un distintivo de momento y obligatoriedad, comprensible sin color.
+
+| # | Apartado | Momento |
+|:--|:--|:--|
+| 01 | Objetivos de aprendizaje (observables) | — |
+| 02 | Antes de venir a clase: lectura breve, contexto e historia, test diagnóstico | **Antes** (20–30 min) |
+| 03 | Fundamentos y formulación | **Durante** |
+| 04 | Experimentación interactiva: predicción antes de simular | **Durante** |
+| 05 | Problemas resueltos | **Durante** |
+| 06 | Programación científica: Julia, VS Code y Claude Code | **Durante** |
+| 07 | Trabajo posterior: problemas, código, tests y entregable E0x | **Después** |
+| 08 | Autoevaluación conceptual y numérica con retroalimentación | **Después** |
+| 09 | Para profundizar: historia ampliada, Lean 4, formulaciones avanzadas | **Profundizar** |
+| 10 | Referencias: bibliografía, datos y software | — |
+
+- **Página o páginas.** Un capítulo puede repartirse en varias páginas si es necesario, pero el orden y las marcas se mantienen. Nunca habrá páginas «esqueleto».
+- **Sin cupos.** No se exige el mismo número de simulaciones, figuras, hitos o demostraciones por capítulo: cada recurso justifica su utilidad.
+- **Guion para el profesor.** Cada capítulo incluye un guion de sesión con los minutos de la tabla anterior. Un test comprueba que suman 240.
+
+### Criterios de aceptación de un capítulo
+
+1. Correspondencia con los resultados de aprendizaje y las guías.
+2. Viable en 240 min.
+3. Separación clara entre presencial, autónomo y ampliación.
+4. Ejemplos resueltos y ejercicios propuestos.
+5. Utilidad docente real de cada interactivo.
+6. Código Julia probado y contrastado científicamente.
+7. Tests conceptuales y numéricos con retroalimentación razonada.
+8. Referencias históricas y científicas pertinentes y verificadas.
+9. Contribución explícita al proyecto.
+10. Coherencia editorial con el resto del libro.
+
+---
+
+## 3. Ejercicio vertebrador: colector cilindroparabólico inspirado en La Africana
+
+Progresión: F00 Geometría → F01 Elasticidad → F02 Resistencia y energía (brazo aislado) → F03 Hiperestaticidad (refuerzo) → F04 Cálculo matricial (estructura transversal completa) → F05 Elementos finitos (generalizar, discretizar, comparar, verificar). En cada capítulo, los apartados 03–07 de la plantilla se apoyan en este problema común. La especificación común (§9, punto 12) es previa a cualquier capítulo.
+
+- **Plantilla.** Desde F00, el alumnado recibe una plantilla Quarto (`proyecto/plantilla-informe.qmd`) con secciones E00–E05 que va completando. Resultado: **un único informe técnico reproducible** (formulación, código Julia, resultados, verificaciones). No hay trabajos independientes.
+- **Progresión:**
+  - E00: geometría y datos;
+  - E01: materiales;
+  - E02: brazo aislado;
+  - E03: brazo reforzado;
+  - E04: costilla matricial;
+  - E05: análisis paramétrico, verificación e informe.
+- **Cargas progresivas:** peso propio, espejos, orientación respecto a la gravedad, viento idealizado. Temperatura, torsión, pandeo y vibraciones van como profundización. Se introduce la relación entre rigidez y precisión óptica.
+- **Clases de dato visibles:**
+  - documentado de La Africana;
+  - documentado de otras plantas;
+  - medido;
+  - resultado numérico;
+  - geometría idealizada;
+  - parámetro sintético;
+  - hipótesis docente.
+- **Aviso fijo:** «Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles».
+
+---
+
+## 4. Ciencia y código
+
+- **Lenguajes:**
+  - **Julia** es el lenguaje principal y común.
+  - **MATLAB, Python y otros lenguajes:** su código (CALFEM, repositorios previos) es documentación; lo necesario se adapta a Julia *(revisión del 2026-11-28, ADR-001; sustituye a «Python para verificación» y «equivalencias MATLAB/Octave»)*.
+  - **JS/TS:** solo para construir el libro.
+  - **Lean 4:** profundización puntual.
+- **`FIM.jl`.** Biblioteca docente incremental inspirada en CALFEM y sin cajas negras: el alumnado completa las funciones elementales, la transformación, el ensamblaje, el contorno, la resolución y los esfuerzos.
+- **Referentes:**
+  - CALFEM MATLAB: metodología, funciones, ejemplos graduados, manuales;
+  - CALFEM Python: documentación y fuente de resultados de referencia;
+  - Asap.jl: cálculo matricial en Julia;
+  - Ferrite.jl: implementación del MEF;
+  - Gridap.jl: formulación variacional;
+  - Pluto.jl: evaluar.
+- **Programación asistida con IA**, en el apartado 06 (Durante) y en el 07 (Después). Secuencia:
+  1. Especificación física y matemática.
+  2. Predicción.
+  3. Prompt razonado.
+  4. Plantilla.
+  5. Implementación incremental.
+  6. Tests independientes.
+  7. Depuración, incluida la **detección de errores sembrados** (transformación, orden de GDL, contorno, unidades, signos).
+  8. Interpretación.
+  9. Registro del uso de IA.
+- **Vía gratuita.** Siempre hay una vía equivalente sin IA de pago. JuliaDo y ClaudeDo se usan como formación complementaria.
+- **Benchmarks B-xx desde el inicio:** muelles, barras, celosías, vigas, hiperestáticas, pórticos y colector idealizado. Para cada uno: fuente (analítica, propia, biblioteca independiente o experimental) y tolerancias |a−b| ≤ atol + rtol·|b| justificadas por la escala.
+- **Ejecución.** Se mantiene `execute.enabled: false`. Las cifras del texto salen de `data/referencia/*.json`, generado y probado en Julia, mediante el shortcode `num`. El código mostrado sale de ficheros probados. Los interactivos JS se contrastan con el mismo JSON.
+
+---
+
+## 5. Historia, datos y narrativa visual (integradas en los capítulos)
+
+- **Historia.** Va en «Antes de clase» y en «Para profundizar». Algunos conceptos se introducen desde su problema original: el voladizo de Galileo (F02), la reciprocidad de Maxwell (F03), Turner–Clough–Martin–Topp (F04). Una cronología breve del MEF y de la tecnología termosolar (EuroTrough, SENERtrough, La Africana) acompaña a F00 y F05. Todo con fuente primaria o abierta verificada.
+- **Datos abiertos con ficha** (unidades, procedencia, licencia, clase):
+  - Sener;
+  - SolarPACES;
+  - PSA;
+  - Nevada Solar One: Egerer et al., *Scientific Data* 11, 98 (2024), DOI 10.1038/s41597-023-02896-4 (verificado en la Fase 0; datos en OEDI, DOI 10.25984/2001061, CC BY 4.0). Es otra planta y otro colector: sirve para contrastar órdenes de magnitud, no para dimensionar La Africana;
+  - ensayos de materiales.
+- **Narrativa visual** inspirada en el periodismo de datos de EL PAÍS: gráficos anotados, vistas coordinadas, escenarios. La tecnología debe **ahorrar tiempo docente o mejorar la comprensión**; el alumnado no aprende D3, Svelte, Lean ni MapLibre.
+
+| Tecnología | Uso |
+|:--|:--|
+| Quarto | Entorno único de aprendizaje |
+| OJS, Observable Plot, D3, SVG | Conceptos complejos durante la explicación |
+| Svelte + TS + Vite (en `interactive/`) | Solo para interactivos de mayor complejidad (ensamblaje, editor de la costilla), si P02 lo justifica |
+| MapLibre | Mapa de contexto en F00, si aporta |
+| FigureLabs | Ilustraciones originales (portada, geometría del colector), con autorización |
+| Reveal.js y Typst | Diapositivas de clase y cuadernos imprimibles (más adelante) |
+
+- **Vista sin JS.** Toda página tiene una vista útil sin JS. Teclado, foco, contraste AA y movimiento reducido son obligatorios.
+- **Identidad editorial propia**, con tokens claro y oscuro.
+
+### Prototipos (Fase 2; ramas o worktrees)
+
+| | Objetivo | Capítulo |
+|:--|:--|:--|
+| P01 | Tensor y Mohr 3D (OJS + D3) contrastado con Julia | F01 |
+| P02 | Ensamblaje matricial (Svelte + D3) contrastado con un **núcleo Julia mínimo** en ≥3 benchmarks | F04 |
+| P03 | Geometría paramétrica del colector, idéntica a E00 | F00 |
+| P04 | Del campo solar a la discretización (Closeread frente a implementación propia) | F00/F05 |
+| P05 | Mapa de contexto de la planta (MapLibre; teselas, atribución y términos verificados) | F00 |
+
+- **Criterios de cada prototipo:**
+  - utilidad docente (comprender una ecuación, descubrir relaciones, intuición física, detectar errores, uso real en clase);
+  - corrección científica (tolerancias abs+rel);
+  - accesibilidad;
+  - rendimiento (≤150 kB gz es un objetivo, no un límite);
+  - mantenimiento (versiones fijadas, build reproducible).
+
+---
+
+## 6. Reutilización, licencias y gobernanza
+
+- **Reutilización.** Se copia y adapta la infraestructura de resistencia y resonancia, con sus tests y registro de procedencia (repositorio, commit, archivo, licencia, cambios):
+  - motor de ejercicios con tolerancias;
+  - `pregunta`, `num`, `codigo`;
+  - `bloques.lua`;
+  - referencia JSON desde Julia;
+  - `tensiones.js` y `Tensiones.jl`;
+  - modo clase;
+  - `no_publicar.py`;
+  - navegación desde temario con duraciones;
+  - SCSS;
+  - plantilla de unidad de resonancia.
+  - Todo ello en una extensión local `_extensions/fim`.
+  - Nada de esto se hace antes de la Fase 1. No se modifican los repositorios de origen.
+- **Licencias.** Propuesta: MIT para el código y CC BY-SA 4.0 para el contenido original, **pendiente de confirmación expresa**. Los terceros conservan su licencia. Código, texto, figuras y datos se revisan por separado.
+- **Gobernanza:**
+  - `AGENTS.md` canónico; `CLAUDE.md` = `@AGENTS.md` + lo específico de Claude Code;
+  - ADR;
+  - identificadores permanentes (F, E, P, B);
+  - estados de validación: borrador IA → científica → computacional → tecnológica → **docente (profesor)**.
+- **Privacidad:**
+  - `privado/`: protegido en Git, en el render y con una comprobación post-render.
+  - `planificacion/`: no se publica en Pages, pero es visible en GitHub, así que no contiene material de terceros.
+
+## 7. Arquitectura del repositorio (objetivo)
+
+```text
+fim/
+├── AGENTS.md · CLAUDE.md · _quarto.yml · temario.toml → _navegacion.yml
+├── _extensions/fim/            # Lua, shortcodes, SCSS
+├── index.qmd · chapters/f00…f05/   # plantilla de 10 apartados
+├── proyecto/plantilla-informe.qmd  # informe E00–E05 del alumnado
+├── ejercicios/ (preguntas.yml)  · practicas/ (labs Julia: plantilla + tests)
+├── assets/{css,js,figures}/    · interactive/ (Svelte, solo si P02 lo justifica)
+├── code/julia/FIM.jl/ · code/julia/referencia/ → data/referencia/*.json
+├── data/ (con ficha) · references/   # sin code/python ni code/matlab (ADR-001, 2026-11-28)
+├── planificacion/ (no publicada) · privado/ (no versionada)
+└── scripts/ · tests/infra/ · tests/ciencia/
+```
+
+## 8. Prioridades (cada fase requiere autorización expresa)
+
+| | Resultado |
+|:--|:--|
+| **P0 · Fase 0** | Plan Maestro, contexto curricular, gobernanza |
+| P1 · Fase 1 | Infraestructura Quarto reutilizada y plantilla de capítulo |
+| P2 · Fase 2 | Prototipos P01–P05 con núcleo Julia mínimo |
+| P3 · Fase 3 | `FIM.jl` (núcleo matricial) |
+| P4 | Capítulos. Orden de **desarrollo**: especificación común del colector (ya en la Fase 0) → F04 → F03 → F02 → F01 → F05 → F00. Orden de **aprendizaje**: F00 → F05 |
+| P5 | Proyecto y plantilla de informe integrados |
+| P6 | Ampliaciones; publicación con permiso (`ENABLE_PAGES`) |
+
+---
+
+## 9. Fase 0 documental (lo único que se ejecuta al aprobar)
+
+La investigación web (CALFEM, fuentes históricas y de datos) puede delegarse en subagentes de solo lectura. La integración y la redacción las hago yo.
+
+1. `planificacion/plan-maestro.md`: esta v3.
+2. `planificacion/correspondencia-curricular.md`: matriz 280002/280003/101251/655013 ↔ previos ↔ F00–F05 ↔ resultados de aprendizaje, con la carga oficial de FIM. Se hace a partir de `privado/`, resumida sin citas extensas. **Si faltan guías (incluida la de FIM), queda marcado como pendiente y te aviso.**
+3. `planificacion/adr/`: 001 Julia · 002 JSON de referencia con `execute` desactivado · 003 Svelte condicionado · 004 MapLibre y teselas · 005 Closeread · 006 extensión local · 007 clases de dato · 008 `AGENTS.md`/`CLAUDE.md` · 009 núcleo Julia mínimo.
+4. `planificacion/inventario-reutilizacion.md`: resistencia, resonancia, JuliaDo, ClaudeDo, LeanLab. Para cada componente: commit, archivo, licencia y acción (copiar, adaptar o desde cero). Solo lectura.
+5. `planificacion/estudio-calfem-y-referencias.md`: CALFEM MATLAB y Python, Asap.jl, Ferrite.jl, Gridap.jl y Pluto.jl, con el mapeo de nombres hacia `FIM.jl`.
+6. `planificacion/benchmarks.md`: catálogo B-xx.
+7. `planificacion/fuentes-historia-datos.md`: hitos y conjuntos de datos con URL y estado (verificado o pendiente). Nada sin verificar se presenta como hecho.
+8. `planificacion/procedencia.md`: plantilla de registro y estados de validación.
+9. `AGENTS.md` canónico, que absorbe y actualiza las reglas de `CLAUDE.md`: Julia, sesión como unidad, plantilla de capítulo, criterios de aceptación, proyecto, tecnologías al servicio de la docencia, Bloque II, 655013, `privado/`. `CLAUDE.md` queda reducido a `@AGENTS.md` + lo específico de Claude Code.
+10. **Identidad:**
+    - `_quarto.yml`: título, subtítulo, «FIM · Bloque II».
+    - `index.qmd`: Bloque II, destino 655013, tabla F00–F05 con pregunta, horas presenciales y autónomas, entregable; proyecto visible desde la portada, en texto, sin imágenes de terceros.
+    - `README.md`.
+    - Solo se corrigen las denominaciones erróneas de nuestro bloque; «Bloque III» (Térmica) se respeta.
+11. **Protección** de `privado/` y `planificacion/`: exclusión en `project.render`, comprobación en `scripts/check_site.py` y su test. Es el único cambio de código, y es de infraestructura.
+12. `planificacion/especificacion-colector.md`: especificación común del colector docente, documental y sin código:
+    - geometría paramétrica (parábola, apertura, focal, módulos);
+    - ejes globales y locales;
+    - unidades SI y convenios de signos;
+    - materiales y secciones;
+    - tipologías (brazo, tirante, costilla, celosía o pórtico);
+    - hipótesis;
+    - apoyos y cargas (peso propio, espejos, orientación, viento idealizado);
+    - modelos E00–E05 y qué datos y funciones hereda cada uno.
+    - Cada valor lleva su clase de dato. Lo no documentado de La Africana se declara como hipótesis docente.
+13. `planificacion/lean-formalizaciones.md`: catálogo breve de formalizaciones posibles (Lean 4 + Mathlib), con capítulo asociado, enunciado informal, dificultad estimada y relación con LeanLab. Sin implementar.
+
+No se añaden LICENSE, dependencias, capítulos, prototipos, código científico ni la plantilla del alumnado. No se hace commit, push ni Pages.
+
+## Verificación de la Fase 0
+
+- `grep -rn "Bloque 3"` no devuelve coincidencias; cada «Bloque III» se revisa a mano.
+- `python3 -m unittest discover -s tests -v`, después `quarto render` y después `python3 scripts/check_site.py`: todo en verde. El test nuevo falla con un fichero señuelo temporal en `privado/` o en `planificacion/`.
+- Revisión de `index.qmd` en el navegador a 375 px y escritorio: teclado, foco y consola sin errores.
+- `CLAUDE.md` importa `@AGENTS.md` sin duplicar reglas.
+- Sumas: 240 por sesión, 1200 en total y ≈ 21,6 h autónomas.
+- Las referencias de historia y datos tienen su estado y URL.
+- Presentación de `git diff` para tu revisión, sin commit.
+- **Informe final:** documentos generados, comprobaciones realizadas, `git diff`, cuestiones pendientes y propuesta concreta de la Fase 1.
+
+## Única cuestión pendiente
+
+Carga no presencial oficial del Bloque II en la guía de FIM. Se confirma en la Fase 0 si la guía está en `privado/`.

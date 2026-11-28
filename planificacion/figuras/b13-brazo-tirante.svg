@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-labelledby="t13 d13" font-family="Helvetica, Arial, sans-serif" font-size="15">
+  <title id="t13">Benchmark B-13: brazo en voladizo reforzado con un tirante</title>
+  <desc id="d13">Brazo horizontal AB de longitud L empotrado en A. Tirante articulado entre C, situado a una altura h sobre A, y el extremo B; forma un ángulo alfa con el brazo. Carga vertical P hacia abajo en B. Ejes x a la derecha e y hacia arriba con origen en A.</desc>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#17354b"/>
+    </marker>
+    <marker id="fc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a3b12"/>
+    </marker>
+    <pattern id="rayado" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#17354b" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="380" fill="#ffffff"/>
+  <!-- muro -->
+  <rect x="70" y="40" width="30" height="290" fill="url(#rayado)"/>
+  <line x1="100" y1="40" x2="100" y2="330" stroke="#17354b" stroke-width="2"/>
+  <!-- brazo -->
+  <line x1="100" y1="260" x2="500" y2="260" stroke="#7d8f99" stroke-width="8"/>
+  <!-- tirante -->
+  <line x1="100" y1="80" x2="500" y2="260" stroke="#12665c" stroke-width="3"/>
+  <circle cx="100" cy="80" r="6" fill="#ffffff" stroke="#17354b" stroke-width="2"/>
+  <circle cx="500" cy="260" r="6" fill="#ffffff" stroke="#17354b" stroke-width="2"/>
+  <!-- carga -->
+  <line x1="500" y1="170" x2="500" y2="250" stroke="#8a3b12" stroke-width="3" marker-end="url(#fc)"/>
+  <!-- ángulo alfa en B -->
+  <path d="M 440 260 A 60 60 0 0 1 445.3 235.4" fill="none" stroke="#17354b" stroke-width="1.5"/>
+  <!-- cotas -->
+  <line x1="100" y1="300" x2="500" y2="300" stroke="#17354b" stroke-width="1" marker-start="url(#f)" marker-end="url(#f)"/>
+  <line x1="560" y1="80" x2="560" y2="260" stroke="#17354b" stroke-width="1" marker-start="url(#f)" marker-end="url(#f)"/>
+  <line x1="500" y1="80" x2="570" y2="80" stroke="#17354b" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <line x1="505" y1="260" x2="570" y2="260" stroke="#17354b" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <line x1="100" y1="80" x2="500" y2="80" stroke="#17354b" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <!-- ejes -->
+  <line x1="120" y1="200" x2="180" y2="200" stroke="#17354b" stroke-width="1.5" marker-end="url(#f)"/>
+  <line x1="120" y1="200" x2="120" y2="140" stroke="#17354b" stroke-width="1.5" marker-end="url(#f)"/>
+  <g fill="#17354b">
+    <text x="185" y="205">x</text>
+    <text x="126" y="145">y</text>
+    <text x="108" y="285">A</text>
+    <text x="508" y="252">B</text>
+    <text x="110" y="72">C</text>
+    <text x="290" y="320">L</text>
+    <text x="570" y="175">h</text>
+    <text x="418" y="248">α</text>
+    <text x="508" y="190" fill="#8a3b12">P</text>
+    <text x="290" y="140" fill="#12665c">tirante E_t A_t, L_t</text>
+    <text x="230" y="250">brazo E, A, I</text>
+    <text x="20" y="370" font-size="13">Empotramiento en A · articulaciones en B y C · carga P vertical hacia abajo en B</text>
+  </g>
+</svg>

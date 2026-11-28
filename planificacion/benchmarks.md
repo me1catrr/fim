@@ -1,0 +1,70 @@
+# Catálogo de benchmarks (B-xx)
+
+Especificación de los casos de verificación que deberán superar el núcleo
+Julia mínimo (Fase 2), `FIM.jl` (Fase 3) y los módulos JavaScript de los
+interactivos. **Estado de todos: especificado (sin implementar).**
+
+## Criterios generales
+
+- **Hipótesis por defecto:** pequeñas deformaciones, material elástico
+  lineal, isótropo y homogéneo; modelo plano salvo indicación; Euler–Bernoulli
+  en vigas; cargas estáticas.
+- **Unidades:** SI (N, m, Pa). Las magnitudes se especifican de forma
+  simbólica; los juegos de valores numéricos se fijan al implementar, con
+  órdenes de magnitud realistas (acero: E ≈ 2,1·10¹¹ Pa).
+- **Comparación:** |a − b| ≤ atol + rtol·|b|, componente a componente.
+  - `rtol`: 1e-10 en soluciones analíticas resueltas con aritmética
+    `Float64` en sistemas pequeños; 1e-9 en el contraste JS ↔ Julia. Se
+    justifica con el número de condición de **K** (rtol ≳ κ(K)·eps).
+  - `atol`: 1e-12 × magnitud característica del problema (por ejemplo
+    PL/EA para desplazamientos axiales, PL³/EI para flechas, P para fuerzas),
+    para evitar falsos fallos en componentes nulas.
+  - Convergencia: pendiente observada en escala log–log con tolerancia ±0,1.
+  - Datos experimentales: tolerancia según la incertidumbre declarada en su
+    ficha (D-xx).
+- **Tipos de referencia:** `analítica` (solución cerrada), `propia`
+  (implementación FIM), `independiente` (resultados de CALFEM u otra biblioteca, usados como documentación: ADR-001),
+  `experimental` (datos medidos con ficha).
+- **Cada benchmark comprueba además:** equilibrio global (reacciones +
+  cargas = 0), simetría de **K**, ausencia de modos rígidos tras imponer el
+  contorno (rango completo) y, cuando proceda, igualdad entre trabajo de las
+  cargas y energía de deformación (teorema de Clapeyron).
+
+## Catálogo
+
+| ID | Cap. | Caso | Magnitudes de control | Referencia | Tipo |
+|:--|:--|:--|:--|:--|:--|
+| B-01 | F01 | Tensor de tensiones con estructura conocida [[a, b, 0], [b, a, 0], [0, 0, c]] | Principales a+b, a−b, c; invariantes I₁, I₂, I₃ | Analítica | analítica |
+| B-02 | F01 | Energía de deformación isótropa con deformaciones aleatorias (semilla fija) | W > 0 si μ > 0 y 3λ + 2μ > 0; W = ½ σ:ε | Analítica | analítica |
+| B-03 | F04 | Dos muelles en serie, extremo fijo, fuerza F en el extremo libre | u₂ = F(1/k₁ + 1/k₂); reacción −F | Analítica | analítica |
+| B-04 | F02/F04 | Barra empotrada–libre, carga axial P en el extremo | δ = PL/(EA); N = P | Analítica | analítica |
+| B-05 | F04/F05 | Barra empotrada–libre con carga axial uniforme q | u(L) = qL²/(2EA); con elementos lineales y cargas consistentes, desplazamientos nodales exactos | Analítica | analítica |
+| B-06 | F04 | Celosía simétrica de dos barras (ángulo θ con la horizontal), carga vertical P en el nudo común | N = P/(2 sen θ); δ = PL/(2EA sen²θ) | Analítica | analítica |
+| B-07 | F04 | Celosía plana del ejemplo `exs_bar2` de CALFEM y pórtico plano de `exs_beam2` (datos adaptados con atribución MIT; ver estudio de CALFEM) | Desplazamientos, esfuerzos y reacciones | CALFEM Python 3.6.16 | independiente |
+| B-08 | F02/F04 | Voladizo con carga puntual P en el extremo | δ = PL³/(3EI); θ = PL²/(2EI); M_emp = PL | Analítica | analítica |
+| B-09 | F02/F04 | Voladizo con carga uniforme q | δ = qL⁴/(8EI); θ = qL³/(6EI) | Analítica | analítica |
+| B-10 | F02 | Viga biapoyada con carga uniforme q | δ_máx = 5qL⁴/(384EI); M_máx = qL²/8 | Analítica | analítica |
+| B-11 | F03/F04 | Viga empotrada–apoyada con carga uniforme q | R_apoyo = 3qL/8; M_emp = qL²/8 | Analítica | analítica |
+| B-12 | F03/F04 | Viga continua de dos vanos iguales L con carga uniforme q | Reacciones 3qL/8, 5qL/4, 3qL/8 | Analítica | analítica |
+| B-13 | F02/F03/F04 | Brazo en voladizo reforzado con tirante articulado en el extremo, incluida la deformación axil del brazo ([derivación](derivaciones/b13-brazo-tirante.md)) | X = P sen α (L³/3EI) / f₁₁, f₁₁ = sen²α L³/3EI + cos²α L/EA + L_t/E_tA_t; δ = (P − X sen α) L³/3EI; límite EA → ∞: δ = P/(k_b + k_t) | Flexibilidad (analítica) + rigidez (verificación preliminar, error relativo ≤ 4·10⁻¹⁵) + CALFEM (pendiente) | analítica |
+| B-14 | F04 | Pórtico de un vano con pilares biempotrados y dintel muy rígido, carga horizontal H | Rigidez lateral 24 E I_c / h³ (límite I_dintel → ∞) | Analítica (caso límite) | analítica |
+| B-15 | F04 | Propiedades de matrices elementales: barra 2D (4×4), viga 2D (4×4), pórtico 2D (6×6) | Simetría; rango 1, 2 y 3; núcleo = modos rígidos | Analítica | analítica |
+| B-16 | F04 | Invariancia ante rotación: elemento de barra girado un ángulo arbitrario | Kg = Tᵀ Kl T simétrica y con mismo espectro no nulo | Analítica | analítica |
+| B-17 | F05 | Convergencia: barra con carga axial lineal q(x) = q₀x/L y n elementos lineales | Error de energía ∝ h² (pendiente 2 en log–log) | Analítica | analítica |
+| B-18 | F05 | Viga con elementos de Hermite y carga uniforme con vector consistente | Desplazamientos y giros nodales exactos | Analítica | analítica |
+| B-19 | F04/F05 | Costilla transversal del colector idealizado (modelo E04) | Desplazamientos, esfuerzos, reacciones | Propia frente a CALFEM Python | independiente |
+| B-20 | F05 | Modelo integrador del colector (E05) con cargas de la especificación | Sensibilidad de la flecha ante orientación y viento idealizado | Propia; contraste de órdenes de magnitud con datos D-xx | propia |
+
+## Reglas de implementación (Fases 2 y 3)
+
+- Los valores de referencia se generan en Julia y se guardan en
+  `data/referencia/*.json` con versión de Julia, de `FIM.jl` y fecha
+  (ADR-002).
+- Una solución analítica se implementa de forma **independiente** del código
+  que verifica: no se reutilizan funciones del motor para calcular la
+  referencia.
+- Los resultados de CALFEM son documentación (ADR-001, revisión del
+  2026-11-28). Se toman de sus salidas publicadas (`tests/example_outputs.py`)
+  o los obtiene el equipo docente fuera del curso, con la versión anotada. Se
+  guardan como JSON con procedencia, de modo que ni los tests de FIM ni el
+  alumnado necesitan MATLAB, Python ni CALFEM.

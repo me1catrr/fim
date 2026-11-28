@@ -1,0 +1,264 @@
+# Especificación común del colector docente
+
+Fase 0 · 2026-11-27 · Estado: `borrador-ia`, pendiente de revisión
+científica y docente. Documento **previo a cualquier capítulo** (también a
+F04, que será el primero en desarrollarse). Define la geometría, los ejes, las
+unidades, los convenios de signos, los materiales, las hipótesis, los apoyos,
+las cargas y la evolución de los modelos E00–E05, de modo que ejemplos,
+figuras, interactivos y código no tengan que rehacerse.
+
+> **Aviso fijo.** Secuencia de modelos docentes idealizados, **inspirados** en
+> los colectores cilindroparabólicos de la planta termosolar La Africana. No es
+> un cálculo industrial certificado ni reproduce planos constructivos no
+> disponibles. No se atribuyen a la instalación real dimensiones o
+> propiedades no documentadas.
+
+## 1. Clases de dato (ADR-007)
+
+Cada valor de este documento lleva una clase:
+
+| Abrev. | Clase |
+|:--|:--|
+| DOC-LA | Documentado · La Africana |
+| DOC-OP | Documentado · otras plantas o colectores |
+| NOR | Valor normativo o de referencia publicado (norma, atmósfera estándar) |
+| MED | Medido experimentalmente (conjunto de datos D-xx) |
+| NUM | Resultado numérico de un modelo identificado |
+| IDE | Geometría idealizada |
+| SIN | Parámetro sintético |
+| HIP | Hipótesis docente |
+
+Las fuentes y su estado de verificación están en
+[fuentes-historia-datos.md](fuentes-historia-datos.md). Mientras un valor
+DOC no esté verificado, se usa como **SIN** con el mismo orden de magnitud.
+
+## 2. Unidades
+
+- SI coherente en todo el código y en los ficheros de datos: **N, m, Pa, kg,
+  s, rad**. Los resultados se presentan, cuando ayude a la lectura, en kN, mm,
+  MPa y grados, indicando la conversión.
+- Ángulos internos en radianes; en el texto y en los controles interactivos,
+  en grados.
+- Ninguna función del motor recibe magnitudes en unidades mezcladas.
+
+## 3. Sistemas de referencia y convenios de signos
+
+### 3.1 Ejes globales
+
+Triedro dextrógiro ligado al terreno (HIP):
+
+- **z**: eje longitudinal del colector (eje de giro, paralelo al tubo
+  receptor).
+- **y**: vertical, positivo hacia arriba (opuesto a la gravedad).
+- **x**: horizontal, perpendicular a z, tal que (x, y, z) sea dextrógiro.
+
+Los modelos planos (E02–E05) se formulan en el **plano transversal x–y**
+(sección del colector). La gravedad es **g = (0, −g, 0)**.
+
+### 3.2 Ejes propios del colector y ángulo de seguimiento
+
+- Ejes (ξ, η) solidarios con la parábola: origen en el vértice, η según el
+  eje óptico (hacia el foco), ξ en la sección transversal.
+- **Eje de seguimiento:** recta paralela a z que pasa por el punto O_g del eje
+  óptico situado a una distancia e_g del vértice (e_g > 0 hacia el foco).
+  **El origen de los ejes globales se sitúa en el eje de seguimiento**; su
+  altura sobre el terreno, H_g, es un parámetro aparte (HIP).
+- **Ángulo de seguimiento θ:** giro del conjunto giratorio (reflector,
+  brazos, estructura central) alrededor del eje de seguimiento, positivo
+  antihorario visto desde +z. θ = 0: apertura al cénit (eje óptico
+  vertical). Rango de estudio y posición de abrigo: HIP, a fijar con fuentes
+  (§11).
+- **Cinemática del giro.** Un punto de coordenadas propias p = (ξ, η) ocupa
+  la posición global
+
+  r(θ) = R(θ) · (p − (0, e_g)),  con R(θ) = [[cos θ, −sen θ], [sen θ, cos θ]].
+
+  Por ejemplo, el foco está en r_F = (−(f − e_g) sen θ, (f − e_g) cos θ): con
+  θ > 0 el eje óptico se inclina hacia −x.
+- **Elección de e_g.** e_g no cambia la geometría del reflector, pero sí:
+  (i) el punto de apoyo de la estructura transversal en los modelos E04–E05,
+  (ii) el par gravitatorio respecto del eje, M_g(θ) = −m g x_G(θ), que debe
+  equilibrar el accionamiento. En E00 se calcula el centro de gravedad
+  (ξ_G, η_G) del conjunto giratorio y se adopta **e_g = η_G (HIP)**, que
+  anula el par gravitatorio para cualquier θ. Situar el eje cerca del centro
+  de gravedad es una práctica habitual para reducir el par de accionamiento
+  (afirmación pendiente de fuente). Una rotación alrededor del vértice
+  (e_g = 0) solo vale como ilustración geométrica.
+
+### 3.3 Ejes locales de barra y signos
+
+El convenio completo, con figura, relaciones entre acciones nodales y
+esfuerzos internos y correspondencia con CALFEM, está en
+[convenio-signos.md](convenio-signos.md) (ADR-010, **pendiente de
+aprobación docente**). Resumen:
+
+- Eje local x̄ del nodo i al j; ȳ = x̄ girado 90° antihorario.
+- Desplazamientos, giros, fuerzas y momentos nodales: positivos según los
+  ejes (globales o locales, según el contexto); giro antihorario positivo.
+- Esfuerzos internos: N positivo a tracción; M positivo si tracciona la fibra
+  ȳ < 0; V con dM/dx̄ = V (por confirmar con ERM-I/ERM-II). Al comparar con
+  CALFEM: V_FIM = −V_CALFEM.
+- Grados de libertad por nodo: barra articulada 2D (u_x, u_y); viga-pórtico 2D
+  (u_x, u_y, φ_z). Numeración global nodo a nodo, en este orden, base 1.
+
+### 3.4 Componentes estructurales (terminología común)
+
+| Componente | Descripción en el modelo docente | Papel mecánico (HIP) |
+|:--|:--|:--|
+| Reflector (facetas de espejo) | Superficie parabólica de vidrio | Aporta masa y superficie expuesta al viento; **no aporta rigidez** |
+| Apoyos de espejo | Puntos de unión faceta–brazo | Transmiten cargas puntuales; en ellos se miden los giros para la precisión óptica (§9) |
+| Brazo | Elemento en voladizo desde la estructura central hasta los apoyos de espejo | Viga a flexión y axil (E02, E03) |
+| Tirante | Refuerzo articulado del brazo | Barra a axil (E03) |
+| Estructura transversal (costilla) | Brazos de ambos lados unidos a la estructura central en una misma sección | Pórtico o celosía plana (E04, E05) |
+| Estructura central | Tubo o cajón de torsión longitudinal (SENERtrough: tubo de torsión) | En el plano: nudo central; su rigidez a torsión se modela con un muelle de giro k_φ (§7) |
+| Pilonos y accionamiento | Soportes de la estructura central; un pilono lleva el accionamiento | Restringen traslaciones; el giro queda bloqueado en el accionamiento |
+| Uniones | Brazo–estructura central: rígida; brazo–tirante y tirante–anclaje: articuladas; faceta–brazo: puntual articulada | Uniones semirrígidas: ampliación |
+
+## 4. Geometría paramétrica (E00)
+
+### 4.1 Parábola
+
+En ejes propios: η = ξ² / (4f), con ξ ∈ [−W/2, W/2].
+
+| Parámetro | Símbolo | Relación | Clase |
+|:--|:--|:--|:--|
+| Parámetro | Símbolo | Valor de referencia | Clase y fuente |
+|:--|:--|:--|:--|
+| Apertura | W | 5,76 m | DOC-OP: LS-3 y EuroTrough ET150 (G-02, G-03). Price et al. (2002) dan 5,76 m; otra fuente da 5,77 m (discrepancia de 1 cm) |
+| Distancia focal | f | 1,71 m | DOC-OP: LS-3 y EuroTrough ET150 (G-02, G-03) |
+| Ángulo de borde | φ_r | tan(φ_r / 2) = W / (4f) → ≈ 80,2° | Derivado (cálculo propio) |
+| Profundidad de la parábola | h | h = W² / (16 f) → ≈ 1,21 m | Derivado (cálculo propio) |
+| Posición del receptor | — | foco (ξ, η) = (0, f) | Derivado |
+| Longitud de módulo | L_m | 12 m | DOC-OP: LS-3 y EuroTrough (G-02, G-03) |
+| Módulos por colector (SCA) | n_m | 12 | **DOC-LA**: La Africana, 12 módulos por SCA de 150 m (T-10). La longitud de módulo de La Africana (≈ 12,5 m = 150/12) es una inferencia, no un dato publicado |
+| Tipología estructural de referencia | — | Tubo de torsión con brazos de chapa estampada (SENERtrough) | **DOC-LA** (fuente secundaria, T-07, G-05). Sus cotas no son públicas |
+| Separación entre costillas (brazos) | s_c | — | HIP |
+| Posición del eje de giro respecto al vértice | e_g | — | HIP |
+
+**No documentado para La Africana** (no se ha encontrado fuente pública):
+apertura, focal, ángulo de borde, secciones y materiales del tubo de torsión,
+brazos y pilonos, altura del eje, cimentaciones, velocidad de abrigo, cargas de
+diseño y frecuencias propias. Por eso **el colector docente usa la geometría
+verificada de LS-3/EuroTrough (DOC-OP)** con la tipología de tubo de torsión y
+brazos de SENERtrough, y se presenta como «inspirado en» La Africana, sin
+atribuirle ningún dimensionado.
+
+### 4.2 Discretización inicial
+
+- Nudos de la costilla transversal: puntos de apoyo de los espejos sobre la
+  parábola (n_e por semiapertura, HIP), unión con la estructura de torsión y
+  apoyo en el pilar.
+- Tabla de nudos (coordenadas en m) y tabla de conectividad (base 1, sin
+  columna de número de elemento, como CALFEM Python) generadas por una única
+  función Julia (`geometria_colector` → `nudos`, `topologia`).
+- E00 produce la geometría; los modelos posteriores **la leen**, no la
+  redefinen.
+
+## 5. Material y secciones (E01)
+
+| Propiedad | Valor | Clase | Nota |
+|:--|:--|:--|:--|
+| Material estructural | Acero estructural (S275 o S355) | HIP | SENERtrough usa acero al carbono (fuente secundaria, G-05); la calidad concreta no es pública |
+| Módulo de elasticidad E | 210 GPa | NOR | CTE DB SE-A, tabla 4.1 (D-07); vigencia frente al Código Estructural pendiente |
+| Coeficiente de Poisson ν | 0,3 | NOR | Ídem |
+| Módulo de cortante G | 81 GPa (≈ E / (2(1 + ν))) | NOR | Ídem |
+| Densidad ρ | 7850 kg/m³ | NOR | Ídem |
+| Coeficiente de dilatación α | 1,2·10⁻⁵ K⁻¹ | NOR | Ídem; solo itinerario C (efectos térmicos) |
+| Límite elástico f_y | S275: 275 MPa (t ≤ 16 mm); S355: 355 MPa (t ≤ 16 mm) | NOR | Ídem; disminuye con el espesor |
+| Masa superficial de los espejos | m_e (kg/m²) | SIN | Pendiente de fuente (vidrio + soporte) |
+
+Secciones (HIP): brazo y costilla con perfiles tubulares o abiertos de
+catálogo; A, I y, si procede, W de catálogo comercial con fuente, fijados en
+la Fase 2. La estructura de torsión central se idealiza en el plano como
+**nudo rígido** o como barra de gran rigidez (HIP declarada).
+
+## 6. Hipótesis de cálculo (comunes a todos los modelos)
+
+1. Pequeños desplazamientos y pequeñas deformaciones; régimen elástico
+   lineal; material homogéneo e isótropo.
+2. Análisis estático; las cargas de viento se tratan como estáticas
+   equivalentes (la respuesta dinámica queda fuera; ver `resonancia`).
+3. Modelos planos en x–y (E02–E05); el comportamiento longitudinal y la
+   torsión del tubo central son ampliación.
+4. Euler–Bernoulli en vigas (Timoshenko como ampliación); barras de celosía
+   articuladas cuando se indique.
+5. Uniones: rígidas o articuladas según el modelo, siempre declaradas.
+6. Sin inestabilidad en el núcleo (pandeo y estabilidad: itinerario C).
+7. Los espejos transmiten cargas a la costilla, pero no aportan rigidez
+   (HIP).
+
+## 7. Apoyos y condiciones de contorno
+
+| Modelo | Apoyo | Tipo | Clase |
+|:--|:--|:--|:--|
+| E02 brazo aislado | Unión con la estructura de torsión | Empotramiento | HIP |
+| E03 brazo reforzado | Unión con la estructura de torsión + tirante articulado anclado a un punto fijo | Empotramiento + articulación | HIP |
+| E04 estructura transversal | Nudo central en el eje de seguimiento | u_x = u_y = 0; giro φ_z restringido por un muelle k_φ que representa la rigidez a torsión de la estructura central hasta el accionamiento (k_φ ≈ GJ/ℓ, HIP; J se da como dato de sección, sin desarrollar la teoría de torsión, por decisión del profesor del 2026-11-28). Caso base: sección del accionamiento, k_φ → ∞ (giro impedido) | HIP |
+| E05 modelo integrador | Igual que E04, con k_φ finito y estudio de sensibilidad | Igual que E04 | HIP |
+
+Antes de resolver, cada modelo comprueba que no hay mecanismos (rango de la
+matriz reducida) y que las reacciones equilibran las cargas.
+
+**Caso límite docente:** con k_φ = 0 la estructura transversal es un
+mecanismo de giro alrededor del eje. La matriz reducida es singular y
+`resolver` debe detectarlo y explicarlo antes de intentar la resolución. Con
+cargas simétricas y e_g = η_G el sistema sigue siendo singular: la carga no
+activa el mecanismo, pero la matriz no puede factorizarse. Es una buena
+ocasión para distinguir mecanismo y carga compatible.
+
+## 8. Cargas
+
+| Caso | Expresión | Clase | Modelos |
+|:--|:--|:--|:--|
+| Peso propio | ρ g A por unidad de longitud de barra | NOR + HIP | E02–E05 |
+| Peso de los espejos | m_e g × ancho tributario, aplicado en los nudos de apoyo de los espejos | SIN | E02–E05 |
+| Orientación | Componentes de la gravedad en ejes propios (ξ, η): (−g sen θ, −g cos θ), con e_ξ = (cos θ, sen θ) y e_η = (−sen θ, cos θ) en globales | derivado | E02–E05 |
+| Viento idealizado | Dirección horizontal (±x) en ejes globales; los coeficientes dependen del ángulo relativo entre viento y apertura, que se obtiene de θ. q = ½ ρ_a v²; fuerzas y momentos mediante coeficientes adimensionales de ensayos en túnel (Hosoya et al., 2008, D-04). Contraste de órdenes de magnitud con las medidas de Nevada Solar One (D-01, D-02; colector distinto, W = 5 m). Referencia normativa de presión dinámica: CTE DB SE-AE (D-08; densidad del aire 1,25 kg/m³; zona de Posadas pendiente) | DOC-OP + MED + NOR + HIP | E05 (E04 opcional) |
+| Temperatura | ΔT uniforme en barras | HIP | Itinerario C |
+
+No se emplean combinaciones normativas: los casos son docentes. Cuando se use
+un coeficiente aerodinámico, se indicará su fuente (D-xx), el rango de
+validez y la orientación a la que corresponde.
+
+## 9. Rigidez y precisión óptica
+
+La deformación de la estructura modifica la pendiente local de los espejos;
+un error de pendiente δ desvía el rayo reflejado aproximadamente 2δ. En E05 se
+relacionarán los giros calculados en los apoyos de los espejos con la
+desviación angular y con la posibilidad de que el rayo no alcance el tubo
+receptor. Los umbrales cuantitativos (errores de pendiente admisibles,
+diámetro del receptor) solo se usarán con fuente verificada; si no la hay, se
+presentarán como HIP.
+
+## 10. Evolución de los modelos y herencia
+
+| Modelo | Capítulo | Estructura | Hereda de | Funciones Julia previstas (nombres del estudio de CALFEM) | Benchmarks |
+|:--|:--|:--|:--|:--|:--|
+| E00 | F00 | Geometría, nudos, conectividad, centro de gravedad del conjunto giratorio y elección de e_g, clases de dato | — | `geometria_colector`, `numerar_gdl` | — |
+| E01 | F01 | Material; estado tensional en un punto crítico | E00 | `matriz_constitutiva`, utilidades de tensores | B-01, B-02 |
+| E02 | F02 | Brazo aislado en voladizo (peso propio + espejos, orientación) | E00, E01 | Funciones analíticas de flecha y giro; energía | B-08, B-09 |
+| E03 | F03 | Brazo reforzado con tirante (hiperestático de grado 1) | E02 | Flexibilidad; comparación con E02 ([derivación B-13](derivaciones/b13-brazo-tirante.md)) | B-11, B-13 |
+| E04 | F04 | Estructura transversal completa (pórtico o celosía plana) | E00–E03 | `rigidez_barra2d`, `rigidez_viga2d`, `ensamblar!`, `resolver`, `extraer_desplazamientos`, `esfuerzos_viga2d` | B-04…B-07, B-13…B-16, B-19 |
+| E05 | F05 | Modelo integrador: discretización, análisis paramétrico (θ, viento), verificación, precisión óptica | E00–E04 | Funciones de forma, matrices elementales por integración, convergencia | B-17, B-18, B-20 |
+
+Reglas de continuidad:
+
+- Un único fichero de parámetros (previsto: `data/colector/parametros.toml`,
+  Fase 2), con la clase de cada valor; todo modelo lo lee.
+- E03 debe reproducir E02 cuando la rigidez del tirante tiende a cero; E04
+  debe reproducir E02/E03 en el subconjunto equivalente; E05 debe converger a
+  E04 al refinar. Estas igualdades son tests.
+- Figuras e interactivos leen los mismos datos de referencia (ADR-002).
+
+## 11. Pendiente
+
+1. Cotas oficiales de SENERtrough (apertura y focal) en la ficha técnica de
+   Sener; si se publican, decidir si sustituyen a las de LS-3/EuroTrough.
+2. Masa superficial de espejos y propiedades de secciones con fuente.
+3. Selección de coeficientes aerodinámicos concretos de D-04 (casos, ángulos)
+   y zona eólica de Posadas en el CTE (D-08).
+4. Rango de θ y posición de abrigo (el colector de Nevada Solar One se pone
+   en defensa 30° por debajo del horizonte; no extrapolar a SENERtrough).
+5. Aprobación del convenio de signos de esfuerzos (§3.3, ADR-010).
+6. Fuente para la práctica de situar el eje de seguimiento cerca del centro de gravedad (§3.2) y valor de k_φ (§7).
+7. Revisión científica y aprobación docente del profesor.

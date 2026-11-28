@@ -1,0 +1,32 @@
+# ADR-011 · Nomenclatura de `FIM.jl`
+
+- **Estado:** Aceptada en principio por el profesor (2026-11-27). Las firmas
+  concretas se fijarán al implementar el núcleo mínimo (ADR-009).
+
+## Decisión
+
+- Nombres **descriptivos en español**, sin tildes, en `snake_case`, con el
+  patrón `<magnitud>_<elemento><dimensión>`; `!` en las funciones que
+  modifican sus argumentos (convención de Julia); tipos en `CamelCase` solo
+  si hacen falta.
+- **Una sola implementación**: no se crean alias en inglés ni una API
+  paralela. La correspondencia con CALFEM se documenta en una tabla y en cada
+  ejemplo del libro que la utilice.
+
+## Correspondencia de referencia
+
+| `FIM.jl` | CALFEM | Función |
+|:--|:--|:--|
+| `rigidez_muelle` | `spring1e` | Rigidez de muelle |
+| `rigidez_barra2d` | `bar2e` | Matriz de rigidez de barra plana |
+| `esfuerzos_barra2d` | `bar2s` | Esfuerzo axil de barra plana |
+| `rigidez_viga2d` | `beam2e` | Rigidez de elemento de viga-pórtico plano (axil + flexión, 6×6) |
+| `esfuerzos_viga2d` | `beam2s` | Recuperación de esfuerzos (con la conversión de V del ADR-010) |
+| `rigidez_viga3d` | `beam3e` | Elemento espacial (ampliación) |
+| `ensamblar!` | `assem` | Ensamblaje (modifica K y f) |
+| `resolver` | `solveq` | Resolución por partición, sin inversa, con comprobación previa de mecanismos |
+| `extraer_desplazamientos` | `extract_ed` (`extract_eldisp` en Python) | Desplazamientos elementales |
+| `matriz_constitutiva` | `hooke` | Matriz constitutiva |
+
+Tabla completa y diferencias de API (topología, numeración, ensamblaje en el
+sitio): [estudio de CALFEM](../estudio-calfem-y-referencias.md), §4.

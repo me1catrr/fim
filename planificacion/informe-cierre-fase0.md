@@ -1,0 +1,121 @@
+# Informe de cierre de la Fase 0 (documental)
+
+Fecha: 2026-11-27 · Estado: **pendiente de revisión científica del profesor**.
+No se ha hecho commit, push ni ningún cambio en GitHub Pages.
+
+## 1. Alcance ejecutado
+
+Según el Plan Maestro v3 (§9): solo documentación, gobernanza, identidad y
+protección de `privado/` y `planificacion/`. No se han implementado
+capítulos, prototipos ni código científico, no se han instalado
+dependencias y no se ha modificado ningún otro repositorio.
+
+## 2. Documentos generados
+
+| Documento | Contenido | Estado |
+|:--|:--|:--|
+| [plan-maestro.md](plan-maestro.md) | Plan v3 con las correcciones finales | Aprobado |
+| [especificacion-colector.md](especificacion-colector.md) | Ejes, eje y ángulo de seguimiento, componentes, geometría, material, hipótesis, apoyos, cargas, precisión óptica, evolución E00–E05 | Borrador para revisión |
+| [convenio-signos.md](convenio-signos.md) + [figura](figuras/convenio-signos.svg) | Ejes, acciones nodales frente a esfuerzos internos, equilibrio, correspondencia con CALFEM | Propuesta (ADR-010) |
+| [benchmarks.md](benchmarks.md) | 20 casos B-xx con tolerancias abs+rel | Especificado |
+| [derivaciones/b13-brazo-tirante.md](derivaciones/b13-brazo-tirante.md) + [figura](figuras/b13-brazo-tirante.svg) | Flexibilidad, energía, casos límite, rigidez y verificación numérica preliminar | Borrador verificado numéricamente |
+| [correspondencia-curricular.md](correspondencia-curricular.md) | Datos de las cuatro guías, hallazgos, matriz tema a tema (ERM-II, CDE → F01–F05 → CAE), competencias, carga y decisiones propuestas | Completa salvo la guía de FIM |
+| [estudio-calfem-y-referencias.md](estudio-calfem-y-referencias.md) | CALFEM MATLAB y Python, Asap, Ferrite, Gridap, Pluto; nombres de `FIM.jl` | Borrador |
+| [inventario-reutilizacion.md](inventario-reutilizacion.md) | resistencia, resonancia, juliado, claudedo, leanlab: copiar, adaptar, referencia o desde cero | Borrador |
+| [fuentes-historia-datos.md](fuentes-historia-datos.md) | H-01…H-27, T-01…T-14, D-01…D-08, G-01…G-06 con URL y estado | Borrador |
+| [lean-formalizaciones.md](lean-formalizaciones.md) | L-01…L-13 con nombres de Mathlib vistos en la documentación | Borrador, nada compilado |
+| [procedencia.md](procedencia.md) | Registro (vacío: no se ha copiado nada) y estados de validación | Plantilla |
+| [adr/](adr/README.md) | ADR-001…011 | Ver índice |
+| `AGENTS.md` / `CLAUDE.md` | Instrucciones canónicas; `CLAUDE.md` importa `@AGENTS.md` | Vigente |
+| `index.qmd`, `_quarto.yml`, `README.md` | Identidad Bloque II y ejercicio vertebrador en la portada | Vigente |
+| `scripts/check_site.py` + test | Rechaza `privado/` y `planificacion/` en `_book/` | Vigente |
+| `assets/css/fim.css`, `fim-claro.scss`, `fim-oscuro.scss` | Estética renovada el 2026-11-28: temas claro y oscuro (según la preferencia del usuario); cabecera con esquema original del colector; ruta F00–F05; tarjetas numeradas. Además: tablas desplazables en móvil y foco visible | Vigente |
+| `scripts/check_site.py` (ajuste) | Acepta el id repetido de las hojas alternativas claro/oscuro de Quarto (solo `<link class="quarto-color-scheme…">`); test añadido | Vigente |
+
+## 3. Comprobaciones realizadas
+
+- `python3 -m unittest discover -s tests -v`: 11 tests superados (2 nuevos).
+- `quarto render` (Quarto 1.10.19) sin errores; `python3 scripts/check_site.py`: OK.
+- Ficheros señuelo en `privado/` y `planificacion/`: no aparecen en `_book/`
+  ni en `search.json`; una fuga simulada hace fallar el comprobador.
+- Navegador (375 px y escritorio): sin desbordamiento horizontal, sin errores
+  de consola, foco visible con teclado en el índice lateral y en la barra
+  lateral, tabla de la portada desplazable en móvil.
+- Aritmética: cinco sesiones de 240 min (1200 min) y ≈ 21,6 h autónomas.
+- Enlaces relativos de los documentos de planificación: todos válidos.
+- B-13: solución por flexibilidad frente a rigidez en Julia 1.12.3 (script
+  externo al repositorio), con error relativo ≤ 4·10⁻¹⁵, equilibrio global,
+  Clapeyron y casos límite.
+- Convenio de cortante y flector de CALFEM comprobado en el código fuente de
+  `beam2s.m`.
+- Guías 280002, 280003, 101251 y 655013 (curso 2026/27) leídas desde
+  `privado/`, que Git ignora (`.gitignore`, `/privado/`) y no aparece en
+  `_book/`. Se resumen sin citas extensas ni datos personales.
+
+## 4. Decisiones del profesor recogidas (2026-11-27)
+
+1. Licencias **aceptadas en principio**: MIT para código (también Lean) y
+   CC BY-SA 4.0 para textos, ejercicios y figuras originales; terceros con su
+   licencia. Ficheros de licencia: tras la confirmación definitiva.
+2. Convenio de signos de ERM-I/ERM-II con conversión documentada a CALFEM;
+   aprobación solo tras revisar la figura (ADR-010, propuesta).
+3. Nomenclatura de `FIM.jl` en español con correspondencia CALFEM (ADR-011,
+   aceptada en principio).
+4. (2026-11-28) El alumnado de Electricidad y Electrónica ha cursado ERM-I
+   (280002). Su temario es la referencia de los previos de F00.
+5. (2026-11-28) No se profundiza en la torsión. En E04, J del tubo de
+   torsión es un dato y k_φ ≈ GJ/ℓ una hipótesis docente.
+6. (2026-11-28) F05 incorpora el método de Galerkin en «Durante», a partir de
+   los trabajos virtuales de F02, y la integración de Gauss–Legendre en
+   «Después». La sesión sigue siendo de 240 min.
+7. (2026-11-28) El pandeo queda solo como profundización voluntaria (F05,
+   «Para profundizar»).
+8. (2026-11-28) Julia es el único lenguaje docente. Todo lo programado en
+   MATLAB, Python o similares (CALFEM incluido) sirve de documentación y se
+   adapta a Julia cuando el curso lo necesita. ADR-001, `AGENTS.md` y
+   Plan §4 y §7 actualizados.
+
+## 5. Cuestiones pendientes
+
+1. **Guía de FIM** en `privado/`, necesaria para la carga y los resultados de
+   aprendizaje oficiales del Bloque II. Las otras cuatro ya están
+   incorporadas. Si FIM sigue la presencialidad del 40 % de esas cuatro
+   guías, a 20 h presenciales les corresponden 30 h no presenciales, frente
+   a las ≈ 21,6 h estimadas.
+2. Decisiones derivadas de las guías
+   ([correspondencia-curricular.md](correspondencia-curricular.md) §7):
+   - ~~asignatura previa del alumnado~~: resuelta el 2026-11-28, ERM-I
+     (280002);
+   - ~~torsión uniforme~~: resuelta el 2026-11-28; no se profundiza y J se da
+     como dato;
+   - ~~Galerkin y Gauss–Legendre en F05~~: resuelta el 2026-11-28 (Galerkin
+     en «Durante», Gauss–Legendre en «Después»);
+   - ~~pandeo como profundización~~: resuelta el 2026-11-28;
+   - ~~puente MATLAB/Octave~~: resuelta el 2026-11-28; Julia es el único
+     lenguaje docente y el código en otros lenguajes es documentación
+     (ADR-001 revisado).
+3. Revisión científica de la especificación del colector, especialmente el
+   eje de seguimiento (e_g = η_G), los apoyos de E04 (muelle k_φ) y la
+   progresión E00–E05.
+4. Aprobación del convenio de signos de M y V frente a los apuntes o la
+   bibliografía de ERM-I (la guía no lo fija).
+5. Revisión de la derivación de B-13 y contraste con CALFEM (Fase 2).
+6. Fuentes pendientes: cotas de SENERtrough, zona eólica de Posadas (CTE),
+   práctica de situar el eje cerca del centro de gravedad, Mohr (1874),
+   Clapeyron (1857).
+7. Confirmación definitiva de las licencias.
+
+## 6. Propuesta para la Fase 1 (infraestructura, sin capítulos)
+
+Requisitos previos: confirmación de licencias y aprobación del convenio de
+signos (afecta a cajas, ejemplos y tests).
+
+1. Extensión `_extensions/fim/` con `codigo.lua`, `bloques.lua` y su CSS, más
+   un perfil de pruebas que no toque `book.chapters`.
+2. Motor de ejercicios con tolerancias (núcleo, interfaz y filtro) y sus tests
+   en Node.
+3. *Shortcodes* `num` y `pregunta` leyendo `data/referencia/`.
+4. Filtro de estado de validación por página.
+5. Validador del temario: 240 min por sesión, sin generar páginas vacías.
+6. Pruebas añadidas al workflow, que sigue bloqueado para publicar.
+7. Registro de cada pieza copiada en `procedencia.md`.
