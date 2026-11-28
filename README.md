@@ -90,6 +90,7 @@ fim/
 ├── code/julia/referencia/          # generadores de los JSON de referencia
 ├── data/referencia/                # resultados de referencia (b13.json, f01.json…)
 ├── pruebas/                        # páginas del perfil de pruebas (no se publican)
+├── proyecto/plantilla-informe.qmd  # plantilla del informe E00–E05 (fuera del libro por ahora)
 ├── planificacion/                  # Plan Maestro, ADR, informes (no se publica)
 ├── practicas/ · ejercicios/ · interactive/ · references/   # reservadas
 ├── scripts/                        # comprobaciones, fotos, temario, navegador
