@@ -1,0 +1,32 @@
+::: {#fig-f01-equilibrio}
+```{=html}
+<svg class="fim-fig" id="svg-f01-equilibrio" viewBox="0 0 400 296">
+  <title>Equilibrio según x de un elemento diferencial</title>
+  <desc>Elemento rectangular de lados dx y dy, en el plano x–y (x a la derecha, y hacia arriba, z hacia el lector). Solo se dibujan las componentes que actúan según x. Cara de normal −x: σx hacia la izquierda. Cara de normal +x: σx + (∂σx/∂x) dx hacia la derecha. Cara de normal −y: τyx hacia la izquierda. Cara de normal +y: τyx + (∂τyx/∂y) dy hacia la derecha. En el centro, la fuerza por unidad de volumen bx. Todas dibujadas en su sentido positivo (ADR-010).</desc>
+  <rect class="fim-fig-cuerpo" x="100" y="90" width="120" height="120"/>
+  <path class="fim-fig-esfuerzo" d="M98,150 H50" marker-end="url(#fim-m-esfuerzo)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="56" y="138">σ<tspan class="fim-fig-sub" dy="5">x</tspan></text>
+  <path class="fim-fig-esfuerzo" d="M222,150 H272" marker-end="url(#fim-m-esfuerzo)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="228" y="136">σ<tspan class="fim-fig-sub" dy="5">x</tspan><tspan dy="-5"> + ∂σ</tspan><tspan class="fim-fig-sub" dy="5">x</tspan><tspan dy="-5">/∂x dx</tspan></text>
+  <path class="fim-fig-esfuerzo" d="M190,218 H130" marker-end="url(#fim-m-esfuerzo)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="160" y="246" text-anchor="middle">τ<tspan class="fim-fig-sub" dy="5">yx</tspan></text>
+  <path class="fim-fig-esfuerzo" d="M130,82 H190" marker-end="url(#fim-m-esfuerzo)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="160" y="64" text-anchor="middle">τ<tspan class="fim-fig-sub" dy="5">yx</tspan><tspan dy="-5"> + ∂τ</tspan><tspan class="fim-fig-sub" dy="5">yx</tspan><tspan dy="-5">/∂y dy</tspan></text>
+  <path class="fim-fig-carga" d="M138,150 H184" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="150" y="182">b<tspan class="fim-fig-sub" dy="5">x</tspan></text>
+  <path class="fim-fig-guia" d="M100,214 V276 M220,214 V276 M96,90 H24 M96,210 H24"/>
+  <path class="fim-fig-cota" d="M100,268 H220" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat fim-fig-halo" x="160" y="290" text-anchor="middle">dx</text>
+  <path class="fim-fig-cota" d="M30,90 V210" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat fim-fig-halo" x="24" y="186" text-anchor="end">dy</text>
+  <path class="fim-fig-eje" d="M320,270 H366" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-eje" d="M320,270 V224" marker-end="url(#fim-m-eje)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="370" y="284">x</text>
+  <text class="fim-fig-eje fim-fig-mat" x="328" y="230">y</text>
+  <use href="#fim-s-hacia-lector" class="fim-fig-eje" transform="translate(320,270)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="298" y="292">z</text>
+</svg>
+```
+
+Fuerzas según $x$ sobre un elemento diferencial de espesor unidad. Sumándolas y dividiendo por $\mathrm dx\,\mathrm dy$ se obtiene la primera de las ecuaciones @eq-equilibrio, sin el término en $z$ y con $\tau_{yx} = \tau_{xy}$ por la simetría de $\boldsymbol\sigma$.
+:::

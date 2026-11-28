@@ -1,0 +1,29 @@
+::: {#fig-f01-contorno}
+```{=html}
+<svg class="fim-fig" id="svg-f01-contorno" viewBox="0 0 400 300">
+  <title>Problema de contorno: parte esencial y parte natural del contorno</title>
+  <desc>Sólido Ω con fuerzas por unidad de volumen b hacia abajo. Su contorno se divide en dos partes. A la izquierda, Γu, empotrada: se prescribe el desplazamiento, u = ū (condición esencial). Arriba, parte de Γt con una carga distribuida conocida t̄; el resto del contorno es libre, con t̄ = 0 (condiciones naturales, σn = t̄). En un punto del contorno libre se dibuja la normal exterior n.</desc>
+  <path class="fim-fig-cuerpo" d="M70,90 H300 C350,90 365,130 355,170 C345,215 300,230 250,230 H70 Z"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(70,120)"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(70,170)"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(70,200)"/>
+  <g transform="translate(160,46)">
+    <rect width="120" height="44" fill="url(#fim-p-carga-distribuida)"/>
+    <path class="fim-fig-carga" d="M0,0 H120"/>
+  </g>
+  <text class="fim-fig-carga fim-fig-mat" x="290" y="62">t̄</text>
+  <path class="fim-fig-carga" d="M200,132 V180" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="210" y="166">b</text>
+  <text class="fim-fig-mat" x="118" y="172">Ω</text>
+  <path class="fim-fig-trazo" d="M350,115 L384,95" marker-end="url(#fim-m-trazo)"/>
+  <text class="fim-fig-mat" x="368" y="84">n</text>
+  <text class="fim-fig-apoyo fim-fig-mat" x="38" y="78">Γ<tspan class="fim-fig-sub" dy="5">u</tspan></text>
+  <text class="fim-fig-carga fim-fig-mat" x="132" y="40">Γ<tspan class="fim-fig-sub" dy="5">t</tspan></text>
+  <text class="fim-fig-tenue" x="318" y="252" text-anchor="middle">libre: <tspan class="fim-fig-mat">t̄</tspan> = 0</text>
+  <text class="fim-fig-apoyo" x="8" y="262">esencial en Γ<tspan class="fim-fig-sub" dy="5">u</tspan><tspan dy="-5">: </tspan><tspan class="fim-fig-mat">u</tspan> = <tspan class="fim-fig-mat">ū</tspan></text>
+  <text class="fim-fig-carga" x="8" y="290">natural en Γ<tspan class="fim-fig-sub" dy="5">t</tspan><tspan dy="-5">: </tspan><tspan class="fim-fig-mat">σn</tspan> = <tspan class="fim-fig-mat">t̄</tspan></text>
+</svg>
+```
+
+Condiciones de contorno: en cada punto y en cada dirección se prescribe el desplazamiento (esencial, en $\Gamma_u$) o la tensión (natural, en $\Gamma_t$), nunca ambos. Una superficie libre es una condición natural con $\bar{\mathbf t} = \mathbf 0$.
+:::

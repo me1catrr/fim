@@ -74,6 +74,33 @@ class SellosTikZ(unittest.TestCase):
         self.assertEqual(antes[0], c.sello(sin / c.TIKZ / "f1.tex", sin))
         self.assertNotEqual(antes[1], c.sello(con / c.TIKZ / "f1.tex", con))
 
+    def test_el_sello_depende_solo_de_los_valores_citados(self):
+        """Regenerar el JSON (huellas, valores no citados) no desfasa el SVG; un valor citado, sí."""
+        b = proyecto("\\documentclass[12pt]{standalone}\n\\usepackage{fim}\n"
+                     "\\fimdato{f01.e01.eps_a_me} \\fimdato{f01.e01.lista.2}\n% \\fimdato{f01.e01.comentada}\n")
+        ref = b / c.REFERENCIA / "f01.json"
+        tex = b / c.TIKZ / "f1.tex"
+        datos = {"metadatos": {"huellas": {"generar_f01.jl": "sha256:aaa"}, "fecha": "2026-11-28"},
+                 "e01": {"eps_a_me": 500.0, "eps_b_me": 300.0, "lista": [1, 2.5]}}
+        ref.write_text(json.dumps(datos), encoding="utf-8")
+        s0 = c.sello(tex, b)
+        self.assertEqual(c.claves_fimdato(tex), ["f01.e01.eps_a_me", "f01.e01.lista.2"], "los comentarios no cuentan")
+        datos["metadatos"]["huellas"]["generar_f01.jl"] = "sha256:bbb"
+        datos["metadatos"]["fecha"] = "2026-11-29"
+        datos["e01"]["eps_b_me"] = 301.0                     # no citado
+        ref.write_text(json.dumps(datos, indent=2), encoding="utf-8")
+        self.assertEqual(c.sello(tex, b), s0, "huellas, formato y valores no citados no cambian el sello")
+        datos["e01"]["lista"][1] = 2.6                       # citado (lista desde 1)
+        ref.write_text(json.dumps(datos), encoding="utf-8")
+        self.assertNotEqual(c.sello(tex, b), s0, "un valor citado cambia el sello")
+
+    def test_clave_citada_inexistente(self):
+        b = proyecto("\\documentclass[12pt]{standalone}\n\\usepackage{fim}\n\\fimdato{f01.e01.no_existe}\n")
+        svg_valido(b)
+        self.assertTrue(any("no existe en f01.json" in e for e in c.comprobar(b)), c.comprobar(b))
+        with self.assertRaises(KeyError):
+            c.valor_citado(b, "f01.ok")                      # booleano: no es un número
+
     def test_las_tablas_de_datos_forman_parte_del_sello(self):
         b = proyecto()
         (b / c.DATOS).mkdir()
@@ -193,6 +220,7 @@ class BibliotecaSimbolos(unittest.TestCase):
         "fim-m-cota", "fim-m-trazo", "fim-p-carga-distribuida",
         "fim-p-rayado-esfuerzo", "fim-s-signo-mas", "fim-s-signo-menos", "fim-s-angulo-recto",
     }
+    ESPERADOS = ESPERADOS | {"fim-s-muelle-giro"}  # E04: rigidez a torsión k_φ
 
     def test_xml_ids_y_colores(self):
         texto = self.RUTA.read_text(encoding="utf-8")

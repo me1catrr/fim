@@ -55,7 +55,7 @@ e [informe de cierre de la Fase 0](informe-cierre-fase0.md).
 
 | Unidad | Pregunta de la sesión | Durante la clase (4 h) | Trabajo posterior | Entregable | Profundizar |
 |:--|:--|:--|:--|:--|:--|
-| **F00** Preparación autónoma (3 h) | — | — | Diagnóstico 20 min · recuperación personalizada 60 · entorno Julia, VS Code y Claude Code 40 · primer ejercicio Julia 40 · introducción al proyecto y a sus tipologías estructurales 20 | **E00** Geometría y datos (coordenadas, dimensiones, procedencia) | — |
+| **F00** Preparación autónoma (3 h) | — | — | Diagnóstico 20 min · recuperación personalizada 60 · entorno Julia, VS Code y Claude Code 40 · primer ejercicio Julia 40 · introducción al proyecto, tipologías y E00 simbólico 20 | **E00** Geometría y datos, en forma simbólica (coordenadas, dimensiones, procedencia). Las tareas 3 y 4 se resuelven en F02 | — |
 | **F01** Elasticidad y Mecánica del Medio Continuo | ¿Cómo describir matemáticamente la deformación de un sólido y relacionarla con su estado tensional? | Cinemática, tensor de deformaciones, constitutivas, equilibrio, contorno esencial y natural, tensión y deformación plana; Julia: tensores y autovalores | 3 h 30 min: problema de elasticidad; principales en Julia; comprobación constitutiva; test; sección E01 del informe | **E01** Materiales y comportamiento elástico | Positividad de la energía elástica (Lean 4) |
 | **F02** Modelos estructurales y métodos energéticos | ¿Cómo calcular desplazamientos sin resolver todas las ecuaciones diferenciales? | Tipologías estructurales (celosías, vigas, pórticos y las del colector; programa oficial de FIM), barra y viga, elástica, energía, trabajos virtuales, fuerza unidad, Castigliano; comparación de métodos en un problema común | 4 h 30 min: flecha del brazo, analítica y en Julia; comparación de métodos energéticos; influencia de las dimensiones; gráficas; sección E02 | **E02** Brazo resistente aislado | Maxwell–Betti, Rayleigh–Ritz, Timoshenko |
 | **F03** Hiperestaticidad, flexibilidad y equilibrio | ¿Qué ocurre cuando el equilibrio no basta? | Hiperestaticidad, compatibilidad, flexibilidad, matriz de flexibilidad, introducción al método de equilibrio | 4 h 30 min: hiperestática sencilla; compatibilidad en Julia; configuraciones de refuerzo y su comparación; sección E03 | **E03** Brazo reforzado con tirante | Apoyos elásticos, movimientos impuestos, efectos térmicos, reciprocidad (Lean) |
@@ -152,7 +152,25 @@ Cabecera: *«F0x · Título — 4 h presenciales · N h de trabajo posterior»*.
 
 ## 3. Ejercicio vertebrador: colector cilindroparabólico inspirado en La Africana
 
-Progresión: F00 Geometría → F01 Elasticidad → F02 Resistencia y energía (brazo aislado) → F03 Hiperestaticidad (refuerzo) → F04 Cálculo matricial (estructura transversal completa) → F05 Elementos finitos (generalizar, discretizar, comparar, verificar). En cada capítulo, los apartados 03–07 de la plantilla se apoyan en este problema común. La especificación común (§9, punto 12) es previa a cualquier capítulo.
+**Ajuste de secuenciación didáctica de E00** (decisión del profesor,
+2026-11-28; no cambia el alcance científico):
+
+- **F00:** E00 es una introducción simbólica (geometría, ejes, parámetros
+  y clases de dato). No se calculan propiedades de secciones ni centros de
+  gravedad.
+- **F01:** propiedades elásticas del material (E01), sin cambios.
+- **F02:** las tareas 3 y 4 de E00 (secciones, masas, centroide frente a
+  centro de masas, centro de gravedad del conjunto giratorio, e_g y peso
+  propio) se resuelven junto con E02, donde el peso propio motiva el
+  cálculo. Siguen identificadas como E00 (`temario.toml`, «despues» de F02).
+  Incluye un interactivo en el que el alumnado cambia las masas de los
+  componentes y ve desplazarse el centro de gravedad.
+- **F03–F05:** usan esos resultados como datos de entrada.
+- **Sin datos inventados:** mientras no haya masas, áreas ni secciones
+  validadas y generadas desde Julia, se trabaja en forma simbólica y se
+  declara la dependencia.
+
+Progresión: F00 Geometría → F02 Resistencia y energía (brazo aislado) → F03 Hiperestaticidad (refuerzo) → F04 Cálculo matricial (estructura transversal completa) → F05 Elementos finitos (generalizar, discretizar, comparar, verificar). En cada capítulo, los apartados 03–07 de la plantilla se apoyan en este problema común. La especificación común (§9, punto 12) es previa a cualquier capítulo.
 
 - **Plantilla.** Desde F00, el alumnado recibe una plantilla Quarto (`proyecto/plantilla-informe.qmd`) con secciones E00–E05 que va completando. Resultado: **un único informe técnico reproducible** (formulación, código Julia, resultados, verificaciones). No hay trabajos independientes.
 - **Evaluación (guía de FIM 655002; decisión del 2026-11-28).** El bloque no tiene examen y cuenta un tercio de la nota de FIM. Las secciones E00–E05 del informe son los **medios de ejecución práctica** (16 %). Su presentación y defensa en clase, en el tramo «Verificación, interpretación y presentación del trabajo posterior» de cada sesión, son los **medios orales** (17 %). La nota mínima es 5 en cada instrumento. La ponderación interna de cada sección queda a criterio del profesor. **E00–E04 son individuales; E05 se elabora y se presenta en grupo** (exposición de trabajos en grupo de la metodología oficial). Cada grupo parte de los informes individuales de sus miembros; en la defensa se pregunta a cada integrante para asegurar la autoría y la comprensión individuales. El tamaño de los grupos lo fija el profesor.
@@ -338,7 +356,7 @@ fim/
     amplía de forma incremental.
 - **Trazabilidad:** el orden anterior (F04 → F03 → F02 → F01 → F05 → F00)
   queda en la fila P4. La coordinación de la oleada 1 está en
-  [oleada-1.md](oleada-1.md).
+  [oleada-1.md](oleada-1.md). La de la oleada 2 (F04, F03 y F02 en paralelo; F05 en preparación; aprobada el 2026-11-28), en [oleada-2.md](oleada-2.md).
 
 ---
 
