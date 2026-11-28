@@ -1,4 +1,4 @@
-// Pruebas de rigidez-f04.js (F04 · interactivo P04).
+// Pruebas de f04-rigidez.js (F04 · interactivo P04).
 // Contraste con data/referencia/f04.json, generado en Julia por
 // code/julia/referencia/generar_f04.jl (ADR-002), y con casos cerrados a mano.
 //
@@ -16,7 +16,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import * as R from "./rigidez-f04.js";
+import * as R from "./f04-rigidez.js";
 
 const leer = (rel) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
 const ref = JSON.parse(leer("../../data/referencia/f04.json"));

@@ -6,7 +6,7 @@
 // (Cholesky, sin inversas) y esfuerzos_barra2d. Se contrasta con
 // data/referencia/f04.json, generado en Julia por
 // code/julia/referencia/generar_f04.jl (ADR-002), en
-// assets/js/rigidez-f04.test.js.
+// assets/js/f04-rigidez.test.js.
 //
 // Sistema computacional 2D de ADR-012 (X₂D = −z, Y₂D = y); gdl por nudo
 // (u_X, u_Y), numerados nodo a nodo desde 1 como numerar_gdl. N > 0 a

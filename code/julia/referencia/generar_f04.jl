@@ -1,7 +1,7 @@
 # Genera data/referencia/f04.json: ÚNICA fuente de las cifras del capítulo F04
 # (shortcode `num`, ejercicios con `fuente=`, \fimdato de las figuras TikZ) y
 # patrón con el que se contrasta el módulo JS del interactivo P04
-# (assets/js/rigidez-f04.js, en assets/js/rigidez-f04.test.js). ADR-002.
+# (assets/js/f04-rigidez.js, en assets/js/f04-rigidez.test.js). ADR-002.
 #
 #   julia --project=code/julia/FIM.jl code/julia/referencia/generar_f04.jl
 #

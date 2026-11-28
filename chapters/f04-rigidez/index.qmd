@@ -133,19 +133,16 @@ $(4-1)\cdot 3 + 3 =$ {{< num f04 e04.gdl_phi_nudo4 dec=0 >}}. Los gdl del nudo 4
 
 ### 3.2 · Matriz de rigidez elemental de la barra
 
-Una barra articulada de longitud $L$, sección $A$ y módulo $E$ solo trabaja a axil. En sus **ejes locales**, con los gdl $(\bar u_i, \bar v_i, \bar u_j, \bar v_j)$, el axil es $N = \dfrac{EA}{L}(\bar u_j - \bar u_i)$, y las fuerzas en los extremos son $\bar f_i = -N$ y $\bar f_j = +N$ según $\bar x$:
+Una barra articulada de longitud $L$, sección $A$ y módulo $E$ solo trabaja a axil. En sus **ejes locales**, con los gdl $\bar{\mathbf u}_e = (\bar u_i, \bar v_i, \bar u_j, \bar v_j)$, el axil es $N = \dfrac{EA}{L}(\bar u_j - \bar u_i)$, y las fuerzas en los extremos son $\bar f_i = -N$ y $\bar f_j = +N$ según $\bar x$. Es decir, $\bar{\mathbf f}_e = \bar{\mathbf K}_e\,\bar{\mathbf u}_e$ con
 
 $$
-\begin{pmatrix}\bar f_{xi}\\ \bar f_{yi}\\ \bar f_{xj}\\ \bar f_{yj}\end{pmatrix}
-= \frac{EA}{L}
+\bar{\mathbf K}_e = \frac{EA}{L}
 \begin{pmatrix}
 1 & 0 & -1 & 0\\
 0 & 0 & 0 & 0\\
 -1 & 0 & 1 & 0\\
 0 & 0 & 0 & 0
-\end{pmatrix}
-\begin{pmatrix}\bar u_i\\ \bar v_i\\ \bar u_j\\ \bar v_j\end{pmatrix},
-\qquad \bar{\mathbf f}_e = \bar{\mathbf K}_e\,\bar{\mathbf u}_e .
+\end{pmatrix}.
 $$ {#eq-barra-local}
 
 {{< include figuras/_fig-columnas.qmd >}}
@@ -170,10 +167,9 @@ $EA_1/L_1 =$ {{< num f04 celosia.k_MN.1 dec=0 >}}&nbsp;MN/m. Es la fuerza, en MN
 
 ### 3.3 · Transformación de ejes locales a globales
 
-Para sumar las contribuciones de barras con orientaciones distintas, todas deben expresarse en los **mismos ejes**: los globales. Si $\bar x$ forma el ángulo $\beta$ con $X_{2D}$ (@fig-f04-barra-local), con $c = \cos\beta$ y $s = \sin\beta$, los desplazamientos de cada nudo se proyectan así:
+Para sumar las contribuciones de barras con orientaciones distintas, todas deben expresarse en los **mismos ejes**: los globales. Si $\bar x$ forma el ángulo $\beta$ con $X_{2D}$ (@fig-f04-barra-local), con $c = \cos\beta$ y $s = \sin\beta$, los desplazamientos de cada nudo se proyectan así, $\bar{\mathbf u}_e = \mathbf T\,\mathbf u_e$, con
 
 $$
-\bar{\mathbf u}_e = \mathbf T\,\mathbf u_e,\qquad
 \mathbf T =
 \begin{pmatrix}
 c & s & 0 & 0\\
@@ -183,11 +179,10 @@ c & s & 0 & 0\\
 \end{pmatrix}.
 $$ {#eq-transformacion}
 
-$\mathbf T$ es **ortogonal** ($\mathbf T^{-1} = \mathbf T^{\mathsf T}$), así que las fuerzas se transforman igual: $\mathbf f_e = \mathbf T^{\mathsf T}\bar{\mathbf f}_e$. Sustituyendo en @eq-barra-local:
+$\mathbf T$ es **ortogonal** ($\mathbf T^{-1} = \mathbf T^{\mathsf T}$), así que las fuerzas se transforman igual: $\mathbf f_e = \mathbf T^{\mathsf T}\bar{\mathbf f}_e$. Sustituyendo en @eq-barra-local, $\mathbf K_e = \mathbf T^{\mathsf T}\bar{\mathbf K}_e\,\mathbf T$:
 
 $$
-\mathbf K_e = \mathbf T^{\mathsf T}\bar{\mathbf K}_e\,\mathbf T
-= \frac{EA}{L}
+\mathbf K_e = \frac{EA}{L}
 \begin{pmatrix}
 c^2 & cs & -c^2 & -cs\\
 cs & s^2 & -cs & -s^2\\
@@ -222,21 +217,21 @@ $K_{e,12} = \dfrac{EA}{L}\,cs =$ {{< num f04 celosia.e3.Ke12_MN dec=0 >}}&nbsp;M
 
 ### 3.4 · Elemento viga-pórtico
 
-En un pórtico, las barras están unidas rígidamente y trabajan a axil y flexión. Con los seis gdl locales de la @fig-f04-viga-gdl, $(\bar u_i, \bar v_i, \varphi_i, \bar u_j, \bar v_j, \varphi_j)$, la matriz local superpone la de la barra (axil) y la de la viga de Euler–Bernoulli (flexión), que ya conoces de F03 como coeficientes de rigidez:
+En un pórtico, las barras están unidas rígidamente y trabajan a axil y flexión. Con los seis gdl locales de la @fig-f04-viga-gdl, $(\bar u_i, \bar v_i, \varphi_i, \bar u_j, \bar v_j, \varphi_j)$, la matriz local superpone la de la barra (axil) y la de la viga de Euler–Bernoulli (flexión), que ya conoces de F03 como coeficientes de rigidez. Como axil y flexión están desacoplados, se escribe por bloques: en $(\bar u_i, \bar u_j)$, la de la barra, $\dfrac{EA}{L}\begin{pmatrix}1 & -1\\ -1 & 1\end{pmatrix}$; y en $(\bar v_i, \varphi_i, \bar v_j, \varphi_j)$,
 
 $$
-\bar{\mathbf K}_e =
+\bar{\mathbf K}^{\text{flex}}_e = \frac{EI}{L^3}
 \begin{pmatrix}
-\frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0\\
-0 & \frac{12EI}{L^3} & \frac{6EI}{L^2} & 0 & -\frac{12EI}{L^3} & \frac{6EI}{L^2}\\
-0 & \frac{6EI}{L^2} & \frac{4EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{2EI}{L}\\
--\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0\\
-0 & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 & \frac{12EI}{L^3} & -\frac{6EI}{L^2}\\
-0 & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{4EI}{L}
+12 & 6L & -12 & 6L\\
+6L & 4L^2 & -6L & 2L^2\\
+-12 & -6L & 12 & -6L\\
+6L & 2L^2 & -6L & 4L^2
 \end{pmatrix}.
 $$ {#eq-viga-local}
 
-Por ejemplo, la tercera columna es el **caso de giro unidad en $i$** con los demás gdl impedidos: momentos $4EI/L$ en $i$ y $2EI/L$ en $j$ (el «factor de transmisión» 1/2) y las fuerzas transversales que los equilibran. La transformación es la de la barra ampliada con el giro, que **no cambia** al girar los ejes en el plano, porque los dos sistemas comparten el eje perpendicular, $+x$:
+Los términos que acoplan $\bar u$ con $\bar v$ o $\varphi$ son nulos, y el orden completo de los seis gdl es el de la @fig-f04-viga-gdl (`rigidez_local_viga2d`).
+
+Por ejemplo, la segunda columna de @eq-viga-local es el **caso de giro unidad en $i$** con los demás gdl impedidos: momentos $4EI/L$ en $i$ y $2EI/L$ en $j$ (el «factor de transmisión» 1/2) y las fuerzas transversales que los equilibran. La transformación es la de la barra ampliada con el giro, que **no cambia** al girar los ejes en el plano, porque los dos sistemas comparten el eje perpendicular, $+x$:
 
 $$
 \mathbf T = \begin{pmatrix}\mathbf R & \mathbf 0\\ \mathbf 0 & \mathbf R\end{pmatrix},\qquad
@@ -273,8 +268,10 @@ Falso: $\bar\varphi = \varphi$. Solo se proyectan las traslaciones.
 La matriz global se obtiene **sumando** la de cada elemento en las posiciones que indica su topología: el término $(a, b)$ de $\mathbf K_e$ se suma en $K_{g_a g_b}$, donde $g_a$ y $g_b$ son los gdl globales de las posiciones $a$ y $b$ del elemento. Lo mismo con las cargas:
 
 $$
-\mathbf K = \sum_e \mathbf A_e^{\mathsf T}\mathbf K_e\mathbf A_e,\qquad
-\mathbf f = \mathbf f^{\text{nudos}} + \sum_e \mathbf A_e^{\mathsf T}\mathbf f_e^{\text{eq}},
+\begin{aligned}
+\mathbf K &= \sum_e \mathbf A_e^{\mathsf T}\mathbf K_e\mathbf A_e,\\
+\mathbf f &= \mathbf f^{\text{nudos}} + \sum_e \mathbf A_e^{\mathsf T}\mathbf f_e^{\text{eq}},
+\end{aligned}
 $$ {#eq-ensamblaje}
 
 con $\mathbf A_e$ la matriz booleana que extrae los gdl del elemento ($\mathbf u_e = \mathbf A_e\mathbf u$). En el código no se forma $\mathbf A_e$: es `K[g, g] += Ke` (`ensamblar!`, `assem` en CALFEM).
@@ -423,7 +420,7 @@ En la celosía de la @fig-f04-celosia, marca **todas** las modificaciones que la
 
 ### P04 · Ensamblaje y mecanismos de una celosía
 
-Este interactivo ensambla y resuelve en el navegador la celosía del problema resuelto 1, con las mismas operaciones que `FIM.jl`: matrices elementales, ensamblaje, diagnóstico del rango de $\mathbf K_{LL}$ escalada, Cholesky y axiles. Puedes **quitar barras y apoyos** para ver qué términos de $\mathbf K$ cambian y cuándo aparece un mecanismo. Sus resultados se contrastan automáticamente con `data/referencia/f04.json` (`assets/js/rigidez-f04.test.js`).
+Este interactivo ensambla y resuelve en el navegador la celosía del problema resuelto 1, con las mismas operaciones que `FIM.jl`: matrices elementales, ensamblaje, diagnóstico del rango de $\mathbf K_{LL}$ escalada, Cholesky y axiles. Puedes **quitar barras y apoyos** para ver qué términos de $\mathbf K$ cambian y cuándo aparece un mecanismo. Sus resultados se contrastan automáticamente con `data/referencia/f04.json` (`assets/js/f04-rigidez.test.js`).
 
 ::: {#f04-p04-prediccion .ejercicio tipo="prediccion" nivel="2" clase="si" duracion="2" desbloquea="p04-interactivo" respuesta="2"}
 **Predice antes de experimentar.** Si quitas la barra 2 (la vertical), ¿qué ocurrirá con el desplazamiento vertical del nudo 3?
@@ -452,7 +449,7 @@ Sin la barra 2, el nudo 3 queda fijado por las barras 1 y 3, no alineadas: la es
 
 ```{ojs}
 //| echo: false
-import {analizarCelosia, modeloDesdeReferencia, explicar, nombreGdl} from "../../assets/js/rigidez-f04.js"
+import {analizarCelosia, modeloDesdeReferencia, explicar, nombreGdl} from "../../assets/js/f04-rigidez.js"
 p04_ref = FileAttachment("../../data/referencia/f04.json").json()
 p04_modelo = modeloDesdeReferencia(p04_ref.celosia)
 ```
@@ -518,7 +515,7 @@ p04_tabla = {
     for (let b = 0; b < 8; b++) {
       const q = p04.quien[a][b];
       const libre = p04.libres.includes(a + 1) && p04.libres.includes(b + 1);
-      celdas.push(`<td style="text-align:center;min-width:2.2em;${libre ? "font-weight:700;outline:2px solid var(--fim-fig-desplazamiento);" : "color:var(--fim-fig-tenue);"}">${q.length ? q.join(",") : "·"}</td>`);
+      celdas.push(`<td style="text-align:center;padding:0.15rem 0.35rem;${libre ? "font-weight:700;outline:2px solid var(--fim-fig-desplazamiento);" : "color:var(--fim-fig-tenue);"}">${q.length ? q.join(",") : "·"}</td>`);
     }
     filas.push(`<tr><th scope="row">${a + 1}</th>${celdas.join("")}</tr>`);
   }
@@ -595,6 +592,7 @@ La 3. En el modo de las barras 1 y 2, $(u_5, u_6)$ es proporcional a $(0{,}6;\ 0
 
 **2. Matrices elementales** (@eq-barra-global):
 
+::: {.table-responsive}
 | Barra | $L$ (m) | $c$ | $s$ | $EA/L$ (MN/m) |
 |:--|--:|--:|--:|--:|
 | 1 (1→3) | {{< num f04 celosia.L.1 dec=1 >}} | 1 | 0 | {{< num f04 celosia.k_MN.1 dec=0 >}} |
@@ -602,6 +600,7 @@ La 3. En el modo de las barras 1 y 2, $(u_5, u_6)$ es proporcional a $(0{,}6;\ 0
 | 3 (2→3) | {{< num f04 celosia.L.3 dec=1 >}} | 0,8 | −0,6 | {{< num f04 celosia.k_MN.3 dec=0 >}} |
 
 : Geometría y rigidez axil de las barras. {.striped}
+:::
 
 **3. Ensamblaje de $\mathbf K_{LL}$.** Solo hacen falta los términos de los gdl 5 y 6 (@fig-f04-ensamblaje):
 
@@ -619,6 +618,7 @@ es decir, $K_{55} =$ {{< num f04 celosia.K55_MN dec=0 >}}, $K_{56} =$ {{< num f0
 
 **5. Axiles.** $N = (EA/L)\big(c\,\Delta u_X + s\,\Delta u_Y\big)$:
 
+::: {.table-responsive}
 | Barra | $N$ (kN) | Trabajo | $\sigma = N/A$ (MPa) |
 |:--|--:|:--|--:|
 | 1 | {{< num f04 celosia.N_kN.1 dec=2 >}} | compresión | {{< num f04 celosia.tension_MPa.1 dec=1 >}} |
@@ -626,6 +626,7 @@ es decir, $K_{55} =$ {{< num f04 celosia.K55_MN dec=0 >}}, $K_{56} =$ {{< num f0
 | 3 | {{< num f04 celosia.N_kN.3 dec=2 >}} | tracción | {{< num f04 celosia.tension_MPa.3 dec=1 >}} |
 
 : Axiles y tensiones de las barras (Julia, `f04.json`). {.striped}
+:::
 
 **6. Reacciones.** $\mathbf r = \mathbf K\mathbf u - \mathbf f$ en los prescritos: nudo 1, $R_X =$ {{< num f04 celosia.r_kN.1 dec=2 unidad=kN >}}; nudo 2, $R_X =$ {{< num f04 celosia.r_kN.3 dec=2 unidad=kN >}} y $R_Y =$ {{< num f04 celosia.r_kN.4 dec=2 unidad=kN >}}; nudo 4, $R_Y =$ {{< num f04 celosia.r_kN.8 dec=2 unidad=kN >}}. Las demás son nulas.
 
@@ -795,6 +796,7 @@ Y la costilla de E04, que completarás en clase paso a paso:
 
 **Resultados del caso base** ($\theta = 0$, $k_\varphi \to \infty$):
 
+::: {.table-responsive}
 | Magnitud | Brazo derecho | Brazo izquierdo |
 |:--|--:|--:|
 | $M$ en la raíz (kN·m) | {{< num f04 e04.M_emp_der_kNm dec=3 >}} | {{< num f04 e04.M_emp_izq_kNm dec=3 >}} |
@@ -805,6 +807,7 @@ Y la costilla de E04, que completarás en clase paso a paso:
 | $\varphi$ de la punta (mrad) | {{< num f04 e04.punta.phi_mrad dec=3 >}} | {{< num f04 e04.u_mm.15 dec=3 >}} |
 
 : E04, caso base: esfuerzos (ADR-010) y movimientos de la punta en el sistema 2D (Julia, `f04.json`). Los desplazamientos de la punta izquierda en mm y su giro en mrad. {.striped}
+:::
 
 La reacción en $O$ es $R_Y =$ {{< num f04 e04.reacciones.RY_kN dec=2 unidad=kN >}} hacia arriba, con $R_X = 0$ y momento nulo.
 
