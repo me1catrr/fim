@@ -28,27 +28,45 @@ function _clase(clase)
     return String(clase)
 end
 
-# Parte elemental: área (con signo: negativa si es un hueco), ordenada de su
-# centroide medida desde la fibra inferior y momento de inercia respecto de
-# su propio eje centroidal horizontal (con el mismo signo que el área).
-_rectangulo(b, h, y0) = (A = b * h, y = y0 + h / 2, I = b * h^3 / 12)
+# Parte elemental: área (con signo: negativa si es un hueco), centroide
+# (y desde la fibra inferior, z desde el eje de simetría vertical) y momentos
+# de inercia respecto de sus propios ejes centroidales horizontal (Iy) y
+# vertical (Iz), con el mismo signo que el área.
+_rectangulo(b, h, y0, z0 = 0.0) = (A = b * h, y = y0 + h / 2, z = z0, Iy = b * h^3 / 12, Iz = h * b^3 / 12)
+_hueco(p) = (A = -p.A, y = p.y, z = p.z, Iy = -p.Iy, Iz = -p.Iz)
 
 # Enjuta de un acuerdo de radio r: cuadrado r×r menos el cuarto de círculo
-# centrado en la esquina opuesta. Medidas desde la cara del ala (η hacia el
-# interior del perfil): área (1 − π/4) r², momento estático
-# (5/6 − π/4) r³ e inercia respecto de la cara (1 − 5π/16) r⁴.
-function _enjuta(r, y_cara, sentido)
+# centrado en la esquina opuesta. Respecto de cada una de sus dos caras
+# rectas (la del ala y la del alma; es simétrica respecto de la bisectriz):
+# área (1 − π/4) r², momento estático (5/6 − π/4) r³ e inercia
+# (1 − 5π/16) r⁴ (cuadrado menos cuarto de círculo, con Steiner). Se sitúa
+# con la cara del ala en `y_cara` (crece hacia `sy`) y la del alma en
+# z = `z_cara` (crece hacia `sz`).
+function _enjuta(r, y_cara, sy, z_cara, sz)
     a = (1 - π / 4) * r^2
-    eta = (5 / 6 - π / 4) / (1 - π / 4) * r                   # centroide desde la cara del ala
-    Icara = (1 - 5π / 16) * r^4
-    return (A = a, y = y_cara + sentido * eta, I = Icara - a * eta^2)
+    c = (5 / 6 - π / 4) / (1 - π / 4) * r                     # centroide desde cada cara
+    Ic = (1 - 5π / 16) * r^4 - a * c^2                        # respecto de su eje centroidal
+    return (A = a, y = y_cara + sy * c, z = z_cara + sz * c, Iy = Ic, Iz = Ic)
 end
 
 function _componer(partes, h)
     A = sum(p.A for p in partes)
     yG = sum(p.A * p.y for p in partes) / A
-    I = sum(p.I + p.A * (p.y - yG)^2 for p in partes)
-    return (A = A, y_G = yG, I = I, W_el = I / max(yG, h - yG))
+    zG = sum(p.A * p.z for p in partes) / A
+    I = sum(p.Iy + p.A * (p.y - yG)^2 for p in partes)
+    Iz = sum(p.Iz + p.A * (p.z - zG)^2 for p in partes)
+    return (A = A, y_G = yG, z_G = zG, I = I, I_z = Iz, W_sup = I / (h - yG), W_inf = I / yG)
+end
+
+# Constante de torsión de Saint-Venant de un rectángulo de lados a ≥ c
+# (serie exacta): a c³/3 · [1 − (192/π⁵)(c/a) Σ_{n impar} tanh(nπa/(2c))/n⁵].
+function _torsion_rectangulo(a, c)
+    a, c = max(a, c), min(a, c)
+    suma = 0.0
+    for n in 1:2:4001                                         # resto < 10⁻¹⁵ relativo
+        suma += tanh(n * π * a / (2c)) / n^5
+    end
+    return a * c^3 / 3 * (1 - 192 / π^5 * (c / a) * suma)
 end
 
 """
@@ -61,19 +79,35 @@ Propiedades de una sección para el modelo plano, en SI (m, m², m⁴, m³):
   (geometría idealizada: no modela los radios de esquina de los tubos
   comerciales): `b`, `h`, `t`;
 - `:doble_t` — perfil en I simétrico con el alma en el plano del modelo:
-  `h`, `b`, `tw` (alma), `tf` (alas) y `r` (radio de acuerdo alma–ala,
-  0 por defecto).
+  `h`, `b`, `tw` (alma), `tf` (alas) y `r` (radio de acuerdo alma–ala).
+  Con `r = 0` (por defecto) es la **sección idealizada de tres
+  rectángulos**; con `r > 0` añade las cuatro enjutas de los acuerdos
+  interiores (alas de espesor constante, como los IPE).
 
-Devuelve `(tipo, A, I, y_G, W_el, h, masa_lineal, clase, fuente,
-dimensiones)`: área A, momento de inercia I respecto del eje de flexión
-(perpendicular al plano del modelo, por el centroide), ordenada del
-centroide y_G desde la fibra inferior, módulo resistente elástico
-W_el = I / máx(y_G, h − y_G) y, si se da la densidad `rho` [kg/m³], la masa
-por unidad de longitud ρA [kg/m] (si no, `nothing`).
+Devuelve un NamedTuple con:
+
+- `A` [m²] y la masa lineal `masa_lineal` = ρA [kg/m] si se da `rho`
+  [kg/m³] (si no, `nothing`);
+- `I` [m⁴]: inercia respecto del eje de flexión del modelo plano
+  (perpendicular a su plano, por el centroide; eje fuerte e I_y de los
+  catálogos en un IPE) e `I_z`: respecto del eje vertical de la sección
+  (eje débil, flexión fuera del plano del modelo);
+- `y_G` [m]: ordenada del centroide desde la fibra inferior; `W_sup`,
+  `W_inf` [m³]: módulos resistentes elásticos de las fibras superior e
+  inferior (iguales si la sección es simétrica) y `W_el` = mín(W_sup, W_inf);
+  `W_z` = 2 I_z / b;
+- `I_t` [m⁴]: constante de torsión **aproximada** y `metodo_I_t`:
+  rectángulo, serie exacta de Saint-Venant; tubo, fórmula de Bredt de pared
+  delgada, 4A_m²t/p_m; doble T, suma de los tres rectángulos (Saint-Venant)
+  **sin** la contribución de las uniones ni de los acuerdos, que la
+  aumentan: es una cota inferior de orden de magnitud, no el valor de
+  catálogo;
+- `modelo`, `tipo`, `h`, `b`, `clase`, `fuente` y `dimensiones`.
 
 `clase` es obligatoria (ADR-007: `"NOR"` para dimensiones normalizadas de
 catálogo, `"IDE"` para una geometría idealizada, `"SIN"`, `"HIP"`…) y
 `fuente` describe su procedencia; la función no inventa ninguna de las dos.
+Las propiedades calculadas son resultados numéricos (NUM) de esa geometría.
 """
 function propiedades_seccion(tipo::Symbol; clase, fuente::AbstractString = "", rho = nothing, dimensiones...)
     d = Dict{Symbol,Float64}()
@@ -90,12 +124,14 @@ function propiedades_seccion(tipo::Symbol; clase, fuente::AbstractString = "", r
         necesita(:b, :h); sobran(:b, :h)
         b, h = d[:b], d[:h]
         partes = [_rectangulo(b, h, 0.0)]
+        It, metodo, modelo = _torsion_rectangulo(b, h), "Saint-Venant, serie exacta del rectángulo", "rectángulo macizo"
     elseif tipo === :tubo_rectangular
         necesita(:b, :h, :t); sobran(:b, :h, :t)
         b, h, t = d[:b], d[:h], d[:t]
         (2t < b && 2t < h) || throw(ArgumentError("tubo: el espesor t = $t debe ser menor que b/2 y h/2"))
-        hueco = _rectangulo(b - 2t, h - 2t, t)
-        partes = [_rectangulo(b, h, 0.0), (A = -hueco.A, y = hueco.y, I = -hueco.I)]
+        partes = [_rectangulo(b, h, 0.0), _hueco(_rectangulo(b - 2t, h - 2t, t))]
+        Am, pm = (b - t) * (h - t), 2 * ((b - t) + (h - t))
+        It, metodo, modelo = 4Am^2 * t / pm, "Bredt, pared delgada (4A_m²t/p_m)", "tubo de esquinas vivas (IDE)"
     elseif tipo === :doble_t
         necesita(:h, :b, :tw, :tf); sobran(:h, :b, :tw, :tf, :r)
         h, b, tw, tf = d[:h], d[:b], d[:tw], d[:tf]
@@ -106,16 +142,24 @@ function propiedades_seccion(tipo::Symbol; clase, fuente::AbstractString = "", r
         2tf + 2r <= h || throw(ArgumentError("doble T: 2tf + 2r = $(2tf + 2r) no cabe en h = $h"))
         partes = [_rectangulo(b, tf, 0.0), _rectangulo(tw, h - 2tf, tf), _rectangulo(b, tf, h - tf)]
         if r > 0
-            # Cuatro enjutas: dos sobre el ala inferior (hacia arriba) y dos bajo
-            # la superior (hacia abajo).
-            append!(partes, [_enjuta(r, tf, +1), _enjuta(r, tf, +1), _enjuta(r, h - tf, -1), _enjuta(r, h - tf, -1)])
+            # Cuatro enjutas junto al alma: sobre el ala inferior (crecen hacia
+            # arriba) y bajo la superior (hacia abajo), a cada lado del alma.
+            for (yc, sy) in ((tf, 1), (h - tf, -1)), sz in (1, -1)
+                push!(partes, _enjuta(r, yc, sy, sz * tw / 2, sz))
+            end
         end
+        It = 2_torsion_rectangulo(b, tf) + _torsion_rectangulo(h - 2tf, tw)
+        metodo = "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: aproximación por defecto"
+        modelo = r > 0 ? "doble T con acuerdos interiores" : "doble T idealizada de tres rectángulos (sin acuerdos)"
     else
         throw(ArgumentError("tipo de sección desconocido: $tipo (válidos: :rectangular, :tubo_rectangular, :doble_t)"))
     end
     p = _componer(partes, d[:h])
+    bmax = d[:b]
     masa = rho === nothing ? nothing : _positivo("rho", rho) * p.A
-    return (tipo = tipo, A = p.A, I = p.I, y_G = p.y_G, W_el = p.W_el, h = d[:h], masa_lineal = masa,
+    return (tipo = tipo, modelo = modelo, A = p.A, I = p.I, I_z = p.I_z, y_G = p.y_G,
+            W_sup = p.W_sup, W_inf = p.W_inf, W_el = min(p.W_sup, p.W_inf), W_z = 2p.I_z / bmax,
+            I_t = It, metodo_I_t = metodo, h = d[:h], b = bmax, masa_lineal = masa,
             clase = _clase(clase), fuente = String(fuente),
             dimensiones = NamedTuple{Tuple(keys(dimensiones))}(Tuple(d[k] for k in keys(dimensiones))))
 end

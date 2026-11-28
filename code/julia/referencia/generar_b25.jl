@@ -58,7 +58,10 @@ destino = escribir_benchmark("b25", "Voladizo inclinado con peso propio y pesos 
     condicion = sd.diagnostico.condicion * am,
     generador = @__FILE__, raiz = RAIZ, fecha = FECHA,
     entradas = ["colector.jl", "benchmarks_distribuidas.jl", "benchmarks_porticos.jl"],
-    extra = (clases_de_dato = (datos = "SIN (brazo de ADR-012 §4), salvo ρ = 7850 kg/m³ (NOR: CTE DB SE-A 4.2, D-07; especificación §5) y g = 9,81 m/s²",
+    extra = (clases_de_dato = (datos = "SIN: geometría, A, I y P del brazo de ADR-012 §4",
+                               E = "NOR: 210 GPa, CTE DB SE-A 4.2 (D-07; especificación §5)",
+                               rho = "NOR: 7850 kg/m³, CTE DB SE-A 4.2 (D-07; especificación §5)",
+                               g = "HIP: 9,81 m/s², valor redondeado (la gravedad normal es 9,80665 m/s²)",
                                analitica = "NUM", matricial = "NUM"),
              aviso = "Datos de prueba: brazo sintético de ADR-012 §4 con la densidad normativa del acero; no son datos del colector."))
 println("escrito ", relpath(destino, RAIZ))

@@ -7,9 +7,12 @@
 # Clasificación de las comprobaciones (decidida por los metatests):
 # - B-25 es isostático: solo los desplazamientos, los giros y la energía son
 #   verificación independiente; esfuerzos y reacciones salen de la estática.
-# - Metatests: E perturbado en el primer elemento (fallan todas las VI y
-#   nada más); la proyección del peso mutada (componentes intercambiadas) y
-#   el espejo (qȳ con el signo cambiado), que deben hacer fallar todas las VI.
+#   El giro físico θ_x es el mismo número que φ (B-21): se contrasta como
+#   verificación redundante, no como una VI más.
+# - Metatests: E perturbado en el primer elemento (fallan todas las VI y VR
+#   y nada más); la proyección del peso mutada (componentes intercambiadas),
+#   el peso sin proyectar (qȳ = −q, como en un elemento horizontal) y el
+#   espejo (qȳ con el signo cambiado).
 
 using FIM
 using LinearAlgebra: dot
@@ -31,16 +34,18 @@ derecho (β = α) o izquierdo (β = π − α), pasada al sistema 2D con
 `gravedad_local` y entra en `cargas_nodales_equivalentes_viga2d` y en
 `esfuerzos_viga2d`. Mutaciones (solo en los metatests): `:proyeccion`
 intercambia las componentes, (qx, qy) = (−q cos β, −q sen β); `:espejo`
-cambia el signo de qy, (−q sen β, +q cos β). `n` debe ser par.
+cambia el signo de qy, (−q sen β, +q cos β); `:sin_proyeccion` aplica el
+peso como si el elemento fuera horizontal, (0, −q). `n` debe ser par.
 """
 function resolver_b25(; L, alpha, E, A, I, P, rho, g, n, lado = :derecho, fE1 = 1.0, mutacion = :ninguna)
     iseven(n) || throw(ArgumentError("n = $n: debe ser par para que haya un nudo en la mitad del brazo (peso en L/2)"))
     lado in (:derecho, :izquierdo) || throw(ArgumentError("lado debe ser :derecho o :izquierdo"))
-    mutacion in (:ninguna, :proyeccion, :espejo) || throw(ArgumentError("mutación desconocida: $mutacion"))
+    mutacion in (:ninguna, :proyeccion, :espejo, :sin_proyeccion) || throw(ArgumentError("mutación desconocida: $mutacion"))
     function peso_local(ex, ey, q)
         qx, qy = gravedad_local(ex, ey; q = q)
         mutacion === :proyeccion && return (qy, qx)                       # error: componentes intercambiadas
         mutacion === :espejo && return (qx, -qy)                          # error: ȳ invertido
+        mutacion === :sin_proyeccion && return (0.0, -q)                  # error: peso sin proyectar
         return (qx, qy)
     end
     #region b25
@@ -81,8 +86,10 @@ function resolver_b25(; L, alpha, E, A, I, P, rho, g, n, lado = :derecho, fE1 = 
 end
 
 """Referencia analítica de B-25 en los nudos de `sol`."""
-ref_b25(sol; L, E, A, I, P, kw...) =
-    AnaliticaColector.b25(; L, beta = sol.beta, E, A, I, q = sol.q, cargas = [(L / 2, P), (L, P)], x = sol.s)
+# Solo datos (q = ρgA desde los datos, no desde el motor); del motor solo se
+# toman el lado (β) y las abscisas de los nudos donde se evalúa.
+ref_b25(sol; L, E, A, I, P, rho, g, kw...) =
+    AnaliticaColector.b25(; L, beta = sol.beta, E, A, I, q = rho * g * A, cargas = [(L / 2, P), (L, P)], x = sol.s)
 
 function tolerancias_b25(sol; L, E, I, A, P, kw...)
     F = abs(P) + sol.q * L                                                # carga característica
@@ -92,6 +99,7 @@ function tolerancias_b25(sol; L, E, I, A, P, kw...)
 end
 
 function comprobar_b25(sol, ref; L, alpha, E, I, A, P, kw...)
+    lado = sol.beta == alpha ? " (brazo derecho)" : " (brazo izquierdo)"
     t = tolerancias_b25(sol; L, E, I, A, P)
     rtol = t.rtol
     g = sol.gdl
@@ -113,9 +121,10 @@ function comprobar_b25(sol, ref; L, alpha, E, I, A, P, kw...)
     cV0 = [c_.V[1] for c_ in cot]; cV1 = [c_.V[end] for c_ in cot]
     cM0 = [c_.M[1] for c_ in cot]; cM1 = [c_.M[end] for c_ in cot]
     # Salto exacto de energía: la solución particular de cada elemento es
-    # ortogonal en energía a la aproximación (N2b).
-    salto = sum(sol.cargas_el[e][2]^2 * sol.esf[e].x[end]^5 / (1440 * sol.Es[e] * I) +
-                sol.cargas_el[e][1]^2 * sol.esf[e].x[end]^3 / (24 * sol.Es[e] * A) for e in 1:n)
+    # ortogonal en energía a la aproximación (N2b). Se calcula SOLO con datos
+    # de la referencia (q_t, q_a analíticas, E nominal y elementos de L/n):
+    # nada del motor entra en el valor de referencia.
+    salto = n * (ref.q_t^2 * (L / n)^5 / (1440 * E * I) + ref.q_a^2 * (L / n)^3 / (24 * E * A))
     U = dot(sol.f, sol.u) / 2
     c = NamedTuple[
         contraste("flechas normales nodales v̄ frente a la superposición de voladizos", VI, sol.ul[:, 2], ref.v;
@@ -128,7 +137,7 @@ function comprobar_b25(sol, ref; L, alpha, E, I, A, P, kw...)
                   atol = t.atol_desplazamiento, rtol),
         contraste("desplazamientos físicos u_z de los nudos (B-21)", VI, [f_[2] for f_ in sol.fis], ref.u_z;
                   atol = t.atol_desplazamiento, rtol),
-        contraste("giros físicos θ_x de los nudos (B-21)", VI, [f_[3] for f_ in sol.fis], ref.phi;
+        contraste("giros físicos θ_x de los nudos (B-21; θ_x = φ: redundante)", VR, [f_[3] for f_ in sol.fis], ref.phi;
                   atol = t.atol_giro, rtol),
         contraste("energía: U − ½fᵀu = Σ [qȳ²L_e⁵/(1440EI) + qx̄²L_e³/(24EA)] (solución particular)", VI,
                   U, ref.U - salto; atol = t.atol_energia, rtol),
@@ -164,5 +173,5 @@ function comprobar_b25(sol, ref; L, alpha, E, I, A, P, kw...)
                       (-sign(M0[1]) .* yb)[2] > 0))
     append!(c, comprobaciones_comunes(sol.K, sol.u, sol.r, sol.f, sol.prescritos;
                                       gdl_X = g[:, 1], gdl_Y = g[:, 2], coord = sol.coord, gdl_phi = g[:, 3]))
-    return c
+    return [merge(x, (nombre = x.nombre * lado,)) for x in c]
 end

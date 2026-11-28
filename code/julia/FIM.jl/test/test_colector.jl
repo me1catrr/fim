@@ -81,7 +81,7 @@ const AC = AnaliticaColector
             s = resolver_b25(; d..., n, lado)
             c = comprobar_b25(s, ref_b25(s; d...); d...)
             @test sin_fallos(c) == String[]
-            @test length(nombres(c, VI)) == 7
+            @test length(nombres(c, VI)) == 6 && length(nombres(c, VR)) == 1
         end
         # Cifras de la analítica de F02 (redondeadas a la última cifra escrita).
         s = resolver_b25(; d...)
@@ -97,7 +97,10 @@ const AC = AnaliticaColector
         tol = 10rtol_resolucion(s.diagnostico.condicion)
         @test isapprox([f[1] for f in si.fis], [f[1] for f in s.fis]; rtol = tol, atol = tol * maximum(abs, s.u))
         @test isapprox([f[2] for f in si.fis], -[f[2] for f in s.fis]; rtol = tol, atol = tol * maximum(abs, s.u))
-        @test isapprox(si.esf[1].M[1], -s.esf[1].M[1]; rtol = 1e3 * tol)
+        # Dos resoluciones distintas: diferencias ≲ 2·rtol_resolucion(κ),
+        # amplificadas al recuperar M (por bloques, como en B-23).
+        am = max(amplificacion_bloque_momentos(s, s.Es, e -> d.I), amplificacion_bloque_momentos(si, si.Es, e -> d.I))
+        @test isapprox(si.esf[1].M[1], -s.esf[1].M[1]; rtol = 2rtol_resolucion(s.diagnostico.condicion) * am)
         # Sin peso propio (ρ = 0), B-25 es B-22 bit a bit.
         s0 = resolver_b25(; d..., rho = 0.0)
         s22 = resolver_b22(; L = d.L, alpha = d.alpha, E = d.E, A = d.A, I = d.I, P = d.P, n = d.n)
@@ -112,43 +115,75 @@ const AC = AnaliticaColector
         d = DATOS_B25
         for lado in (:derecho, :izquierdo)
             a = ref_b25(resolver_b25(; d..., lado); d...)
-            # E perturbado solo en el motor: fallan todas las VI y nada más.
+            # E perturbado solo en el motor: fallan todas las VI y VR y nada más.
             for x in comprobar_b25(resolver_b25(; d..., lado, fE1 = 2.0), a; d...)
-                @test x.cumple == (x.categoria != VI)
+                @test x.cumple == !(x.categoria in (VI, VR))
             end
-            # Proyección del peso mutada: fallan todas las VI.
-            c = comprobar_b25(resolver_b25(; d..., lado, mutacion = :proyeccion), a; d...)
-            @test all(!x.cumple for x in c if x.categoria == VI)
+            # Proyección del peso mutada y peso sin proyectar: fallan todas las VI.
+            for mut in (:proyeccion, :sin_proyeccion)
+                c = comprobar_b25(resolver_b25(; d..., lado, mutacion = mut), a; d...)
+                @test all(!x.cumple for x in c if x.categoria == VI)
+            end
             # Espejo (qȳ con el signo cambiado): fallan todas las VI salvo ū,
             # que solo depende de qx̄ y de los pesos puntuales (sin cambio).
             c = comprobar_b25(resolver_b25(; d..., lado, mutacion = :espejo), a; d...)
-            @test [x.nombre for x in c if x.categoria == VI && x.cumple] ==
-                  ["desplazamientos axiles nodales ū frente a la superposición"]
+            ok = [x.nombre for x in c if x.categoria == VI && x.cumple]
+            @test length(ok) == 1 && startswith(ok[1], "desplazamientos axiles nodales ū")
+            # Los nombres distinguen los dos brazos (M6).
+            @test all(endswith(x.nombre, lado === :derecho ? "(brazo derecho)" : "(brazo izquierdo)") for x in c)
         end
     end
 
     @testset "Secciones: motor frente a fórmulas cerradas" begin
-        # Dimensiones sintéticas (m); no son datos de catálogo.
+        # Dimensiones sintéticas (m), elegidas para no coincidir con ningún
+        # perfil de catálogo (los IPE de D-09 se prueban aparte).
         for (b, h) in ((0.05, 0.12), (0.3, 0.02))
             p = propiedades_seccion(:rectangular; b, h, clase = "SIN")
             a = AC.rectangulo(b, h)
             @test isapprox(p.A, a.A; rtol = 4eps()) && isapprox(p.I, a.I; rtol = 4eps())
             @test isapprox(p.W_el, a.W_el; rtol = 8eps()) && isapprox(p.y_G, h / 2; rtol = 4eps())
+            @test isapprox(p.I_z, a.I_z; rtol = 4eps()) && isapprox(p.W_sup, p.W_inf; rtol = 8eps())
         end
         for (b, h, t) in ((0.06, 0.12, 4e-3), (0.1, 0.1, 8e-3))
             p = propiedades_seccion(:tubo_rectangular; b, h, t, clase = "IDE")
             a = AC.tubo_rectangular(b, h, t)
             # Cancelación b h³ − b_i h_i³: amplificación b h³/(12 I) < 10.
             @test isapprox(p.A, a.A; rtol = 100eps()) && isapprox(p.I, a.I; rtol = 100eps())
-            @test isapprox(p.W_el, a.W_el; rtol = 100eps())
+            @test isapprox(p.W_el, a.W_el; rtol = 100eps()) && isapprox(p.I_z, a.I_z; rtol = 100eps())
         end
-        for (h, b, tw, tf, r) in ((0.2, 0.1, 5.6e-3, 8.5e-3, 12e-3), (0.3, 0.15, 7e-3, 11e-3, 15e-3),
+        for (h, b, tw, tf, r) in ((0.21, 0.11, 6e-3, 9e-3, 11e-3), (0.3, 0.15, 7e-3, 11e-3, 15e-3),
                                   (0.15, 0.08, 5e-3, 7e-3, 0.0))
             p = propiedades_seccion(:doble_t; h, b, tw, tf, r, clase = "SIN")
             a = AC.doble_t(h, b, tw, tf, r)
             @test isapprox(p.A, a.A; rtol = 100eps()) && isapprox(p.I, a.I; rtol = 100eps())
             @test isapprox(p.y_G, h / 2; rtol = 100eps()) && isapprox(p.W_el, a.W_el; rtol = 100eps())
+            @test isapprox(p.I_z, a.I_z; rtol = 100eps()) && isapprox(p.W_z, 2a.I_z / b; rtol = 100eps())
+            # Sección simétrica: módulos de las dos fibras iguales (redondeo de y_G).
+            @test isapprox(p.W_sup, p.W_inf; rtol = 100eps())
         end
+    end
+
+    @testset "Secciones: constante de torsión (aproximaciones declaradas)" begin
+        # Rectángulo: serie de Saint-Venant, simétrica en (b, h), frente al
+        # desarrollo asintótico cerrado (exacto salvo e^(−π a/c)).
+        for (a, c) in ((0.1, 0.01), (0.3, 0.02), (0.05, 0.005))
+            It = propiedades_seccion(:rectangular; b = a, h = c, clase = "SIN").I_t
+            @test It == propiedades_seccion(:rectangular; b = c, h = a, clase = "SIN").I_t
+            @test isapprox(It, AC.torsion_rectangulo_alargado(a, c); rtol = 1e-12)
+        end
+        # Cuadrado: I_t/a⁴ = 0,1406 (cifra clásica, a 4 decimales).
+        @test abs(propiedades_seccion(:rectangular; b = 1.0, h = 1.0, clase = "SIN").I_t - 0.1406) < 5e-5
+        # Tubo (Bredt, pared delgada): crece con t y es mucho mayor que el de
+        # una sección abierta de la misma área.
+        t1 = propiedades_seccion(:tubo_rectangular; b = 0.1, h = 0.1, t = 4e-3, clase = "IDE")
+        @test isapprox(t1.I_t, 4 * (0.096^2)^2 * 4e-3 / (4 * 0.096); rtol = 4eps())
+        # Doble T: suma de los tres rectángulos; no depende de r (aproximación).
+        d0 = propiedades_seccion(:doble_t; h = 0.21, b = 0.11, tw = 6e-3, tf = 9e-3, clase = "SIN")
+        d1 = propiedades_seccion(:doble_t; h = 0.21, b = 0.11, tw = 6e-3, tf = 9e-3, r = 11e-3, clase = "SIN")
+        @test d0.I_t == d1.I_t && d0.I_t < t1.I_t
+        @test isapprox(d0.I_t, 2AC.torsion_rectangulo_alargado(0.11, 9e-3) + AC.torsion_rectangulo_alargado(0.21 - 18e-3, 6e-3);
+                       rtol = 1e-12)
+        @test contains(d1.metodo_I_t, "aproximación por defecto")
     end
 
     @testset "Secciones: integración poligonal independiente (Green)" begin
@@ -166,7 +201,7 @@ const AC = AnaliticaColector
         @test isapprox(pI.A, g0.A; rtol = 100eps()) && isapprox(pI.I, g0.I; rtol = 100eps())
         # Con acuerdos: polígonos inscritos con N y 2N cuerdas (error O(N⁻²))
         # y extrapolación de Richardson (error O(N⁻⁴)).
-        dims = (0.2, 0.1, 5.6e-3, 8.5e-3, 12e-3)
+        dims = (0.21, 0.11, 6e-3, 9e-3, 11e-3)
         p = propiedades_seccion(:doble_t; h = dims[1], b = dims[2], tw = dims[3], tf = dims[4], r = dims[5], clase = "SIN")
         g1 = AC.propiedades_poligono(AC.contorno_doble_t(dims...; segmentos = 200)...)
         g2 = AC.propiedades_poligono(AC.contorno_doble_t(dims...; segmentos = 400)...)
@@ -175,6 +210,7 @@ const AC = AnaliticaColector
         @test isapprox((4g2.A - g1.A) / 3, p.A; rtol = 1e-10)
         @test isapprox((4g2.I - g1.I) / 3, p.I; rtol = 1e-10)
         @test isapprox(g2.v_G, dims[1] / 2; atol = 100eps() * dims[1])
+        @test isapprox((4g2.I_u - g1.I_u) / 3, p.I_z; rtol = 1e-10)          # eje débil
     end
 
     @testset "Secciones: masa lineal, clases y errores" begin
@@ -287,5 +323,92 @@ const AC = AnaliticaColector
         @test_throws ArgumentError geometria_colector(; e_g, n_e = 2, topologia = :otra)
         @test_throws ArgumentError geometria_colector(; e_g, n_e = 2, W = -1.0)
         @test_throws ArgumentError geometria_colector(; e_g = NaN, n_e = 2)
+    end
+    @testset "D-09 · perfiles IPE (solo dimensiones; propiedades calculadas)" begin
+        d09 = leer_referencia(joinpath(FIM.raiz_repositorio(), "data", "referencia", "d09.json"))
+        @test d09["clases_de_dato"]["eleccion_del_perfil"] == "HIP"
+        @test startswith(d09["clases_de_dato"]["dimensiones"], "NOR")
+        @test contains(d09["fuente"]["norma_dimensiones"], "EN 10365:2017")
+        E, ρ = d09["material"]["E"], d09["material"]["rho"]
+        anterior = 0.0
+        for p in d09["perfiles"]
+            dm = p["dimensiones_mm"]
+            h, b, tw, tf, r = (dm[k] * 1e-3 for k in ("h", "b", "t_w", "t_f", "r"))
+            for (clave, rr) in (("tres_rectangulos", 0.0), ("con_acuerdos", r))
+                j = p[clave]
+                a = AC.doble_t(h, b, tw, tf, rr)
+                # Fórmulas cerradas independientes frente al JSON.
+                @test isapprox(j["A"], a.A; rtol = 100eps()) && isapprox(j["I_y"], a.I; rtol = 100eps())
+                @test isapprox(j["I_z"], a.I_z; rtol = 100eps())
+                # Coherencia entre A, masa lineal, I, W y EI (unidades SI).
+                @test j["masa_lineal"] == ρ * j["A"]
+                @test isapprox(j["W_el_y"], 2j["I_y"] / h; rtol = 100eps()) && isapprox(j["W_el_z"], 2j["I_z"] / b; rtol = 100eps())
+                @test j["EI_y"] == E * j["I_y"] && j["EA"] == E * j["A"]
+                @test 1e-4 < j["A"] < 1e-2 && j["I_y"] > j["I_z"]               # m² (no mm² ni cm²)
+            end
+            # Límite r → 0: la sección con acuerdos tiende a la de tres
+            # rectángulos (diferencia O(r²) en A).
+            q = propiedades_seccion(:doble_t; h, b, tw, tf, r = 1e-6 * r, clase = "NOR")
+            @test isapprox(q.A, p["tres_rectangulos"]["A"]; rtol = 1e-10)
+            @test p["efecto_acuerdos"]["A"] > 0 && p["efecto_acuerdos"]["I_y"] > p["efecto_acuerdos"]["I_z"] > 0
+            # La serie crece con el canto.
+            @test p["con_acuerdos"]["I_y"] > anterior
+            anterior = p["con_acuerdos"]["I_y"]
+        end
+        @test all(c["cumple"] for c in d09["comprobaciones"])
+    end
+
+    @testset "geometria_colector: clases, franjas y cargas de los espejos (H3, H5)" begin
+        # H3: W y f son DOC-OP solo con los valores de referencia.
+        @test geometria_colector(; e_g = -0.3, n_e = 2).clases.W == "DOC-OP"
+        Gp = geometria_colector(; W = 5.0, e_g = -0.3, n_e = 2)
+        @test Gp.clases.W == "SIN" && Gp.clases.f == "DOC-OP" && startswith(Gp.clases.h_p, "SIN")
+        # Centroide de cada franja (fórmula cerrada) frente a Simpson
+        # (independiente): ∫ξ ds/∫ds y ∫η ds/∫ds.
+        f = 1.71
+        G = geometria_colector(; e_g = -0.3, n_e = 3)
+        a = 5.76 / 6
+        for k in 1:3
+            m = 2000; h = a / m; x0 = (k - 1) * a
+            w(i) = (i == 0 || i == m) ? 1 : (isodd(i) ? 4 : 2)
+            ds(x) = sqrt(1 + (x / (2f))^2)
+            Sds = h / 3 * sum(w(i) * ds(x0 + i * h) for i in 0:m)
+            Sx = h / 3 * sum(w(i) * (x0 + i * h) * ds(x0 + i * h) for i in 0:m)
+            Sy = h / 3 * sum(w(i) * (x0 + i * h)^2 / (4f) * ds(x0 + i * h) for i in 0:m)
+            @test isapprox(G.arco_tributario[k+1], Sds; rtol = 1e-12)
+            @test isapprox(G.centroides_franja[k, 1], Sx / Sds; rtol = 1e-12)
+            @test isapprox(G.centroides_franja[k, 2], Sy / Sds; rtol = 1e-12)
+            # El centroide del arco queda dentro de la franja y por encima de
+            # la parábola (concavidad), y no coincide con el apoyo.
+            ξc, ηc = G.centroides_franja[k, :]
+            @test x0 < ξc < x0 + a && ηc > ξc^2 / (4f)
+            @test G.centroides_franja[k+3, :] == [-ξc, ηc]                    # simetría
+        end
+        # H5: con el modelo concentrado (HIP), la reacción de momento en el eje
+        # de una costilla radial con los pesos de espejo en los apoyos es
+        # −M_g(θ), con M_g calculado con esas mismas masas concentradas.
+        m_e, s_c, g = 10.0, 1.5, 9.81                                          # SIN de prueba
+        for θ in (0.0, 0.4, -0.9)
+            Gθ = geometria_colector(; e_g = -0.3, n_e = 2, theta = θ)
+            nn = size(Gθ.nudos, 1)
+            gdl = numerar_gdl(nn, 3)
+            K = zeros(3nn, 3nn); fv = zeros(3nn)
+            for e in axes(Gθ.topologia, 1)
+                par = Tuple(Gθ.topologia[e, :])
+                ex, ey = coordenadas_elemento(Gθ.nudos, par)
+                ensamblar!(K, gdl_elemento(gdl, par), rigidez_viga2d(ex, ey; E = 210e9, A = 2e-3, I = 2e-6))
+            end
+            P = m_e * g .* Gθ.arco_tributario .* s_c                           # P_k = m_e g b_k s_c (§8)
+            for k in 2:nn
+                fv[gdl[k, 2]] -= P[k]
+            end
+            u, r = resolver(K, fv, gdl[1, :])
+            comp = [(m = P[k] / g, xi = Gθ.propias[k, 1], eta = Gθ.propias[k, 2]) for k in 2:nn]
+            mt, ξG, ηG = centro_gravedad(comp)
+            Mg = par_gravitatorio(θ; m = mt, xi_G = ξG, eta_G = ηG, e_g = -0.3, g)
+            escala = sum(P) * maximum(abs, Gθ.nudos)
+            @test isapprox(r[gdl[1, 3]], -Mg; atol = 1e-9 * escala)
+            @test isapprox(r[gdl[1, 2]], sum(P); rtol = 1e-12)
+        end
     end
 end

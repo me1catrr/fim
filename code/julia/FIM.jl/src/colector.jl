@@ -30,6 +30,10 @@ El eje de seguimiento **no** pasa por el centro de gravedad: coincide con
 el eje del tubo de torsión, detrás del vértice (e_g < 0, HIP; decisión del
 profesor del 2026-11-28, especificación §3.2). Con (ξ_G, η_G), el momento
 gravitatorio respecto del eje lo da [`par_gravitatorio`](@ref).
+
+Clase de dato: el resultado es NUM (resultado numérico) y hereda la clase
+más débil de sus entradas (por ejemplo, SIN si alguna masa es sintética,
+como m_e). La función no la asigna: la declara quien la usa.
 """
 centro_gravedad(componentes) = _media_ponderada(componentes, :m)
 
@@ -93,8 +97,10 @@ Geometría de la costilla transversal del colector docente (especificación
 Parámetros y clases de dato (ADR-007):
 
 - `W` apertura y `f` distancia focal [m]: DOC-OP (LS-3/EuroTrough, G-02,
-  G-03); ángulo de borde φ_r = 2 atan(W/(4f)) y profundidad
-  h_p = W²/(16f), derivadas exactas (heredan DOC-OP);
+  G-03) **solo** con los valores de referencia 5,76 m y 1,71 m; con otros
+  valores (estudio paramétrico) se etiquetan SIN. Ángulo de borde
+  φ_r = 2 atan(W/(4f)) y profundidad h_p = W²/(16f): derivadas exactas,
+  heredan la clase de W y f;
 - `e_g` [m]: posición del eje de seguimiento sobre el eje óptico, medida
   desde el vértice (> 0 hacia el foco). Caso base: el eje del tubo de
   torsión, detrás del vértice (e_g < 0), HIP (§3.2, decisión del
@@ -107,6 +113,18 @@ Parámetros y clases de dato (ADR-007):
   HIP;
 - `topologia`: `:radial` (un brazo recto del eje a cada apoyo) o `:cadena`
   (brazo del eje al primer apoyo y tramos entre apoyos consecutivos), HIP.
+
+Hipótesis del nudo central (HIP, especificación §5): el nudo 1 está en el
+eje de seguimiento, que es el eje del tubo de torsión; la estructura de
+torsión se idealiza como un nudo rígido en el que concurren los brazos (sin
+su sección ni su excentricidad).
+
+Cargas de los espejos, **modelo concentrado (HIP)**: el peso de cada franja
+de reflector, P_k = m_e g b_k s_c (§8), se aplica en su apoyo (nudo k), que
+no es su centro de masas. Para que η_G (F02) y el par de las cargas en E04
+sean coherentes, η_G debe calcularse con esas mismas masas concentradas en
+los apoyos; `centroides_franja` da el centroide exacto de cada franja (arco
+de parábola) para cuantificar la aproximación.
 
 Numeración (base 1): nudo 1 en el eje de seguimiento; nudos 2 … n_e + 1 los
 apoyos del lado ξ > 0 (de dentro afuera) y n_e + 2 … 2n_e + 1 los del lado
@@ -122,6 +140,11 @@ Devuelve:
 - `arco_tributario`: ancho tributario b_k de cada nudo [m], medido como
   longitud de arco de reflector de su franja (0 en el eje); el peso de
   espejos en el apoyo k es P_k = m_e g b_k s_c (§8; m_e SIN, s_c HIP);
+- `centroides_franja`: centroide (ξ̄, η̄) del arco de reflector de la
+  franja de cada apoyo, en ejes propios [m] (filas alineadas con los nudos
+  2 … 2n_e + 1), por integración exacta sobre la parábola (t = ξ/(2f)):
+  ∫ξ ds = (4f²/3)(1 + t²)^(3/2) y
+  ∫η ds = (f²/4)[t(2t² + 1)√(1 + t²) − asinh t];
 - `foco` (X₂D, Y₂D) para el ángulo θ, `parametros` y `clases`.
 """
 function geometria_colector(; W = 5.76, f = 1.71, e_g, n_e::Integer, theta = 0.0, topologia::Symbol = :radial)
@@ -152,13 +175,26 @@ function geometria_colector(; W = 5.76, f = 1.71, e_g, n_e::Integer, theta = 0.0
     topo = reduce(vcat, [[i j] for (i, j) in pares])
     arco = vcat(0.0, [longitud_arco_parabola(k * a, f) - longitud_arco_parabola((k - 1) * a, f) for k in 1:n_e])
     arco = vcat(arco, arco[2:end])
+    # Centroides exactos de las franjas (lado ξ > 0; el otro, simétrico).
+    Sxi(t) = 4f^2 / 3 * (1 + t^2)^1.5
+    Seta(t) = f^2 / 4 * (t * (2t^2 + 1) * sqrt(1 + t^2) - asinh(t))
+    cen = map(1:n_e) do k
+        ta, tb = (k - 1) * a / (2f), k * a / (2f)
+        ds = arco[k+1]
+        ((Sxi(tb) - Sxi(ta)) / ds, (Seta(tb) - Seta(ta)) / ds)
+    end
+    centroides = vcat(reduce(vcat, [[x y] for (x, y) in cen]), reduce(vcat, [[-x y] for (x, y) in cen]))
     foco = rot((0.0, f))
     phi_r = 2atan(W / (4f)); h_p = W^2 / (16f)
+    referencia = W == 5.76 && f == 1.71
+    cW = W == 5.76 ? "DOC-OP" : "SIN"; cf = f == 1.71 ? "DOC-OP" : "SIN"
+    cder = (referencia ? "DOC-OP" : "SIN") * " (derivada de W y f)"
     return (propias = propias, nudos = nudos, fisicas = fisicas, topologia = topo, arco_tributario = arco,
-            foco = foco,
+            centroides_franja = centroides, foco = foco,
             parametros = (W = W, f = f, phi_r = phi_r, h_p = h_p, e_g = Float64(e_g), n_e = Int(n_e),
                           theta = Float64(theta), topologia = topologia),
-            clases = (W = "DOC-OP", f = "DOC-OP", phi_r = "DOC-OP (derivada de W y f)",
-                      h_p = "DOC-OP (derivada de W y f)", e_g = "HIP", n_e = "HIP",
-                      posicion_apoyos = "HIP", theta = "HIP", topologia = "HIP"))
+            clases = (W = cW, f = cf, phi_r = cder, h_p = cder, e_g = "HIP", n_e = "HIP",
+                      posicion_apoyos = "HIP", theta = "HIP", topologia = "HIP",
+                      nudo_central = "HIP (nudo rígido en el eje del tubo de torsión)",
+                      cargas_espejos = "HIP (modelo concentrado en los apoyos)"))
 end

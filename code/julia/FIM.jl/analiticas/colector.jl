@@ -94,7 +94,7 @@ end
 # ---------------------------------------------------------------------------
 
 """Rectángulo macizo b × h (h en el plano de flexión): A = bh, I = bh³/12."""
-rectangulo(b, h) = (A = b * h, I = b * h^3 / 12, y_G = h / 2, W_el = b * h^2 / 6)
+rectangulo(b, h) = (A = b * h, I = b * h^3 / 12, I_z = h * b^3 / 12, y_G = h / 2, W_el = b * h^2 / 6)
 
 """
 Tubo rectangular de esquinas vivas: A = bh − (b − 2t)(h − 2t),
@@ -103,7 +103,7 @@ I = [bh³ − (b − 2t)(h − 2t)³]/12.
 function tubo_rectangular(b, h, t)
     bi, hi = b - 2t, h - 2t
     I = (b * h^3 - bi * hi^3) / 12
-    return (A = b * h - bi * hi, I = I, y_G = h / 2, W_el = 2I / h)
+    return (A = b * h - bi * hi, I = I, I_z = (h * b^3 - hi * bi^3) / 12, y_G = h / 2, W_el = 2I / h)
 end
 
 """
@@ -115,13 +115,18 @@ Perfil en I simétrico con acuerdos de radio r (fórmula cerrada):
 con d = h/2 − t_f (distancia del centroide a la cara interior del ala) y,
 para cada enjuta (cuadrado r × r menos un cuarto de círculo) medida desde
 la cara del ala: a_r = (1 − π/4) r², S_r = (5/6 − π/4) r³ e
-I_r = (1 − 5π/16) r⁴.
+I_r = (1 − 5π/16) r⁴. Respecto del eje débil (vertical, por el alma), con
+las enjutas a t_w/2 + ζ del eje y las mismas constantes medidas desde la
+cara del alma:
+
+    I_z = 2 t_f b³/12 + (h − 2t_f) t_w³/12 + 4·[(t_w/2)² a_r + t_w S_r + I_r].
 """
 function doble_t(h, b, tw, tf, r)
     d = h / 2 - tf
     ar, Sr, Ir = (1 - π / 4) * r^2, (5 / 6 - π / 4) * r^3, (1 - 5π / 16) * r^4
     I = (b * h^3 - (b - tw) * (h - 2tf)^3) / 12 + 4 * (d^2 * ar - 2d * Sr + Ir)
-    return (A = 2b * tf + (h - 2tf) * tw + (4 - π) * r^2, I = I, y_G = h / 2, W_el = 2I / h)
+    Iz = 2tf * b^3 / 12 + (h - 2tf) * tw^3 / 12 + 4 * ((tw / 2)^2 * ar + tw * Sr + Ir)
+    return (A = 2b * tf + (h - 2tf) * tw + (4 - π) * r^2, I = I, I_z = Iz, y_G = h / 2, W_el = 2I / h)
 end
 
 # ---------------------------------------------------------------------------
@@ -129,7 +134,7 @@ end
 # ---------------------------------------------------------------------------
 
 """
-    propiedades_poligono(u, v) -> (A, v_G, I)
+    propiedades_poligono(u, v) -> (A, u_G, v_G, I, I_u)
 
 Área, ordenada del centroide y momento de inercia respecto del eje
 horizontal por el centroide de un polígono simple de vértices (u_i, v_i)
@@ -137,20 +142,25 @@ recorrido en sentido antihorario (horario: valores con el signo cambiado),
 con las fórmulas exactas de Green:
 
     A = ½ Σ c_i,   ∫v dA = ⅙ Σ (v_i + v_{i+1}) c_i,
-    ∫v² dA = (1/12) Σ (v_i² + v_i v_{i+1} + v_{i+1}²) c_i,   c_i = u_i v_{i+1} − u_{i+1} v_i.
+    ∫v² dA = (1/12) Σ (v_i² + v_i v_{i+1} + v_{i+1}²) c_i,   c_i = u_i v_{i+1} − u_{i+1} v_i,
+
+y sus análogas en u (∫u dA, ∫u² dA); `I_u` es la inercia respecto del eje
+vertical por el centroide.
 """
 function propiedades_poligono(u, v)
     n = length(u)
-    A = 0.0; S = 0.0; J = 0.0
+    A = 0.0; S = 0.0; J = 0.0; Su = 0.0; Ju = 0.0
     for i in 1:n
         j = i == n ? 1 : i + 1
         c = u[i] * v[j] - u[j] * v[i]
         A += c / 2
         S += (v[i] + v[j]) * c / 6
         J += (v[i]^2 + v[i] * v[j] + v[j]^2) * c / 12
+        Su += (u[i] + u[j]) * c / 6
+        Ju += (u[i]^2 + u[i] * u[j] + u[j]^2) * c / 12
     end
-    vG = S / A
-    return (A = A, v_G = vG, I = J - A * vG^2)
+    vG, uG = S / A, Su / A
+    return (A = A, u_G = uG, v_G = vG, I = J - A * vG^2, I_u = Ju - A * uG^2)
 end
 
 """
@@ -192,5 +202,16 @@ function arco_parabola_simpson(xi, f; m = 2000)
     g(t) = sqrt(1 + (t / (2f))^2)
     return h / 3 * (g(0.0) + g(xi) + sum((isodd(k) ? 4 : 2) * g(k * h) for k in 1:m-1))
 end
+
+"""
+Constante de torsión de un rectángulo alargado a × c (a ≫ c) por el
+desarrollo asintótico de la serie de Saint-Venant, con la suma cerrada
+Σ_{n impar} 1/n⁵ = (31/32) ζ(5):
+
+    I_t ≈ (a c³/3)·[1 − (192/π⁵)(31/32) ζ(5)·(c/a)],
+
+exacto salvo términos del orden de e^(−π a/c). ζ(5) = 1,0369277551433699…
+"""
+torsion_rectangulo_alargado(a, c) = a * c^3 / 3 * (1 - 192 / π^5 * (31 / 32) * 1.0369277551433699 * c / a)
 
 end # module AnaliticaColector
