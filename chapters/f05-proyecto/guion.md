@@ -119,27 +119,29 @@ partición de la unidad, L-11 Hermite, L-12 **K** de barra como integral,
 L-13 ensamblaje); pandeo como problema de autovalores (H-05; decisión del
 2026-11-28: solo profundización).
 
-## 3. Mapa de dependencias (estado comprobado el 2026-11-28, segunda revisión)
+## 3. Mapa de dependencias (estado comprobado el 2026-11-28, tercera revisión)
 
-Comprobado con `git fetch`, `gh pr list`, `git worktree list` y búsqueda en
-`origin/main` (e2a962f, tras fusionar #7, #18, #24, #25, #26, #28 y #29).
+Comprobado con `git fetch`, `gh pr list` y búsqueda en `origin/main`
+(tras fusionar #7, #18, #24, #25, #26, #28, #29 y #33) y en los PR abiertos
+#31, #32 y #34–#37.
 
 | Necesita F05 | De | Estado comprobado |
 |:--|:--|:--|
 | Trabajos virtuales y energía potencial (base de 5.2); Rayleigh–Ritz como puente | F02 | PR #32 (borrador). PTV solo en **fuerzas virtuales** (3.5, fuerza unidad); energía potencial total y Rayleigh–Ritz solo en «Para profundizar». Ver §3.1 |
 | Números de E02 (brazo aislado) para comparar modelos | F02 + N3 | PR #32: E02 en forma simbólica e interactivo con datos sintéticos, a la espera de N3 |
 | Dualidad flexibilidad–rigidez; E03; B-13 | F03 | PR #31 (borrador): 3.6 «del método de flexibilidad al de equilibrio» y contraste con el motor de rigidez (6.3). B-13 en `main` |
-| Método directo, ensamblaje, contorno, E04, figuras de malla y deformada; contraste B-07 con CALFEM | F04 | Commits en su worktree (`claude/f04-rigidez-7aac4e`, contraste B-07 incluido); **sin rama remota ni PR** |
+| Método directo, ensamblaje, contorno, E04, figuras de malla y deformada; contraste B-07 con CALFEM | F04 | PR #35 (borrador, `feat/f04-rigidez`): E04 con geometría sintética, interactivo y contraste B-07. Anuncia F05 como «el mismo algoritmo con otras matrices elementales» y tests B-15/B-16 en su trabajo posterior. Ver §3.1 |
 | `rigidez_local_barra2d`, `rigidez_local_viga2d`, `cargas_nodales_equivalentes_*` (carga **uniforme** solo), `resolver` con diagnóstico de mecanismo, `rigidez_muelle` (k_φ), esfuerzos, transformaciones de ADR-012 (`sistemas.jl`), `escribir_referencia`, `concuerda` | Núcleo | En `main` |
 | B-14, B-21–B-23 | Núcleo N2c | **Fusionado** (#18); `b14.json` y `b22.json` en `main` |
-| B-07, B-24 (CALFEM) | Núcleo N2d / F04 | Datos de CALFEM fusionados (#26: `data/externos/calfem/b07.json`, `b24.json`); comparación de FIM aún sin `data/referencia/b07.json` ni `b24.json` en `main` |
-| B-25: voladizo inclinado con peso propio y pesos verticales, con U − U_h exacta | Núcleo N3 | Especificado en `benchmarks.md` (`main`); sin `b25.json`. Útil para E05: primer caso con peso propio del brazo |
-| N3: `geometria_colector`, propiedades de secciones, masas y centro de gravedad; `data/colector/parametros.toml` | Núcleo | **No existe** en `main` |
+| B-07, B-24 (CALFEM) | Núcleo N2d / F04 | Datos de CALFEM fusionados (#26). Contraste definitivo de FIM en el PR #34 (N2d), abierto |
+| B-25: voladizo inclinado con peso propio y pesos verticales, con U − U_h exacta | Núcleo N3 | PR #36 (N3), abierto: `b25.json` con salto de energía exacto U − ½**f**ᵀ**u**, contrastado con integración de Gauss exacta. Útil para I2 y E05 |
+| N3: `geometria_colector`, propiedades de secciones, masas y centro de gravedad; `data/colector/parametros.toml` | Núcleo | PR #36 (N3), abierto: `gravedad_local`, `propiedades_seccion`, `centroide_geometrico`, `centro_gravedad`, `geometria_colector(; W, f, e_g, n_e, theta, topologia)`, `longitud_arco_parabola`. Sin `data/colector/parametros.toml`. Nada en `main` todavía |
 | N4: funciones de forma (lineal y Hermite), Gauss–Legendre, matrices por integración, error de energía | Núcleo | **No existe** |
 | B-15, B-16, B-17, B-19, B-20 | Núcleo | Especificados, sin implementar. La tabla de estado de `benchmarks.md` está desactualizada (sigue citando el #15 como pendiente y B-14/B-21–B-24 como sin implementar) |
 | Plantilla del informe con sección E05 | Coordinadora | PR #27 abierto |
 | Símbolos comunes; `comprobar_figuras.py` | Visual | Símbolos en `main`; `comprobar_figuras.py` en PR #23 (borrador), no en `main` |
-| Datos: m_e, coeficientes D-04, rango de θ, k_φ, perfiles | Coordinadora / profesor | Pendientes (`especificacion-colector.md` §11) |
+| Datos: m_e, coeficientes D-04, rango de θ, k_φ, perfiles | Coordinadora / profesor | Pendientes (`especificacion-colector.md` §11); perfiles con fuente vía `propiedades_seccion` (#36) |
+| Eje de giro y par gravitatorio | Profesor / coordinadora | **Decisión del profesor del 2026-11-28, PR #37 abierto:** el eje coincide con el tubo de torsión, no se impone e_g = η_G y M_g(θ) = m g (η_G − e_g) sen θ. Ver §3.2 |
 
 ### 3.1 Compromisos que F02 y F03 dejan a F05
 
@@ -161,6 +163,29 @@ cumplirlo o pedir que se reformule:
    clase» (lectura breve) y en 5.2, sin suponerla conocida. Decisión D12.
 4. **F02, 3.6, y F03, «Para profundizar»:** la energía como punto de
    partida del MEF. Encaja con 5.2–5.4 sin cambios.
+5. **F04 (#35), apartados 01 y 3.x:** «el MEF es este mismo algoritmo con
+   otras matrices elementales» y su esquema de programa «no cambiará». F05
+   lo cumple: 6.2 sustituye solo el paso de **K**ₑ. F04 añade que los
+   elementos «serán trozos de un sólido continuo»: en «Durante» solo hay
+   elementos 1D, así que esa idea se muestra con la cronología (Clough,
+   H-24) y el CST de «Profundizar». Conviene que F04 lo matice o que F05
+   lo diga expresamente.
+
+### 3.2 Consecuencias de la decisión sobre el eje de giro (PR #37)
+
+Con e_g ≠ η_G hay un par gravitatorio residual M_g(θ) ≠ 0 para θ ≠ 0:
+
+- **k_φ finito:** el peso gira todo el conjunto un ángulo φ_central ≈
+  M_g/k_φ. El error de seguimiento (D10) deja de ser secundario: es un
+  resultado central de E05 y depende de θ.
+- **k_φ = 0:** para θ ≠ 0 la carga **sí** activa el mecanismo (ya no es
+  solo una matriz singular con carga compatible). El caso límite gana
+  valor docente; la pregunta de defensa se adapta.
+- **Par del accionamiento:** el modelo debe distinguir momento gravitatorio,
+  rigidez k_φ y par del accionamiento, como fija la decisión; no se supone
+  que k_φ compense el peso.
+- **Barrido en θ (I3):** la respuesta ya no es simétrica en θ por el
+  término en sen θ; el barrido debe cubrir θ positivos y negativos.
 
 **Propuestas a Núcleo para N4** (nombres orientativos según ADR-011; Núcleo
 decide): `funciones_forma_barra`, `funciones_forma_hermite`,
@@ -207,8 +232,9 @@ Código: ¿qué hace `ensamblar!` con la tabla de conectividad? ¿Dónde
 aparece el jacobiano L/2 en vuestra integración y qué pasa si se olvida?
 ¿Cuántos puntos de Gauss usáis y por qué? ¿Cómo imponéis el contorno sin
 calcular una inversa? ¿Qué ocurre si k_φ = 0 y cómo lo detecta `resolver`?
-¿Por qué la matriz sigue siendo singular aunque una carga simétrica no
-active el mecanismo (especificación §7)?
+Con el eje de giro fuera del centro de gravedad (PR #37), ¿qué ocurre
+con k_φ = 0 para θ = 0 y para θ ≠ 0? ¿Qué parte del giro del conjunto se
+debe a M_g(θ) y cuál absorbería el accionamiento?
 
 Resultados: ¿por qué la flecha depende de θ? ¿Qué nudo controla la
 precisión óptica, qué parte del giro es error de pendiente relativo y qué
