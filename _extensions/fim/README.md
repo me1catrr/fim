@@ -292,6 +292,49 @@ Pie de la figura (Quarto la numera: @fig-voladizo).
   alterna las vistas; el valor de `data-niveles` es la vista inicial;
 - al imprimir se ve siempre la técnica.
 
+### Datos de referencia e interactivos (ADR-002)
+
+Las cifras de una figura salen de `data/referencia/*.json` (o de la carpeta
+del metadato `fim-referencia`), nunca escritas a mano:
+
+- `data-fim-datos="f01 e01[; f01 material]"` en el `<svg>`: el filtro vuelca
+  en `data-fim-valores` (JSON) los **números** de esos subárboles, con claves
+  `e01.eps_a_me` (listas desde 1). Lo lee el módulo interactivo.
+- Las cifras visibles se escriben con `{{< num f01 e01.eps_a_me dec=0 >}}`
+  **dentro del propio SVG** (Quarto expande los shortcodes en el HTML en
+  bruto). Así, **sin JavaScript**, la figura ya muestra los valores de
+  referencia.
+- `data-fim-interactivo="nombre"` carga `assets/js/nombre.js` (si no existe,
+  el render falla). El módulo trabaja sobre el SVG estático y añade sus
+  controles; sus cálculos van en un núcleo puro con tests contra el JSON.
+- Si falta el JSON o la ruta, el render falla (y `num` falla si falta el número).
+
+**Roseta de E01** (`data-fim-interactivo="roseta"`, `assets/js/roseta.js` y
+`roseta-core.js`; demostración en `pruebas/roseta-e01.qmd`):
+
+- **Partes del SVG** que mueve el módulo: `data-roseta="giro"`, que es el
+  grupo de las galgas; `etiqueta-a|b|c`, `etiqueta-45`, `arco-psi`,
+  `etiqueta-psi`, `principal`, `lectura-a|b|c`, `psi` y `suma`.
+- **Atributos del `<svg>`:** el centro `data-roseta-cx` y `data-roseta-cy`,
+  y el radio de los rótulos, `data-roseta-r-etiqueta`.
+- **Controles:**
+  - giro ψ ∈ [−90°, 90°] con deslizador y teclado, y botón «Volver a ψ = 0°»;
+  - casilla de la dirección principal;
+  - curva ε(θ) con las tres lecturas;
+  - región viva con las lecturas y εa + εc.
+- **Secuencia:** predecir (`tipo="prediccion"` con `desbloquea`), experimentar
+  e interpretar (θp con `fuente="f01 e01.theta_p_deg"`).
+- **Uso en un capítulo** (una vez por página; el SVG vive en
+  `assets/figures/roseta/_roseta-e01.qmd`, de la línea Visual):
+
+  ```
+  ::: {#fig-e01-roseta-interactiva}
+  {{< include ../../assets/figures/roseta/_roseta-e01.qmd >}}
+
+  Pie de la figura.
+  :::
+  ```
+
 ### Biblioteca de símbolos (`figuras/simbolos.svg`)
 
 Se inserta una vez en cada página que la usa. Cada símbolo se dibuja
