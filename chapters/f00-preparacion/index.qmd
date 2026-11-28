@@ -29,7 +29,8 @@ Al terminar F00 deberías ser capaz de:
    articuladas en Julia, resolviendo un sistema lineal sin calcular inversas.
 4. **Describir** la tipología estructural de un colector cilindroparabólico,
    sus ejes de referencia y las clases de dato que usa el curso.
-5. **Preparar** la sección E00 (geometría y datos) del informe técnico.
+5. **Plantear en forma simbólica** la sección E00 del informe técnico:
+   geometría del colector, ejes, parámetros y clases de dato.
 
 | Paso | Actividad | min |
 |:--|:--|--:|
@@ -37,7 +38,7 @@ Al terminar F00 deberías ser capaz de:
 | 2 | [Recuperación personalizada](#sec-recuperacion) | 60 |
 | 3 | [Entorno: Julia, VS Code y Claude Code](#sec-entorno) | 40 |
 | 4 | [Primer ejercicio en Julia](#sec-primer-ejercicio) | 40 |
-| 5 | [El colector y el enunciado de E00](#sec-colector) | 20 |
+| 5 | [Introducción al proyecto, tipologías y E00 simbólico (geometría, ejes y parámetros)](#sec-colector) | 20 |
 | | **Total** | **180** |
 
 Los tiempos son orientativos. Si el diagnóstico sale bien, dedica parte de los
@@ -1286,7 +1287,7 @@ ejercicio». Revisa con `git diff` lo que proponga, ejecuta los tests y anota
 en tu registro de uso de IA qué pediste y cómo lo comprobaste.
 :::
 
-## 5 · El colector y el enunciado de E00 (20 min) {#sec-colector}
+## 5 · Introducción al proyecto, tipologías y E00 simbólico (20 min) {#sec-colector}
 
 ::: {.advertencia titulo="Aviso fijo del ejercicio vertebrador"}
 Secuencia de modelos docentes idealizados; no es un cálculo industrial
@@ -1570,7 +1571,7 @@ comprobaciones de E00: tu tabla de geometría debe cumplirla.
 :::
 :::
 
-### 5.3 · Enunciado de E00 · Geometría y datos
+### 5.3 · E00 simbólico · Geometría, ejes y parámetros
 
 ::: despues
 **E00 es individual** y forma parte de los medios de ejecución práctica del
@@ -1583,10 +1584,10 @@ siguientes.
 ```{=html}
 <svg class="fim-fig" id="f00-recorrido" viewBox="0 0 400 412">
   <title>Recorrido del ejercicio vertebrador de E00 a E05</title>
-  <desc>Seis etapas encadenadas de arriba abajo, cada una con una miniatura: E00, geometría y datos (una parábola), con F00; E01, material (una recta tensión–deformación), con F01; E02, brazo aislado en voladizo con una carga, con F02; E03, brazo reforzado con un tirante, con F03; E04, estructura transversal con los brazos unidos al nudo central, con F04; E05, análisis paramétrico, verificación e informe final (familia de curvas), con F05 y en grupo. E00 a E04 son individuales.</desc>
+  <desc>Seis etapas encadenadas de arriba abajo, cada una con una miniatura: E00, geometría y datos (una parábola), simbólica en F00 y completada en F02; E01, material (una recta tensión–deformación), con F01; E02, brazo aislado en voladizo con una carga, con F02; E03, brazo reforzado con un tirante, con F03; E04, estructura transversal con los brazos unidos al nudo central, con F04; E05, análisis paramétrico, verificación e informe final (familia de curvas), con F05 y en grupo. E00 a E04 son individuales.</desc>
   <rect class="fim-fig-cuerpo" x="8" y="10" width="86" height="54" rx="6"/>
   <text x="106" y="34">E00 · Geometría y datos</text>
-  <text class="fim-fig-nota" x="106" y="57">F00 · individual</text>
+  <text class="fim-fig-nota" x="106" y="57">F00 y F02 · individual</text>
   <path class="fim-fig-trazo" d="M51,64 V76" marker-end="url(#fim-m-trazo)"/>
   <rect class="fim-fig-cuerpo" x="8" y="78" width="86" height="54" rx="6"/>
   <text x="106" y="102">E01 · Material</text>
@@ -1625,35 +1626,38 @@ siguientes.
 Recorrido del ejercicio vertebrador: cada sección del informe hereda las anteriores. E00–E04 son individuales y E05 se hace en grupo.
 :::
 
-**Objetivo.** Fijar, con su procedencia, la geometría del colector docente
-que leerán todos los modelos posteriores.
+**Objetivo.** Fijar, en forma simbólica y con la clase de dato de cada
+parámetro, la geometría del colector docente y sus ejes, que leerán todos los
+modelos posteriores. En F00 no se trabaja con propiedades de secciones ni con
+centros de gravedad: no hay que suponer masas, áreas ni secciones.
 
 **Tareas:**
 
 1. **Tabla de parámetros** (apertura, focal, profundidad, ángulo de borde,
    posición del receptor, longitud de módulo, separación entre costillas y
-   posición del eje de seguimiento): símbolo, valor, unidad SI, **clase de
-   dato** y fuente.
+   posición del eje de seguimiento $e_g$): símbolo, definición, unidad SI,
+   **clase de dato** y fuente. Los valores numéricos se añadirán cuando se
+   publique `geometria_colector`.
 2. **Figura de la sección transversal** con los ejes globales $(x, y, z)$,
    los ejes propios $(\xi, \eta)$, el foco y el sentido positivo del ángulo de
    seguimiento $\theta$ (giro alrededor de $+x$).
 3. **Nudos y conectividad** de la costilla transversal (apoyos de espejo,
-   unión con el tubo de torsión), generados con `geometria_colector`
-   (**pendiente de datos:** llegará de `FIM.jl`).
+   unión con el tubo de torsión), generados con `geometria_colector`.
+   **Se resuelve en F02, junto con E02.**
 4. **Centro de gravedad** del conjunto giratorio y elección del eje de
    seguimiento en él (hipótesis docente), que anula el par gravitatorio para
-   cualquier $\theta$ (**pendiente de datos:** necesita la masa de los
-   espejos y las secciones de brazos y costilla, que aún no están fijadas).
+   cualquier $\theta$. Necesita masas y secciones que todavía no están
+   fijadas. **Se resuelve en F02, junto con E02.**
 5. **Comprobaciones:** $h_p = W^2/(16f)$, $\tan(\varphi_r/2) = W/(4f)$ y
    foco en $(0, f)$, con tolerancias declaradas.
 6. **Registro del uso de IA**, si lo has usado.
 
-**Qué haces en F00 y qué queda pendiente.** En los 20 minutos de este paso
-solo se prepara E00: lee el enunciado y deja las tareas 2 y 5 en forma
-simbólica (figura con ejes y relaciones geométricas). La tabla con valores y
-las tareas 3 y 4 necesitan la plantilla Quarto del informe, la función
-`geometria_colector` y datos de masas y secciones que todavía no están
-publicados; **su plazo y su tiempo de trabajo se indicarán cuando lo estén**.
+**Qué haces en F00.** En los 20 minutos de este paso trabajas las tareas 1,
+2 y 5 en forma simbólica: tabla de parámetros con su definición y su clase de
+dato, figura de la sección con los ejes y relaciones geométricas
+comprobables. Las tareas 3 y 4 forman parte de E00, pero **se resuelven en
+F02, junto con E02**, cuando estén disponibles `geometria_colector` y los
+datos de masas y secciones.
 
 ::: {#f00-col-clase .ejercicio tipo="opcion" nivel="1" respuesta="2" duracion="2"}
 En tu tabla de E00, ¿qué clase de dato corresponde a la apertura $W$ del
@@ -1712,7 +1716,7 @@ encontrado fuente pública.
 **Bibliografía:**
 
 - Cervera, M. y Blanco, E. (2015). *Resistencia de Materiales*. Ediciones
-  CIMNE. Título, autores, editorial y año según la
+  CIMNE (registro BD-01). Título, autores, editorial y año según la
   [página de M. Cervera](https://cervera.rmee.upc.edu/) (consultada el
   2026-11-28); edición, ISBN y licencia no verificados.
 - Price, H. *et al.* (2002). Advances in Parabolic Trough Solar Power
