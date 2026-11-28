@@ -1,0 +1,15 @@
+# This file is machine-generated - editing it directly is not advised
+
+julia_version = "1.12.3"
+manifest_format = "2.0"
+project_hash = "4bafdf9a2be992dcb21831e0cee2f2572cefa468"
+
+[[deps.FIM]]
+deps = ["SHA"]
+path = "."
+uuid = "f5b598d9-33d9-4ccd-b6ab-0c105db7c8ee"
+version = "0.1.0"
+
+[[deps.SHA]]
+uuid = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+version = "0.7.0"
