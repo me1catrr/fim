@@ -35,10 +35,11 @@ de `HEAD` (ADR-002).
 | `src/resolucion.jl` | `resolver` (partición, Cholesky, sin inversas), `diagnosticar_rigidez`, `MecanismoError` |
 | `src/esfuerzos.jl` | `esfuerzos_barra2d`, `esfuerzos_viga2d` (ADR-010), con carga uniforme en el vano |
 | `src/verificacion.jl` | `concuerda`, `cota_residuo` y `rtol_resolucion` (tolerancias justificadas) |
+| `src/sistemas.jl` | `coordenadas_2d`, `coordenadas_fisicas`, `desplazamientos_2d`, `desplazamientos_fisicos` (ADR-012: X₂D = −z, Y₂D = y, φ = θ_x) |
 | `analiticas/` | Soluciones analíticas **independientes del motor** (no cargan `FIM`) |
 | `ejemplos/` | Casos resueltos con la API, probados y aptos para el shortcode `codigo` |
 | `scripts/comprobar_referencias.jl` | Reproducibilidad de los JSON (lo ejecuta la CI) |
-| `test/` | Infraestructura, tensiones (propuesta F01, signos y unidades), elementos, resolución, esfuerzos, B-13, benchmarks básicos (B-01, B-03, B-04, B-06, B-08) y con cargas distribuidas (B-05, B-09 a B-12) |
+| `test/` | Infraestructura, tensiones (propuesta F01, signos y unidades), elementos, resolución, esfuerzos, B-13, benchmarks básicos (B-01, B-03, B-04, B-06, B-08) con cargas distribuidas (B-05, B-09 a B-12), pórtico (B-14) y sistemas de ADR-012 (B-21 a B-23) |
 
 ## Correspondencia con CALFEM (ADR-011)
 
