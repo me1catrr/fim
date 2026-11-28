@@ -1,5 +1,6 @@
 """Pruebas de la portada (index.qmd) y del shortcode estado.lua."""
 
+import math
 from pathlib import Path
 import re
 import sys
@@ -35,7 +36,7 @@ class Portada(unittest.TestCase):
 
 @unittest.skipUnless(QUARTO, "quarto no disponible")
 class ShortcodeEstado(unittest.TestCase):
-    def test_estado_desde_versiones_y_en_preparacion(self):
+    def test_estado_y_enlace_solo_si_el_capitulo_esta_en_el_libro(self):
         import shutil
         import subprocess
         import tempfile
@@ -44,18 +45,27 @@ class ShortcodeEstado(unittest.TestCase):
             shutil.copytree(RAIZ / "_extensions", tmp / "_extensions")
             (tmp / "data").mkdir()
             shutil.copy(RAIZ / "data" / "fotos.yml", tmp / "data" / "fotos.yml")
-            (tmp / "chapters/f01-prueba").mkdir(parents=True)
-            (tmp / "chapters/f01-prueba/index.qmd").write_text("---\ntitle: F01\n---\n", encoding="utf-8")
-            (tmp / "_quarto.yml").write_text("project:\n  type: default\nfilters:\n  - fim\n", encoding="utf-8")
-            (tmp / "doc.qmd").write_text(f"---\ntitle: p\n{VERSIONES}---\n\n[{{{{< estado F01 >}}}}]\n\n"
-                                         "[{{< estado F02 >}}]\n", encoding="utf-8")
-            r = subprocess.run([QUARTO, "render", "doc.qmd"], cwd=tmp, capture_output=True, text=True, timeout=180)
+            for cap in ("f00-suelto", "f01-prueba"):  # F00 existe, pero NO está en book.chapters
+                (tmp / "chapters" / cap).mkdir(parents=True)
+                (tmp / "chapters" / cap / "index.qmd").write_text(f"---\ntitle: {cap}\n---\n\nx\n", encoding="utf-8")
+            (tmp / "_quarto.yml").write_text(
+                "project:\n  type: book\nbook:\n  title: t\n  chapters:\n    - index.qmd\n"
+                '    - part: "Parte"\n      chapters:\n        - chapters/f01-prueba/index.qmd\n'
+                "filters:\n  - fim\n", encoding="utf-8")
+            versiones = VERSIONES + '  F00:\n    version: "0.1"\n    estado: borrador-ia\n'
+            (tmp / "index.qmd").write_text(f"---\ntitle: p\n{versiones}---\n\n[{{{{< estado F00 >}}}}]\n\n"
+                                           "[{{< estado F01 >}}]\n\n[{{< estado F02 >}}]\n", encoding="utf-8")
+            r = subprocess.run([QUARTO, "render"], cwd=tmp, capture_output=True, text=True, timeout=240)
             self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-1500:])
-            html = (tmp / "doc.html").read_text(encoding="utf-8")
+            html = (tmp / "_book/index.html").read_text(encoding="utf-8")
+            enlaces = re.findall(r'<a href="([^"]+)" class="fim-chip fim-chip-enlace">Abrir (F0\d)', html)
+            self.assertEqual([e[1] for e in enlaces], ["F01"], "F00 tiene fichero pero no está en el libro")
+            destino = (tmp / "_book" / enlaces[0][0]).resolve()
+            if destino.is_dir():
+                destino = destino / "index.html"
+            self.assertTrue(destino.is_file(), f"el enlace funciona en el libro publicado: {destino}")
         self.assertRegex(html, r'data-estado="revision-cientifica"[^>]*>En revisión científica · v0\.2<')
         self.assertRegex(html, r'data-estado="preparacion"[^>]*>En preparación<')
-        self.assertIn("Abrir F01 →", html)
-        self.assertEqual(html.count("Abrir F0"), 1, "sin página ni entrada, no hay enlace")
 
     def test_estado_mal_formado_hace_fallar_el_render(self):
         casos = {
@@ -74,13 +84,67 @@ def duracion(minutos):
     return f"{m}\u00a0min" if h == 0 else (f"{h}\u00a0h" if m == 0 else f"{h}\u00a0h {m}\u00a0min")
 
 
+ORDEN_PARTES = {"Preparación": ["F00"], "Del sólido deformable a la estructura": ["F01", "F02", "F03"],
+                "Del cálculo matricial al MEF": ["F04", "F05"]}
+
+
+def capitulos_del_libro():
+    """[(parte o None, ruta)] de book.chapters en _quarto.yml (sin PyYAML)."""
+    texto = (RAIZ / "_quarto.yml").read_text(encoding="utf-8")
+    bloque = texto[texto.index("  chapters:"):texto.index("  search:")]
+    lista, parte = [], None
+    for linea in bloque.splitlines():
+        if linea.strip().startswith("#"):
+            continue
+        m = re.match(r'\s*- part:\s*"([^"]+)"', linea)
+        if m:
+            parte = m.group(1)
+            lista.append((parte, None))
+            continue
+        m = re.match(r"\s*- (\S+\.qmd)\s*$", linea)
+        if m:
+            lista.append((parte if linea.startswith("        ") else None, m.group(1)))
+    return lista
+
+
+class Navegacion(unittest.TestCase):
+    def test_partes_del_libro(self):
+        lista = capitulos_del_libro()
+        self.assertEqual(lista[0], (None, "index.qmd"))
+        partes = [p for p, r in lista if r is None]
+        self.assertTrue(set(partes) <= set(ORDEN_PARTES), partes)
+        self.assertEqual(partes, [p for p in ORDEN_PARTES if p in partes], "en el orden de la decisión")
+        for parte in partes:
+            capitulos = [r for p, r in lista if p == parte and r]
+            self.assertTrue(capitulos, f"la parte «{parte}» no puede quedar vacía")
+            for ruta in capitulos:
+                self.assertTrue((RAIZ / ruta).is_file(), f"{ruta} no existe")
+                uid = re.match(r"chapters/(f0\d)-", ruta).group(1).upper()
+                self.assertIn(uid, ORDEN_PARTES[parte], f"{uid} no va en «{parte}»")
+
+    def test_enlaces_abrir_del_libro_publicado(self):
+        indice = RAIZ / "_book" / "index.html"
+        if not indice.is_file():
+            self.skipTest("sin _book/: ejecuta quarto render")
+        html = indice.read_text(encoding="utf-8")
+        en_libro = {re.match(r"chapters/(f0\d)-", r).group(1).upper() for _, r in capitulos_del_libro()
+                    if r and r.startswith("chapters/")}
+        enlaces = re.findall(r'<a href="([^"]+)" class="fim-chip fim-chip-enlace">Abrir (F0\d)', html)
+        self.assertEqual({e[1] for e in enlaces}, en_libro, "un enlace por capítulo del libro, y solo esos")
+        for href, _ in enlaces:
+            destino = (indice.parent / href).resolve()
+            if destino.is_dir():
+                destino = destino / "index.html"
+            self.assertTrue(destino.is_file(), f"{href} no existe en _book/")
+
+
 class TemarioEnPortada(unittest.TestCase):
     def test_index_no_teclea_dedicaciones(self):
         texto = (RAIZ / "index.qmd").read_text(encoding="utf-8")
         sin_shortcodes = re.sub(r"\{\{<[^>]*>\}\}", "", texto)
         self.assertNotRegex(sin_shortcodes, r"\d+\s*(h|min)\b[^\n]{0,20}(antes|después|autónomas|presenciales)")
-        for k in range(1, 6):
-            self.assertIn(f"{{{{< temario F0{k} antes >}}}} antes · {{{{< temario F0{k} despues >}}}} después", texto)
+        for k in range(0, 6):
+            self.assertIn(f"{{{{< temario F0{k} dedicacion >}}}}", texto)
         self.assertIn("{{< temario grafico >}}", texto)
 
     @unittest.skipUnless(QUARTO, "quarto no disponible")
@@ -136,6 +200,119 @@ class TemarioEnPortada(unittest.TestCase):
                     encoding="utf-8")})
                 self.assertNotEqual(codigo, 0, salida[-600:])
                 self.assertIn("ERROR [fim] temario:", salida)
+
+
+def svg_portada(id_):
+    texto = (RAIZ / "index.qmd").read_text(encoding="utf-8")
+    i = texto.index(f'id="{id_}"')
+    return texto[i:texto.index("</svg>", i)]
+
+
+def num(xs):
+    return [float(x) for x in xs]
+
+
+class GeometriaYOptica(unittest.TestCase):
+    """Comprobación independiente de la anatomía del colector (petición del profesor).
+
+    Se leen las coordenadas del SVG de index.qmd y se verifica, sin usar el
+    script que las generó: que la Bézier cuadrática es una parábola de eje
+    vertical, dónde está su foco, que el receptor está en él y que cada rayo
+    vertical, reflejado con la ley de reflexión respecto a la normal, pasa por
+    el foco. También los apoyos, los brazos y los convenios de ADR-012.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.svg = svg_portada("portada-colector")
+        m = re.search(r'd="M([\d.]+),([\d.]+) Q([\d.]+),([\d.]+) ([\d.]+),([\d.]+)"', cls.svg)
+        x0, y0, x1, y1, x2, y2 = num(m.groups())
+        cls.bezier = (x0, y0, x1, y1, x2, y2)
+        cls.cx = x1
+        cls.vy = (y0 + y1) / 2                      # B(½) = ¼P0 + ½P1 + ¼P2 con y0 = y2
+        cls.k = (cls.vy - y0) / ((x2 - x0) / 2) ** 2  # y = vy − k (x − cx)²
+        cls.foco = (cls.cx, cls.vy - 1 / (4 * cls.k))
+
+    def y(self, x):
+        return self.vy - self.k * (x - self.cx) ** 2
+
+    def test_bezier_es_parabola_de_eje_vertical(self):
+        x0, y0, x1, y1, x2, y2 = self.bezier
+        self.assertAlmostEqual(x1, (x0 + x2) / 2, places=6, msg="el punto de control está en el eje")
+        self.assertAlmostEqual(y0, y2, places=6, msg="simétrica")
+        for t in (0.1, 0.25, 0.4, 0.5, 0.7, 0.9):  # la curva de Bézier coincide con y(x)
+            bx = (1 - t) ** 2 * x0 + 2 * t * (1 - t) * x1 + t * t * x2
+            by = (1 - t) ** 2 * y0 + 2 * t * (1 - t) * y1 + t * t * y2
+            self.assertAlmostEqual(by, self.y(bx), places=6)
+
+    def test_receptor_en_el_foco(self):
+        m = re.search(r'<circle class="fim-fig-cuerpo" cx="([\d.]+)" cy="([\d.]+)" r="7"/>', self.svg)
+        cx, cy = num(m.groups())
+        self.assertLess(math.dist((cx, cy), self.foco), 0.15, f"receptor {cx, cy} y foco {self.foco}")
+
+    def reflejar(self, x):
+        """Rayo vertical hacia abajo (0, 1) reflejado en (x, y(x)) con r = d − 2(d·n)n."""
+        nx, ny = 2 * self.k * (x - self.cx), 1.0       # ∇[y − vy + k(x − cx)²]
+        nn = math.hypot(nx, ny)
+        nx, ny = nx / nn, ny / nn
+        dn = ny                                         # d·n con d = (0, 1)
+        return (0 - 2 * dn * nx, 1 - 2 * dn * ny)
+
+    def test_ley_de_reflexion_lleva_cada_rayo_al_foco(self):
+        for x in [self.cx + s * d for s in (-1, 1) for d in (10, 40, 75, 110, 149)]:
+            r = self.reflejar(x)
+            h = (x, self.y(x))
+            hacia_foco = (self.foco[0] - h[0], self.foco[1] - h[1])
+            cruz = r[0] * hacia_foco[1] - r[1] * hacia_foco[0]
+            self.assertAlmostEqual(cruz / math.hypot(*hacia_foco), 0, places=9, msg=f"x = {x}")
+            self.assertGreater(r[0] * hacia_foco[0] + r[1] * hacia_foco[1], 0, "hacia el foco, no al revés")
+
+    def test_rayos_dibujados(self):
+        rayos = re.findall(r'class="fim-fig-guia" d="M([\d.]+),([\d.]+) V([\d.]+) L([\d.]+),([\d.]+)"', self.svg)
+        self.assertEqual(len(rayos), 2)
+        for x, _, yh, fx, fy in (num(r) for r in rayos):
+            self.assertAlmostEqual(yh, self.y(x), delta=0.06, msg="el rayo toca el espejo")
+            self.assertLess(math.dist((fx, fy), self.foco), 0.06, "el rayo reflejado termina en el foco")
+            r = self.reflejar(x)
+            seg = (fx - x, fy - yh)
+            self.assertAlmostEqual((r[0] * seg[1] - r[1] * seg[0]) / math.hypot(*seg), 0, places=3)
+
+    def test_apoyos_brazos_y_postes(self):
+        apoyos = [num(a) for a in re.findall(r'<circle class="fim-fig-punto" cx="([\d.]+)" cy="([\d.]+)" r="4"/>', self.svg)]
+        self.assertEqual(len(apoyos), 4)
+        for x, yy in apoyos:
+            self.assertAlmostEqual(yy, self.y(x), delta=0.06, msg="apoyo sobre el espejo")
+        tubo = num(re.search(r'<circle class="fim-fig-cuerpo" cx="([\d.]+)" cy="([\d.]+)" r="14"/>', self.svg).groups())
+        self.assertGreater(tubo[1], self.vy, "el tubo de torsión está detrás (debajo) del vértice")
+        brazos = [num(b) for b in re.findall(r'style="stroke-width:4" d="M([\d.]+),([\d.]+) L([\d.]+),([\d.]+)"', self.svg)]
+        self.assertEqual(len(brazos), 2)
+        exteriores = sorted(apoyos)[0], sorted(apoyos)[-1]
+        for b in brazos:
+            self.assertEqual((b[0], b[1]), tuple(tubo), "el brazo sale del tubo")
+            self.assertTrue(any(math.dist((b[2], b[3]), a) < 0.06 for a in exteriores), "y llega a un apoyo exterior")
+
+    def test_convenios_adr_012(self):
+        self.assertIn('href="#fim-s-ejes-seccion"', self.svg, "y ↑, z ←, x ⊙ (ADR-010/012)")
+        self.assertIn('href="#fim-s-hacia-lector"', self.svg, "eje de seguimiento x hacia el lector")
+        arco = re.search(r'class="fim-fig-eje" d="M([\d.]+),([\d.]+) A24,24 0 0 (\d) ([\d.]+),([\d.]+)" marker-end', self.svg)
+        self.assertEqual(arco.group(3), "0", "θ positivo alrededor de +x: antihorario en pantalla (barrido 0)")
+        self.assertLess(float(arco.group(5)), float(arco.group(2)), "el arco de θ sube: antihorario")
+        g = re.search(r'class="fim-fig-carga" d="M([\d.]+),([\d.]+) V([\d.]+)"', self.svg)
+        self.assertGreater(float(g.group(3)), float(g.group(2)), "la gravedad apunta hacia abajo (−y)")
+        tecnica = self.svg[self.svg.index('class="fim-fig-tecnica"'):]
+        for parte in ("fim-s-ejes-seccion", "θ", "fim-fig-carga"):
+            self.assertIn(parte, tecnica, f"{parte} solo en la vista técnica")
+        self.assertIn('data-niveles="conceptual"', self.svg)
+
+    def test_foco_de_la_vineta_e00(self):
+        svg = svg_portada("portada-recorrido")
+        m = re.search(r'class="fim-fig-trazo" d="M([\d.]+),([\d.]+) Q([\d.]+),([\d.]+) ([\d.]+),([\d.]+)"', svg)
+        x0, y0, x1, y1, x2, _ = num(m.groups())
+        vy = (y0 + y1) / 2
+        k = (vy - y0) / ((x2 - x0) / 2) ** 2
+        foco = (x1, vy - 1 / (4 * k))
+        circulos = [num(c) for c in re.findall(r'<circle class="fim-fig-cuerpo" cx="([\d.]+)" cy="([\d.]+)" r="5"/>', svg)]
+        self.assertTrue(any(math.dist(c, foco) < 0.15 for c in circulos), f"receptor de E00 en el foco {foco}")
 
 
 if __name__ == "__main__":

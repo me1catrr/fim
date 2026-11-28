@@ -5,6 +5,8 @@
 --   {{< temario F01 despues >}}     → 3 h 30 min    (trabajo posterior)
 --   {{< temario F01 sesion >}}      → 4 h           (sesión presencial, descanso incluido)
 --   {{< temario F00 autonomo >}}    → 3 h           (preparación autónoma F00)
+--   {{< temario F01 dedicacion >}}  → 30 min antes · 4 h presenciales · 3 h 30 min después
+--                                     (F00: «3 h de preparación autónoma»)
 --   {{< temario total antes|despues|sesion|autonomo|presencial|sesiones >}}
 --   {{< temario grafico >}}         → figura SVG con el reparto de las horas
 --
@@ -151,6 +153,12 @@ end
 local function texto_campo(args)
   local a, b = pandoc.utils.stringify(args[1] or ""), pandoc.utils.stringify(args[2] or "")
   local d = leer()
+  if b == "dedicacion" then
+    local u = d.unidades[a]
+    if not u then error("unidad desconocida «" .. a .. "»") end
+    if u.sesion == 0 then return duracion(u.autonomo) .. " de preparación autónoma" end
+    return duracion(u.antes) .. " antes · " .. duracion(u.sesion) .. " presenciales · " .. duracion(u.despues) .. " después"
+  end
   if a == "total" then
     if not (CAMPOS[b] or b == "presencial" or b == "sesiones") then error("campo total no válido «" .. b .. "»") end
     if b == "sesiones" then return tostring(d.total.sesiones) end

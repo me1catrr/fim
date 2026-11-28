@@ -5,7 +5,8 @@
 --
 -- Escribe una etiqueta con el estado científico y editorial que el profesor
 -- asigna en _versiones.yml (nunca se teclea en la portada) y, si el capítulo
--- ya tiene página (chapters/f01-*/index.qmd), un enlace para abrirlo. Sin
+-- tiene página (chapters/f01-*/index.qmd) y está en book.chapters, un enlace
+-- para abrirlo. Sin
 -- entrada en _versiones.yml: «En preparación». Un estado desconocido hace
 -- fallar el render. Los estados válidos y sus rótulos se leen de
 -- estado_capitulo.lua (una sola fuente).
@@ -62,6 +63,26 @@ local function pagina(id)
   return nil
 end
 
+-- ¿Está la página en book.chapters (también dentro de una parte)? Quarto pasa
+-- la configuración efectiva del libro, perfiles incluidos, en meta.book.
+local function en_el_libro(meta, ruta)
+  local libro = meta.book and meta.book.chapters
+  if libro == nil then return false end
+  local encontrado = false
+  local function recorrer(x)
+    if encontrado or x == nil then return end
+    local tipo = pandoc.utils.type(x)
+    if tipo == "List" or tipo == "table" then
+      if x.chapters ~= nil then recorrer(x.chapters) end
+      for _, y in ipairs(x) do recorrer(y) end
+    elseif tipo == "Inlines" or tipo == "string" then
+      if pandoc.utils.stringify(x) == ruta then encontrado = true end
+    end
+  end
+  recorrer(libro)
+  return encontrado
+end
+
 local function offset()
   if quarto and quarto.project and quarto.project.offset then return quarto.project.offset end
   return "."
@@ -83,8 +104,10 @@ return {
       pandoc.Span({ pandoc.Str(rotulo .. version) },
         pandoc.Attr("", { "fim-chip", "fim-chip-estado" }, { ["data-estado"] = clave, ["data-fim-estado-portada"] = id })),
     }
+    -- Enlace solo si la página existe Y está en book.chapters: así funciona en
+    -- el libro publicado (un fichero suelto no se enlaza).
     local ruta = pagina(id)
-    if ruta and v ~= nil then
+    if ruta and v ~= nil and en_el_libro(meta, ruta) then
       local destino = ruta
       if quarto.doc.is_format("html") then destino = offset() .. "/" .. ruta end
       table.insert(partes, pandoc.Space())

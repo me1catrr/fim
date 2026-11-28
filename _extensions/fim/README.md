@@ -168,7 +168,9 @@ versiones:
 
 - **Etiqueta:** muestra el estado científico y editorial y la versión,
   leídos de `_versiones.yml`, que asigna el profesor; nunca se teclean.
-- **Enlace:** si existe `chapters/f01-*/index.qmd`, añade «Abrir F01 →».
+- **Enlace:** añade «Abrir F01 →» solo si existe `chapters/f01-*/index.qmd`
+  **y** está en `book.chapters`, de modo que el enlace funcione en el libro
+  publicado.
 - **Sin entrada en `_versiones.yml`:** muestra «En preparación», con borde
   discontinuo.
 - **Errores:** un estado desconocido o un identificador fuera de F00–F05
@@ -184,6 +186,8 @@ versiones:
   «3 h 30 min».
 - `{{< temario F01 sesion >}}`: «4 h», con el descanso incluido.
 - `{{< temario F00 autonomo >}}`: la preparación autónoma de F00.
+- `{{< temario F01 dedicacion >}}`: «30 min antes · 4 h presenciales ·
+  3 h 30 min después». En F00 da «3 h de preparación autónoma».
 - `{{< temario total antes|despues|presencial|autonomo|sesiones >}}`: los
   totales del bloque.
 - `{{< temario grafico >}}`: figura SVG accesible con el reparto de las

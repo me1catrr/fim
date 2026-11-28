@@ -68,7 +68,7 @@ main:has(.fim-hero) #title-block-header {
 .fim-hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 1.5rem;
   overflow: hidden;
@@ -152,11 +152,9 @@ main:has(.fim-hero) #title-block-header {
   background: #f2b544;
 }
 
-.fim-hero-arte {
-  width: 100%;
-  max-width: 22rem;
-  justify-self: end;
-}
+/* Sin dibujo decorativo: la figura de anatomía del colector, justo debajo,
+   es la referencia visual de la portada (decisión del profesor, 2026-11-28). */
+.fim-hero-texto { max-width: 46rem; }
 
 /* Cifras clave bajo la cabecera. */
 .fim-cifras {
@@ -442,10 +440,6 @@ mjx-container[display="true"] {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .fim-hero-arte {
-    display: none;
-  }
-
   .fim-cifras {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -514,7 +508,7 @@ mjx-container[display="true"] {
     border: 1px solid #999;
   }
 
-  .fim-hero::before, .fim-hero-arte {
+  .fim-hero::before {
     display: none;
   }
 
