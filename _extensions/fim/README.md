@@ -273,6 +273,21 @@ alrededor de su punto de inserción (0,0) y toma el color de la clase del
 | `fim-s-ejes-locales` | x̄ →, ȳ ↑ sin rótulos (giran con la barra; se rotulan aparte) |
 | `fim-s-galga` | Centrada, alineada con +x |
 
+| `fim-s-signo-mas` (⊕), `fim-s-signo-menos` (⊖) | Centro en (0,0); signo de una zona de un diagrama |
+| `fim-s-angulo-recto` | Vértice en (0,0), entre la derecha y arriba; `rotate(a)` |
+
+**Diagramas de esfuerzos N, V, M** (ADR-010 y ADR-012):
+
+- área con `class="fim-fig-diagrama fim-fig-rayado"`: rayado perpendicular
+  al eje de la barra (patrón `fim-p-rayado-esfuerzo`). En una barra
+  inclinada se dibuja dentro de un `<g transform="rotate(…)">`, para que el
+  rayado gire con ella;
+- signo de cada zona con ⊕/⊖, no solo con color, y valores rotulados;
+- M se dibuja del lado de la fibra traccionada.
+
+**Cota angular:** arco centrado en el vértice con `class="fim-fig-cota"`,
+`marker-start` y `marker-end` = `url(#fim-m-cota)` y el ángulo rotulado.
+
 **Trazos de longitud libre:**
 
 - puntas `marker-end="url(#fim-m-FAMILIA)"`, con `FAMILIA` = `carga`,
@@ -306,5 +321,34 @@ alrededor de su punto de inserción (0,0) y toma el color de la clase del
 - **En la página:** el shortcode inserta el SVG **en línea**, para que siga
   el tema claro u oscuro (una `<img>` no vería el CSS del libro). Ancho
   máximo de 1,8 px por punto; cada figura TikZ, una vez por página.
+- **Curvas de resultados:** pgfplots con la paleta, en ejes, rejilla,
+  leyenda y series. Cada serie se distingue también por el trazo: continuo,
+  discontinuo, punto y raya o puntos. Los datos salen de `\fimdato` o de
+  `datos/*.dat` generados con FIM.jl.
 - **CI sin LaTeX:** `python3 scripts/compilar_tikz.py --comprobar` comprueba
   sellos, contrato de las fuentes y SVG (`tests/test_figuras.py`).
+
+### Cobertura gráfica (`scripts/comprobar_figuras.py`)
+
+**Directiva del profesor** (2026-11-28, «máxima densidad gráfica»): cada
+sección y subsección, de teoría y de prácticas, lleva figuras o gráficos
+explicativos con función didáctica.
+
+**Qué hace el script:**
+
+- Lista los `###` (y los `##` sin subsecciones) de `chapters/**` que no
+  tienen ninguna figura, interactivo ni diagrama.
+- Cuenta como figura: `::: {#fig-…}`, una imagen, `<svg class="fim-fig">`,
+  `{{< tikz >}}`, `{{< foto >}}`, un include de `assets/figures/` o un bloque
+  `{ojs}`, `{mermaid}` o `{dot}`.
+- Quedan fuera los objetivos, las referencias y el guion de la sesión.
+
+**Excepciones:** se declaran en el título, con
+`### Título {.sin-figura motivo="…"}`.
+
+**Modos:**
+
+- **Informe** (por defecto): no falla.
+- **`--estricto`**: falla si algo falta. Se activará cuando lo decida el
+  profesor.
+

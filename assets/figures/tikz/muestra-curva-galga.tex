@@ -1,0 +1,18 @@
+% Muestra de curva de resultados en TikZ/pgfplots (ADR-014). Código original de
+% FIM (MIT). Lectura de una galga ε(θ) para el estado de E01, con los números
+% de data/referencia/f01.json (\fimdato; lecturas sintéticas, SIN). Los puntos
+% son las lecturas de la roseta a 0°, 45° y 90°.
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[width=8.2cm, height=5.6cm, xmin=-90, xmax=90, xtick={-90,-45,0,45,90},
+      xlabel={$\theta$ ($^\circ$)}, ylabel={$\varepsilon$ ($\mu\varepsilon$)},
+      grid=major, samples=91, domain=-90:90]
+    \addplot {\fimdato{f01.e01.eps_x_me}*cos(x)^2 + \fimdato{f01.e01.eps_y_me}*sin(x)^2
+              + \fimdato{f01.e01.gamma_xy_me}*sin(x)*cos(x)};
+    \addplot[only marks, mark=*, mark size=2.6pt, fimtrazo] coordinates
+      {(0,\fimdato{f01.e01.eps_a_me}) (45,\fimdato{f01.e01.eps_b_me}) (90,\fimdato{f01.e01.eps_c_me})};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

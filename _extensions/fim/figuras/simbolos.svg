@@ -44,6 +44,17 @@
     <path d="M10,44 L5.5,32 L14.5,32 z" style="fill:var(--fim-fig-carga)"/>
   </pattern>
 
+  <!-- ===== Diagramas de esfuerzos N, V, M (ADR-010) =====
+       Rayado perpendicular al eje local x̄ de la barra, cada 8 unidades. Se
+       dibuja en coordenadas locales (un <g> girado con la barra), así el
+       rayado gira con ella:
+       <path class="fim-fig-diagrama" fill="url(#fim-p-rayado-esfuerzo)" d="…"/>.
+       El signo se marca con fim-s-signo-mas / fim-s-signo-menos (no solo color);
+       M se dibuja del lado de la fibra traccionada (ADR-012). -->
+  <pattern id="fim-p-rayado-esfuerzo" width="8" height="8" patternUnits="userSpaceOnUse">
+    <path d="M4,0 V8" stroke-width="1.4" style="stroke:var(--fim-fig-esfuerzo)"/>
+  </pattern>
+
   <!-- ===== Apoyos (clase recomendada: fim-fig-apoyo) ===== -->
   <!-- Empotramiento: muro en x = 0, la pieza llega desde +x; rayado hacia −x. -->
   <g id="fim-s-empotramiento" fill="none" stroke="currentColor">
@@ -86,6 +97,24 @@
     <path d="M16.85,14.14 A22,22 0 1 0 -16.85,14.14" stroke-width="2.6" fill="none"/>
     <path d="M-9.78,22.57 L-20.68,17.36 L-13.02,10.93 z" fill="currentColor" stroke="none"/>
     <circle r="2.6" fill="currentColor" stroke="none"/>
+  </g>
+
+  <!-- Signo de una zona de un diagrama: ⊕ positivo, ⊖ negativo (ADR-010). -->
+  <g id="fim-s-signo-mas" stroke="currentColor" stroke-width="1.8">
+    <circle r="9" style="fill:var(--fim-fig-fondo)"/>
+    <path d="M-5,0 H5 M0,-5 V5"/>
+  </g>
+  <g id="fim-s-signo-menos" stroke="currentColor" stroke-width="1.8">
+    <circle r="9" style="fill:var(--fim-fig-fondo)"/>
+    <path d="M-5,0 H5"/>
+  </g>
+
+  <!-- ===== Ángulos (clase fim-fig-cota) =====
+       Ángulo recto: vértice en (0,0), entre las direcciones +x y −y del dibujo
+       (derecha y arriba); se orienta con rotate(a). Una cota angular es un arco
+       centrado en el vértice con marker-start y marker-end = url(#fim-m-cota). -->
+  <g id="fim-s-angulo-recto" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M13,0 V-13 H0"/>
   </g>
 
   <!-- ===== Sistemas de referencia (clase fim-fig-eje) ===== -->

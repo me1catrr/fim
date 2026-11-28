@@ -191,6 +191,7 @@ class BibliotecaSimbolos(unittest.TestCase):
         "fim-s-ejes-seccion", "fim-s-ejes-2d", "fim-s-ejes-locales", "fim-s-galga",
         "fim-m-carga", "fim-m-reaccion", "fim-m-esfuerzo", "fim-m-desplazamiento", "fim-m-eje",
         "fim-m-cota", "fim-m-trazo", "fim-p-carga-distribuida",
+        "fim-p-rayado-esfuerzo", "fim-s-signo-mas", "fim-s-signo-menos", "fim-s-angulo-recto",
     }
 
     def test_xml_ids_y_colores(self):
