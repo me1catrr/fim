@@ -268,7 +268,7 @@ ocasión para distinguir mecanismo y carga compatible.
 | Caso | Expresión | Clase | Modelos |
 |:--|:--|:--|:--|
 | Peso propio | ρ g A por unidad de longitud de barra | NOR + HIP | E02–E05 |
-| Peso de los espejos | P_k = m_e g b_k s_c (masa superficial × gravedad × ancho tributario × separación entre costillas), aplicado en los nudos de apoyo de los espejos; en N por costilla | SIN | E02–E05 |
+| Peso de los espejos | P_k = m_e g b_k s_c (masa superficial × gravedad × ancho tributario × separación entre costillas); b_k es el ancho de espejo que corresponde al nudo k, medido **a lo largo del reflector (longitud de arco de la parábola)** y no en planta, porque m_e es masa por unidad de superficie de espejo. Se aplica en los nudos de apoyo de los espejos; en N por costilla | SIN | E02–E05 |
 | Orientación | Componentes de la gravedad en ejes propios (ξ, η): (−g sen θ, −g cos θ), con e_ξ = (cos θ, sen θ) y e_η = (−sen θ, cos θ) en el sistema computacional 2D (X₂D, Y₂D) | derivado | E02–E05 |
 | Viento idealizado | Dirección horizontal en la sección (±z en globales, ∓X₂D en 2D); los coeficientes dependen del ángulo relativo entre viento y apertura, que se obtiene de θ. q = ½ ρ_a v²; fuerzas y momentos mediante coeficientes adimensionales de ensayos en túnel (Hosoya et al., 2008, D-04). Contraste de órdenes de magnitud con las medidas de Nevada Solar One (D-01, D-02; colector distinto, W = 5 m). Referencia normativa de presión dinámica: CTE DB SE-AE (D-08; densidad del aire 1,25 kg/m³; zona de Posadas pendiente) | DOC-OP + MED + NOR + HIP | E05 (E04 opcional) |
 | Temperatura | ΔT uniforme en barras | HIP | Itinerario C |
