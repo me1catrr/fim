@@ -29,7 +29,7 @@ const MICRO = 1e-6             # 1 με = 1e-6
 anular_residuos(λ) = [abs(x) <= 1e-12 * maximum(abs, λ) ? 0.0 : x for x in λ]
 
 # =====================================================================
-# E01 · Material (especificación del colector §5; CTE DB SE-A tabla 4.1)
+# E01 · Material (especificación del colector §5; CTE DB SE-A, apartado 4.2 y tabla 4.1)
 # =====================================================================
 #region e01_material
 E  = 210e9        # Pa       módulo de elasticidad (NOR)
@@ -45,7 +45,6 @@ D_tp = matriz_constitutiva(:tension_plana, E, ν)
 D_dp = matriz_constitutiva(:deformacion_plana, E, ν)
 #endregion
 G = μ
-D_3d = matriz_constitutiva(:tridimensional, E, ν)
 
 # =====================================================================
 # Hooke 1D → 3D: barra a tracción (SIN), test diagnóstico y ficha de Hooke
@@ -58,7 +57,7 @@ D_3d = matriz_constitutiva(:tridimensional, E, ν)
 # u_x = a x + b y,  u_y = c x + d y  (campo homogéneo en el plano x–y)
 # =====================================================================
 #region pr1_cinematica
-a, b, c, d = 4.0e-4, 3.0e-4, -1.0e-4, -0.6e-4     # coeficientes del campo (SIN)
+a, b, c, d = 4.0e-4, 3.0e-4, -0.5e-4, -0.6e-4     # coeficientes del campo (SIN)
 H = [a b 0; c d 0; 0 0 0]                          # H[i,j] = ∂uᵢ/∂xⱼ
 ε1 = tensor_deformaciones(H)                       # parte simétrica
 ω1 = tensor_giro(H)                                # giro rígido local
@@ -119,13 +118,13 @@ documento = (
     material = (
         clase = "NOR (E, ν, G_cte, ρ, α, fy); HIP (elección de S275); NUM (valores derivados)",
         fuente = "Especificación del colector §5; CTE DB SE-A: apartado 4.2 (E, G, ν, α, ρ) y tabla 4.1 (fy) (D-07)",
-        E = E, nu = ν, G_cte = G_cte, rho = ρ, alpha = α, fy = fy,
+        E = E, nu = ν, rho = ρ,
         E_GPa = E / GPa, G_cte_GPa = G_cte / GPa, fy_MPa = fy / MPa,
         alpha_micro = α / MICRO,
         G_GPa = G / GPa,
         G_dif_pct = 100 * (G_cte - G) / G,
         lambda_GPa = λ / GPa, mu_GPa = μ / GPa, K_GPa = K / GPa,
-        D_tension_plana = D_tp, D_deformacion_plana = D_dp, D_tridimensional = D_3d,
+        D_tension_plana = D_tp, D_deformacion_plana = D_dp,
         D_tp_11_GPa = D_tp[1, 1] / GPa, D_tp_12_GPa = D_tp[1, 2] / GPa,
         D_tp_33_GPa = D_tp[3, 3] / GPa,
         D_dp_11_GPa = D_dp[1, 1] / GPa, D_dp_12_GPa = D_dp[1, 2] / GPa,
@@ -142,7 +141,7 @@ documento = (
     pr1 = (
         clase = "SIN",
         a_me = a / MICRO, b_me = b / MICRO, c_me = c / MICRO, d_me = d / MICRO,
-        H = H, eps = estado1.eps, omega = ω1,
+        eps = estado1.eps,
         eps_x_me = ε1[1, 1] / MICRO, eps_y_me = ε1[2, 2] / MICRO,
         gamma_xy_me = 2ε1[1, 2] / MICRO,
         omega_z_urad = ω1[2, 1] / MICRO,
@@ -157,7 +156,6 @@ documento = (
         eps_a_me = ε_a / MICRO, eps_b_me = ε_b / MICRO, eps_c_me = ε_c / MICRO,
         eps_x_me = r.eps_x / MICRO, eps_y_me = r.eps_y / MICRO,
         gamma_xy_me = r.gamma_xy / MICRO, eps_z_me = estado.eps[3, 3] / MICRO,
-        sigma = σe,
         sigma_x_MPa = σe[1, 1] / MPa, sigma_y_MPa = σe[2, 2] / MPa,
         tau_xy_MPa = σe[1, 2] / MPa,
         principales_MPa = anular_residuos(p.valores) ./ MPa,

@@ -48,7 +48,7 @@ Hacia 1662, la Royal Society de Londres nombró a Robert Hooke *Curator of Exper
 ::: fuentes
 - R. Hooke, *Lectures de potentia restitutiva, or of spring*, Londres, John Martyn, 1678. Facsímil y OCR: <https://archive.org/details/bim_early-english-books-1641-1700_lectures-de-potentia-res_hooke-robert_1678> (consultado el 28/11/2026; la frase y el anagrama aparecen en el OCR del facsímil, con errores de reconocimiento). Registro H-02.
 - The Royal Society, «History of the Royal Society»: <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026): nombramiento de Hooke como *Curator of Experiments* hacia 1662 (registro H-28).
-- La primera publicación del anagrama, que Hooke sitúa al final de su descripción de los helioscopios (1676), **no se ha localizado todavía en el facsímil** y queda pendiente de comprobar.
+- La primera publicación del anagrama (1676) queda **pendiente** de comprobar.
 :::
 :::
 
@@ -96,7 +96,7 @@ En todo el capítulo:
 
 ### 3.0 · Punto de partida
 
-Antes de empezar, seis minutos para activar lo que ya sabes y detectar dudas del test diagnóstico. El profesor recoge en la pizarra las respuestas más frecuentes.
+Antes de empezar, seis minutos para activar lo que ya sabes: dos actividades breves (5 min) y un minuto en el que el profesor recoge en la pizarra las dudas más frecuentes del test diagnóstico.
 
 ::: {#f01-partida .ejercicio tipo="oral" nivel="1" clase="si" duracion="3"}
 En parejas: explica a tu compañero qué representan $\sigma_{xy}$ y $\sigma_{yx}$ en un cubo elemental, por qué son iguales y en qué se diferencia un **esfuerzo** ($N$, $V$, $M$) de una **tensión**.
@@ -106,7 +106,7 @@ $\sigma_{xy}$ es la componente según $y$ sobre la cara de normal $x$; $\sigma_{
 :::
 :::
 
-::: {#f01-partida-mohr .ejercicio tipo="opcion" nivel="1" clase="si" duracion="3" respuesta="2"}
+::: {#f01-partida-mohr .ejercicio tipo="opcion" nivel="1" clase="si" duracion="2" respuesta="2"}
 ¿Para qué usaremos los círculos de Mohr en este capítulo?
 
 ::: opciones
@@ -422,7 +422,7 @@ $$
 
 y $\tau_{xy} = G\gamma_{xy}$ con $G = \frac{E}{1-\nu^2}\cdot\frac{1-\nu}{2}$. Sumando las dos primeras, $\sigma_x + \sigma_y = \frac{E}{1-\nu}(\varepsilon_x + \varepsilon_y)$, de donde $\varepsilon_z = -\frac{\nu}{1-\nu}(\varepsilon_x + \varepsilon_y)$.
 
-**Deformación plana.** Con $\varepsilon_z = 0$, la ley de Lamé @eq-lame da $\sigma_x = (\lambda + 2\mu)\varepsilon_x + \lambda\varepsilon_y$, $\sigma_y = \lambda\varepsilon_x + (\lambda + 2\mu)\varepsilon_y$ y $\sigma_z = \lambda(\varepsilon_x + \varepsilon_y) = \nu(\sigma_x + \sigma_y)$. Como $\lambda + 2\mu = \frac{E(1-\nu)}{(1+\nu)(1-2\nu)}$, se obtiene la matriz de la tabla.
+**Deformación plana.** Con $\varepsilon_z = 0$, la ley de Lamé @eq-lame da $\sigma_x = (\lambda + 2\mu)\varepsilon_x + \lambda\varepsilon_y$, $\sigma_y = \lambda\varepsilon_x + (\lambda + 2\mu)\varepsilon_y$ y $\sigma_z = \lambda(\varepsilon_x + \varepsilon_y)$. Sumando las dos primeras, $\sigma_x + \sigma_y = 2(\lambda + \mu)(\varepsilon_x + \varepsilon_y)$, así que $\sigma_z = \frac{\lambda}{2(\lambda + \mu)}(\sigma_x + \sigma_y) = \nu(\sigma_x + \sigma_y)$, porque $\nu = \lambda/[2(\lambda + \mu)]$. Como $\lambda + 2\mu = \frac{E(1-\nu)}{(1+\nu)(1-2\nu)}$, se obtiene la matriz de la tabla.
 :::
 
 Para el acero:
@@ -520,7 +520,7 @@ Con $\sigma_{\bar x} = \sigma_{\bar y} > 0$ y $\sigma_z = 0$, los principales 3D
 
 ```{ojs}
 //| echo: false
-import {estadoPunto, trazasMohr, fmt} from "../../assets/js/tensiones-p01.js"
+import {estadoPunto, trazasMohr, fueraDeRangoElastico, fmt} from "../../assets/js/tensiones-p01.js"
 p01_ref = FileAttachment("../../data/referencia/f01.json").json()
 ```
 
@@ -576,7 +576,7 @@ html`<div class="sim-lectura" aria-live="polite">
 τ<sub>máx</sub> = ${fmt(p01.tauMaxMPa)} MPa; radio del círculo del plano x̄ȳ = ${fmt(p01.tauPlanoMPa)} MPa.</p>
 <p><strong>${p01.tauMaxFueraDelPlano ? "La tangencial máxima está FUERA del plano x̄ȳ: el círculo grande contiene la dirección z." : "La tangencial máxima está en el plano x̄ȳ: el círculo del plano es el mayor."}</strong>
 Densidad de energía W = ${fmt(p01.W / 1000, 2)} kJ/m³.</p>
-${p01.trescaMPa > p01_ref.material.fy_MPa ? html`<p><strong>Aviso: fuera del rango elástico.</strong> σ₁ − σ₃ = ${fmt(p01.trescaMPa)} MPa supera f<sub>y</sub> = ${fmt(p01_ref.material.fy_MPa, 0)} MPa (S275): el modelo lineal ya no es válido para este estado.</p>` : ""}</div>`
+${fueraDeRangoElastico(p01, p01_ref.material.fy_MPa) ? html`<p><strong>Aviso: fuera del rango elástico.</strong> σ₁ − σ₃ = ${fmt(p01.trescaMPa)} MPa supera f<sub>y</sub> = ${fmt(p01_ref.material.fy_MPa, 0)} MPa (S275): el modelo lineal ya no es válido para este estado.</p>` : ""}</div>`
 ```
 :::
 
@@ -686,9 +686,9 @@ Lecturas de las galgas, **ficticias**: $\varepsilon_a(0°) =$ {{< num f01 e01.ep
 
 **5. Coherencia de la hipótesis elástica.** Con el criterio de Tresca del Bloque II, la tensión equivalente es $\sigma_1 - \sigma_3 =$ {{< num f01 e01.tresca_MPa dec=1 unidad=MPa >}}, el {{< num f01 e01.tresca_sobre_fy_pct dec=0 >}}&nbsp;% de $f_y$: el punto está lejos del límite elástico, como exige el modelo lineal. En un estado biaxial no basta con comparar $\sigma_1$ con $f_y$. (La comprobación de resistencia completa es materia del Bloque II y se citará en E05 si procede.)
 
-**7. Discusión para la defensa.** La teoría de vigas de F02 dará $\sigma_{\bar y} \approx 0$ en el alma, lejos de los extremos. Aquí $\sigma_{\bar y} \neq 0$ es admisible porque el punto está **cerca del empotramiento**, donde la restricción local altera el estado tensional (principio de Saint-Venant). El signo de $\tau_{\bar x\bar y}$ tampoco se ha ajustado a un caso de carga concreto: ¿qué signo esperarías en el brazo derecho bajo peso propio, con el convenio de ADR-010?
-
 **6. Energía.** $W =$ {{< num f01 e01.W dec=0 >}}&nbsp;J/m³ > 0.
+
+**7. Discusión para la defensa.** La teoría de vigas de F02 dará $\sigma_{\bar y} \approx 0$ en el alma, lejos de los extremos. Cerca del empotramiento el campo de tensiones ya no es el de la teoría de vigas, porque la unión coarta la deformación y aparecen componentes que esa teoría desprecia (principio de Saint-Venant); pero ese razonamiento no fija el signo de $\sigma_{\bar y}$, que aquí es negativo solo porque las lecturas de la roseta son **sintéticas**. Lo mismo ocurre con el signo de $\tau_{\bar x\bar y}$, que no se ha ajustado a un caso de carga concreto: ¿qué signos esperarías en el brazo derecho bajo peso propio, con el convenio de ADR-010?
 :::
 
 ::: {#f01-e01-sigma .ejercicio tipo="numerico" nivel="2" clase="si" duracion="4" fuente="f01 e01.sigma_x_MPa" tolrel="0.005" unidad="MPa"}
@@ -876,7 +876,7 @@ Criterio de calidad del informe: cada número sale de código ejecutado (no tecl
 
 ## 08 · Autoevaluación
 
-Al final de la sesión (≈ 9 min, sin nota, intentos ilimitados). Si fallas alguna, la retroalimentación te remite al apartado correspondiente.
+Al final de la sesión (≈ 9 min, sin nota, intentos ilimitados). Si fallas alguna, la solución indica el apartado que conviene repasar.
 
 {{< pregunta f01-a01 >}}
 
@@ -928,7 +928,7 @@ La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea defi
 
 **Software:**
 
-- Julia 1.12.3 y la biblioteca docente `FIM.jl` (`code/julia/FIM.jl/`, solo biblioteca estándar).
+- Julia (la versión con la que se generó `f01.json` consta en sus metadatos) y la biblioteca docente `FIM.jl` (`code/julia/FIM.jl/`, solo biblioteca estándar).
 - Quarto 1.10.19 con Observable JS; el runtime OJS de Quarto carga Observable Plot, Inputs y d3 desde jsdelivr (interactivo P01; aceptado en ADR-013, con la condición de que la página siga siendo útil sin JavaScript ni red, que cumple la tabla equivalente).
 - CALFEM (función `hooke`), como documentación de la metodología: <https://github.com/CALFEM/calfem-matlab> (licencia MIT).
 - Adaptación de `resistencia` (`Resistencia.jl/src/Tensiones.jl` y `recursos/js/tensiones.js`, commit `3b2d487`, MIT): <https://github.com/me1catrr/resistencia>.
@@ -937,7 +937,7 @@ La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea defi
 
 | Actividad | Tipo (`temario.toml`) | min |
 |:--|:--|--:|
-| Activación: punto de partida (3.0) y dudas del test diagnóstico | evaluacion-formativa | 6 |
+| Activación: punto de partida (3.0, dos actividades) y dudas del test diagnóstico (1 min) | evaluacion-formativa | 6 |
 | Teoría I: desplazamiento, gradiente, deformaciones y compatibilidad (3.1–3.3), con 3 actividades | docencia | 25 |
 | Teoría II: tensión y equilibrio, Hooke generalizada y Lamé (3.4–3.5), con 3 actividades | docencia | 25 |
 | Problema resuelto 1: del campo de desplazamientos a las tensiones | problemas | 15 |

@@ -48,6 +48,15 @@ export function estadoPunto(epsMicro, tipo, E, nu) {
   };
 }
 
+/**
+ * ¿El estado sale del rango elástico? Compara la tensión de Tresca (σ1 − σ3,
+ * MPa) con el límite elástico fy (MPa). Es el criterio del aviso de P01.
+ */
+export function fueraDeRangoElastico(estado, fyMPa) {
+  if (!(fyMPa > 0)) throw new Error("fy debe ser positivo (MPa)");
+  return estado.trescaMPa > fyMPa;
+}
+
 /** Puntos de un semicírculo superior de Mohr (centro c, radio r), en MPa. */
 export function semicirculo(c, r, n = 90) {
   const pts = [];

@@ -143,7 +143,7 @@ preguntas:
           La ley 3D siempre es válida, pero la hipótesis de tensión plana es
           exacta en las caras y muy buena en todo el espesor de una chapa
           delgada: es la simplificación adecuada.
-    solucion: "Tensión plana, con la matriz $\\mathbf D$ de tensión plana del apartado 03."
+    solucion: "Tensión plana, con la matriz $\\mathbf D$ de tensión plana. Repasa el apartado 3.7."
 
   - id: f01-a02
     tipo: vf
@@ -161,7 +161,7 @@ preguntas:
       del gradiente es el giro $\boldsymbol\omega$, antisimétrico. Por eso hay
       que impedir los movimientos de sólido rígido con condiciones esenciales
       suficientes.
-    solucion: "Falso: queda el movimiento de sólido rígido (traslación y giro $\\boldsymbol\\omega$)."
+    solucion: "Falso: queda el movimiento de sólido rígido (traslación y giro $\\boldsymbol\\omega$). Repasa el apartado 3.1."
 
   - id: f01-a03
     tipo: opcion
@@ -187,7 +187,7 @@ preguntas:
           En cada punto del contorno y en cada dirección se prescribe **una**
           de las dos, desplazamiento o tensión, nunca ambas: el problema
           quedaría sobredeterminado.
-    solucion: "Esencial. Las caras libres del alma son naturales con $\\bar{\\mathbf t} = \\mathbf 0$ y el apoyo de un espejo, natural con la carga que transmite."
+    solucion: "Esencial. Las caras libres del alma son naturales con $\\bar{\\mathbf t} = \\mathbf 0$ y el apoyo de un espejo, natural con la carga que transmite. Repasa el apartado 3.6."
 
   - id: f01-a04
     tipo: opcion
@@ -211,7 +211,7 @@ preguntas:
           el círculo 2D; lo comprobaste en el interactivo P01.
       - texto: "Es nula, porque $\\sigma_z = 0$"
         feedback: "$\\sigma_z = 0$ hace que $z$ sea dirección principal, no que se anulen las tangenciales de otros planos."
-    solucion: "$\\tau_{\\max} = \\sigma_1/2$, fuera del plano de la chapa."
+    solucion: "$\\tau_{\\max} = \\sigma_1/2$, fuera del plano de la chapa. Repasa el interactivo P01 (apartado 04)."
 
   - id: f01-a05
     tipo: opcion
@@ -234,4 +234,4 @@ preguntas:
         feedback: "En Julia los argumentos posicionales se asignan por orden: `E = 0.3` y `nu = 210e9`."
     solucion: >-
       Error razonado. Los tests independientes y la validación de entradas
-      son parte de la verificación (apartado 06).
+      son parte de la verificación. Repasa los apartados 6.3 y 3.5.

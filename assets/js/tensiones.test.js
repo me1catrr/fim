@@ -95,6 +95,18 @@ test("P01, caso de la predicción: biaxial igual, τmax fuera del plano en tensi
   assert.equal(dp.tauMaxFueraDelPlano, true);
 });
 
+test("P01, aviso de rango elástico: Tresca frente a fy", () => {
+  const fy = ref.material.fy_MPa;
+  const e01 = P.estadoPunto({ ex: ref.e01.eps_x_me, ey: ref.e01.eps_y_me, gxy: ref.e01.gamma_xy_me }, "tension_plana", E, nu);
+  assert.equal(P.fueraDeRangoElastico(e01, fy), false, "E01 está en régimen elástico");
+  // Extremo de los deslizadores: εx̄ = 1000 με, εȳ = −1000 με, γ = 0.
+  // A mano, en tensión plana: σx̄ = −σȳ = E·ε/(1 + ν) ≈ 161,5 MPa; σ1 − σ3 ≈ 323 MPa > fy.
+  const ext = P.estadoPunto({ ex: 1000, ey: -1000, gxy: 0 }, "tension_plana", E, nu);
+  cerca(ext.trescaMPa, (2 * E * 1000e-6) / (1 + nu) / 1e6, { rtol: 1e-10 }, "Tresca a mano");
+  assert.equal(P.fueraDeRangoElastico(ext, fy), true, "debe avisar");
+  assert.throws(() => P.fueraDeRangoElastico(ext, 0), /positivo/);
+});
+
 test("Jacobi: tensor común de resistencia (valores exactos) y base dextrógira", () => {
   const sA = [[24, 48, 0], [48, -4, 0], [0, 0, 20]].map((f) => f.map((x) => x * 1e6));
   const p = T.principales(sA);
