@@ -34,8 +34,10 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Pruebas JS
         run: npm test
-      - name: Comprobar temario
-        run: python3 scripts/comprobar_temario.py
+      - name: Comprobar temario y microevaluación
+        run: |
+          python3 scripts/comprobar_temario.py
+          python3 scripts/comprobar_microevaluacion.py
       - name: Perfil de pruebas y navegador real
         run: |
           quarto render --profile pruebas

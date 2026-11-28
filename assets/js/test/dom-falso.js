@@ -47,6 +47,8 @@ export class Nodo {
     if (n === "id") this.id = String(v);
   }
   getAttribute(n) { return this._attrs[n] ?? null; }
+  hasAttribute(n) { return n in this._attrs; }
+  removeAttribute(n) { delete this._attrs[n]; }
   _adoptar(x) {
     if (typeof x === "string") return x;
     if (x.parentNode) x.parentNode.children.splice(x.parentNode.children.indexOf(x), 1);
@@ -100,6 +102,7 @@ export class DocumentoFalso {
   createElement(tag) { return new Nodo(tag); }
   querySelectorAll(s) { return this.body.querySelectorAll(s); }
   querySelector(s) { return this.body.querySelector(s); }
+  getElementById(id) { return this.body._descendientes().find((n) => n.id === id) ?? null; }
 }
 
 /** Almacén en memoria con la interfaz de Storage. */

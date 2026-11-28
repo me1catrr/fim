@@ -157,7 +157,23 @@ async function main() {
     await ev("localStorage.clear(); location.reload(); true");
     await dormir(1200);
 
-    comprobar("todos los ejercicios se montan", (await ev("document.querySelectorAll('.ejercicio.ej-js').length")) === 4);
+    const montados = await ev("document.querySelectorAll('.ejercicio.ej-js').length");
+    comprobar("todos los ejercicios se montan", montados === 6, String(montados));
+
+    // ---- microevaluación: duración visible y predecir → experimentar ----
+    comprobar("duración visible en la actividad", /≈ 2 min/.test(await ev("document.querySelector('#prueba-num .ej-duracion')?.textContent ?? ''")));
+    const antes = await ev(`(() => { const o = document.getElementById('prueba-interactivo');
+      return { bloq: o.classList.contains('fim-bloqueado'), inert: o.hasAttribute('inert'), aviso: !!document.querySelector('.fim-aviso-bloqueo') }; })()`);
+    comprobar("el interactivo está bloqueado hasta predecir", antes.bloq && antes.inert && antes.aviso, JSON.stringify(antes));
+    const despues = await ev(`(() => {
+      const el = document.querySelector('#prueba-pred');
+      el.querySelector('textarea').value = 'Se duplica';
+      el.querySelector('textarea').dispatchEvent(new Event('input'));
+      [...el.querySelectorAll('.ej-boton')].find((b) => b.textContent.startsWith('Fijar')).click();
+      const o = document.getElementById('prueba-interactivo');
+      return { bloq: o.classList.contains('fim-bloqueado'), inert: o.hasAttribute('inert'), aviso: !!document.querySelector('.fim-aviso-bloqueo') };
+    })()`);
+    comprobar("al fijar la predicción se desbloquea el interactivo", !despues.bloq && !despues.inert && !despues.aviso, JSON.stringify(despues));
 
     // ---- entradas no válidas: no gastan intentos ----
     await escribir("");
@@ -185,7 +201,7 @@ async function main() {
     comprobar("fuera de tolerancia por poco: incorrecto", /No es correcto/.test(e.resultado), e.resultado);
     await escribir("12 500 N");
     e = await estadoNum();
-    comprobar("acierto con unidad equivalente", /Correcto/.test(e.resultado) && e.diag.length === 0, e.resultado);
+    comprobar("acierto con unidad equivalente y sin recuento de intentos", /Correcto/.test(e.resultado) && !/intentos/.test(e.resultado) && e.diag.length === 0, e.resultado);
 
     // ---- reinicio con teclado ----
     await ev("[...document.querySelectorAll('#prueba-num .ej-boton')].find((b) => b.textContent === 'Reiniciar').focus(); true");

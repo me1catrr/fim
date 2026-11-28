@@ -147,6 +147,27 @@ export function montar(el, doc, almacen) {
     campoTexto = ta;
   }
 
+  // ---- predecir → experimentar → interpretar: interactivo bloqueado ----
+  const objetivo = el.dataset.desbloquea && doc.getElementById ? doc.getElementById(el.dataset.desbloquea) : null;
+  let avisoBloqueo = null;
+  function pintarBloqueo() {
+    if (!objetivo) return;
+    const bloqueado = !estado.fijada;
+    objetivo.classList.toggle("fim-bloqueado", bloqueado);
+    if (bloqueado) {
+      objetivo.setAttribute("inert", "");
+      objetivo.setAttribute("aria-hidden", "true");
+      if (!avisoBloqueo) {
+        avisoBloqueo = h(doc, "p", "fim-aviso-bloqueo", "Primero fija tu predicción en la actividad anterior; después podrás experimentar con el interactivo.");
+        objetivo.parentNode.insertBefore(avisoBloqueo, objetivo);
+      }
+    } else {
+      objetivo.removeAttribute("inert");
+      objetivo.removeAttribute("aria-hidden");
+      if (avisoBloqueo) { avisoBloqueo.remove(); avisoBloqueo = null; }
+    }
+  }
+
   // ---- botones ----
   const bComprobar = (["opcion", "grafica", "error", "vf", "numerico"].includes(tipo)) ? boton(doc, "Comprobar") : null;
   const bFijar = tipo === "prediccion" ? boton(doc, "Fijar mi predicción") : null;
@@ -220,7 +241,8 @@ export function montar(el, doc, almacen) {
     }
     if (estado.intentos === 0) { resultado.textContent = ""; return; }
     if (estado.resuelto) {
-      resultado.textContent = "✔ Correcto." + (estado.intentos > 1 ? ` Lo has conseguido en ${estado.intentos} intentos.` : "");
+      // Sin recuento de intentos ni puntuaciones (directriz de microevaluación).
+      resultado.textContent = "✔ Correcto.";
       resultado.classList.add("ok");
     } else if (agotado(estado, max)) {
       resultado.textContent = "✘ No es correcto. " + mensajeIntentos(estado, max) + " Revisa la solución.";
@@ -258,6 +280,7 @@ export function montar(el, doc, almacen) {
   }
 
   function pintar() {
+    pintarBloqueo();
     if (esOpciones) pintarOpciones();
     pintarDiagnostico();
     pistas.forEach((p, i) => p.classList.toggle("visible", i < estado.pistas));

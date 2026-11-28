@@ -18,9 +18,16 @@ pone el CSS, así que el color nunca es la única señal.
 | `antes`, `durante`, `despues` | Momentos del capítulo (Plan Maestro §2) |
 | `definicion`, `teorema`, `ejemplo`, `idea-clave` | Contenido |
 | `hipotesis`, `convenio`, `verificacion` | Hipótesis y validez · Convenio de signos (ADR-010) · Verificación |
-| `advertencia`, `errores`, `historia` | Avisos y contexto |
+| `advertencia`, `errores` | Avisos |
+| **Culturales**: `historia`, `idea-calculo`, `mundo-real`, `sabias`, `fallo` | Historia de la ingeniería · La idea que cambió el cálculo · Ingeniería en el mundo real · ¿Sabías que…? · Cuando la ingeniería falla. **Obligatorio** `::: fuentes` dentro: sin él, el render falla. Opcional `::: reflexion` |
 | `clase-dato` con `clase="DOC-LA|DOC-OP|NOR|MED|NUM|IDE|SIN|HIP"` | Clase de dato (ADR-007). Un código desconocido hace fallar el render |
 | `profundizar`, `resolucion`, `codigo` | Bloques plegables (`<details>`) |
+
+**Directriz editorial** (2026-11-28):
+
+- una o dos fichas culturales por capítulo, sin minutos añadidos;
+- fuentes registradas en `planificacion/fuentes-historia-datos.md`;
+- imágenes con atribución y licencia en `planificacion/procedencia.md`.
 
 ## Código desde fichero probado (`codigo.lua`)
 
@@ -78,6 +85,9 @@ Solución explicada.
 | `unidad` | De la tabla cerrada: N, kN, m, mm, Pa, MPa, GPa, N·m, kN·m, rad, ° |
 | `intentos` | Número máximo de intentos |
 | `nivel` | 1–4 |
+| `duracion` | Minutos (0–15): insignia «≈ N min» |
+| `fuente` | `"archivo ruta.con.puntos"`: el valor esperado sale del JSON de referencia (ADR-002). **Obligatorio en los numéricos de `chapters/`** |
+| `desbloquea` | Solo en `prediccion`: id (sin `#`) del interactivo que permanece bloqueado (`inert` y aviso textual) hasta fijar la predicción |
 
 **Cómo se lee la respuesta del alumnado:**
 
@@ -99,6 +109,19 @@ muestra el primero que coincide, con la misma tolerancia):
 | `valor` con `valor="…"` | coincide con un resultado erróneo concreto (ejes local y global intercambiados…) |
 | `otro` | no coincide con ninguno de los anteriores |
 
+**Reglas de microevaluación en `chapters/`**, comprobadas en el render
+(directriz del 2026-11-28):
+
+- intentos ilimitados: el atributo `intentos` está prohibido;
+- toda actividad lleva `::: solucion` explicada;
+- cada opción lleva su retroalimentación;
+- cada numérico lleva al menos una pista o un diagnóstico y usa `fuente`;
+- no se muestran puntuaciones ni recuento de intentos.
+
+La cobertura por subsección la comprueba
+`scripts/comprobar_microevaluacion.py`; una excepción se declara con
+`{.agrupada motivo="…"}`.
+
 **Solución y razonamiento:** `::: solucion` y `::: razonamiento` se
 despliegan tras el primer intento. Sin JavaScript todo queda visible.
 
@@ -116,7 +139,8 @@ La página declara `preguntas: archivo.yml`.
   referencia;
 - `tol`, `tolrel`, `unidad`, `razonado`, `multiple`;
 - `pistas`, `solucion`, `razonamiento`;
-- `diagnosticos: [{caso, factor, valor, texto}]`.
+- `diagnosticos: [{caso, factor, valor, texto}]`;
+- `duracion`, `desbloquea`.
 
 ## Estado del capítulo (`estado_capitulo.lua`)
 

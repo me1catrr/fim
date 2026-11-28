@@ -1,7 +1,9 @@
 # ADR-009 · Núcleo Julia mínimo para verificar prototipos
 
-- **Estado:** Aceptada (2026-11-27). Implementación solo cuando se autorice la
-  Fase 2.
+- **Estado:** Aceptada (2026-11-27). **Implementación autorizada el
+  2026-11-28** en la oleada 1 (Fase 3 adelantada parcialmente: núcleo
+  mínimo, un único responsable y benchmarks progresivos; véase
+  [oleada-1.md](../oleada-1.md)).
 
 ## Contexto
 

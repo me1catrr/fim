@@ -48,6 +48,52 @@ Muelle de giro $k_\varphi \approx GJ/\ell$.
 Contenido voluntario.
 :::
 
+## Cajas culturales {#sec-cultura}
+
+::: {.historia titulo="Ut tensio, sic vis"}
+Texto sintético de prueba sobre una ley constitutiva.
+
+::: fuentes
+Fuente sintética de prueba (no es una referencia real).
+:::
+
+::: reflexion
+¿Qué hipótesis hacen falta para pasar de 1D a 3D?
+:::
+:::
+
+::: {.idea-calculo}
+Prueba.
+
+::: fuentes
+Fuente sintética.
+:::
+:::
+
+::: {.mundo-real}
+Prueba.
+
+::: fuentes
+Fuente sintética.
+:::
+:::
+
+::: {.sabias}
+Prueba.
+
+::: fuentes
+Fuente sintética.
+:::
+:::
+
+::: {.fallo}
+Prueba.
+
+::: fuentes
+Fuente sintética.
+:::
+:::
+
 ## Código desde fichero probado {#sec-codigo}
 
 {{< codigo archivo="pruebas/fixtures/ejemplo_codigo.py" region="flecha" lang="python" >}}
@@ -59,7 +105,7 @@ Momento: {{< num componentes voladizo.momento_kNm dec=1 unidad=kN·m >}}.
 
 ## Ejercicios {#sec-ejercicios}
 
-::: {#prueba-num .ejercicio tipo="numerico" nivel="2" intentos="8" respuesta="12.5" tolrel="0.01" unidad="kN"}
+::: {#prueba-num .ejercicio tipo="numerico" nivel="2" intentos="8" respuesta="12.5" tolrel="0.01" unidad="kN" duracion="2"}
 Escribe 12,5 kN (o su equivalente en N).
 
 ::: {.diagnostico caso="signo"}
@@ -80,6 +126,26 @@ Revisa hipótesis, unidades y signos paso a paso.
 
 ::: solucion
 $12{,}5\ \mathrm{kN} = 12\,500\ \mathrm{N}$.
+:::
+:::
+
+::: {#prueba-pred .ejercicio tipo="prediccion" desbloquea="prueba-interactivo" duracion="1"}
+Predice: si duplicas la carga, ¿qué le pasa a la flecha?
+
+::: solucion
+Se duplica (régimen lineal).
+:::
+:::
+
+::: {#prueba-interactivo}
+Interactivo sintético de prueba: queda bloqueado hasta fijar la predicción.
+:::
+
+::: {#prueba-fuente .ejercicio tipo="numerico" fuente="componentes voladizo.flecha_mm" tolrel="0.01" unidad="mm"}
+Respuesta tomada del JSON de referencia con `fuente=`.
+
+::: solucion
+Ver `tests/fixtures/referencia/componentes.json`.
 :::
 :::
 

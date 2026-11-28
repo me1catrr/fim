@@ -47,7 +47,36 @@ local TIPOS = {
   grafica = true, reflexion = true, oral = true, problema = true,
 }
 local ATRIBUTOS = { "tipo", "nivel", "clase", "intentos", "respuesta", "tol", "tolrel",
-                    "unidad", "razonado", "multiple" }
+                    "unidad", "razonado", "multiple", "duracion", "desbloquea", "fuente" }
+
+-- Metadatos del documento (primer pase): carpeta del JSON de referencia.
+local meta_doc = nil
+
+local function en_capitulo()
+  local f = quarto and quarto.doc and quarto.doc.input_file or ""
+  return f:match("[/\\]chapters[/\\]") ~= nil
+end
+
+-- Valor numérico del JSON de referencia: fuente = "archivo ruta.con.puntos" (ADR-002).
+local function valor_referencia(id, fuente)
+  local nombre, ruta = fuente:match("^(%S+)%s+(%S+)$")
+  if nombre == nil then fallar(id, "fuente debe ser «archivo ruta.con.puntos»: " .. fuente) end
+  local carpeta = meta_doc and meta_doc["fim-referencia"] and pandoc.utils.stringify(meta_doc["fim-referencia"]) or ""
+  if carpeta == "" then carpeta = "data/referencia" end
+  local base = (quarto and quarto.project and quarto.project.directory) or "."
+  local f = io.open(base .. "/" .. carpeta .. "/" .. nombre .. ".json", "r")
+  if f == nil then fallar(id, "no existe " .. carpeta .. "/" .. nombre .. ".json") end
+  local actual = pandoc.json.decode(f:read("*a"), false)
+  f:close()
+  for clave in ruta:gmatch("[^%.]+") do
+    if type(actual) ~= "table" then fallar(id, "«" .. fuente .. "» no existe") end
+    local k = tonumber(clave)
+    if k ~= nil and actual[k] ~= nil then actual = actual[k] else actual = actual[clave] end
+    if actual == nil then fallar(id, "«" .. fuente .. "» no existe (falta «" .. clave .. "»)") end
+  end
+  if type(actual) ~= "number" then fallar(id, "«" .. fuente .. "» no es un número") end
+  return actual
+end
 local CASOS = { signo = true, unidades = true, factor = true, valor = true, otro = true }
 local UNIDADES = {
   ["N"] = true, ["kN"] = true, ["m"] = true, ["mm"] = true, ["Pa"] = true, ["MPa"] = true,
@@ -126,7 +155,26 @@ local function Div(el)
   if id == nil or id == "" then
     fallar("sin id", "todo ejercicio necesita un id estable (#id)")
   end
+  local capitulo = en_capitulo()
+  if capitulo and el.attributes["intentos"] ~= nil then
+    fallar(id, "en los capítulos los intentos son ilimitados: no se usa «intentos» (microevaluación)")
+  end
+  local dur = el.attributes["duracion"]
+  if dur ~= nil and (numero(dur) == nil or numero(dur) <= 0 or numero(dur) > 15) then
+    fallar(id, "duracion debe ser un número de minutos entre 0 y 15")
+  end
+  local des = el.attributes["desbloquea"]
+  if des ~= nil and (tipo ~= "prediccion" or not des:match("^[%w%-_]+$")) then
+    fallar(id, "desbloquea solo vale en «prediccion» y es un id sin «#»")
+  end
   if tipo == "numerico" then
+    local fuente = el.attributes["fuente"]
+    if fuente ~= nil and el.attributes["respuesta"] == nil then
+      el.attributes["respuesta"] = string.format("%.15g", valor_referencia(id, fuente))
+    end
+    if capitulo and fuente == nil then
+      fallar(id, "en los capítulos la respuesta numérica sale del JSON de Julia: usa fuente= (ADR-002)")
+    end
     if numero(el.attributes["respuesta"]) == nil then
       fallar(id, "un ejercicio numérico necesita respuesta numérica")
     end
@@ -186,6 +234,27 @@ local function Div(el)
     insignias:insert(pandoc.Span({ pandoc.Str("Para clase") }, pandoc.Attr("", { "ej-insignia", "ej-clase" })))
   end
   insignias:insert(pandoc.Span({ pandoc.Str(ETIQUETA_TIPO[tipo]) }, pandoc.Attr("", { "ej-insignia", "ej-tipo" })))
+  if dur ~= nil then
+    insignias:insert(pandoc.Span({ pandoc.Str("≈ " .. dur:gsub("%.", ",") .. " min") },
+      pandoc.Attr("", { "ej-insignia", "ej-duracion" })))
+  end
+
+  -- Validación pedagógica en los capítulos (directriz de microevaluación).
+  if capitulo then
+    if solucion == nil then fallar(id, "en los capítulos todo ejercicio lleva ::: solucion explicada") end
+    if opciones ~= nil then
+      for i, op in ipairs(opciones) do
+        local con_fb = false
+        for _, parte in ipairs(op.content) do
+          if parte.t == "Div" and parte.classes:includes("ej-feedback") then con_fb = true end
+        end
+        if not con_fb then fallar(id, "la opción " .. i .. " no tiene retroalimentación (sublista)") end
+      end
+    end
+    if tipo == "numerico" and #pistas == 0 and #diagnosticos == 0 then
+      fallar(id, "un numérico de capítulo necesita al menos una pista o un diagnóstico")
+    end
+  end
 
   local partes = pandoc.List()
   partes:insert(div({ "ej-cabecera" }, { pandoc.Plain(insignias:map(function(s) return s end)) }))
@@ -229,4 +298,4 @@ local function Pandoc(doc)
   return nil
 end
 
-return { { Div = Div }, { Pandoc = Pandoc } }
+return { { Meta = function(m) meta_doc = m; return nil end }, { Div = Div }, { Pandoc = Pandoc } }
