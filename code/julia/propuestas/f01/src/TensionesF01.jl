@@ -68,8 +68,8 @@ export es_simetrica, normalizar, vector_tension, componentes_plano,
 """
     es_simetrica(A; rtol = 1e-12) -> Bool
 
-¿`A` es 3×3 y simétrica? La tolerancia es relativa a la mayor componente
-(o a 1 si todas son menores): vale para Pa y para deformaciones.
+¿`A` es 3×3 y simétrica? La tolerancia es relativa a la mayor componente,
+sin suelo absoluto: vale igual para tensiones en Pa y para deformaciones.
 """
 function es_simetrica(A::AbstractMatrix; rtol = 1e-12)
     size(A) == (3, 3) || return false
