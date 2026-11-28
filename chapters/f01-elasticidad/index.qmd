@@ -7,7 +7,7 @@ resources:
   - ../../data/referencia/f01.json
 ---
 
-*F01 · Elasticidad y Mecánica del Medio Continuo — 4 h presenciales · 3 h 30 min de trabajo posterior* (cifras de `temario.toml`).
+*F01 · Elasticidad y Mecánica del Medio Continuo — {{< temario F01 sesion >}} presenciales · {{< temario F01 despues >}} de trabajo posterior* (cifras de `temario.toml`).
 
 **Entregable:** E01 · Materiales y comportamiento elástico del colector.
 
@@ -27,7 +27,7 @@ Competencias de la guía de FIM a las que contribuye: conocimientos científicos
 ## 02 · Antes de venir a clase
 
 ::: antes
-**30 minutos de trabajo autónomo.** Lee este apartado, la ficha histórica sobre Hooke y haz el test diagnóstico. Si fallas alguna pregunta, repasa el material de recuperación de F00 (tensor de tensiones, Hooke en 1D, Mohr en 2D) antes de la sesión.
+**{{< temario F01 antes >}} de trabajo autónomo.** Lee este apartado, la ficha histórica sobre Hooke y haz el test diagnóstico. Si fallas alguna pregunta, repasa el material de recuperación de F00 (tensor de tensiones, Hooke en 1D, Mohr en 2D) antes de la sesión.
 :::
 
 **Lo que ya sabes.** En ERM-I y en el Bloque II de FIM has trabajado con el **tensor de tensiones** $\boldsymbol\sigma$ en un punto, la fórmula de Cauchy $\mathbf t = \boldsymbol\sigma\mathbf n$, las tensiones principales y los círculos de Mohr, y con la ley de Hooke en una dimensión, $\sigma = E\varepsilon$, con el efecto Poisson. Hoy no repetimos eso: lo **completamos** con la otra mitad del problema, cómo se **deforma** el sólido, y con la ley que une ambas mitades en tres dimensiones.
@@ -995,7 +995,7 @@ Como mínimo: (1) el **orden de Voigt** y que la distorsión es **ingenieril** (
 ## 07 · Trabajo posterior
 
 ::: despues
-**3 h 30 min de trabajo autónomo obligatorio.** Es la sección **E01** del informe Quarto reproducible (medios de ejecución práctica, 16 %), que defenderás en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). E01 es **individual**.
+**{{< temario F01 despues >}} de trabajo autónomo obligatorio.** Es la sección **E01** del informe Quarto reproducible (medios de ejecución práctica, 16 %), que defenderás en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). E01 es **{{< temario F01 modalidad >}}**.
 :::
 
 | Tarea | Contenido | min |
