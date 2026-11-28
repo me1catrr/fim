@@ -1,0 +1,26 @@
+---
+title: "Prueba mínima de Observable JS"
+---
+
+Página **sintética** del perfil de pruebas. Comprueba que Observable JS
+funciona con `execute.enabled: false` (ADR-002) y que sus bibliotecas se
+cargan desde el CDN admitido por ADR-013. `scripts/revisar_componentes.mjs`
+la recorre en un navegador real. Propuesta de la línea F01.
+
+Sin JavaScript, esta página solo muestra este texto: el valor de prueba es
+40 y su doble, 80.
+
+```{ojs}
+//| echo: false
+viewof s = Inputs.range([0, 100], {value: 40, step: 1, label: "Valor de prueba"})
+```
+
+```{ojs}
+//| echo: false
+md`Doble: **${2 * s}**`
+```
+
+```{ojs}
+//| echo: false
+Plot.plot({marks: [Plot.dot([[s, s / 2]])]})
+```
