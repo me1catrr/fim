@@ -744,7 +744,7 @@ Esquema de un programa de cálculo matricial: los pasos de CALFEM con las funcio
 :::
 
 ::: {.clase-dato clase="HIP"}
-**Modelo** (especificación §6 y §7): brazos como vigas-pórtico de Euler–Bernoulli, unidos rígidamente en $O$; estructura central idealizada como un nudo; en $O$, $u_X = u_Y = 0$ y el giro restringido por el muelle $k_\varphi$ de la estructura central hasta el accionamiento. **Caso base:** $k_\varphi \to \infty$ (giro impedido, sección del accionamiento). Los espejos cargan, pero no rigidizan.
+**Modelo** (especificación §3.2, §6 y §7): brazos como vigas-pórtico de Euler–Bernoulli, unidos rígidamente en $O$, que es el **eje del tubo de torsión** (el eje de seguimiento); estructura central idealizada como un nudo; en $O$, $u_X = u_Y = 0$ y el giro restringido por el muelle $k_\varphi$ de la estructura central hasta el accionamiento. **Caso base:** $k_\varphi \to \infty$ (giro impedido, sección del accionamiento). Los espejos cargan, pero no rigidizan.
 :::
 
 **Especificación del programa.** Entradas en SI: nudos en el sistema computacional 2D, conectividad orientada desde $O$ (ADR-012 §4), $E$, $A$, $I$, cargas y $k_\varphi$. Salidas: $\mathbf u$ (m, rad), reacciones (N, N·m) y $N$, $V$, $M$ por elemento (ADR-010). Comprobaciones: las del apartado 3.8.
@@ -901,7 +901,7 @@ Como mínimo: (1) el **sistema de referencia** (computacional 2D de ADR-012) y e
 |:--|:--|--:|
 | 1. Funciones de clase | Reproduce con `FIM.jl`, desde un fichero vacío, la celosía y el pórtico de los problemas resueltos; compara cada cifra con `f04.json` y explica las diferencias, si las hay | 60 |
 | 2. Tests | Al menos seis tests independientes: simetría, rango y núcleo de las matrices elementales (B-15); invariancia ante rotación de una barra (B-16); equilibrio global; energía; subconjunto B-22; mecanismo con $k_\varphi = 0$ capturado como `MecanismoError` | 60 |
-| 3. Orientación y muelle | Costilla con $\theta = 0°$, 15° y 30° (SIN), primero con el giro impedido y después con $k_\varphi$ finito: comprueba que el momento de reacción es el momento de las cargas respecto de $O$ y que $\varphi_O = -M_{\text{cargas}}/k_\varphi$. ¿Qué brazo trabaja más? | 60 |
+| 3. Orientación y muelle | Costilla con $\theta = 0°$, 15° y 30° (SIN). Calcula el momento gravitatorio de las cargas respecto de $O$, $M_g = \sum X_i\,(-P_i)$, que es una **acción**. Con el giro impedido, comprueba que la reacción del accionamiento es $-M_g$; con $k_\varphi$ finito, que la sección gira $\varphi_O = M_g/k_\varphi$ (error de seguimiento: $k_\varphi$ no compensa el peso). ¿Qué brazo trabaja más? | 60 |
 | 4. Costilla con tirantes (E03 → E04) | Añade a cada brazo el tirante de E03 como barra articulada (en la numeración de tres gdl por nudo, `componentes = 1:2`) y comprueba que un brazo aislado con su tirante reproduce B-13 (`data/referencia/b13.json`) | 60 |
 | 5. Referencias independientes | Contrasta la celosía y el pórtico con los resultados de CALFEM (B-07, `data/externos/calfem/b07.json`), y la costilla con la analítica de B-22; tabla de diferencias relativas con su tolerancia justificada | 30 |
 | 6. Sección E04 del informe | Modelo (figura con nudos, elementos, gdl, apoyos y cargas, y la clase de dato de cada valor), código, resultados, diagramas $N$, $V$, $M$ del lado traccionado, verificaciones y registro del uso de IA | 90 |
@@ -916,7 +916,7 @@ Criterio de calidad del informe: cada número sale de código ejecutado (no tecl
 
 ## 08 · Autoevaluación
 
-Al final de la sesión (≈ 8 min, sin nota, intentos ilimitados). Si fallas alguna, la solución indica el apartado que conviene repasar. Para la cuarta pregunta: la costilla se gira $\theta =$ {{< num f04 e04.orientacion.theta_grados dec=0 >}}° alrededor de $O$, y `resolver` da un momento de reacción de {{< num f04 e04.orientacion.M_reaccion_kNm dec=3 unidad=kN·m >}} (@fig-f04-costilla-giro).
+Al final de la sesión (≈ 8 min, sin nota, intentos ilimitados). Si fallas alguna, la solución indica el apartado que conviene repasar. Para la cuarta pregunta: la costilla se gira $\theta =$ {{< num f04 e04.orientacion.theta_grados dec=0 >}}° alrededor de $O$ y, con el giro impedido, `resolver` da un momento de reacción de {{< num f04 e04.orientacion.M_reaccion_kNm dec=3 unidad=kN·m >}} (@fig-f04-costilla-giro). Las cargas, que ya no son simétricas respecto de $O$, tienen un momento gravitatorio $M_g =$ {{< num f04 e04.orientacion.M_g_kNm dec=3 unidad=kN·m >}}: es una acción, distinta de la rigidez $k_\varphi$ y del par del accionamiento (especificación §3.2). Con el muelle de {{< num f04 e04.muelle.kphi_kNm_rad dec=0 >}}&nbsp;kN·m/rad, la sección giraría $\varphi_O = M_g/k_\varphi =$ {{< num f04 e04.orientacion.phiO_muelle_mrad dec=2 >}}&nbsp;mrad.
 
 {{< include figuras/_fig-costilla-giro.qmd >}}
 

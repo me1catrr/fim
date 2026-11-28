@@ -30,5 +30,5 @@
 </svg>
 ```
 
-Costilla girada $\theta$ alrededor de $O$ (ADR-012: antihorario positivo). Las cargas siguen siendo verticales, pero ya no son simétricas respecto de $O$: el accionamiento debe dar un momento de reacción $M_O$ (dibujado en el sentido en que actúa, horario).
+Costilla girada $\theta$ alrededor de $O$ (ADR-012: antihorario positivo). Las cargas siguen siendo verticales, pero ya no son simétricas respecto de $O$: tienen un momento gravitatorio $M_g$, antihorario (una acción). Con el giro impedido, el accionamiento da la reacción $M_O = -M_g$ (dibujada en el sentido en que actúa, horario); con un muelle $k_\varphi$ finito, la sección gira $\varphi_O = M_g/k_\varphi$.
 :::

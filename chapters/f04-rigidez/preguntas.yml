@@ -192,11 +192,11 @@ preguntas:
     tolrel: 0.005
     unidad: "kN·m"
     pistas:
-      - "El momento de reacción equilibra el de las cargas: $M_O = -\\sum_i X_i\\,(-P)$, con $X_i$ las abscisas de los cuatro nudos cargados en la posición girada."
+      - "La reacción equilibra el momento gravitatorio de las cargas, $M_g = \\sum_i X_i\\,(-P)$: $M_O = -M_g$, con $X_i$ las abscisas de los cuatro nudos cargados en la posición girada."
     diagnosticos:
       - caso: signo
         texto: >-
-          Has dado el momento **de las cargas** respecto de $O$. La reacción
+          Has dado $M_g$, el momento gravitatorio **de las cargas** respecto de $O$. La reacción
           es el opuesto, y con $\theta > 0$ el brazo izquierdo queda más
           lejos del eje que el derecho.
       - caso: unidades

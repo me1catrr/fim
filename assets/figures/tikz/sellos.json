@@ -6,10 +6,10 @@
   "f01-energia": "2e1e2c351c5a37433b36d21f6022ec780afe5c549b274715f03eb926220c9d33",
   "f01-pr1-descomposicion": "b7240c4806bf56442eafe5d18283bb75f8e0270e7033388f70a1dbe9478d1795",
   "f01-tetraedro-cauchy": "7fa51b3fc4b902c1f652fe667dca78d45fa9847dbce07b7136af143aa857e0a8",
-  "f04-costilla-esfuerzos": "b7efed8e4515e6d554e7086612db91e214c93afa3234110fb97633b642dd40e5",
-  "f04-ensamblaje": "a9ce3d363cb2e127f497179baa8fc8696bc5202b8e339d705fdbc56696a52d37",
+  "f04-costilla-esfuerzos": "fb336f55b3d2f2bf13f5bfbca25d9b72035133bad905b99d7b6efaf26e7ed3fc",
+  "f04-ensamblaje": "606f630151b7e04e5df244daba4859a27788eb103d01890446915e13f8a815aa",
   "f04-flujo": "00ee4c8d181f9ef1385f71123d6c3c6a4dfba27912d68a8e925d90384683cd0c",
   "f04-particion": "da58e95bed054e5c05473eacf648a892592ee6b1e72f58febfa798e1c386b638",
-  "f04-portico-esfuerzos": "26feb3c0d02fece79734b58ffa43d4afaa7d894e11ca5bab2d101eff43ad6f9b",
+  "f04-portico-esfuerzos": "0f374273b2df797f391c3a8051ce5405cb302e7341bea8120655ab0096b081ca",
   "muestra-tensor-deformacion": "3dc89a2f1d5afc077320a85fab8f17b76b423959f2e8c756ef01ce9e73608fb9"
 }

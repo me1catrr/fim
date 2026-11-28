@@ -439,16 +439,24 @@ Mcarga0 = sum(e04.coord[n, 1] * e04.f[gdl[n, 2]] for n in 1:5)
 Mcarga0 = anular(Mcarga0, 4P * L)
 
 # ---- orientación θ = 30° (SIN) con giro impedido y con muelle ----
+# Especificación §3.2 (decisión del profesor del 2026-11-28): O está en el eje
+# del tubo de torsión y no se impone e_g = η_G. Con θ ≠ 0 las cargas tienen un
+# momento gravitatorio M_g respecto de O (acción exterior, antihorario
+# positivo), distinto de la rigidez k_φ y del par del accionamiento. Con el giro
+# impedido, la reacción es −M_g; con un muelle finito, la sección gira
+# φ_O = M_g/k_φ (error de seguimiento). No se supone que k_φ compense el peso.
 θ30 = deg2rad(30)
 e04_t = resolver_costilla(; θ = θ30)
 @assert !e04_t.mecanismo
 Mφ_t = e04_t.r[gdl[1, 3]]
-Mφ_t_ana = -3P * L * s * sin(θ30)                       # = −Σ (X_i · (−P)) con X de los nudos girados
+Mg_t = sum(e04_t.coord[n, 1] * (-P) for n in 2:5)        # M_g = Σ X_i·(−P): momento de las cargas respecto de O
+@assert isapprox(Mg_t, 3P * L * s * sin(θ30); rtol = 1e-12) # = 3PL sen α sen θ > 0 con θ > 0
+Mφ_t_ana = -Mg_t                                         # reacción con el giro impedido
 @assert isapprox(Mφ_t, Mφ_t_ana; rtol = 1e-10)
 @assert isapprox(Mφ_t, sum(e04_t.coord[n, 1] * P for n in 2:5); rtol = 1e-10)
 e04_tk = resolver_costilla(; θ = θ30, kφ = kφ_sin)
 φO_tk = e04_tk.u[gdl[1, 3]]
-@assert isapprox(kφ_sin * φO_tk, -Mφ_t; rtol = rtol_resolucion(e04_tk.diag.condicion))
+@assert isapprox(kφ_sin * φO_tk, Mg_t; rtol = rtol_resolucion(e04_tk.diag.condicion))   # φ_O = M_g/k_φ
 amp_t = maximum(1:4) do e
     nodos = e04_t.conect[e, :]
     ex, ey = coordenadas_elemento(e04_t.coord, nodos)
@@ -560,6 +568,7 @@ documento = (
         orientacion = (
             theta_grados = 30.0,
             coord = filas(e04_t.coord),
+            M_g_kNm = Mg_t / kN,
             M_reaccion_kNm = Mφ_t / kN, M_reaccion_ana_kNm = Mφ_t_ana / kN,
             punta_der_mm = e04_t.u[gdl[3, 1:2]] .* 1e3, punta_izq_mm = e04_t.u[gdl[5, 1:2]] .* 1e3,
             M_emp_der_kNm = e04_t.esf[1].M[1] / kN, M_emp_izq_kNm = e04_t.esf[3].M[1] / kN,
