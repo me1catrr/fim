@@ -345,11 +345,15 @@ resultados, numéricos (NUM). `tolerancias` son las de verificación
 recuperadas con cancelación.
 """
 function escribir_benchmark(id, titulo; hipotesis, modelo, datos, unidades, analitica, matricial,
-                            comprobaciones, tolerancias, condicion, generador, raiz, fecha)
+                            comprobaciones, tolerancias, condicion, generador, raiz, fecha,
+                            entradas = ["benchmarks_basicos.jl"])
     fallos = [c.nombre for c in comprobaciones if !c.cumple]
     isempty(fallos) || error("$id: comprobaciones no superadas: $(join(fallos, "; "))")
-    ficheros = [joinpath(pkgdir(FIM), "analiticas", "benchmarks_basicos.jl"),
-                joinpath(pkgdir(FIM), "ejemplos", "benchmarks_basicos.jl")]
+    # Analíticas y ejemplos de los que dependen los datos (sus huellas van a
+    # los metadatos). Los ejemplos básicos siempre: contienen los contrastes.
+    nombres_entradas = unique(vcat(entradas, "benchmarks_basicos.jl"))
+    ficheros = vcat([joinpath(pkgdir(FIM), "analiticas", f) for f in entradas],
+                    [joinpath(pkgdir(FIM), "ejemplos", f) for f in nombres_entradas])
     categorias = unique(c.categoria for c in comprobaciones)
     documento = (
         benchmark = uppercase(id[1:1]) * "-" * id[2:end],

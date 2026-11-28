@@ -10,15 +10,15 @@
     "huellas": {
       "code/julia/referencia/generar_b08.jl": "sha256:5ffc2cbf5f4afefa73c17e3b208da85bd77cee5cd590ab0c7a38c0c226694aa8",
       "code/julia/FIM.jl/analiticas/benchmarks_basicos.jl": "sha256:ebf396dc1b5e264b8c543f92c5ee486ff3259b8e19085ffce8272fb8c3ee9fb8",
-      "code/julia/FIM.jl/ejemplos/benchmarks_basicos.jl": "sha256:ab5dfcb92619fd544f1c00552a1a368bd7354adf79126d755e9a4cb658b5cf4e",
-      "code/julia/FIM.jl/src/FIM.jl": "sha256:6c4a05f368823924d772e5fb84fc0d1e2c863edbb4edf8a89b8c105b7547820d",
-      "code/julia/FIM.jl/src/elementos.jl": "sha256:e45187bb770fa11363ceaf2d8483c96b018cd964c3a733065390b72ffee4f483",
-      "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:36ff971d801986b65f0176ad260fa14fa24a915e7a8d6fb2fc2a49f1a3a1c8ce",
+      "code/julia/FIM.jl/ejemplos/benchmarks_basicos.jl": "sha256:95521862c3e8fdc18f321b5a44b6c45c99cf12656eae2030437ce9d919ce20c9",
+      "code/julia/FIM.jl/src/FIM.jl": "sha256:e0ce7e917404a2820abc796c5b276087a62ab33c24218ad9b18027894105f68d",
+      "code/julia/FIM.jl/src/elementos.jl": "sha256:1284de3565ff5e0fcb6ef59515dcff014f53852911ccdd0dd29a2a1cf3f6e2cf",
+      "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:05641715b4477a7f4e5dc1441c667d24a8814730d838a950c4a443df98ef974c",
       "code/julia/FIM.jl/src/referencia.jl": "sha256:85f5ed1c0ca7c635adb02abc5cbaaf0e96665045c7f194f6ca6157290037a9f5",
       "code/julia/FIM.jl/src/resolucion.jl": "sha256:38ca105e6b766eb5a52ab5143cd23452aa7865e669d4703e9ca30b60ce6c305a",
       "code/julia/FIM.jl/src/tensiones.jl": "sha256:79ebfcbaed27eaa568914201da75c46c9b83dc45b40652a9d321e903b2559433",
       "code/julia/FIM.jl/src/topologia.jl": "sha256:fe3c3c14163c13782f172e02139e32525cbc6cf0a4ecee1b12098661909bec32",
-      "code/julia/FIM.jl/src/verificacion.jl": "sha256:3edeb7ed80a52d806add31526471dcdd2a2c7925af7f26313876038b8676a943",
+      "code/julia/FIM.jl/src/verificacion.jl": "sha256:86e12a90a688f74687e6ad3745f20a9ef6f2e6bc8bd811f5d1ffc5c7e64adecf",
       "code/julia/FIM.jl/Manifest.toml": "sha256:127c7ca04c3bc4372ba3630a6e974ec95f1c1c930e28a902698e5f7db950af61"
     },
     "convenciones": {

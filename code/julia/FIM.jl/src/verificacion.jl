@@ -5,13 +5,14 @@
     concuerda(a, b; atol, rtol) -> Bool
 
 `true` si |a − b| ≤ atol + rtol·|b| componente a componente (`b` es la
-referencia). `atol` debe expresarse en las unidades de la magnitud, escalada
+referencia). `atol` puede ser un número o un vector con una cota por
+componente (por ejemplo, la de una magnitud recuperada con cancelación). `atol` debe expresarse en las unidades de la magnitud, escalada
 a su valor característico (por ejemplo, rtol·PL³/EI para una flecha), y
 `rtol` debe justificarse con el condicionamiento del problema; no se
 recomienda una tolerancia general fija.
 """
-function concuerda(a, b; atol::Real, rtol::Real)
-    (atol >= 0 && rtol >= 0) || throw(ArgumentError("atol y rtol no pueden ser negativos"))
+function concuerda(a, b; atol, rtol::Real)
+    (all(>=(0), atol) && rtol >= 0) || throw(ArgumentError("atol y rtol no pueden ser negativos"))
     size(a) == size(b) || throw(DimensionMismatch("tamaños distintos: $(size(a)) y $(size(b))"))
     return all(abs.(a .- b) .<= atol .+ rtol .* abs.(b))
 end
