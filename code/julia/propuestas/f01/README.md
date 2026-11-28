@@ -73,9 +73,11 @@ implementación:
 - datos no válidos con mensaje razonado (ν = 0,5, E negativo, E y ν
   intercambiados);
 - `matriz_constitutiva`: simetría, definida positiva, límite ν = 0;
-- **tensión plana** contrastada con la condensación estática de la
-  flexibilidad 3D (`inv(C₃[idx, idx])`) y **deformación plana** con la
-  submatriz de la rigidez 3D;
+- **tensión plana** contrastada con la inversa de la submatriz (x, y, xy) de
+  la flexibilidad 3D, `inv(C₃[idx, idx])`, equivalente a condensar εz en la
+  rigidez; **deformación plana** con la submatriz de la rigidez 3D;
+- **B-01** (`planificacion/benchmarks.md`): principales a ± b y c, invariantes
+  y direcciones; **B-02**: energía positiva con estados aleatorios;
 - casos físicos: tracción uniaxial (Poisson), presión hidrostática
   (`tr ε = −p/K`), cortante puro (`τ = Gγ`);
 - ida y vuelta σ ↔ ε, coherencia con Voigt y energía positiva en 20 estados

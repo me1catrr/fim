@@ -88,7 +88,8 @@ const MPa = 1e6
         # Deformación plana: εz = γxz = γyz = 0 ⇒ submatriz de D3.
         @test cerca(matriz_constitutiva(:deformacion_plana, E_ACERO, NU_ACERO), D3[idx, idx];
                     atol = 1e-12 * E_ACERO)
-        # Tensión plana: σz = τxz = τyz = 0 ⇒ inversa de la submatriz de la flexibilidad 3D.
+        # Tensión plana: σz = τxz = τyz = 0 ⇒ inversa de la submatriz (x, y, xy) de la
+        # flexibilidad 3D (equivale a condensar εz en la rigidez).
         C3 = inv(D3)                          # aquí la inversa ES el objeto a contrastar
         @test cerca(matriz_constitutiva(:tension_plana, E_ACERO, NU_ACERO), inv(C3[idx, idx]);
                     rtol = 1e-10, atol = 1e-10 * E_ACERO)
@@ -130,7 +131,7 @@ const MPa = 1e6
                         rtol = 1e-10, atol = 1e-18)
             D3 = matriz_constitutiva(:tridimensional, E_ACERO, NU_ACERO)
             @test cerca(D3 * voigt_deformacion(ε), voigt_tension(σ); rtol = 1e-12, atol = 1e-3)
-            # Energía: W = ½ σ:ε = ½ σᵥ·εᵥ > 0 (con γ ingenieril).
+            # B-02 · Energía: W = ½ σ:ε = ½ σᵥ·εᵥ > 0 (con γ ingenieril).
             W = densidad_energia(σ, ε)
             @test W > 0
             @test cerca(W, dot(voigt_tension(σ), voigt_deformacion(ε)) / 2; rtol = 1e-12)
@@ -194,6 +195,19 @@ const MPa = 1e6
         @test es_ortogonal(Q; propia = true)
         @test cerca(collect(invariantes(rotar_tensor(σA, Q))), [I1, I2, I3]; rtol = 1e-12)
         @test_throws ArgumentError vector_tension([1.0 2.0 0; 0 1 0; 0 0 1], [1, 0, 0])
+    end
+
+    @testset "B-01: tensor [[a, b, 0], [b, a, 0], [0, 0, c]] (benchmarks.md)" begin
+        # Principales a + b, a − b y c; I1 = 2a + c, I2 = a² − b² + 2ac, I3 = (a² − b²) c.
+        a, b, c = 50MPa, 30MPa, -20MPa
+        σ = [a b 0; b a 0; 0 0 c]
+        @test cerca(principales(σ).valores, [a + b, a - b, c]; atol = 1e-6)
+        @test cerca(principales_cubica(σ), [a + b, a - b, c]; rtol = 1e-8)
+        @test cerca(collect(invariantes(σ)), [2a + c, a^2 - b^2 + 2a * c, (a^2 - b^2) * c])
+        # Direcciones: (1, 1, 0)/√2 para a + b y (1, −1, 0)/√2 para a − b.
+        v = principales(σ).vectores
+        @test abs(abs(dot(v[:, 1], [1, 1, 0] / sqrt(2))) - 1) <= 1e-12
+        @test abs(abs(dot(v[:, 2], [1, -1, 0] / sqrt(2))) - 1) <= 1e-12
     end
 
     @testset "Estado plano: tangencial máxima dentro o fuera del plano" begin

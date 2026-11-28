@@ -37,6 +37,9 @@ export function estadoPunto(epsMicro, tipo, E, nu) {
     principalesMPa: l,
     mohr,
     tauMaxMPa: tmax,
+    // Tensión equivalente de Tresca, σ1 − σ3 (criterio del Bloque II): solo para
+    // avisar de que el estado sale del rango elástico al compararla con fy.
+    trescaMPa: l[0] - l[2],
     tauPlanoMPa: tauPlano,
     // ¿La tangencial máxima sale del círculo del plano x–y o de uno que contiene z?
     tauMaxFueraDelPlano: tmax > tauPlano * (1 + 1e-9) + 1e-12,

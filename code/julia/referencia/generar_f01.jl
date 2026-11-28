@@ -87,7 +87,9 @@ const MICRO = 1e-6             # 1 με = 1e-6
 E  = 210e9        # Pa       módulo de elasticidad (NOR)
 ν  = 0.3          # —        coeficiente de Poisson (NOR)
 G_cte = 81e9      # Pa       módulo de cortante tabulado (NOR, redondeado)
-fy = 275e6        # Pa       límite elástico S275, t ≤ 16 mm (NOR)
+ρ  = 7850.0       # kg/m³    densidad (NOR)
+α  = 1.2e-5       # 1/K      coeficiente de dilatación térmica (NOR)
+fy = 275e6        # Pa       límite elástico S275, t ≤ 16 mm (NOR; elegir S275 es HIP)
 
 λ, μ = constantes_lame(E, ν)           # constantes de Lamé
 K    = modulo_volumetrico(E, ν)        # módulo de compresibilidad
@@ -108,7 +110,7 @@ D_3d = matriz_constitutiva(:tridimensional, E, ν)
 # u_x = a x + b y,  u_y = c x + d y  (campo homogéneo en el plano x–y)
 # =====================================================================
 #region pr1_cinematica
-a, b, c, d = 4.0e-4, 3.0e-4, -1.0e-4, -0.5e-4     # coeficientes del campo (SIN)
+a, b, c, d = 4.0e-4, 3.0e-4, -1.0e-4, -0.6e-4     # coeficientes del campo (SIN)
 H = [a b 0; c d 0; 0 0 0]                          # H[i,j] = ∂uᵢ/∂xⱼ
 ε1 = tensor_deformaciones(H)                       # parte simétrica
 ω1 = tensor_giro(H)                                # giro rígido local
@@ -116,10 +118,6 @@ estado1 = tensor_estado_plano(:tension_plana, [ε1[1, 1], ε1[2, 2], 2ε1[1, 2]]
 W1 = densidad_energia(estado1.sigma, estado1.eps)  # J/m³
 #endregion
 σ1 = estado1.sigma
-# Error esperado (diagnóstico): τ = G·εxy en lugar de G·γxy.
-τ1_mal = G * ε1[1, 2]
-# Error esperado: suponer deformación plana en una chapa con caras libres.
-σ1_dp = tensor_estado_plano(:deformacion_plana, [ε1[1, 1], ε1[2, 2], 2ε1[1, 2]], E, ν).sigma
 
 # =====================================================================
 # E01 · Roseta en el alma del brazo (SIN). Ejes de la galga: x̄ a lo largo
@@ -131,10 +129,10 @@ r = deformaciones_roseta_rectangular(ε_a, ε_b, ε_c)
 estado = tensor_estado_plano(:tension_plana, [r.eps_x, r.eps_y, r.gamma_xy], E, ν)
 p = principales(estado.sigma)               # σ₁ ≥ σ₂ ≥ σ₃ (incluye σz = 0)
 τmax = tau_max(p.valores)
+σ_tresca = p.valores[1] - p.valores[3]      # tensión equivalente de Tresca (Bloque II)
 W = densidad_energia(estado.sigma, estado.eps)
 #endregion
 σe = estado.sigma
-mohr = circulos_mohr(p.valores)
 # Círculo del plano x̄–ȳ (el que se dibuja en 2D)
 c_plano = (σe[1, 1] + σe[2, 2]) / 2
 R_plano = sqrt(((σe[1, 1] - σe[2, 2]) / 2)^2 + σe[1, 2]^2)
@@ -163,7 +161,7 @@ c_tp = E / (1 - ν^2)
 @assert isapprox(σe[1, 1], c_tp * (r.eps_x + ν * r.eps_y); rtol = 1e-12)
 @assert isapprox(σe[1, 2], G * r.gamma_xy; rtol = 1e-12)
 @assert W > 0 && W1 > 0
-@assert p.valores[1] < fy                    # régimen elástico coherente con la hipótesis
+@assert σ_tresca < fy                       # régimen elástico coherente con la hipótesis
 
 
 ref = obj(
@@ -171,16 +169,17 @@ ref = obj(
         "capitulo" => "F01",
         "generador" => "code/julia/referencia/generar_f01.jl",
         "api" => "TensionesF01 0.1.0 (propuesta F01; pasa a FIM.jl en el hito N1b)",
-        "julia" => string(VERSION),
-        "unidades" => "SI en las claves sin sufijo (Pa, m, adimensional, J/m³); sufijos de presentación: _GPa, _MPa, _me (microdeformaciones, 1e-6), _urad (1e-6 rad), _pct, _deg",
+        "unidades" => "SI en las claves sin sufijo (Pa, m, adimensional, J/m³, kg/m³, 1/K); sufijos de presentación: _GPa, _MPa, _me (microdeformaciones, 1e-6), _urad (1e-6 rad), _pct, _deg",
         "convenio" => "Tracción positiva; σ[i,j] componente j sobre el plano de normal i (ADR-010). γ ingenieril = 2 εij. Voigt [xx, yy, zz, xy, xz, yz]. Principales λ1 ≥ λ2 ≥ λ3. Ejes del punto material declarados en cada caso (ADR-012).",
+        "clases" => "ADR-007: NOR normativo, HIP hipótesis docente, SIN sintético, NUM resultado numérico",
         "estado" => "borrador-ia",
     ),
     "material" => obj(
-        "clase" => "NOR",
-        "fuente" => "Especificación del colector §5; CTE DB SE-A, tabla 4.1 (D-07)",
-        "E" => E, "nu" => ν, "G_cte" => G_cte, "fy" => fy,
+        "clase" => "NOR (E, ν, G_cte, ρ, α, fy); HIP (elección de S275); NUM (valores derivados)",
+        "fuente" => "Especificación del colector §5; CTE DB SE-A: apartado 4.2 (E, G, ν, α, ρ) y tabla 4.1 (fy) (D-07)",
+        "E" => E, "nu" => ν, "G_cte" => G_cte, "rho" => ρ, "alpha" => α, "fy" => fy,
         "E_GPa" => E / GPa, "G_cte_GPa" => G_cte / GPa, "fy_MPa" => fy / MPa,
+        "alpha_micro" => α / MICRO,
         "G_GPa" => G / GPa,
         "G_dif_pct" => 100 * (G_cte - G) / G,
         "lambda_GPa" => λ / GPa, "mu_GPa" => μ / GPa, "K_GPa" => K / GPa,
@@ -190,31 +189,29 @@ ref = obj(
         "D_dp_11_GPa" => D_dp[1, 1] / GPa, "D_dp_12_GPa" => D_dp[1, 2] / GPa,
         "D_dp_33_GPa" => D_dp[3, 3] / GPa,
         "cociente_dp_tp_11" => D_dp[1, 1] / D_tp[1, 1],
+        "exceso_dp_tp_11_pct" => 100 * (D_dp[1, 1] / D_tp[1, 1] - 1),
     ),
     "barra" => obj(
         "clase" => "SIN",
         "sigma_MPa" => σ_barra / MPa,
-        "eps_x" => ε_barra[1, 1], "eps_y" => ε_barra[2, 2],
         "eps_x_me" => ε_barra[1, 1] / MICRO, "eps_y_me" => ε_barra[2, 2] / MICRO,
         "deformacion_volumetrica_me" => deformacion_volumetrica(ε_barra) / MICRO,
     ),
     "pr1" => obj(
         "clase" => "SIN",
         "a_me" => a / MICRO, "b_me" => b / MICRO, "c_me" => c / MICRO, "d_me" => d / MICRO,
-        "H" => H, "eps" => ε1, "omega" => ω1,
+        "H" => H, "eps" => estado1.eps, "omega" => ω1,
         "eps_x_me" => ε1[1, 1] / MICRO, "eps_y_me" => ε1[2, 2] / MICRO,
-        "eps_xy_me" => ε1[1, 2] / MICRO, "gamma_xy_me" => 2ε1[1, 2] / MICRO,
+        "gamma_xy_me" => 2ε1[1, 2] / MICRO,
         "omega_z_urad" => ω1[2, 1] / MICRO,
         "eps_z_me" => estado1.eps[3, 3] / MICRO,
         "sigma" => σ1,
         "sigma_x_MPa" => σ1[1, 1] / MPa, "sigma_y_MPa" => σ1[2, 2] / MPa,
         "tau_xy_MPa" => σ1[1, 2] / MPa,
-        "tau_xy_mal_MPa" => τ1_mal / MPa,
-        "sigma_x_dp_MPa" => σ1_dp[1, 1] / MPa,
         "W" => W1,
     ),
     "e01" => obj(
-        "clase_datos" => "SIN (deformaciones medidas ficticias); material NOR; tensión plana HIP",
+        "clase" => "SIN (lecturas ficticias); material NOR; tensión plana HIP",
         "eps_a_me" => ε_a / MICRO, "eps_b_me" => ε_b / MICRO, "eps_c_me" => ε_c / MICRO,
         "eps_x_me" => r.eps_x / MICRO, "eps_y_me" => r.eps_y / MICRO,
         "gamma_xy_me" => r.gamma_xy / MICRO, "eps_z_me" => estado.eps[3, 3] / MICRO,
@@ -227,14 +224,11 @@ ref = obj(
         "centro_plano_MPa" => c_plano / MPa, "radio_plano_MPa" => R_plano / MPa,
         "theta_p_deg" => rad2deg(θp),
         "tau_max_MPa" => τmax / MPa,
-        "c13_MPa" => mohr.c13 / MPa, "r13_MPa" => mohr.r13 / MPa,
-        "r12_MPa" => mohr.r12 / MPa, "r23_MPa" => mohr.r23 / MPa,
-        "s1_sobre_fy_pct" => 100 * p.valores[1] / fy,
+        "tresca_MPa" => σ_tresca / MPa,
+        "tresca_sobre_fy_pct" => 100 * σ_tresca / fy,
         "W" => W,
         "dp_sigma_z_MPa" => estado_dp.sigma[3, 3] / MPa,
         "dp_principales_MPa" => p_dp.valores ./ MPa,
-        "dp_tau_max_MPa" => tau_max(p_dp.valores) / MPa,
-        "tau_xy_mal_MPa" => G * r.gamma_xy / 2 / MPa,
     ),
     "p01" => obj(
         "clase" => "SIN",
@@ -243,7 +237,6 @@ ref = obj(
         "tp_principales_MPa" => λ_tp ./ MPa,
         "tp_tau_max_MPa" => tau_max(λ_tp) / MPa,
         "tp_eps_z_me" => pred_tp.eps[3, 3] / MICRO,
-        "dp_sigma_x_MPa" => pred_dp.sigma[1, 1] / MPa,
         "dp_sigma_z_MPa" => pred_dp.sigma[3, 3] / MPa,
         "dp_principales_MPa" => λ_dp ./ MPa,
         "dp_tau_max_MPa" => tau_max(λ_dp) / MPa,

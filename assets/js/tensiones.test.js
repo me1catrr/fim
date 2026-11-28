@@ -70,6 +70,8 @@ test("E01: roseta → tensiones, principales, Mohr y energía", () => {
   cerca(s.tauPlanoMPa, ref.e01.radio_plano_MPa, { rtol: 1e-12 }, "radio del plano");
   cerca(s.thetaPDeg, ref.e01.theta_p_deg, { rtol: 1e-12 }, "θp");
   cerca(s.W, ref.e01.W, { rtol: 1e-12 }, "W");
+  cerca(s.trescaMPa, ref.e01.tresca_MPa, { rtol: 1e-10 }, "Tresca");
+  assert.ok(s.trescaMPa < ref.material.fy_MPa, "el punto de E01 está en régimen elástico");
   assert.equal(s.tauMaxFueraDelPlano, false, "σ1 y σ3 de signo contrario: τmax en el plano");
   // Deformación plana del mismo punto
   const d = P.estadoPunto({ ex: ref.e01.eps_x_me, ey: ref.e01.eps_y_me, gxy: ref.e01.gamma_xy_me }, "deformacion_plana", E, nu);
