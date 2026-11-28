@@ -89,6 +89,15 @@ class ContratoEstrictoTests(unittest.TestCase):
             '::: {#e1 .ejercicio tipo="opcion" respuesta="1"}\nx\n\n::: opciones\n1. A\n2. B\n   - porque no\n:::\n\n::: solucion\ns\n:::\n:::'),
         "numérico sin pista ni diagnóstico": (
             '::: {#e1 .ejercicio tipo="numerico" fuente="f99 a.b"}\nx\n\n::: solucion\ns\n:::\n:::'),
+        "diagnóstico «valor» tecleado en un capítulo": (
+            '::: {#e1 .ejercicio tipo="numerico" fuente="f99 a.b"}\nx\n\n'
+            '::: {.diagnostico caso="valor" valor="25"}\nd\n:::\n\n::: solucion\ns\n:::\n:::'),
+        "diagnóstico «valor» con fuente y valor a la vez": (
+            '::: {#e1 .ejercicio tipo="numerico" fuente="f99 a.b"}\nx\n\n'
+            '::: {.diagnostico caso="valor" valor="25" fuente="f99 a.c"}\nd\n:::\n\n::: solucion\ns\n:::\n:::'),
+        "diagnóstico «valor» con fuente inexistente": (
+            '::: {#e1 .ejercicio tipo="numerico" fuente="f99 a.b"}\nx\n\n'
+            '::: {.diagnostico caso="valor" fuente="f99 a.z"}\nd\n:::\n\n::: solucion\ns\n:::\n:::'),
     }
 
     def test_reglas_pedagogicas_en_los_capitulos(self):
@@ -103,6 +112,13 @@ class ContratoEstrictoTests(unittest.TestCase):
                   '::: {.diagnostico caso="signo"}\nd\n:::\n\n::: solucion\ns\n:::\n:::')
         codigo, salida = render_minimo(cuerpo, "fim-referencia: refs\n", self.CAPITULO_REF,
                                        ruta="chapters/f99/index.qmd")
+        self.assertEqual(codigo, 0, salida[-800:])
+
+    def test_diagnostico_valor_desde_el_json(self):
+        cuerpo = ('::: {#e1 .ejercicio tipo="numerico" fuente="f99 a.b" unidad="kN"}\nx\n\n'
+                  '::: {.diagnostico caso="valor" fuente="f99 a.c"}\nd\n:::\n\n::: solucion\ns\n:::\n:::')
+        extra = {"refs/f99.json": '{"a": {"b": 12.5, "c": 25}}'}
+        codigo, salida = render_minimo(cuerpo, "fim-referencia: refs\n", extra, ruta="chapters/f99/index.qmd")
         self.assertEqual(codigo, 0, salida[-800:])
 
     def test_un_documento_correcto_renderiza(self):
