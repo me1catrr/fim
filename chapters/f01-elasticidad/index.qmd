@@ -47,7 +47,7 @@ Hacia 1662, la Royal Society de Londres nombró a Robert Hooke *Curator of Exper
 
 ::: fuentes
 - R. Hooke, *Lectures de potentia restitutiva, or of spring*, Londres, John Martyn, 1678. Facsímil y OCR: <https://archive.org/details/bim_early-english-books-1641-1700_lectures-de-potentia-res_hooke-robert_1678> (consultado el 28/11/2026; la frase y el anagrama aparecen en el OCR del facsímil, con errores de reconocimiento). Registro H-02.
-- The Royal Society, «History of the Royal Society»: <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026): nombramiento de Hooke como *Curator of Experiments* hacia 1662. Pendiente de registrar en `fuentes-historia-datos.md`.
+- The Royal Society, «History of the Royal Society»: <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026): nombramiento de Hooke como *Curator of Experiments* hacia 1662 (registro H-28).
 - La primera publicación del anagrama, que Hooke sitúa al final de su descripción de los helioscopios (1676), **no se ha localizado todavía en el facsímil** y queda pendiente de comprobar.
 :::
 :::
@@ -895,7 +895,7 @@ Contenido voluntario; no computa en la carga.
 
 - **Navier** leyó el 14 de mayo de 1821 en la Academia de Ciencias de París su memoria sobre las leyes del equilibrio y del movimiento de los sólidos elásticos, publicada en 1827 en las *Mémoires de l'Académie des sciences* (t. 7). Partía de un modelo molecular con una sola constante elástica. Facsímil en Gallica: <https://gallica.bnf.fr/ark:/12148/bpt6k32227> (registro H-06, verificado).
 - **Cauchy** introdujo en 1823 el concepto de tensión sobre un plano, que es la base del tensor $\boldsymbol\sigma$ y de la fórmula $\mathbf t = \boldsymbol\sigma\mathbf n$ (registro H-08; verificado en fuente secundaria, el título y el año exactos de la versión desarrollada están pendientes).
-- **Lamé y Clapeyron** publicaron en 1831 su memoria sobre el equilibrio interior de los sólidos homogéneos, *J. reine angew. Math.* 7, pp. 145–169 y 381–413: <https://eudml.org/doc/146738> y <https://eudml.org/doc/146751> (registro H-09, verificado). Las constantes $\lambda$ y $\mu$ llevan hoy el nombre de Lamé; en qué obra aparecen por primera vez con esa notación está pendiente de comprobar en los originales.
+- **Lamé y Clapeyron** publicaron en 1831 su memoria sobre el equilibrio interior de los sólidos homogéneos, *J. reine angew. Math.* 7, en tres entregas: pp. 145–169 (<https://eudml.org/doc/146738>), 237–252 (<https://eudml.org/doc/146746>) y 381–413 (<https://eudml.org/doc/146751>) (registro H-09, verificado). Las constantes $\lambda$ y $\mu$ llevan hoy el nombre de Lamé; en qué obra aparecen por primera vez con esa notación está pendiente de comprobar en los originales.
 :::
 
 ::: {.profundizar titulo="Positividad de la energía elástica (Lean 4)"}
@@ -915,7 +915,7 @@ La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea defi
 - Hooke, R. (1678). *Lectures de potentia restitutiva, or of spring*. Londres: John Martyn. <https://archive.org/details/bim_early-english-books-1641-1700_lectures-de-potentia-res_hooke-robert_1678> (H-02).
 - The Royal Society. *History of the Royal Society*. <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026).
 - Navier, C.-L. (1827). Mémoire sur les lois de l'équilibre et du mouvement des corps solides élastiques. *Mémoires de l'Académie des sciences*, 7, 375 (H-06).
-- Lamé, G. y Clapeyron, B. (1831). Mémoire sur l'équilibre intérieur des corps solides homogènes. *Journal für die reine und angewandte Mathematik*, 7, 145–169 y 381–413 (H-09).
+- Lamé, G. y Clapeyron, B. (1831). Mémoire sur l'équilibre intérieur des corps solides homogènes. *Journal für die reine und angewandte Mathematik*, 7, 145–169, 237–252 y 381–413 (H-09).
 
 **Bibliografía científica:**
 
