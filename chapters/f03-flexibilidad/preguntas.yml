@@ -174,6 +174,7 @@ preguntas:
     pistas:
       - "Es $100\\,X\\sin\\alpha/P$, o también la parte de $f_{11}$ que corresponde a la flexión del brazo."
     diagnosticos:
-      - caso: otro
-        texto: "Si has dado $100\\,X/P$, te falta proyectar el esfuerzo del tirante sobre la vertical ($\\sin\\alpha$). Repasa el problema resuelto 2."
+      - caso: valor
+        fuente: "f03 e03.fraccion_sin_proyectar_pct"
+        texto: "Has dado $100\\,X/P$: te falta proyectar el esfuerzo del tirante sobre la vertical ($\\sin\\alpha$). Repasa el problema resuelto 2."
     solucion: "Casi toda la carga. El brazo solo se queda con el resto, y por eso su flecha y su flector bajan en la misma proporción."

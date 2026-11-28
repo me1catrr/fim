@@ -7,9 +7,9 @@
 // - frente a la flexibilidad de Julia: rtol = 1e-12 (mismas operaciones,
 //   salvo el orden);
 // - frente al motor de rigidez (b13.json y columnas *_matricial del barrido):
-//   rtol = 1e-8, porque la rigidez reducida llega a κ ≈ 1e4 con A_t × 100 y la
-//   flecha sale de F = P − X sen α, que amplifica el error relativo hasta
-//   P/F ≈ 150.
+//   rtol = 1e-8, cota holgada: la de una resolución estable, 10·κ·eps con
+//   κ ≤ 60 (rigidez reducida escalada), multiplicada por la amplificación
+//   P/F ≤ 160 de F = P − X sen α (A_t × 100), da ≈ 2·10⁻¹¹.
 // Código original de FIM (MIT).
 import test from "node:test";
 import assert from "node:assert/strict";

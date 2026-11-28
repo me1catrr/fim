@@ -1,7 +1,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f03-equilibrio" viewBox="0 0 400 360" data-niveles="tecnica">
   <title>Cuándo basta el equilibrio: voladizo frente a viga empotrada y apoyada</title>
-  <desc>Arriba, un voladizo empotrado en A con carga uniforme w: en el empotramiento hay tres reacciones desconocidas (H_A, V_A y el momento M_A) y el plano da tres ecuaciones de equilibrio, así que el equilibrio basta (isostática). Abajo, la misma viga con un apoyo deslizante añadido en el extremo B: aparece una cuarta reacción, R_B, vertical; con cuatro incógnitas y tres ecuaciones, el equilibrio no basta (hiperestática de grado 1).</desc>
+  <desc>Arriba, un voladizo empotrado en A con carga uniforme w: en el empotramiento hay tres reacciones desconocidas (H_A, que con esta carga vale cero y no se dibuja; V_A y el momento M_A) y el plano da tres ecuaciones de equilibrio, así que el equilibrio basta (isostática). Abajo, la misma viga con un apoyo deslizante añadido en el extremo B: aparece una cuarta reacción, R_B, vertical; con cuatro incógnitas y tres ecuaciones, el equilibrio no basta (hiperestática de grado 1).</desc>
   <text x="14" y="22">a)</text>
   <g transform="translate(60,46)"><rect width="200" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H200"/></g>
   <text class="fim-fig-mat fim-fig-carga" x="236" y="36">w</text>

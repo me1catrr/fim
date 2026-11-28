@@ -185,6 +185,10 @@ dX = 1e-3 * sol_e03.X
 
 # --- Interactivo: barrido del área del tirante (factor sobre A_t de B-13)
 # y de la altura h del anclaje, con flexibilidad y con el motor de rigidez.
+# Tolerancia del barrido (motor frente a flexibilidad): la cota de una
+# resolución estable, 10·κ·eps, con κ ≤ 60 (rigidez reducida escalada) y la
+# amplificación P/F ≤ 160 de la flecha, da ≈ 2·10⁻¹¹; se usa 10⁻⁸ como cota
+# holgada (las diferencias observadas son del orden de 10⁻¹⁴).
 factores = [0.0, 0.01, 0.03, 0.1, 0.3, 0.5, 1.0, 2.0, 3.0, 10.0, 100.0]
 barrido_At = map(factores) do k
     a = tirante_flexibilidad(; d13..., At = k * d13.At)
@@ -203,6 +207,7 @@ barrido_h = map(alturas) do hh
     s = resolver_b13(; d13..., h = hh)
     push!(condiciones, s.diagnostico.condicion)
     @assert cerca(-s.v_B, a.delta; rtol = 1e-8)
+    @assert cerca(s.N_tirante, a.X; rtol = 1e-8)
     (h = hh, alfa_deg = rad2deg(atan(hh, d13.L)), X = a.X, fraccion = a.fraccion,
      delta_rel = a.delta / a.delta0, delta_matricial = -s.v_B)
 end
@@ -218,7 +223,7 @@ gh = (voladizo = 0, empotrada_apoyada = 1, biempotrada = 3, continua_3_vanos = 2
 
 # κ declarado para la reproducibilidad: el mayor de todas las resoluciones,
 # multiplicado por la amplificación P/F de las magnitudes de B-13 que se
-# obtienen por cancelación (F = P − X sen α; con A_t × 100, P/F ≈ 600) y por
+# obtienen por cancelación (F = P − X sen α; con A_t × 100, P/F ≈ 150) y por
 # 10 de margen para las magnitudes derivadas.
 amplificacion = maximum(d13.P / tirante_flexibilidad(; d13..., At = k * d13.At).F for k in factores)
 condicion = 10 * maximum(condiciones) * amplificacion
@@ -243,6 +248,7 @@ documento = (
         x = xs1, M_x = M.(xs1), V_x = V.(xs1),
         # errores típicos (diagnósticos «valor»)
         X_reparto_igual_kN = w * L1 / 2 / 1e3,   # error: repartir wL a partes iguales
+        M_biapoyada_kNm = w * L1^2 / 8 / 1e3,    # error: tomar el máximo de la biapoyada
     ),
     matriz = (
         clase = "SIN; NUM",
@@ -282,6 +288,8 @@ documento = (
         X_matricial = sol13.N_tirante, delta_matricial = -sol13.v_B,
         X_sin_axil_brazo_kN = -sol_e03.d1P / (sol_e03.fb + sol_e03.ft) / 1e3,   # error: olvidar f_axil
         X_error_sen_kN = d13.P / 1e3,                               # error: X = P (sin proyectar)
+        X_toda_carga_kN = d13.P / sol_e03.s / 1e3,                  # error: X sen α = P (el tirante lo recoge todo)
+        fraccion_sin_proyectar_pct = 100 * sol_e03.X / d13.P,       # error: 100·X/P
         doble_At_fraccion_pct = 100 * doble.fraccion,
         doble_At_delta_rel = doble.delta / doble.delta0,
     ),
