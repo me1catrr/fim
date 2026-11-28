@@ -51,6 +51,23 @@ Cada fichero tiene un único escritor.
 línea** con su capítulo en `book.chapters` (`_quarto.yml`). La coordinadora
 resuelve ese conflicto al integrar.
 
+**Excepción controlada de regeneración** (decisión de la coordinadora del
+2026-11-28, a raíz de la revisión de N0):
+
+- **Obligación:** todo PR de Núcleo que cambie `FIM.jl/src` o
+  `Manifest.toml` regenera en el mismo PR todos los `data/referencia/*.json`
+  afectados, también los de otras líneas, para que `main` no quede con la
+  comprobación de reproducibilidad en rojo.
+- **Límites:** Núcleo solo ejecuta los generadores ajenos; no edita
+  generadores, capítulos ni bancos de otras líneas.
+- **Cómo se declara en el PR:**
+  - cada JSON ajeno regenerado y su diferencia;
+  - si solo cambian metadatos o huellas, basta con avisar a la línea
+    propietaria;
+  - un **cambio numérico por encima de la tolerancia de reproducibilidad**
+    es un cambio científico: requiere la aprobación del profesor y aviso a
+    la línea afectada.
+
 ## 3. Contrato · Núcleo (`feat/nucleo-fimjl`)
 
 - **Fuentes de verdad:**
@@ -218,7 +235,8 @@ Nunca hay más de un capítulo esperando la revisión científica del profesor.
 | Línea | Rama | Estado | Pruebas | Estado científico | Bloqueos | Siguiente acción |
 |:--|:--|:--|:--|:--|:--|:--|
 | Coordinación | `coord/integracion-n0-n1` | C0 fusionado (PR #1, `158cee2`); ajustes derivados de las revisiones de N0 y N1 en PR propio | CI | — | — | Aprobación del profesor |
-| Núcleo · N0 | `feat/nucleo-fimjl-n0` (PR #2) | Revisado: sin críticos, 5 importantes | CI verde (Julia 1.10/1.12) | — | Correcciones H-01…H-04, H-07 | Corregir y pedir aprobación |
+| Núcleo · N0 | `feat/nucleo-fimjl-n0` (PR #2) | Corregido (`98ee192`): hallazgos de Núcleo resueltos; 118/118 | CI | — | — | Aprobación del profesor |
+| Núcleo · N1b | Apilada sobre N0 | En curso (fuente: PR #3) | — | `borrador-ia` | N0 | PR de N1b |
 | Núcleo · N1 | `feat/nucleo-fimjl-n1` (PR #4, apilado sobre N0) | Revisado: sin críticos, 2 importantes; B-13 recalculado a mano | CI | `borrador-ia` | Correcciones H1, H2; fusión de N0 | Corregir y pedir revisión científica docente |
 | F01 · propuesta | `feat/f01-propuesta-tensiones` (PR #3) | Entregada para N1b | CI | `borrador-ia` | — | Integración en N1b |
 | F01 | `feat/f01-elasticidad` | En curso | — | `borrador-ia` | N1b para el JSON | Capítulo patrón |
