@@ -15,6 +15,11 @@ Cuenta como figura:
   * los shortcodes `{{< tikz … >}}` y `{{< foto … >}}`;
   * un bloque `{ojs}`, `{mermaid}` o `{dot}`.
 
+Los `{{< include … >}}` se resuelven antes de analizar el capítulo, relativos
+al fichero que los incluye, de forma recursiva y sin ciclos (F01–F04 ponen sus
+figuras en parciales `figuras/_fig-*.qmd`). Un include inexistente o un ciclo
+se avisan y el texto del include se conserva tal cual.
+
 Se revisan los `###` y los `##` sin subsecciones (como en
 comprobar_microevaluacion.py, cuyo analizador de secciones se reutiliza).
 Quedan fuera los objetivos, las referencias y el guion de la sesión.
@@ -35,6 +40,29 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 from comprobar_microevaluacion import secciones  # noqa: E402
 
 EXCLUIDOS = ("objetivos", "referencias", "guion de la sesión")
+INCLUDE = re.compile(r"^(\s*)\{\{<\s*include\s+(\S+?)\s*>\}\}\s*$")
+
+
+def expandir(ruta, avisos, pila=()):
+    """Texto de ``ruta`` con sus includes resueltos (fuera de los bloques de código)."""
+    ruta = Path(ruta).resolve()
+    if ruta in pila:
+        cadena = " → ".join(p.name for p in (*pila, ruta))
+        avisos.append(f"include circular: {cadena}")
+        return ""
+    salida, dentro_codigo = [], False
+    for linea in ruta.read_text(encoding="utf-8").splitlines():
+        if linea.lstrip().startswith("```"):
+            dentro_codigo = not dentro_codigo
+        m = None if dentro_codigo else INCLUDE.match(linea)
+        if m:
+            destino = (ruta.parent / m.group(2)).resolve()
+            if destino.is_file():
+                salida.append(expandir(destino, avisos, (*pila, ruta)))
+                continue
+            avisos.append(f"{ruta.name}: no existe el include {m.group(2)}")
+        salida.append(linea)
+    return "\n".join(salida)
 FIGURA = re.compile(
     r"(^:::+\s*\{[^}]*#fig-)"                      # figura de Quarto
     r"|(!\[[^\]]*\]\([^)]+\))"                      # imagen Markdown
@@ -77,7 +105,12 @@ def main(argv=None):
     capitulos = [q for q in sorted((RAIZ / "chapters").glob("**/*.qmd")) if not q.name.startswith("_")]
     total = con_figura = pendientes = 0
     for qmd in capitulos:
-        for titulo, estado in cobertura(qmd.read_text(encoding="utf-8")):
+        avisos = []
+        texto = expandir(qmd, avisos)
+        for aviso in avisos:
+            pendientes += 1
+            print(f"{'ERROR' if estricto else 'AVISO'}: {qmd.relative_to(RAIZ)}: {aviso}")
+        for titulo, estado in cobertura(texto):
             total += 1
             if estado == "figura":
                 con_figura += 1

@@ -383,6 +383,9 @@ explicativos con función didáctica.
   `{{< tikz >}}`, `{{< foto >}}`, un include de `assets/figures/` o un bloque
   `{ojs}`, `{mermaid}` o `{dot}`.
 - Quedan fuera los objetivos, las referencias y el guion de la sesión.
+- Resuelve los `{{< include … >}}` relativos al fichero que los incluye, de
+  forma recursiva (por ejemplo, `figuras/_fig-*.qmd`). Un ciclo o un include
+  inexistente se avisan; dentro de un bloque de código no se resuelven.
 
 **Excepciones:** se declaran en el título, con
 `### Título {.sin-figura motivo="…"}`.
