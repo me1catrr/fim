@@ -41,6 +41,8 @@ jobs:
         run: |
           python3 scripts/comprobar_temario.py
           python3 scripts/comprobar_microevaluacion.py
+      - name: Figuras TikZ coherentes con sus fuentes (sin LaTeX)
+        run: python3 scripts/compilar_tikz.py --comprobar
       - name: Renderizar el libro y validar el sitio
         id: libro
         run: |

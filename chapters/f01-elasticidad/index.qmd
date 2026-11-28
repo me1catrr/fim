@@ -52,7 +52,9 @@ Hacia 1662, la Royal Society de Londres nombró a Robert Hooke *Curator of Exper
 :::
 :::
 
-**Test diagnóstico** (≈ 11 min, sin nota). Una barra de acero de la especificación del colector ($E =$ {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, $\nu =$ {{< num f01 material.nu dec=1 >}}) trabaja a tracción uniaxial con $\sigma_x =$ {{< num f01 barra.sigma_MPa dec=0 unidad=MPa >}} (tensión sintética, elegida para el ejemplo).
+**Test diagnóstico** (≈ 11 min, sin nota). Una barra de acero de la especificación del colector ($E =$ {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, $\nu =$ {{< num f01 material.nu dec=1 >}}) trabaja a tracción uniaxial con $\sigma_x =$ {{< num f01 barra.sigma_MPa dec=0 unidad=MPa >}} (tensión sintética, elegida para el ejemplo), como en @fig-f01-barra.
+
+{{< include figuras/_fig-barra.qmd >}}
 
 {{< pregunta f01-d01 >}}
 
@@ -63,6 +65,8 @@ Hacia 1662, la Royal Society de Londres nombró a Robert Hooke *Curator of Exper
 {{< pregunta f01-d04 >}}
 
 ::: {.resolucion titulo="Resultados de la barra (ábrelo después de responder)"}
+{{< include figuras/_fig-barra-deformada.qmd >}}
+
 | Barra a tracción (SIN) | Valor |
 |:--|--:|
 | $\varepsilon_x$ | {{< num f01 barra.eps_x_me dec=1 >}}&nbsp;με |
@@ -125,7 +129,9 @@ Como verificación. El método de cálculo es el problema de valores propios $\b
 
 ### 3.1 · Del sólido rígido al sólido deformable
 
-Cada punto material, de posición inicial $\mathbf x$, pasa a $\mathbf x + \mathbf u(\mathbf x)$. El campo de **desplazamientos** $\mathbf u = (u_x, u_y, u_z)$ describe el movimiento, pero no todo movimiento deforma: una traslación o un giro de sólido rígido mueven los puntos sin cambiar distancias ni ángulos.
+Cada punto material, de posición inicial $\mathbf x$, pasa a $\mathbf x + \mathbf u(\mathbf x)$. El campo de **desplazamientos** $\mathbf u = (u_x, u_y, u_z)$ describe el movimiento, pero no todo movimiento deforma: una traslación o un giro de sólido rígido mueven los puntos sin cambiar distancias ni ángulos (@fig-f01-movimientos).
+
+{{< include figuras/_fig-movimientos.qmd >}}
 
 Para separar ambas cosas se estudia cómo cambia $\mathbf u$ en el entorno de un punto. Con un desarrollo de Taylor de primer orden,
 
@@ -143,7 +149,7 @@ $$
 \end{aligned}
 $$ {#eq-descomposicion}
 
-La parte antisimétrica $\boldsymbol\omega$ es un **giro infinitesimal** del entorno, que no deforma; la simétrica $\boldsymbol\varepsilon$ es el **tensor de deformaciones**. La descomposición siempre es posible; interpretarla como «deformación más giro rígido» exige $|H_{ij}|\ll 1$: con giros grandes, un giro rígido daría $\boldsymbol\varepsilon \neq \mathbf 0$ y habría que usar medidas no lineales (apartado 09).
+La parte antisimétrica $\boldsymbol\omega$ es un **giro infinitesimal** del entorno, que no deforma; la simétrica $\boldsymbol\varepsilon$ es el **tensor de deformaciones**. La descomposición siempre es posible; interpretarla como «deformación más giro rígido» exige $|H_{ij}|\ll 1$: con giros grandes, un giro rígido daría $\boldsymbol\varepsilon \neq \mathbf 0$ y habría que usar medidas no lineales (apartado 09). El problema resuelto 1 la aplica a un campo concreto.
 
 ::: {#f01-giro-rigido .ejercicio tipo="opcion" nivel="1" clase="si" duracion="2" respuesta="3"}
 Un sólido gira como rígido un ángulo pequeño $\theta$ alrededor del eje $z$: $u_x = -\theta y$, $u_y = \theta x$, $u_z = 0$. ¿Qué afirmación es correcta?
@@ -181,7 +187,9 @@ $$
 \end{pmatrix}.
 $$
 
-**Significado físico.** Con $\mathbf n$ y $\mathbf m$ unitarios y ortogonales:
+{{< include figuras/_fig-elemento-deformado.qmd >}}
+
+**Significado físico** (@fig-f01-elemento-deformado). Con $\mathbf n$ y $\mathbf m$ unitarios y ortogonales:
 
 - **alargamiento unitario** de la fibra de dirección $\mathbf n$: $\varepsilon_n = \mathbf n^{\mathsf T}\boldsymbol\varepsilon\,\mathbf n$; las componentes diagonales son los alargamientos de las fibras según los ejes;
 - **distorsión angular** entre las fibras $\mathbf n$ y $\mathbf m$: $\gamma_{nm} = 2\,\mathbf n^{\mathsf T}\boldsymbol\varepsilon\,\mathbf m$, la disminución del ángulo recto que forman;
@@ -221,6 +229,8 @@ $$ {#eq-compatibilidad}
 
 Físicamente: el sólido, después de deformarse, sigue siendo continuo, sin huecos ni solapes. Si el problema se plantea en desplazamientos (3.6), la compatibilidad se cumple sola; si se plantea en tensiones, hay que imponerla. En F03 aparecerá la misma idea a escala de estructura: cuando el equilibrio no basta, la **compatibilidad** de desplazamientos da las ecuaciones que faltan.
 
+{{< include figuras/_fig-compatibilidad.qmd >}}
+
 ::: {#f01-compatibilidad .ejercicio tipo="opcion" nivel="2" clase="si" duracion="2" respuesta="2"}
 Un campo plano tiene $\varepsilon_x = k y^2$, $\varepsilon_y = 0$ y $\gamma_{xy} = 0$, con $k \neq 0$. ¿Es compatible?
 
@@ -240,7 +250,19 @@ $\partial^2\varepsilon_x/\partial y^2 = 2k \neq 0 = \partial^2\gamma_{xy}/\parti
 
 ### 3.4 · Tensión en un punto y equilibrio interno
 
-Del estado de tensiones solo necesitamos recordar, como **verificación**, lo que ya conoces del Bloque II: la fórmula de Cauchy $\mathbf t = \boldsymbol\sigma\mathbf n$, la simetría $\sigma_{ij} = \sigma_{ji}$, los valores principales $\sigma_1 \ge \sigma_2 \ge \sigma_3$ y la tangencial máxima $\tau_{\max} = (\sigma_1 - \sigma_3)/2$, radio del mayor círculo de Mohr.
+Del estado de tensiones solo necesitamos recordar, como **verificación**, lo que ya conoces del Bloque II: la fórmula de Cauchy $\mathbf t = \boldsymbol\sigma\mathbf n$, la simetría $\sigma_{ij} = \sigma_{ji}$, los valores principales $\sigma_1 \ge \sigma_2 \ge \sigma_3$ y la tangencial máxima $\tau_{\max} = (\sigma_1 - \sigma_3)/2$, radio del mayor círculo de Mohr. La @fig-f01-cubo recuerda el significado de cada componente y la @fig-f01-cauchy, de dónde sale la fórmula de Cauchy.
+
+::: {#fig-f01-cubo}
+{{< tikz f01-cubo-tensiones titulo="Componentes del tensor de tensiones en un cubo elemental" desc="Cubo elemental con aristas según los ejes del punto material: x a la derecha, y hacia arriba y z hacia el lector, dibujado en perspectiva hacia abajo a la izquierda. En cada una de las tres caras visibles, de normales +x, +y y +z, se dibujan en su sentido positivo la componente normal (sigma x, sigma y, sigma z) y las dos tangenciales (tau xy y tau xz en la cara x; tau yx y tau yz en la cara y; tau zx y tau zy en la cara z). El primer subíndice es la normal de la cara y el segundo, la dirección de la componente." >}}
+
+Componentes de $\boldsymbol\sigma$ en las caras de normal exterior positiva, dibujadas en su sentido positivo (ADR-010). Por el equilibrio de momentos, $\tau_{xy} = \tau_{yx}$, $\tau_{xz} = \tau_{zx}$ y $\tau_{yz} = \tau_{zy}$.
+:::
+
+::: {#fig-f01-cauchy}
+{{< tikz f01-tetraedro-cauchy titulo="Tetraedro de Cauchy" desc="Tetraedro OABC con tres caras en los planos coordenados y una cara inclinada ABC de área dA y normal exterior n. Ejes x, y y z como en la figura del cubo. Desde el centro de la cara inclinada salen la normal n y el vector tensión t, que en general no es paralelo a n. Debajo, el resultado del equilibrio: t dA = sigma traspuesta por n dA, luego t = sigma traspuesta por n, que es sigma n porque sigma es simétrico; las caras OBC, OCA y OAB tienen normales menos x, menos y y menos z y áreas nx dA, ny dA y nz dA." >}}
+
+Tetraedro de Cauchy. El equilibrio de fuerzas del tetraedro, al reducirlo a un punto, da $\mathbf t = \boldsymbol\sigma^{\mathsf T}\mathbf n = \boldsymbol\sigma\mathbf n$ ($\boldsymbol\sigma$ simétrico): conocido $\boldsymbol\sigma$, se conoce la tensión sobre cualquier plano.
+:::
 
 Lo nuevo es que $\boldsymbol\sigma$ varía de un punto a otro. El equilibrio de un elemento diferencial con fuerzas por unidad de volumen $\mathbf b$ da las **ecuaciones de equilibrio interno** (de Cauchy):
 
@@ -253,6 +275,10 @@ con suma en $j$; por ejemplo, según $x$:
 $$
 \frac{\partial \sigma_x}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z} + b_x = 0 .
 $$
+
+En el plano, esta ecuación es el balance de fuerzas según $x$ de @fig-f01-equilibrio. En las caras de normal $y$ actúa $\tau_{yx}$, que es igual a $\tau_{xy} = \sigma_{xy}$ por la simetría de $\boldsymbol\sigma$.
+
+{{< include figuras/_fig-equilibrio.qmd >}}
 
 Son tres ecuaciones para seis componentes de tensión: el equilibrio **no basta** para conocer $\boldsymbol\sigma$ en un sólido. Hace falta la cinemática y el material.
 
@@ -295,6 +321,10 @@ $$
 \varepsilon_x = \frac{\sigma_x - \nu(\sigma_y + \sigma_z)}{E},\qquad
 \gamma_{xy} = \frac{\tau_{xy}}{G}.
 $$
+
+Cada constante se mide con un ensayo que la aísla (@fig-f01-ensayos).
+
+{{< include figuras/_fig-ensayos.qmd >}}
 
 Consecuencias que conviene ver en las ecuaciones:
 
@@ -367,17 +397,27 @@ Con las ecuaciones anteriores, el problema de la elasticidad lineal queda comple
 
 : Las 15 ecuaciones de campo de la elasticidad lineal. {.striped}
 
+La @fig-f01-ecuaciones-campo muestra cómo se encadenan.
+
+::: {#fig-f01-ecuaciones-campo}
+{{< tikz f01-ecuaciones-campo titulo="Estructura del problema de la elasticidad lineal" desc="Cuatro cajas en un ciclo. Desplazamientos u (3 incógnitas), que dan por la cinemática (6 ecuaciones) las deformaciones epsilon (6 incógnitas); estas dan por las constitutivas (6 ecuaciones, el material) las tensiones sigma (6 incógnitas); y estas se relacionan por el equilibrio (3 ecuaciones) con las fuerzas por unidad de volumen b, que son dato. Una flecha discontinua de u a b indica las 3 ecuaciones de Navier en desplazamientos. Las condiciones de contorno: encima de la caja de u, la esencial en Gamma u, u igual a u barra; debajo de la caja de sigma, la natural en Gamma t, sigma n igual a t barra." >}}
+
+Las 15 ecuaciones de campo y dónde entra cada condición de contorno: la esencial actúa sobre $\mathbf u$ y la natural sobre $\boldsymbol\sigma$.
+:::
+
 Para que la solución sea única hacen falta **condiciones de contorno**. En cada punto del contorno $\Gamma$ y en cada dirección se prescribe **una** de dos cosas:
 
 - **condición esencial** (de desplazamientos), en $\Gamma_u$: $\mathbf u = \bar{\mathbf u}$. Ejemplo: un empotramiento, $\bar{\mathbf u} = \mathbf 0$;
 - **condición natural** (de tensiones), en $\Gamma_t$: $\boldsymbol\sigma\mathbf n = \bar{\mathbf t}$. Ejemplo: una superficie libre, $\bar{\mathbf t} = \mathbf 0$, o una carga distribuida conocida.
+
+{{< include figuras/_fig-contorno.qmd >}}
 
 Los nombres proceden de la formulación débil que verás en F05: las condiciones esenciales se imponen sobre el espacio de soluciones; las naturales aparecen «solas» en las ecuaciones integrales. En F04 se traducirán en grados de libertad **prescritos** (esenciales) y **cargas nodales** (naturales).
 
 Sustituyendo cinemática y constitutivas en el equilibrio se obtienen las **ecuaciones de Navier** en desplazamientos, $\mu\nabla^2\mathbf u + (\lambda+\mu)\nabla(\nabla\cdot\mathbf u) + \mathbf b = \mathbf 0$: tres ecuaciones en derivadas parciales que solo tienen solución analítica en casos sencillos. De ahí la necesidad de modelos simplificados (barras y vigas, F02) y de métodos numéricos (F04–F05).
 
 ::: {#f01-contorno .ejercicio tipo="opcion" nivel="2" clase="si" duracion="3" respuesta="1,3"}
-Piensa en el brazo del colector como un sólido de chapa (especificación §3.4 y §7). Marca **todas** las afirmaciones correctas.
+Piensa en el brazo del colector como un sólido de chapa (especificación §3.4 y §7; véase el brazo de @fig-f01-e01-roseta). Marca **todas** las afirmaciones correctas.
 
 ::: opciones
 1. La unión con la estructura de torsión, modelada como empotramiento, es una condición **esencial**
@@ -397,7 +437,9 @@ Piensa en el brazo del colector como un sólido de chapa (especificación §3.4 
 
 ### 3.7 · Tensión plana y deformación plana
 
-Muchos problemas tienen una dirección, $z$, en la que algo se anula. Hay dos casos extremos, que **no son intercambiables**:
+Muchos problemas tienen una dirección, $z$, en la que algo se anula. Hay dos casos extremos, que **no son intercambiables** (@fig-f01-estados-planos):
+
+{{< include figuras/_fig-estados-planos.qmd >}}
 
 ::: {.table-responsive}
 | | Tensión plana | Deformación plana |
@@ -475,6 +517,12 @@ W = \tfrac12\big(&\sigma_x\varepsilon_x + \sigma_y\varepsilon_y + \sigma_z\varep
 $$
 
 en J/m³, que es lo mismo que Pa. Con la ley de Hooke, $W = \tfrac12\boldsymbol\varepsilon^{\mathsf T}\mathbf D\boldsymbol\varepsilon$ en notación de Voigt: $W > 0$ para toda deformación no nula si y solo si $\mathbf D$ es **definida positiva**; para la $\mathbf D$ tridimensional (6×6), eso exige $E > 0$ y $-1 < \nu < \tfrac12$ (la de tensión plana lo es con $-1 < \nu < 1$). Esta energía es el punto de partida de los métodos energéticos de F02 (trabajos virtuales, Castigliano) y de la formulación débil de F05.
+
+::: {#fig-f01-energia}
+{{< tikz f01-energia titulo="Densidad de energía de deformación en un ensayo uniaxial" desc="Diagrama tensión–deformación con la recta sigma = E epsilon, que pasa por el origen. En tracción, el punto (epsilon x, sigma x) del primer cuadrante y, sombreado, el triángulo bajo la recta, de área W. En compresión, un punto del tercer cuadrante con su triángulo, también de área W positiva. Debajo, W = un medio de sigma x por epsilon x = sigma x al cuadrado entre 2E, mayor que cero." >}}
+
+En el ensayo uniaxial, $W$ es el área bajo la recta de Hooke: positiva en tracción y en compresión, porque $\sigma_x$ y $\varepsilon_x$ tienen siempre el mismo signo.
+:::
 
 ::: {#f01-energia .ejercicio tipo="vf" nivel="2" clase="si" razonado="si" respuesta="f" duracion="2"}
 En un punto comprimido ($\sigma_x < 0$, resto nulo), la densidad de energía de deformación es negativa.
@@ -613,14 +661,20 @@ Cuando $\sigma_1^{\text{plano}}$ y $\sigma_2^{\text{plano}}$ tienen el mismo sig
 
 ### Problema resuelto 1 · Del campo de desplazamientos a las tensiones
 
-**Enunciado.** Una chapa delgada de acero, con las caras libres, sufre el campo de desplazamientos homogéneo de 3.2: $u_x = a x + b y$, $u_y = c x + d y$ (datos sintéticos). Calcula las deformaciones, el giro, las tensiones y la densidad de energía.
+**Enunciado.** Una chapa delgada de acero, con las caras libres, sufre el campo de desplazamientos homogéneo de 3.2: $u_x = a x + b y$, $u_y = c x + d y$ (datos sintéticos). Calcula las deformaciones, el giro, las tensiones y la densidad de energía. El significado de cada término es el de @fig-f01-elemento-deformado.
 
 ::: {.clase-dato clase="SIN"}
 Coeficientes del campo: $a =$ {{< num f01 pr1.a_me dec=0 >}}&nbsp;με, $b =$ {{< num f01 pr1.b_me dec=0 >}}&nbsp;με, $c =$ {{< num f01 pr1.c_me dec=0 >}}&nbsp;με, $d =$ {{< num f01 pr1.d_me dec=0 >}}&nbsp;με. Elegidos para que las tensiones sean del orden de las de servicio del acero.
 :::
 
 ::: {.resolucion titulo="Resolución"}
-**1. Gradiente y descomposición.** $\mathbf H = \begin{pmatrix} a & b\\ c & d\end{pmatrix}$ en el plano. Entonces $\varepsilon_x = a =$ {{< num f01 pr1.eps_x_me dec=0 >}}&nbsp;με, $\varepsilon_y = d =$ {{< num f01 pr1.eps_y_me dec=0 >}}&nbsp;με, $\gamma_{xy} = b + c =$ {{< num f01 pr1.gamma_xy_me dec=0 >}}&nbsp;με y $\omega_{yx} = (c-b)/2 =$ {{< num f01 pr1.omega_z_urad dec=0 >}}&nbsp;μrad. El campo es lineal, así que la compatibilidad se cumple sin más.
+**1. Gradiente y descomposición.** $\mathbf H = \begin{pmatrix} a & b\\ c & d\end{pmatrix}$ en el plano. Entonces $\varepsilon_x = a =$ {{< num f01 pr1.eps_x_me dec=0 >}}&nbsp;με, $\varepsilon_y = d =$ {{< num f01 pr1.eps_y_me dec=0 >}}&nbsp;με, $\gamma_{xy} = b + c =$ {{< num f01 pr1.gamma_xy_me dec=0 >}}&nbsp;με y $\omega_{yx} = (c-b)/2 =$ {{< num f01 pr1.omega_z_urad dec=0 >}}&nbsp;μrad. El campo es lineal, así que la compatibilidad se cumple sin más. La @fig-f01-pr1-descomposicion dibuja un cuadrado de la chapa con el campo completo y sus dos partes.
+
+::: {#fig-f01-pr1-descomposicion}
+{{< tikz f01-pr1-descomposicion titulo="Problema resuelto 1: descomposición del gradiente en deformación y giro" desc="Tres paneles con un cuadrado de la chapa, en discontinuo antes de deformarse y relleno después, con desplazamientos exagerados y el vértice inferior izquierdo fijo; ejes x a la derecha e y hacia arriba. Primer panel, H: el campo completo, que alarga el cuadrado según x, lo acorta un poco según y y lo inclina. Segundo panel, epsilon: solo la parte simétrica; el cuadrado se alarga según x y su ángulo recto disminuye, sin giro medio. Tercer panel, omega: solo la parte antisimétrica; el cuadrado gira como rígido en sentido horario, porque omega yx es negativo. Los desplazamientos del primer panel son la suma de los de los otros dos (se suman los desplazamientos, no las formas)." >}}
+
+Problema resuelto 1: $\mathbf H = \boldsymbol\varepsilon + \boldsymbol\omega$ con los datos de `f01.json` (desplazamientos exagerados). El giro es horario porque $\omega_{yx} = (c-b)/2 < 0$.
+:::
 
 **2. Hipótesis.** Chapa delgada con caras libres: **tensión plana** (HIP), con la condición natural $\boldsymbol\sigma\mathbf e_z = \mathbf 0$ en las caras.
 
@@ -675,14 +729,28 @@ Lecturas de las galgas, **ficticias**: $\varepsilon_a(0°) =$ {{< num f01 e01.ep
 **Ejes y modelo.** Ejes de la galga: $\bar x$ a lo largo del brazo, alejándose del eje de seguimiento, e $\bar y$ = $\bar x$ girado +90° alrededor del eje de seguimiento $+x$ (antihorario en el dibujo de la sección): son los ejes locales de barra de ADR-012, y $(\bar x, \bar y, x)$ es un triedro dextrógiro. Los ángulos de las galgas se miden desde $\bar x$ hacia $+\bar y$. La normal a la cara del alma es el eje de seguimiento $x$ global, que aquí hace el papel de «$z$» del punto material. La cara está libre: **tensión plana** en el plano $\bar x\bar y$. Material: acero de la especificación (NOR).
 :::
 
+{{< include figuras/_fig-e01-roseta.qmd >}}
+
 ::: {.resolucion titulo="Resolución"}
 **1. De las galgas al tensor.** Cada galga mide $\varepsilon(\theta) = \varepsilon_{\bar x}\cos^2\theta + \varepsilon_{\bar y}\sin^2\theta + \gamma\sin\theta\cos\theta$. Con 0°, 45° y 90°: $\varepsilon_{\bar x} = \varepsilon_a =$ {{< num f01 e01.eps_x_me dec=0 >}}&nbsp;με, $\varepsilon_{\bar y} = \varepsilon_c =$ {{< num f01 e01.eps_y_me dec=0 >}}&nbsp;με y $\gamma_{\bar x\bar y} = 2\varepsilon_b - \varepsilon_a - \varepsilon_c =$ {{< num f01 e01.gamma_xy_me dec=0 >}}&nbsp;με.
 
 **2. Tensiones (tensión plana).** $\sigma_{\bar x} =$ {{< num f01 e01.sigma_x_MPa dec=2 unidad=MPa >}}, $\sigma_{\bar y} =$ {{< num f01 e01.sigma_y_MPa dec=2 unidad=MPa >}}, $\tau_{\bar x\bar y} =$ {{< num f01 e01.tau_xy_MPa dec=2 unidad=MPa >}} y $\sigma_z = 0$; la chapa cambia de espesor con $\varepsilon_z =$ {{< num f01 e01.eps_z_me dec=1 >}}&nbsp;με.
 
-**3. Principales (valores propios del tensor 3×3).** $\sigma_1 =$ {{< num f01 e01.s1_MPa dec=1 unidad=MPa >}}, $\sigma_2 =$ {{< num f01 e01.s2_MPa dec=1 unidad=MPa >}} (la dirección normal a la chapa) y $\sigma_3 =$ {{< num f01 e01.s3_MPa dec=1 unidad=MPa >}}. La dirección de $\sigma_1$ forma $\theta_p =$ {{< num f01 e01.theta_p_deg dec=1 >}}° con $\bar x$, medido hacia $\bar y$.
+**3. Principales (valores propios del tensor 3×3).** $\sigma_1 =$ {{< num f01 e01.s1_MPa dec=1 unidad=MPa >}}, $\sigma_2 =$ {{< num f01 e01.s2_MPa dec=1 unidad=MPa >}} (la dirección normal a la chapa) y $\sigma_3 =$ {{< num f01 e01.s3_MPa dec=1 unidad=MPa >}}. La dirección de $\sigma_1$ forma $\theta_p =$ {{< num f01 e01.theta_p_deg dec=1 >}}° con $\bar x$, medido hacia $\bar y$ (@fig-f01-e01-elementos).
 
-**4. Verificación con Mohr.** El círculo del plano tiene centro {{< num f01 e01.centro_plano_MPa dec=1 unidad=MPa >}} y radio {{< num f01 e01.radio_plano_MPa dec=1 unidad=MPa >}}: coincide con $\tfrac12(\sigma_{\bar x}+\sigma_{\bar y})$ y con $\sqrt{(\tfrac12(\sigma_{\bar x}-\sigma_{\bar y}))^2 + \tau^2}$, y $\sigma_{1,3} = c \pm R$. Como $\sigma_1 > 0 > \sigma_3$, el cero queda dentro y la tangencial máxima es la del plano: $\tau_{\max} =$ {{< num f01 e01.tau_max_MPa dec=1 unidad=MPa >}}.
+::: {#fig-f01-e01-elementos}
+{{< tikz f01-e01-elementos titulo="E01: estado tensional en los ejes de la galga y en las direcciones principales" desc="Izquierda: elemento cuadrado con los ejes x barra (derecha) e y barra (arriba). En las caras verticales, sigma x barra hacia fuera (tracción); en las horizontales, sigma y barra hacia dentro (compresión); en las cuatro caras, las tangenciales tau, hacia arriba en la cara derecha. Debajo, sus valores en megapascales. Derecha: el mismo punto con el elemento girado el ángulo theta p antihorario desde x barra: sigma 1 hacia fuera en las caras normales a la dirección principal 1 y sigma 3 hacia dentro en las otras dos; no hay tangenciales. Debajo, sus valores. El sentido de cada flecha sale del signo del dato." >}}
+
+E01: tensiones del punto de la roseta. El sentido de cada flecha sale del signo calculado: tracción hacia fuera y compresión hacia dentro (ADR-010).
+:::
+
+**4. Verificación con Mohr** (@fig-f01-e01-mohr). El círculo del plano tiene centro {{< num f01 e01.centro_plano_MPa dec=1 unidad=MPa >}} y radio {{< num f01 e01.radio_plano_MPa dec=1 unidad=MPa >}}: coincide con $\tfrac12(\sigma_{\bar x}+\sigma_{\bar y})$ y con $\sqrt{(\tfrac12(\sigma_{\bar x}-\sigma_{\bar y}))^2 + \tau^2}$, y $\sigma_{1,3} = c \pm R$. Como $\sigma_1 > 0 > \sigma_3$, el cero queda dentro y la tangencial máxima es la del plano: $\tau_{\max} =$ {{< num f01 e01.tau_max_MPa dec=1 unidad=MPa >}}.
+
+::: {#fig-f01-e01-mohr}
+{{< tikz f01-e01-mohr titulo="E01: verificación con los círculos de Mohr" desc="Plano de Mohr con sigma en horizontal y tau hacia arriba; solo los semicírculos de tau positiva. Sobre el eje, los tres valores principales: sigma 3 negativo, sigma 2 igual a cero y sigma 1 positivo. El semicírculo grande, del plano de la chapa, va de sigma 3 a sigma 1, con centro c y radio R igual a tau máxima; los otros dos, discontinuos, van de sigma 3 a sigma 2 y de sigma 2 a sigma 1. Los puntos de las caras x barra e y barra, con abscisas sigma x barra y sigma y barra y ordenada el valor absoluto de tau, caen sobre el semicírculo grande. Debajo, los valores de c, R, sigma 1 y sigma 3." >}}
+
+E01: círculos de Mohr como verificación. Las caras $\bar x$ e $\bar y$ caen sobre el círculo del plano, y el cero queda entre $\sigma_3$ y $\sigma_1$: la tangencial máxima es la del plano.
+:::
 
 **5. Coherencia de la hipótesis elástica.** Con el criterio de Tresca del Bloque II, la tensión equivalente es $\sigma_1 - \sigma_3 =$ {{< num f01 e01.tresca_MPa dec=1 unidad=MPa >}}, el {{< num f01 e01.tresca_sobre_fy_pct dec=0 >}}&nbsp;% de $f_y$: el punto está lejos del límite elástico, como exige el modelo lineal. En un estado biaxial no basta con comparar $\sigma_1$ con $f_y$. (La comprobación de resistencia completa es materia del Bloque II y se citará en E05 si procede.)
 

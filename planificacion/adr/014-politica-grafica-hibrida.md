@@ -17,7 +17,12 @@ desde la portada hasta el último ejercicio, combinando:
 
 El diseño visual forma parte de la enseñanza de la mecánica, no es un adorno
 final. Ningún bloque conceptual importante debería ser solo texto y
-ecuaciones. Tampoco se trata de llenar las páginas de imágenes.
+ecuaciones.
+
+**Directiva del 2026-11-28:** todas las sesiones, secciones y subsecciones,
+de teoría y de prácticas, deben tener la mayor cantidad posible de figuras y
+gráficos explicativos. El límite lo pone la función didáctica, no la
+cantidad: no se admiten figuras decorativas.
 
 **Prototipo P06 (2026-11-28).** Se dibujó la misma figura, la roseta
 extensométrica de E01 con los ejes de ADR-012, de tres maneras (fuentes en
