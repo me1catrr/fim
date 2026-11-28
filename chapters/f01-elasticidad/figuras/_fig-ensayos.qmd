@@ -1,0 +1,43 @@
+::: {#fig-f01-ensayos}
+```{=html}
+<svg class="fim-fig" id="svg-f01-ensayos" viewBox="0 0 400 236">
+  <title>Tres ensayos elementales que definen las constantes elásticas</title>
+  <desc>Tres elementos cuadrados, en discontinuo antes de cargarlos. Izquierda, tracción: tensión σ en las caras verticales; el elemento se alarga y se estrecha; definen E y ν; σ = E ε. Centro, cortante puro: tensiones tangenciales τ en las cuatro caras; el cuadrado pasa a rombo sin cambiar de área; define G; τ = G γ. Derecha, presión uniforme p en las cuatro caras: el elemento se encoge sin cambiar de forma; define el módulo volumétrico K; p = −K e, con e la variación unitaria de volumen.</desc>
+  <!-- tracción -->
+  <rect class="fim-fig-cuerpo" x="34" y="72.5" width="66" height="45"/>
+  <rect class="fim-fig-guia" x="42" y="70" width="50" height="50" fill="none"/>
+  <path class="fim-fig-carga" d="M102,95 H128" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M32,95 H6" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="110" y="84">σ</text>
+  <text x="67" y="176" text-anchor="middle">tracción</text>
+  <!-- cortante puro -->
+  <path class="fim-fig-cuerpo" d="M175,120 L225,114 L231,64 L181,70 Z"/>
+  <rect class="fim-fig-guia" x="175" y="70" width="50" height="50" fill="none"/>
+  <path class="fim-fig-carga" d="M238,112 V72" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M166,72 V112" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M184,56 H224" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M222,132 H182" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="244" y="100">τ</text>
+  <text x="200" y="176" text-anchor="middle">cortante puro</text>
+  <!-- presión uniforme -->
+  <rect class="fim-fig-cuerpo" x="312" y="74" width="42" height="42"/>
+  <rect class="fim-fig-guia" x="308" y="70" width="50" height="50" fill="none"/>
+  <path class="fim-fig-carga" d="M333,38 V66" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M333,152 V124" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M276,95 H304" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M390,95 H362" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="342" y="50">p</text>
+  <text x="333" y="176" text-anchor="middle">presión</text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-mat" x="67" y="204" text-anchor="middle">E, ν</text>
+    <text class="fim-fig-mat" x="200" y="204" text-anchor="middle">G</text>
+    <text class="fim-fig-mat" x="333" y="204" text-anchor="middle">K</text>
+    <text class="fim-fig-mat" x="67" y="230" text-anchor="middle">σ = E ε</text>
+    <text class="fim-fig-mat" x="200" y="230" text-anchor="middle">τ = G γ</text>
+    <text class="fim-fig-mat" x="333" y="230" text-anchor="middle">p = −K e</text>
+  </g>
+</svg>
+```
+
+Los tres ensayos elementales: cada uno aísla una constante del material isótropo. Solo dos son independientes: $G = E/[2(1+\nu)]$ y $K = E/[3(1-2\nu)]$.
+:::
