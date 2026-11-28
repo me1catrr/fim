@@ -1,13 +1,14 @@
-# Protección de `main` (propuesta, no activada)
+# Protección de `main` (activada)
 
-- **Estado:** propuesta de la coordinadora (2026-11-28). No se ha aplicado
-  ninguna regla.
-- **Situación actual:** GitHub informa de que `main` no está protegida. No hay
+- **Estado:** **activada el 2026-11-28** por decisión del profesor. Es el
+  ruleset de repositorio «Proteger main» (id `28300770`), con
+  `enforcement: active` y sin exenciones.
+- **Antes:** GitHub informaba de que `main` no estaba protegida. No había
   *rulesets* ni protección clásica.
-- **Riesgo:** con varias sesiones en paralelo, una orden equivocada podría
+- **Motivo:** con varias sesiones en paralelo, una orden equivocada podía
   hacer push directo a `main` o reescribir su historia.
 
-## Regla propuesta (ruleset de repositorio sobre `main`)
+## Regla aplicada (ruleset de repositorio sobre `main`)
 
 | Ajuste | Valor | Motivo |
 |:--|:--|:--|
@@ -19,7 +20,7 @@
 | Bloquear el borrado de `main` | Sí | — |
 | Exenciones (*bypass*) | Ninguna, o solo el administrador para emergencias | — |
 
-## Cómo aplicarla (solo con autorización expresa)
+## Cómo se aplicó (y cómo reproducirla)
 
 Desde **Settings → Rules → Rulesets → New branch ruleset** (destino: rama
 por defecto), o con la CLI. Esta orden la ejecutaría el profesor o, con su
@@ -53,7 +54,7 @@ JSON
 ```
 
 Para retirarla: Settings → Rules → Rulesets → «Proteger main» → Delete, o
-`gh api -X DELETE repos/me1catrr/fim/rulesets/<id>`.
+`gh api -X DELETE repos/me1catrr/fim/rulesets/28300770`.
 
 ## Consecuencias
 

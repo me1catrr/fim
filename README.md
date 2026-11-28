@@ -7,7 +7,9 @@ Máster Universitario en Ingeniería Industrial · Universidad de Córdoba.
 Profesor: Rafael Castro Triguero.
 
 Repositorio público: <https://github.com/me1catrr/fim>.
-**GitHub Pages no está activado.** No sustituye a la guía docente oficial.
+**GitHub Pages no está activado.** `main` está protegida: solo admite
+cambios por PR con la CI en verde ([`planificacion/proteccion-main.md`](planificacion/proteccion-main.md)).
+No sustituye a la guía docente oficial.
 
 ## Estado actual
 
