@@ -1,6 +1,6 @@
 ::: {#fig-f01-elemento-deformado}
 ```{=html}
-<svg class="fim-fig" id="f01-elemento-deformado" viewBox="0 0 400 340">
+<svg class="fim-fig" id="svg-f01-elemento-deformado" viewBox="0 0 400 340">
   <title>Elemento diferencial deformado: alargamientos, distorsión y giro</title>
   <desc>Elemento rectangular de lados dx y dy, en discontinuo, con un vértice en el origen de los ejes x (derecha) e y (arriba); z hacia el lector. Relleno, el elemento deformado (exagerado, sin la traslación del vértice). El lado según x se alarga εx dx y gira un ángulo α ≈ ∂uy/∂x en sentido antihorario; el lado según y se alarga εy dy y gira un ángulo β ≈ ∂ux/∂y en sentido horario. Arriba, las relaciones: γxy = α + β (disminución del ángulo recto) y ωyx = (α − β)/2 (giro medio antihorario).</desc>
   <path class="fim-fig-eje" d="M60,280 H382" marker-end="url(#fim-m-eje)"/>

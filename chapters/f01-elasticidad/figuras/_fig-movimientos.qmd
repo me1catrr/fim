@@ -1,6 +1,6 @@
 ::: {#fig-f01-movimientos}
 ```{=html}
-<svg class="fim-fig" id="f01-movimientos" viewBox="0 0 400 400" data-niveles="tecnica">
+<svg class="fim-fig" id="svg-f01-movimientos" viewBox="0 0 400 400" data-niveles="tecnica">
   <title>Movimientos de un elemento: dos sin deformación y dos con deformación</title>
   <desc>Cuatro paneles con un elemento cuadrado; en discontinuo, la posición inicial. Arriba a la izquierda, traslación: el cuadrado se desplaza sin cambiar de forma (ε = 0, ω = 0). Arriba a la derecha, giro rígido: el cuadrado gira un ángulo θ antihorario sin cambiar de forma (ε = 0, ω ≠ 0). Abajo a la izquierda, alargamiento: el cuadrado se alarga según x y se acorta según y (εx &gt; 0, εy &lt; 0). Abajo a la derecha, distorsión: el ángulo recto entre las fibras x e y disminuye y el cuadrado pasa a rombo (γxy &gt; 0).</desc>
   <!-- traslación -->

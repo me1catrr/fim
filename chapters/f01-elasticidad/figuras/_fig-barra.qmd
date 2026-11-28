@@ -1,6 +1,6 @@
 ::: {#fig-f01-barra}
 ```{=html}
-<svg class="fim-fig" id="f01-barra" viewBox="0 0 400 196">
+<svg class="fim-fig" id="svg-f01-barra" viewBox="0 0 400 196">
   <title>Barra del test diagnóstico a tracción uniaxial</title>
   <desc>Barra prismática de acero de eje x. En sus dos extremos actúa la tensión normal σx = {{< num f01 barra.sigma_MPa dec=0 unidad=MPa >}}, con flechas hacia fuera (tracción, positiva). Debajo, el material: E = {{< num f01 material.E_GPa dec=0 unidad=GPa >}} y ν = {{< num f01 material.nu dec=1 >}}. Abajo a la izquierda, los ejes del punto material: x hacia la derecha, y hacia arriba y z hacia el lector.</desc>
   <rect class="fim-fig-cuerpo" x="90" y="70" width="220" height="50"/>

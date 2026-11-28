@@ -1,6 +1,6 @@
 ::: {#fig-f01-ensayos}
 ```{=html}
-<svg class="fim-fig" id="f01-ensayos" viewBox="0 0 400 236">
+<svg class="fim-fig" id="svg-f01-ensayos" viewBox="0 0 400 236">
   <title>Tres ensayos elementales que definen las constantes elásticas</title>
   <desc>Tres elementos cuadrados, en discontinuo antes de cargarlos. Izquierda, tracción: tensión σ en las caras verticales; el elemento se alarga y se estrecha; definen E y ν; σ = E ε. Centro, cortante puro: tensiones tangenciales τ en las cuatro caras; el cuadrado pasa a rombo sin cambiar de área; define G; τ = G γ. Derecha, presión uniforme p en las cuatro caras: el elemento se encoge sin cambiar de forma; define el módulo volumétrico K; p = −K e, con e la variación unitaria de volumen.</desc>
   <!-- tracción -->

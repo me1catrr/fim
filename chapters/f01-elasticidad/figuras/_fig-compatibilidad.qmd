@@ -1,6 +1,6 @@
 ::: {#fig-f01-compatibilidad}
 ```{=html}
-<svg class="fim-fig" id="f01-compatibilidad" viewBox="0 0 400 258">
+<svg class="fim-fig" id="svg-f01-compatibilidad" viewBox="0 0 400 258">
   <title>Deformaciones compatibles e incompatibles</title>
   <desc>Izquierda: cuatro elementos de un sólido deformado según un campo de desplazamientos continuo; siguen encajando, sin huecos ni solapes. Derecha: los mismos cuatro elementos, cada uno deformado por su cuenta con unas deformaciones incompatibles; la fila superior se alarga y los elementos se solapan, la fila inferior se acorta y queda un hueco entre ellos.</desc>
   <!-- compatible -->

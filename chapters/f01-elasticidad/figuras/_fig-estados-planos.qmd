@@ -1,6 +1,6 @@
 ::: {#fig-f01-estados-planos}
 ```{=html}
-<svg class="fim-fig" id="f01-estados-planos" viewBox="0 0 400 270">
+<svg class="fim-fig" id="svg-f01-estados-planos" viewBox="0 0 400 270">
   <title>Tensión plana y deformación plana</title>
   <desc>Izquierda: chapa delgada cargada en su plano x–y, con las caras libres; tensión plana, σz = 0 y εz ≠ 0 (la chapa cambia de espesor). Derecha: sólido largo según z, como un muro o una presa, con los extremos coartados y la carga igual en todas las secciones; deformación plana, εz = 0 y σz ≠ 0. En el centro, los ejes: x a la derecha, y hacia arriba y z hacia el lector, dibujado en perspectiva hacia abajo a la izquierda.</desc>
   <!-- chapa delgada -->

@@ -1,6 +1,6 @@
 ::: {#fig-f01-contorno}
 ```{=html}
-<svg class="fim-fig" id="f01-contorno" viewBox="0 0 400 300">
+<svg class="fim-fig" id="svg-f01-contorno" viewBox="0 0 400 300">
   <title>Problema de contorno: parte esencial y parte natural del contorno</title>
   <desc>Sólido Ω con fuerzas por unidad de volumen b hacia abajo. Su contorno se divide en dos partes. A la izquierda, Γu, empotrada: se prescribe el desplazamiento, u = ū (condición esencial). Arriba, parte de Γt con una carga distribuida conocida t̄; el resto del contorno es libre, con t̄ = 0 (condiciones naturales, σn = t̄). En un punto del contorno libre se dibuja la normal exterior n.</desc>
   <path class="fim-fig-cuerpo" d="M70,90 H300 C350,90 365,130 355,170 C345,215 300,230 250,230 H70 Z"/>
