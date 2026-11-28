@@ -152,13 +152,17 @@ esfuerzos internos y correspondencia con CALFEM, está en
 
 En ejes propios: η = ξ² / (4f), con ξ ∈ [−W/2, W/2].
 
+Una magnitud **derivada** por una relación exacta de otros datos no es una
+clase nueva de ADR-007: hereda la clase de los datos de los que procede, y se
+indica «derivada de…».
+
 | Parámetro | Símbolo | Valor de referencia | Clase y fuente |
 |:--|:--|:--|:--|
 | Apertura | W | 5,76 m | DOC-OP: LS-3 y EuroTrough ET150 (G-02, G-03). Price et al. (2002) dan 5,76 m; otra fuente da 5,77 m (discrepancia de 1 cm) |
 | Distancia focal | f | 1,71 m | DOC-OP: LS-3 y EuroTrough ET150 (G-02, G-03) |
-| Ángulo de borde | φ_r | tan(φ_r / 2) = W / (4f) → ≈ 80,2° | Derivado (cálculo propio) |
-| Profundidad de la parábola | h | h = W² / (16 f) → ≈ 1,21 m | Derivado (cálculo propio) |
-| Posición del receptor | — | foco (ξ, η) = (0, f) | Derivado |
+| Ángulo de borde | φ_r | tan(φ_r / 2) = W / (4f) → ≈ 80,2° | Derivada exacta de W y f: hereda su clase (DOC-OP) |
+| Profundidad de la parábola | h_p | h_p = W² / (16 f) → ≈ 1,21 m | Derivada exacta de W y f: hereda su clase (DOC-OP). Se escribe h_p para no confundirla con el canto h de una sección |
+| Posición del receptor | — | foco (ξ, η) = (0, f) | Derivada exacta de f: hereda su clase (DOC-OP) |
 | Longitud de módulo | L_m | 12 m | DOC-OP: LS-3 y EuroTrough (G-02, G-03) |
 | Módulos por colector (SCA) | n_m | 12 | **DOC-LA**: La Africana, 12 módulos por SCA de 150 m (T-10). La longitud de módulo de La Africana (≈ 12,5 m = 150/12) es una inferencia, no un dato publicado |
 | Tipología estructural de referencia | — | Tubo de torsión con brazos de chapa estampada (SENERtrough) | **DOC-LA** (fuente secundaria, T-07, G-05). Sus cotas no son públicas |
