@@ -25,7 +25,6 @@ import { existsSync, mkdtempSync, rmSync, readdirSync, readFileSync, statSync } 
 import { tmpdir } from "node:os";
 import { join, resolve, extname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readFileSync } from "node:fs";
 import { estadoDesdeValores, lecturas, principalesPlano, textoMicro } from "../assets/js/roseta-core.js";
 
 const RAIZ = fileURLToPath(new URL("..", import.meta.url));
