@@ -12,7 +12,7 @@ lang: es
 
 book:
   title: "Fundamentos de Ingeniería Mecánica"
-  subtitle: "Bloque II · Mecánica de los Medios Continuos. Del sólido deformable al Método de los Elementos Finitos"
+  subtitle: "Bloque III · Fundamentos de Ingeniería Estructural. Del sólido deformable al Método de los Elementos Finitos"
   author: "Rafael Castro Triguero"
   description: "Máster Universitario en Ingeniería Industrial · Universidad de Córdoba"
   favicon: assets/figures/favicon.svg
@@ -20,7 +20,7 @@ book:
     - index.qmd
   search: true
   sidebar:
-    title: "FIM · Bloque II"
+    title: "FIM · Bloque III"
     style: docked
     collapse-level: 2
   page-footer:

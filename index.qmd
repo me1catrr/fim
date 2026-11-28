@@ -10,7 +10,7 @@ title: "Presentación"
 
 **Fundamentos de Ingeniería Mecánica · Universidad de Córdoba**
 
-Bloque II: Mecánica de los Medios Continuos.
+Bloque III: Fundamentos de Ingeniería Estructural.
 Profesor: Rafael Castro Triguero.
 
 [Libro docente en preparación]{.fim-status}
@@ -89,7 +89,7 @@ de cada sesión se incorpora a un único informe técnico reproducible.
 
 [¿Cómo describir la deformación de un sólido y relacionarla con su estado tensional?]{.fim-pregunta}
 
-[[4 h presenciales]{.fim-chip} [≈ 2 h 30 min después]{.fim-chip} [E01 · Material y comportamiento elástico]{.fim-chip .fim-chip-entregable}]{.fim-meta}
+[[4 h presenciales]{.fim-chip} [≈ 3 h 30 min después]{.fim-chip} [E01 · Material y comportamiento elástico]{.fim-chip .fim-chip-entregable}]{.fim-meta}
 :::
 :::
 
@@ -101,7 +101,7 @@ de cada sesión se incorpora a un único informe técnico reproducible.
 
 [¿Cómo calcular desplazamientos sin resolver todas las ecuaciones diferenciales?]{.fim-pregunta}
 
-[[4 h presenciales]{.fim-chip} [≈ 3 h después]{.fim-chip} [E02 · Brazo resistente aislado]{.fim-chip .fim-chip-entregable}]{.fim-meta}
+[[4 h presenciales]{.fim-chip} [≈ 4 h 30 min después]{.fim-chip} [E02 · Brazo resistente aislado]{.fim-chip .fim-chip-entregable}]{.fim-meta}
 :::
 :::
 
@@ -113,7 +113,7 @@ de cada sesión se incorpora a un único informe técnico reproducible.
 
 [¿Qué ocurre cuando el equilibrio no basta?]{.fim-pregunta}
 
-[[4 h presenciales]{.fim-chip} [≈ 3 h después]{.fim-chip} [E03 · Brazo reforzado con un tirante]{.fim-chip .fim-chip-entregable}]{.fim-meta}
+[[4 h presenciales]{.fim-chip} [≈ 4 h 30 min después]{.fim-chip} [E03 · Brazo reforzado con un tirante]{.fim-chip .fim-chip-entregable}]{.fim-meta}
 :::
 :::
 
@@ -125,7 +125,7 @@ de cada sesión se incorpora a un único informe técnico reproducible.
 
 [¿Cómo programar un ordenador para resolver una estructura de muchas barras?]{.fim-pregunta}
 
-[[4 h presenciales]{.fim-chip} [≈ 4 h después]{.fim-chip} [E04 · Estructura transversal por el método de rigidez]{.fim-chip .fim-chip-entregable}]{.fim-meta}
+[[4 h presenciales]{.fim-chip} [≈ 6 h después]{.fim-chip} [E04 · Estructura transversal por el método de rigidez]{.fim-chip .fim-chip-entregable}]{.fim-meta}
 :::
 :::
 
@@ -137,15 +137,15 @@ de cada sesión se incorpora a un único informe técnico reproducible.
 
 [¿Cómo obtener una matriz de rigidez sin una expresión analítica previa?]{.fim-pregunta}
 
-[[4 h presenciales]{.fim-chip} [≈ 4 h después]{.fim-chip} [E05 · Análisis paramétrico, verificación e informe final]{.fim-chip .fim-chip-entregable}]{.fim-meta}
+[[4 h presenciales]{.fim-chip} [≈ 6 h después]{.fim-chip} [E05 · Análisis paramétrico, verificación e informe final (en grupo)]{.fim-chip .fim-chip-entregable}]{.fim-meta}
 :::
 :::
 :::
 
-Las **20 horas presenciales incluyen los descansos**. A cada sesión se suma
-una preparación previa de 20–30 minutos. Las dedicaciones son orientativas y
-están pendientes de contrastar con la guía docente oficial; la asociación de
-unidades y sesiones es provisional.
+Las **20 horas presenciales incluyen los descansos**. El trabajo autónomo
+suma **30 horas**: la preparación F00, unos 30 minutos antes de cada sesión y
+el trabajo posterior de cada capítulo. Las dedicaciones por capítulo son
+orientativas, y la asociación de unidades y sesiones es provisional.
 
 ::: {.callout-warning title="Modelos docentes idealizados"}
 El colector del curso es una secuencia de modelos docentes **inspirados** en

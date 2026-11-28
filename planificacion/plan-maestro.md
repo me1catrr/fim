@@ -1,6 +1,7 @@
 # Plan Maestro FIM
 
-**Fundamentos de Ingeniería Mecánica — Bloque II: Mecánica de los Medios Continuos**
+**Fundamentos de Ingeniería Mecánica — Bloque III: Fundamentos de Ingeniería Estructural**
+*(denominación de la guía oficial 655002, adoptada el 2026-11-28; antes «Bloque II · Mecánica de los Medios Continuos»)*
 *Del sólido deformable al Método de los Elementos Finitos*
 
 | Campo | Valor |
@@ -44,7 +45,7 @@ e [informe de cierre de la Fase 0](informe-cierre-fase0.md).
 - **Destinatarios.** Asignatura de nivelación del Máster Universitario en Ingeniería Industrial (UCO). El alumnado procede sobre todo de grados de Electricidad y Electrónica y ya ha cursado **Elasticidad y Resistencia de Materiales I (280002)**.
 - **Contenidos que hay que cubrir.** Lo esencial de **ERM-II (280003)** y de **Cálculo y Diseño de Estructuras (101251)**.
 - **Destino.** **Cálculo Avanzado de Estructuras (655013)**, centrada en el MEF con MATLAB, cuyo fundamento explícito es el método directo de rigidez.
-- **Solape con el Bloque I.** El Bloque I cubre tensión plana y tridimensional, Mohr, Hooke, tracción, flexión, torsión y seguridad; después da Tresca/von Mises, concentración de tensiones y fatiga. Se trata como conocimiento previo (F00 y «Antes de clase»), no se repite.
+- **Solape con el Bloque II (Máquinas; «Bloque I» en versiones anteriores de este plan).** Ese bloque cubre tensión plana y tridimensional, Mohr, Hooke, tracción, flexión, torsión y seguridad; después da Tresca/von Mises, concentración de tensiones y fatiga. Se trata como conocimiento previo (F00 y «Antes de clase»), no se repite.
 - **Principio rector.** El diseño parte de **la realidad de las cinco sesiones y del trabajo autónomo**, no de las posibilidades de la tecnología. El objetivo es un excelente libro docente Quarto, no una plataforma.
 - **Fase actual.** Tras aprobar la v3 **solo se ejecuta la Fase 0 documental** (§9).
 
@@ -54,12 +55,12 @@ e [informe de cierre de la Fase 0](informe-cierre-fase0.md).
 
 | Unidad | Pregunta de la sesión | Durante la clase (4 h) | Trabajo posterior | Entregable | Profundizar |
 |:--|:--|:--|:--|:--|:--|
-| **F00** Preparación autónoma (3 h) | — | — | Diagnóstico 20 min · recuperación personalizada 60 · entorno Julia, VS Code y Claude Code 40 · primer ejercicio Julia 40 · introducción al proyecto 20 | **E00** Geometría y datos (coordenadas, dimensiones, procedencia) | — |
-| **F01** Elasticidad y Mecánica del Medio Continuo | ¿Cómo describir matemáticamente la deformación de un sólido y relacionarla con su estado tensional? | Cinemática, tensor de deformaciones, constitutivas, equilibrio, contorno esencial y natural, tensión y deformación plana; Julia: tensores y autovalores | 2 h 30 min: problema de elasticidad; principales en Julia; comprobación constitutiva; test | **E01** Materiales y comportamiento elástico | Positividad de la energía elástica (Lean 4) |
-| **F02** Modelos estructurales y métodos energéticos | ¿Cómo calcular desplazamientos sin resolver todas las ecuaciones diferenciales? | Barra y viga, elástica, energía, trabajos virtuales, fuerza unidad, Castigliano; comparación de métodos en un problema común | 3 h: flecha del brazo, analítica y en Julia; influencia de las dimensiones; gráficas | **E02** Brazo resistente aislado | Maxwell–Betti, Rayleigh–Ritz, Timoshenko |
-| **F03** Hiperestaticidad, flexibilidad y equilibrio | ¿Qué ocurre cuando el equilibrio no basta? | Hiperestaticidad, compatibilidad, flexibilidad, matriz de flexibilidad, introducción al método de equilibrio | 3 h: hiperestática sencilla; compatibilidad en Julia; configuraciones de refuerzo | **E03** Brazo reforzado con tirante | Apoyos elásticos, movimientos impuestos, efectos térmicos, reciprocidad (Lean) |
-| **F04** Método directo de rigidez | ¿Cómo programar un ordenador para resolver una estructura de muchas barras? | GDL, matriz elemental, transformación local-global, ensamblaje, contorno, resolución, reacciones; metodología CALFEM adaptada a Julia | 4 h: completar las funciones Julia de clase; tests; costilla transversal; contraste con referencias independientes | **E04** Primer modelo matricial funcional | Matrices dispersas, propiedades de **K**, verificación formal del ensamblaje (Lean 4) |
-| **F05** Introducción al MEF | ¿Cómo obtener **K** sin una expresión analítica previa? | Funciones de forma, aproximación de campos, formulación débil, matrices elementales, convergencia; aplicación al proyecto | 4 h: análisis final del colector; cargas y orientaciones; comprobaciones; conclusiones | **E05** Informe final reproducible en Quarto | Hermite, CST, Ferrite.jl, Gridap.jl, Lean 4 |
+| **F00** Preparación autónoma (3 h) | — | — | Diagnóstico 20 min · recuperación personalizada 60 · entorno Julia, VS Code y Claude Code 40 · primer ejercicio Julia 40 · introducción al proyecto y a sus tipologías estructurales 20 | **E00** Geometría y datos (coordenadas, dimensiones, procedencia) | — |
+| **F01** Elasticidad y Mecánica del Medio Continuo | ¿Cómo describir matemáticamente la deformación de un sólido y relacionarla con su estado tensional? | Cinemática, tensor de deformaciones, constitutivas, equilibrio, contorno esencial y natural, tensión y deformación plana; Julia: tensores y autovalores | 3 h 30 min: problema de elasticidad; principales en Julia; comprobación constitutiva; test; sección E01 del informe | **E01** Materiales y comportamiento elástico | Positividad de la energía elástica (Lean 4) |
+| **F02** Modelos estructurales y métodos energéticos | ¿Cómo calcular desplazamientos sin resolver todas las ecuaciones diferenciales? | Tipologías estructurales (celosías, vigas, pórticos y las del colector; programa oficial de FIM), barra y viga, elástica, energía, trabajos virtuales, fuerza unidad, Castigliano; comparación de métodos en un problema común | 4 h 30 min: flecha del brazo, analítica y en Julia; comparación de métodos energéticos; influencia de las dimensiones; gráficas; sección E02 | **E02** Brazo resistente aislado | Maxwell–Betti, Rayleigh–Ritz, Timoshenko |
+| **F03** Hiperestaticidad, flexibilidad y equilibrio | ¿Qué ocurre cuando el equilibrio no basta? | Hiperestaticidad, compatibilidad, flexibilidad, matriz de flexibilidad, introducción al método de equilibrio | 4 h 30 min: hiperestática sencilla; compatibilidad en Julia; configuraciones de refuerzo y su comparación; sección E03 | **E03** Brazo reforzado con tirante | Apoyos elásticos, movimientos impuestos, efectos térmicos, reciprocidad (Lean) |
+| **F04** Método directo de rigidez | ¿Cómo programar un ordenador para resolver una estructura de muchas barras? | GDL, matriz elemental, transformación local-global, ensamblaje, contorno, resolución, reacciones; metodología CALFEM adaptada a Julia | 6 h: completar las funciones Julia de clase; tests; costilla transversal; contraste con referencias independientes; sección E04 | **E04** Primer modelo matricial funcional | Matrices dispersas, propiedades de **K**, verificación formal del ensamblaje (Lean 4) |
+| **F05** Introducción al MEF | ¿Cómo obtener **K** sin una expresión analítica previa? | Funciones de forma, aproximación de campos, formulación débil, matrices elementales, convergencia; aplicación al proyecto | 6 h: integración de Gauss–Legendre; análisis final del colector; cargas y orientaciones; comprobaciones; conclusiones; informe E05 | **E05** Informe final reproducible en Quarto | Hermite, CST, Ferrite.jl, Gridap.jl, Lean 4 |
 
 - **Itinerarios A/B/C.** Se conservan como etiquetas de contenido dentro de cada capítulo, no como recorridos separados:
   - **A** = recuperación (Antes y F00);
@@ -76,14 +77,15 @@ e [informe de cierre de la Fase 0](informe-cierre-fase0.md).
 | Problemas resueltos e interactivos | 50 | 65 | 65 | 45 | 40 | 265 (4 h 25 min) |
 | Descanso | 20 | 20 | 20 | 20 | 20 | 100 |
 | Programación Julia guiada | 60 | 60 | 65 | 100 | 100 | 385 (6 h 25 min) |
-| Verificación, interpretación y presentación del trabajo posterior | 20 | 20 | 20 | 20 | 30 | 110 |
+| Verificación, interpretación y presentación del trabajo posterior (defensa oral evaluable, ver §3) | 20 | 20 | 20 | 20 | 30 | 110 |
 | **Total** | **240** | **240** | **240** | **240** | **240** | **1200 (20 h)** |
 
-### Carga de trabajo del alumnado (orientativa; contrastar con la guía oficial de FIM)
+### Carga de trabajo del alumnado (confirmada por el profesor el 2026-11-28)
 
 - **Presencial:** 20 h.
-- **Autónoma:** F00 3 h + preparación 25 min × 5 (≈ 2,1 h) + trabajo posterior 2,5 + 3 + 3 + 4 + 4 = 16,5 h, en total **≈ 21,6 h**.
-- **Total:** **≈ 41,6 h**.
+- **Autónoma: 30 h**, según la presencialidad del 40 % de la guía de FIM (655002). Se reparte así: F00 3 h + preparación 30 min × 5 (2 h 30 min) + trabajo posterior 3,5 + 4,5 + 4,5 + 6 + 6 = 24,5 h.
+- **Total: 50 h** (2 ECTS).
+- *Antes del 2026-11-28 la estimación era de ≈ 21,6 h autónomas. Las 8,4 h añadidas van al trabajo posterior (entregables E01–E05, que son instrumento de evaluación) y a la preparación previa; el núcleo presencial no cambia.*
 - Las ampliaciones voluntarias no computan.
 
 ---
@@ -95,7 +97,7 @@ Cabecera: *«F0x · Título — 4 h presenciales · N h de trabajo posterior»*.
 | # | Apartado | Momento |
 |:--|:--|:--|
 | 01 | Objetivos de aprendizaje (observables) | — |
-| 02 | Antes de venir a clase: lectura breve, contexto e historia, test diagnóstico | **Antes** (20–30 min) |
+| 02 | Antes de venir a clase: lectura breve, contexto e historia, test diagnóstico | **Antes** (30 min) |
 | 03 | Fundamentos y formulación | **Durante** |
 | 04 | Experimentación interactiva: predicción antes de simular | **Durante** |
 | 05 | Problemas resueltos | **Durante** |
@@ -129,13 +131,14 @@ Cabecera: *«F0x · Título — 4 h presenciales · N h de trabajo posterior»*.
 Progresión: F00 Geometría → F01 Elasticidad → F02 Resistencia y energía (brazo aislado) → F03 Hiperestaticidad (refuerzo) → F04 Cálculo matricial (estructura transversal completa) → F05 Elementos finitos (generalizar, discretizar, comparar, verificar). En cada capítulo, los apartados 03–07 de la plantilla se apoyan en este problema común. La especificación común (§9, punto 12) es previa a cualquier capítulo.
 
 - **Plantilla.** Desde F00, el alumnado recibe una plantilla Quarto (`proyecto/plantilla-informe.qmd`) con secciones E00–E05 que va completando. Resultado: **un único informe técnico reproducible** (formulación, código Julia, resultados, verificaciones). No hay trabajos independientes.
+- **Evaluación (guía de FIM 655002; decisión del 2026-11-28).** El bloque no tiene examen y cuenta un tercio de la nota de FIM. Las secciones E00–E05 del informe son los **medios de ejecución práctica** (16 %). Su presentación y defensa en clase, en el tramo «Verificación, interpretación y presentación del trabajo posterior» de cada sesión, son los **medios orales** (17 %). La nota mínima es 5 en cada instrumento. La ponderación interna de cada sección queda a criterio del profesor. **E00–E04 son individuales; E05 se elabora y se presenta en grupo** (exposición de trabajos en grupo de la metodología oficial). Cada grupo parte de los informes individuales de sus miembros; en la defensa se pregunta a cada integrante para asegurar la autoría y la comprensión individuales. El tamaño de los grupos lo fija el profesor.
 - **Progresión:**
   - E00: geometría y datos;
   - E01: materiales;
   - E02: brazo aislado;
   - E03: brazo reforzado;
   - E04: costilla matricial;
-  - E05: análisis paramétrico, verificación e informe.
+  - E05: análisis paramétrico, verificación e informe, **en grupo** (decisión del 2026-11-28).
 - **Cargas progresivas:** peso propio, espejos, orientación respecto a la gravedad, viento idealizado. Temperatura, torsión, pandeo y vibraciones van como profundización. Se introduce la relación entre rigidez y precisión óptica.
 - **Clases de dato visibles:**
   - documentado de La Africana;
@@ -289,12 +292,12 @@ La investigación web (CALFEM, fuentes históricas y de datos) puede delegarse e
 6. `planificacion/benchmarks.md`: catálogo B-xx.
 7. `planificacion/fuentes-historia-datos.md`: hitos y conjuntos de datos con URL y estado (verificado o pendiente). Nada sin verificar se presenta como hecho.
 8. `planificacion/procedencia.md`: plantilla de registro y estados de validación.
-9. `AGENTS.md` canónico, que absorbe y actualiza las reglas de `CLAUDE.md`: Julia, sesión como unidad, plantilla de capítulo, criterios de aceptación, proyecto, tecnologías al servicio de la docencia, Bloque II, 655013, `privado/`. `CLAUDE.md` queda reducido a `@AGENTS.md` + lo específico de Claude Code.
+9. `AGENTS.md` canónico, que absorbe y actualiza las reglas de `CLAUDE.md`: Julia, sesión como unidad, plantilla de capítulo, criterios de aceptación, proyecto, tecnologías al servicio de la docencia, bloque estructural (hoy Bloque III), 655013, `privado/`. `CLAUDE.md` queda reducido a `@AGENTS.md` + lo específico de Claude Code.
 10. **Identidad:**
-    - `_quarto.yml`: título, subtítulo, «FIM · Bloque II».
-    - `index.qmd`: Bloque II, destino 655013, tabla F00–F05 con pregunta, horas presenciales y autónomas, entregable; proyecto visible desde la portada, en texto, sin imágenes de terceros.
+    - `_quarto.yml`: título, subtítulo, «FIM · Bloque III» (inicialmente «Bloque II»; renombrado el 2026-11-28 según la guía 655002).
+    - `index.qmd`: Bloque III, destino 655013, tabla F00–F05 con pregunta, horas presenciales y autónomas, entregable; proyecto visible desde la portada, en texto, sin imágenes de terceros.
     - `README.md`.
-    - Solo se corrigen las denominaciones erróneas de nuestro bloque; «Bloque III» (Térmica) se respeta.
+    - Denominación final (2026-11-28): «Bloque III · Fundamentos de Ingeniería Estructural», como en la guía oficial; Bloque I = Termodinámica y Fluidos, Bloque II = Máquinas.
 11. **Protección** de `privado/` y `planificacion/`: exclusión en `project.render`, comprobación en `scripts/check_site.py` y su test. Es el único cambio de código, y es de infraestructura.
 12. `planificacion/especificacion-colector.md`: especificación común del colector docente, documental y sin código:
     - geometría paramétrica (parábola, apertura, focal, módulos);
@@ -312,15 +315,15 @@ No se añaden LICENSE, dependencias, capítulos, prototipos, código científico
 
 ## Verificación de la Fase 0
 
-- `grep -rn "Bloque 3"` no devuelve coincidencias; cada «Bloque III» se revisa a mano.
+- Denominación del bloque coherente en todo el repositorio: «Bloque III · Fundamentos de Ingeniería Estructural» (guía 655002).
 - `python3 -m unittest discover -s tests -v`, después `quarto render` y después `python3 scripts/check_site.py`: todo en verde. El test nuevo falla con un fichero señuelo temporal en `privado/` o en `planificacion/`.
 - Revisión de `index.qmd` en el navegador a 375 px y escritorio: teclado, foco y consola sin errores.
 - `CLAUDE.md` importa `@AGENTS.md` sin duplicar reglas.
-- Sumas: 240 por sesión, 1200 en total y ≈ 21,6 h autónomas.
+- Sumas: 240 por sesión, 1200 en total y 30 h autónomas (revisado el 2026-11-28; antes ≈ 21,6 h).
 - Las referencias de historia y datos tienen su estado y URL.
 - Presentación de `git diff` para tu revisión, sin commit.
 - **Informe final:** documentos generados, comprobaciones realizadas, `git diff`, cuestiones pendientes y propuesta concreta de la Fase 1.
 
 ## Única cuestión pendiente
 
-Carga no presencial oficial del Bloque II en la guía de FIM. Se confirma en la Fase 0 si la guía está en `privado/`.
+Carga no presencial del bloque estructural (Bloque III). La guía de FIM (655002) solo da la carga de la asignatura completa; ver [correspondencia curricular](correspondencia-curricular.md), decisión 6.

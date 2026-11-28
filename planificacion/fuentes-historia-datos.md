@@ -105,6 +105,53 @@ Capítulos: F01 elasticidad · F02 vigas y energía · F03 flexibilidad e hipere
 
 ---
 
+## Parte E. Fotografías propias de La Africana (FOT-xx)
+
+Fotografías del profesor de una visita a la planta. Están en `privado/`: Git
+las ignora y **no se versionan** (decisión del profesor, 2026-11-28).
+
+- **Uso:** se pueden emplear en el libro, a través del mecanismo de §E.2.
+- **Clase de dato:** DOC-LA, como observación visual. No tienen escala, así
+  que **no se miden cotas sobre ellas**.
+- **Metadatos EXIF** (comprobados con `mdls`): cámara Panasonic DMC-FZ18;
+  3264 × 2448 px; sin coordenadas GPS.
+
+| ID | Fichero (`privado/`) | Fecha EXIF | Qué se ve | Uso docente previsto |
+|:--|:--|:--|:--|:--|
+| FOT-01 | `P1060023.JPG` (vertical) | 2013-04-15 | Extremo de un colector. Pilono de perfiles galvanizados en celosía sobre zapata circular. Brazos estampados en voladizo desde el tubo de torsión. Soportes del tubo receptor y tubería aislada con codos que acompañan el giro | E00 (componentes y terminología); F02/E02 (brazo como voladizo); F04/E04 (apoyos) |
+| FOT-02 | `P1060024.JPG` | 2013-04-15 | Fila de colectores con sus pilonos intermedios y la tubería de campo sobre soportes. Se repiten los soportes del receptor a lo largo del colector | F00 (escala del campo y módulos repetidos); especificación §3.4 |
+| FOT-03 | `P1060026.JPG` | 2013-04-15 | Cara posterior: brazos de chapa estampada aligerada, con aberturas triangulares, atornillados a las facetas y unidos al tubo de torsión. A la derecha, el apoyo sobre el pilono | E02/E03 (brazo y refuerzo); F05 (del modelo de barra a una pieza 2D que pide MEF) |
+| FOT-04 | `P1060027.JPG` | 2013-04-15 | Vista general del campo con los espejos girados, los brazos vistos por detrás y las tuberías de campo | F00 (contexto); E05 (orientación θ y peso propio) |
+| FOT-05 | `P1060030.JPG` | 2013-04-15 | Filas paralelas con los espejos inclinados y sus sombras sobre el terreno | Orientación respecto a la gravedad y separación entre filas (F00, E05) |
+
+**Observaciones útiles para la especificación (cualitativas, sin cotas):**
+
+- Las fotos son coherentes con la estructura documentada de SENERtrough
+  (G-05): tubo de torsión con brazos de chapa estampada en voladizo a ambos
+  lados.
+- Respaldan el modelo de brazo aislado de E02 y la idea de refuerzo de E03.
+- Los pilonos son celosías de perfiles sobre cimentación puntual.
+
+### E.2 Uso en el libro sin versionar las fotos (propuesta para la Fase 1)
+
+1. Los **originales** permanecen en `privado/` y nunca se copian tal cual.
+2. Un script genera **derivados web** en una carpeta ignorada por Git:
+   anchura ≤ 1600 px, sin metadatos EXIF, comprimidos y con texto
+   alternativo.
+3. Los capítulos los insertan con un componente que muestra la foto si
+   existe y, si no, una alternativa textual. Así el render sin fotos (por
+   ejemplo, en CI) sigue siendo correcto y útil.
+4. Pie fijo de cada foto: «Fotografía: R. Castro Triguero, visita a La
+   Africana (2013). Uso docente; no se redistribuye».
+5. `check_site.py` comprobará que ningún original de `privado/` llega al
+   sitio. Si las fotos pueden publicarse en la web, la publicación tendrá que
+   hacerse desde un render local, porque CI no dispone de ellas.
+
+**Pendiente de decisión del profesor:** si las fotos pueden aparecer en la web
+publicada (Pages) o solo en renders locales y en clase.
+
+---
+
 ## Pendientes principales
 
 1. Apertura y focal oficiales de SENERtrough (ficha técnica de Sener).

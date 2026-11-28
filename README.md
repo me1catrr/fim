@@ -1,6 +1,6 @@
 # FIM · Fundamentos de Ingeniería Mecánica
 
-**Bloque II: Mecánica de los Medios Continuos**
+**Bloque III: Fundamentos de Ingeniería Estructural**
 *Del sólido deformable al Método de los Elementos Finitos*
 
 Máster Universitario en Ingeniería Industrial · Universidad de Córdoba.
@@ -31,7 +31,7 @@ colector cilindroparabólico inspirado en la planta termosolar La Africana.
 | F02 | Modelos estructurales y métodos energéticos | E02 · Brazo aislado |
 | F03 | Hiperestaticidad, flexibilidad y equilibrio | E03 · Brazo reforzado |
 | F04 | Método directo de rigidez | E04 · Estructura transversal |
-| F05 | Introducción al MEF | E05 · Análisis, verificación e informe |
+| F05 | Introducción al MEF | E05 · Análisis, verificación e informe (en grupo) |
 
 La asociación con las sesiones 1–5 y las dedicaciones son provisionales.
 

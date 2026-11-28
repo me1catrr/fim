@@ -32,7 +32,7 @@ Reglas:
   contenido original) **no se aplican** a recursos de terceros, que conservan
   la suya.
 - Código, texto, figuras y datos se revisan por separado.
-- Ningún material de `privado/` (guías docentes, material del Bloque I) se
+- Ningún material de `privado/` (guías docentes, material del Bloque II de FIM, Máquinas) se
   reproduce en el repositorio; solo se resume o se enlaza a la fuente pública.
 
 ## 3. Estados de validación

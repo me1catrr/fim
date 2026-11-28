@@ -43,7 +43,7 @@ equivalentes en varios lenguajes duplica el esfuerzo y reduce la profundidad.
 - El entorno Julia se fija con `Project.toml` y `Manifest.toml` en cuanto
   exista código; no antes.
 - Toda actividad mantiene una vía equivalente sin servicios de IA de pago.
-- La guía de 655013 pide conocimientos de MATLAB. El Bloque II no los
+- La guía de 655013 pide conocimientos de MATLAB. El bloque estructural (Bloque III) no los
   enseña: transmite los conceptos (matriz elemental, ensamblaje, contorno,
   resolución) en Julia. La tabla de correspondencia con CALFEM (ADR-011)
   permite reconocerlos después en código MATLAB.

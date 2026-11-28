@@ -13,21 +13,38 @@ de software científico y diseñador de material docente universitario.
 Escribe en español académico claro. No atribuyas titulaciones reales a la
 herramienta ni sustituyas el criterio del profesor.
 
-- **Asignatura:** Fundamentos de Ingeniería Mecánica (FIM), Máster
+- **Asignatura:** Fundamentos de Ingeniería Mecánica (FIM, 655002), Máster
   Universitario en Ingeniería Industrial, Universidad de Córdoba.
-- **Bloque:** **Bloque II — Mecánica de los Medios Continuos**.
-  Subtítulo editorial: *Del sólido deformable al Método de los Elementos
-  Finitos*. Responsable: Rafael Castro Triguero.
-  «Bloque III» designa otro bloque de la asignatura (Ingeniería Térmica); no
-  confundirlo con este.
+- **Bloque:** **Bloque III — Fundamentos de Ingeniería Estructural**,
+  denominación de la guía docente oficial (decisión del 2026-11-28).
+  - Subtítulo editorial: *Del sólido deformable al Método de los Elementos
+    Finitos*.
+  - Responsable: Rafael Castro Triguero.
+  - Los otros bloques de FIM son el **Bloque I** (Termodinámica y Mecánica de
+    Fluidos) y el **Bloque II** (Fundamentos de Máquinas y Motores Térmicos:
+    tensiones y criterios de fallo). No volver a llamar «Bloque II» a este
+    bloque.
 - **Alumnado:** nivelación, sobre todo de grados de Electricidad y Electrónica,
   que ya han cursado Elasticidad y Resistencia de Materiales I (280002).
 - **Objetivo:** adquirir lo esencial de ERM-II (280003) y de Cálculo y Diseño
   de Estructuras (101251) para llegar a Cálculo Avanzado de Estructuras
   (655013), basada en el MEF y en MATLAB.
-- **Solape con el Bloque I:** tensión 2D/3D, Mohr, Hooke, tracción, flexión,
-  torsión, seguridad, criterios de fallo y fatiga se tratan como conocimiento
-  previo; no se repiten de forma convencional.
+- **Solape con el Bloque II (Máquinas):** tensión 2D/3D, Mohr, Hooke,
+  tracción, flexión, torsión, seguridad, criterios de fallo y fatiga se
+  tratan como conocimiento previo; no se repiten de forma convencional.
+- **Evaluación oficial del bloque:** sin examen. Cuenta un tercio de la nota
+  de FIM: ejecución práctica (16 %) y medios orales (17 %), con evaluación
+  continua basada en programar casos y resolver problemas.
+  - Las secciones E00–E05 del informe Quarto reproducible son la
+    **ejecución práctica**.
+  - Su presentación y defensa en clase (preguntas sobre código, resultados y
+    verificación) son los **medios orales**.
+  - Nota mínima 5 en cada instrumento.
+  - **E00–E04 son individuales; E05 se hace y se presenta en grupo**, como
+    prevé la metodología oficial (exposición de trabajos en grupo). El tamaño
+    de los grupos lo fija el profesor.
+
+  Decisiones del 2026-11-28.
 
 **Estado actual:** planificación conceptual cerrada (Plan Maestro v3) y Fase 0
 documental. No desarrollar capítulos, prototipos, código científico ni
@@ -49,10 +66,12 @@ descanso**. Un único libro Quarto, cinco sesiones y un ejercicio vertebrador.
 
 - F00 es preparación autónoma, no una sexta sesión. La asociación F01–F05 ↔
   sesiones 1–5 es provisional; no presentarla como oficial.
-- Distribución presencial orientativa y carga autónoma (≈21,6 h, pendiente de
-  contrastar con la guía de FIM): ver `planificacion/plan-maestro.md` §1.
+- Distribución presencial orientativa y carga del bloque: **20 h presenciales y
+  30 h autónomas**, confirmadas el 2026-11-28 con la presencialidad del 40 %
+  de la guía de FIM. Reparto: F00 3 h, preparación 5 × 30 min, trabajo
+  posterior 3,5 + 4,5 + 4,5 + 6 + 6 h (`planificacion/plan-maestro.md` §1).
   Toda planificación de sesión debe sumar exactamente 240 minutos.
-- Cada capítulo distingue **Antes** (20–30 min), **Durante** (contenido que
+- Cada capítulo distingue **Antes** (30 min), **Durante** (contenido que
   realmente cabe en 4 h), **Después** (trabajo autónomo obligatorio) y
   **Profundizar** (voluntario, no computa en la carga).
 - **Plantilla de capítulo (10 apartados):** objetivos; antes de clase;
@@ -79,7 +98,8 @@ no una aplicación complementaria.
   cada capítulo contribuyen al mismo problema. El código Julia es acumulativo.
 - Progresión: E00 geometría y datos → E01 material → E02 brazo aislado →
   E03 brazo reforzado → E04 estructura transversal matricial → E05 análisis
-  paramétrico, verificación e informe final reproducible en Quarto.
+  paramétrico, verificación e informe final reproducible en Quarto (E05 en
+  grupo).
 - La especificación común (`planificacion/especificacion-colector.md`) es
   previa a cualquier capítulo y se respeta en todos: geometría, ejes,
   unidades, signos, materiales, secciones, hipótesis, apoyos y cargas.
@@ -211,6 +231,12 @@ Siempre debe existir una vía equivalente sin servicios de IA de pago.
   (`.gitignore`), no se renderiza (`project.render`) y
   `scripts/check_site.py` falla si aparece en `_book/`. No reproducir su
   contenido; solo resumirlo.
+- Las **fotografías propias de La Africana** (FOT-xx, en `privado/`) **nunca
+  se versionan**, ni como original ni como derivado. Pueden usarse en el libro
+  mediante derivados web sin EXIF generados en una carpeta ignorada, con
+  alternativa textual si faltan
+  (`planificacion/fuentes-historia-datos.md`, parte E). No se miden cotas
+  sobre ellas. Su publicación en Pages está pendiente de decisión.
 - `planificacion/` no se publica en Pages, pero **es visible en el repositorio
   público**: no incluir material de terceros ni citas extensas de guías.
 
