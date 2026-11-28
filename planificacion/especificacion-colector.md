@@ -101,8 +101,9 @@ La gravedad en 2D es (0, −g).
   (i) el punto de apoyo de la estructura transversal en los modelos E04–E05,
   (ii) el par gravitatorio respecto del eje (+x), M_g(θ) = −m g X_G(θ) con
   X_G = −z_G, que debe
-  equilibrar el accionamiento. En E00 se calcula el centro de gravedad
-  (ξ_G, η_G) del conjunto giratorio y se adopta **e_g = η_G (HIP)**, que
+  equilibrar el accionamiento. El centro de gravedad (ξ_G, η_G) del
+  conjunto giratorio se calcula en **F02** (tareas 3 y 4 de E00, véase §9) y
+  se adopta **e_g = η_G (HIP)**, que
   anula el par gravitatorio para cualquier θ. Situar el eje cerca del centro
   de gravedad es una práctica habitual para reducir el par de accionamiento
   (afirmación pendiente de fuente). Una rotación alrededor del vértice
@@ -264,9 +265,9 @@ presentarán como HIP.
 
 | Modelo | Capítulo | Estructura | Hereda de | Funciones Julia previstas (nombres del estudio de CALFEM) | Benchmarks |
 |:--|:--|:--|:--|:--|:--|
-| E00 | F00 | Geometría, nudos, conectividad, centro de gravedad del conjunto giratorio y elección de e_g, clases de dato | — | `geometria_colector`, `numerar_gdl` | — |
+| E00 | F00 (simbólico) y F02 (tareas 3 y 4) | En F00: geometría, ejes, nudos, conectividad y parámetros en forma simbólica, con clases de dato. En F02: secciones, masas, centroide frente a centro de masas, centro de gravedad del conjunto giratorio, elección de e_g y peso propio | — | `geometria_colector`, `numerar_gdl` | — |
 | E01 | F01 | Material; estado tensional en un punto crítico | E00 | `matriz_constitutiva`, utilidades de tensores | B-01, B-02 |
-| E02 | F02 | Brazo aislado en voladizo (peso propio + espejos, orientación) | E00, E01 | Funciones analíticas de flecha y giro; energía | B-08, B-09 |
+| E02 | F02 | Brazo aislado en voladizo (peso propio + espejos, orientación), con las tareas 3 y 4 de E00 como datos de entrada | E00, E01 | Funciones analíticas de flecha y giro; energía | B-08, B-09 |
 | E03 | F03 | Brazo reforzado con tirante (hiperestático de grado 1) | E02 | Flexibilidad; comparación con E02 ([derivación B-13](derivaciones/b13-brazo-tirante.md)) | B-11, B-13 |
 | E04 | F04 | Estructura transversal completa (pórtico o celosía plana) | E00–E03 | `rigidez_barra2d`, `rigidez_viga2d`, `ensamblar!`, `resolver`, `extraer_desplazamientos`, `esfuerzos_viga2d` | B-04…B-07, B-13…B-16, B-19 |
 | E05 | F05 | Modelo integrador: discretización, análisis paramétrico (θ, viento), verificación, precisión óptica | E00–E04 | Funciones de forma, matrices elementales por integración, convergencia | B-17, B-18, B-20 |
