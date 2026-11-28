@@ -53,7 +53,7 @@ Reglas:
 
 | ID | Recurso | Autor / organismo | URL o DOI | Licencia | Uso en FIM | Atribución exigida | Estado de verificación |
 |:--|:--|:--|:--|:--|:--|:--|:--|
-| — | *(sin entradas)* | | | | | | |
+| RT-01 | Dimensiones nominales h, b, t_w, t_f y r de seis perfiles IPE (D-09) | ArcelorMittal Commercial Sections S.A., «Sales Programme — Sections and Merchant Bars», edición 2026-V3 | https://sections.arcelormittal.com/repo/Sections/Sections_MB_ArcelorMittal_FR_EN_DE_V2026-3.pdf | Sin licencia abierta; los términos de uso (https://sections.arcelormittal.com/Terms_of_use_and_credits/EN) no permiten copiar ni distribuir | Solo cinco dimensiones nominales por perfil, citadas como dato técnico en `code/julia/referencia/generar_d09.jl` y `data/referencia/d09.json`; ni el PDF ni sus tablas de propiedades se versionan ni se publican | Cita de la fuente y la edición en el JSON y en el libro | Verificado en el PDF el 2026-11-28 (Núcleo); contraste local de propiedades sin publicar (`fuentes-historia-datos.md`, D-09) |
 
 Reglas:
 
