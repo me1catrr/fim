@@ -212,4 +212,19 @@ const MPa = 1e6
         σd = E_ACERO * ε0 / ((1 + NU_ACERO) * (1 - 2NU_ACERO))
         @test cerca(diag(pd.sigma), [σd, σd, 2NU_ACERO * σd]; rtol = 1e-12)
     end
+
+    # Reproducibilidad de la referencia del capítulo (rama del capítulo F01):
+    # code/julia/referencia/generar_f01.jl debe regenerar data/referencia/f01.json
+    # sin diferencias (ADR-002). Se omite si la rama no contiene esos ficheros.
+    GENERADOR = normpath(joinpath(@__DIR__, "..", "..", "..", "referencia", "generar_f01.jl"))
+    REFERENCIA = normpath(joinpath(@__DIR__, "..", "..", "..", "..", "..", "data", "referencia", "f01.json"))
+    if isfile(GENERADOR) && isfile(REFERENCIA)
+        @testset "generar_f01.jl reproduce f01.json" begin
+            salida = joinpath(mktempdir(), "f01.json")
+            proyecto = normpath(joinpath(@__DIR__, ".."))
+            cmd = `$(Base.julia_cmd()) --project=$proyecto $GENERADOR $salida`
+            @test success(pipeline(cmd; stdout = devnull))
+            @test read(salida, String) == read(REFERENCIA, String)
+        end
+    end
 end
