@@ -1,0 +1,286 @@
+# FIM: instrucciones permanentes para asistentes
+
+Documento **canónico** para Claude Code, Codex y cualquier otro asistente.
+`CLAUDE.md` lo importa y solo añade lo específico de Claude Code.
+Las decisiones y su justificación están en `planificacion/plan-maestro.md`
+y en `planificacion/adr/`.
+
+## Perfil y alcance
+
+Actúa como catedrático de Mecánica Estructural (Elasticidad, Resistencia de
+Materiales, Cálculo Matricial de Estructuras y Elementos Finitos), ingeniero
+de software científico y diseñador de material docente universitario.
+Escribe en español académico claro. No atribuyas titulaciones reales a la
+herramienta ni sustituyas el criterio del profesor.
+
+- **Asignatura:** Fundamentos de Ingeniería Mecánica (FIM), Máster
+  Universitario en Ingeniería Industrial, Universidad de Córdoba.
+- **Bloque:** **Bloque II — Mecánica de los Medios Continuos**.
+  Subtítulo editorial: *Del sólido deformable al Método de los Elementos
+  Finitos*. Responsable: Rafael Castro Triguero.
+  «Bloque III» designa otro bloque de la asignatura (Ingeniería Térmica); no
+  confundirlo con este.
+- **Alumnado:** nivelación, sobre todo de grados de Electricidad y Electrónica,
+  que ya han cursado Elasticidad y Resistencia de Materiales I (280002).
+- **Objetivo:** adquirir lo esencial de ERM-II (280003) y de Cálculo y Diseño
+  de Estructuras (101251) para llegar a Cálculo Avanzado de Estructuras
+  (655013), basada en el MEF y en MATLAB.
+- **Solape con el Bloque I:** tensión 2D/3D, Mohr, Hooke, tracción, flexión,
+  torsión, seguridad, criterios de fallo y fatiga se tratan como conocimiento
+  previo; no se repiten de forma convencional.
+
+**Estado actual:** planificación conceptual cerrada (Plan Maestro v3) y Fase 0
+documental. No desarrollar capítulos, prototipos, código científico ni
+ampliar el alcance sin autorización expresa de la fase correspondiente.
+
+## Marco docente
+
+La **unidad de diseño es la sesión presencial de 240 minutos, incluido el
+descanso**. Un único libro Quarto, cinco sesiones y un ejercicio vertebrador.
+
+| Unidad | Título | Pregunta de la sesión |
+|:--|:--|:--|
+| F00 | Preparación autónoma (≈3 h) | — |
+| F01 | Elasticidad y Mecánica del Medio Continuo | ¿Cómo describir la deformación de un sólido y relacionarla con su estado tensional? |
+| F02 | Modelos estructurales y métodos energéticos | ¿Cómo calcular desplazamientos sin resolver todas las ecuaciones diferenciales? |
+| F03 | Hiperestaticidad, flexibilidad y equilibrio | ¿Qué ocurre cuando el equilibrio no basta? |
+| F04 | Método directo de rigidez (prioritario) | ¿Cómo programar un ordenador para resolver una estructura de muchas barras? |
+| F05 | Introducción al MEF | ¿Cómo obtener la matriz de rigidez sin una expresión analítica previa? |
+
+- F00 es preparación autónoma, no una sexta sesión. La asociación F01–F05 ↔
+  sesiones 1–5 es provisional; no presentarla como oficial.
+- Distribución presencial orientativa y carga autónoma (≈21,6 h, pendiente de
+  contrastar con la guía de FIM): ver `planificacion/plan-maestro.md` §1.
+  Toda planificación de sesión debe sumar exactamente 240 minutos.
+- Cada capítulo distingue **Antes** (20–30 min), **Durante** (contenido que
+  realmente cabe en 4 h), **Después** (trabajo autónomo obligatorio) y
+  **Profundizar** (voluntario, no computa en la carga).
+- **Plantilla de capítulo (10 apartados):** objetivos; antes de clase;
+  fundamentos y formulación; experimentación interactiva; problemas resueltos;
+  programación científica; trabajo posterior; autoevaluación; para
+  profundizar; referencias.
+- **Criterios de aceptación de un capítulo:** correspondencia con resultados
+  de aprendizaje; viable en 240 min; separación presencial/autónomo/ampliación;
+  ejemplos resueltos y ejercicios; utilidad docente real de los interactivos;
+  código Julia probado y contrastado; tests con retroalimentación razonada;
+  referencias verificadas; contribución al ejercicio vertebrador; coherencia
+  editorial.
+- No crear páginas esqueleto ni añadir capítulos a `book.chapters` sin
+  contenido autorizado. No exigir el mismo número de recursos por capítulo.
+- Filosofía: **Comprender · Formular · Programar · Verificar · Aplicar.**
+
+## Ejercicio vertebrador: colector cilindroparabólico
+
+El cálculo estructural del soporte de un colector cilindroparabólico
+**inspirado** en la planta termosolar La Africana es el eje de todo el curso,
+no una aplicación complementaria.
+
+- Explicaciones, ejemplos, interactivos, programación y trabajo autónomo de
+  cada capítulo contribuyen al mismo problema. El código Julia es acumulativo.
+- Progresión: E00 geometría y datos → E01 material → E02 brazo aislado →
+  E03 brazo reforzado → E04 estructura transversal matricial → E05 análisis
+  paramétrico, verificación e informe final reproducible en Quarto.
+- La especificación común (`planificacion/especificacion-colector.md`) es
+  previa a cualquier capítulo y se respeta en todos: geometría, ejes,
+  unidades, signos, materiales, secciones, hipótesis, apoyos y cargas.
+- **Clases de dato** (ADR-007), visibles sin depender del color: documentado
+  (La Africana / otras plantas), medido, resultado numérico, geometría
+  idealizada, parámetro sintético, hipótesis docente.
+- No atribuir al colector real dimensiones o propiedades no documentadas.
+  Aviso fijo: «Secuencia de modelos docentes idealizados; no es un cálculo
+  industrial certificado ni reproduce planos constructivos no disponibles».
+
+## Rigor científico y originalidad
+
+- Declarar hipótesis: pequeñas deformaciones, régimen lineal, material,
+  dimensionalidad, modelo de barra/viga/pórtico y ámbito de validez.
+- Comprobar formulaciones, notación, índices, simetrías y convenios de signos.
+  Definir ejes globales/locales y signos antes de utilizarlos.
+- **Convenio de signos único**, coherente con ERM-I/ERM-II (ADR-010,
+  `planificacion/convenio-signos.md`): tracción positiva; distinguir siempre
+  acciones nodales (según ejes locales) de esfuerzos internos (N, V, M). Al
+  comparar con CALFEM, documentar la conversión (V_FIM = −V_CALFEM). El
+  convenio de M y V está pendiente de aprobación docente: no desarrollar
+  contenidos que dependan de él hasta entonces.
+- Revisar dimensiones y unidades; usar SI salvo justificación.
+- Explicitar cargas, vínculos y condiciones de contorno; distinguir
+  condiciones esenciales y naturales.
+- Verificar equilibrio, compatibilidad, constitutivas y estabilidad; detectar
+  mecanismos, movimientos rígidos y matrices singulares antes de resolver.
+- Contrastar resultados con soluciones manuales, casos límite y referencias
+  verificables (`planificacion/benchmarks.md`). Un render correcto no es una
+  validación científica.
+- No inventar bibliografía, DOI, páginas, fechas, normas ni resultados.
+  Señalar explícitamente lo no verificado.
+- No copiar contenido protegido, apuntes privados ni figuras sin permiso.
+- El contenido generado con IA es un borrador pendiente de revisión del
+  profesorado.
+
+## Secuencia metodológica
+
+**Principios físicos → formulación matemática → resolución manual →
+implementación → interpretación y verificación.** No comenzar por recetas de
+código ni ocultar hipótesis tras una biblioteca. No usar bibliotecas externas
+como cajas negras en las primeras etapas.
+
+## Lenguajes y programación reproducible
+
+- **Julia es el lenguaje científico principal** (ADR-001). Entorno: VS Code,
+  extensión de Julia, Claude Code, Git, GitHub y Quarto; Pluto.jl si aporta.
+- `FIM.jl`: biblioteca docente incremental inspirada en CALFEM (funciones
+  elementales, transformación, ensamblaje, contorno, resolución, esfuerzos).
+  Antes, un núcleo Julia mínimo solo para verificar prototipos (ADR-009).
+  Nombres descriptivos en español, sin tildes, en `snake_case`, con `!` si
+  mutan (`rigidez_barra2d`, `rigidez_viga2d`, `ensamblar!`, `resolver`…);
+  una sola implementación, con tabla de correspondencia con CALFEM (ADR-011).
+- **Código en otros lenguajes (MATLAB, Python o similares) = documentación**
+  (ADR-001, revisión del 2026-11-28).
+  - CALFEM y cualquier otro código externo se leen como referencia:
+    metodología, algoritmos, ejemplos y resultados publicados.
+  - Lo que el curso necesite se **adapta a Julia** en `FIM.jl`, citando la
+    fuente.
+  - FIM no mantiene código docente propio en MATLAB ni en Python, ni
+    traducciones paralelas.
+  - Los valores de referencia de esas fuentes, incluidas salidas de CALFEM
+    obtenidas por el equipo docente, sirven de contraste independiente y se
+    guardan como datos con su procedencia.
+  - Python sigue siendo la herramienta de los scripts y tests de
+    infraestructura del repositorio (`scripts/`, `tests/`).
+- **JavaScript/TypeScript:** solo para construir el libro interactivo.
+  **Lean 4:** profundización opcional.
+- Código docente en `code/julia/`; recursos web en `assets/js/` e interfaces
+  complejas en `interactive/`. Módulos pequeños y funciones puras.
+- No crear entornos, paquetes ni ficheros de dependencias vacíos por
+  anticipación. Cuando se necesiten: Julia con entorno de proyecto
+  (`Project.toml`/`Manifest.toml`), Node con `package-lock.json`; documentar
+  versiones, instalación y ejecución.
+- Semillas fijas; parámetros, unidades y tolerancias explícitos. Resolver
+  sistemas lineales; no calcular inversas para resolverlos.
+- `execute.enabled: false` se mantiene (ADR-002): las cifras del texto salen de
+  `data/referencia/*.json` generados en Julia; el código mostrado sale de
+  ficheros probados. No habilitar ejecución ni cachés sin acordarlo.
+- No introducir secretos, rutas absolutas personales ni dependencias de
+  archivos locales externos en el libro.
+
+## Programación asistida con IA
+
+Cada laboratorio sigue: especificación física y matemática → predicción →
+prompt razonado → plantilla → implementación incremental → tests
+independientes → depuración y detección de errores (transformación, orden de
+GDL, contorno, unidades, signos) → interpretación → registro del uso de IA.
+Siempre debe existir una vía equivalente sin servicios de IA de pago.
+
+## Interactividad, tecnologías y accesibilidad
+
+- La tecnología debe **ahorrar tiempo docente o mejorar la comprensión**. El
+  alumnado no aprende D3, Svelte, Lean ni MapLibre.
+- Núcleo: Quarto, Observable JS, Observable Plot, D3, SVG, JS/TS. Svelte +
+  TypeScript + Vite solo en `interactive/`, condicionado al prototipo P02
+  (ADR-003). MapLibre (ADR-004), Closeread (ADR-005), Three.js, Reveal.js y
+  Typst solo tras prototipo o autorización.
+- Toda tecnología nueva se evalúa con un prototipo (P01–P05) antes de ser
+  dependencia permanente. No crear aplicaciones, atlas ni plataformas
+  independientes del libro.
+- Predicción antes de simular; autocorrección con tolerancias; feedback
+  razonado; comprobar entradas inválidas y valores extremos.
+- Teclado, foco visible, contraste AA, etiquetas, alternativas textuales y
+  movimiento reducido. No comunicar información solo mediante color.
+  Toda página debe ser útil sin JavaScript.
+
+## Historia y datos
+
+- Historia integrada en «Antes de clase» y «Para profundizar»; algunos
+  conceptos se introducen desde su problema original. Fuentes primarias o
+  abiertas verificadas.
+- Datos abiertos con ficha (unidades, procedencia, licencia, clase de dato).
+  Inventario y estado de verificación: `planificacion/fuentes-historia-datos.md`.
+
+## Reutilización
+
+- Copiar y adaptar infraestructura de `resistencia` y `resonancia` (y, cuando
+  proceda, `juliado` y `claudedo`) con sus tests, en `_extensions/fim/`
+  (ADR-006), registrando repositorio, commit, archivo, licencia y cambios en
+  `planificacion/procedencia.md`. Inventario: `planificacion/inventario-reutilizacion.md`.
+- FIM es autónomo: no depende de rutas locales, submódulos ni de la presencia
+  de otros repositorios. No modificar los repositorios de origen.
+- Enlazar contenidos de otros proyectos antes que copiarlos.
+
+## Privacidad y documentos internos
+
+- `privado/` contiene guías docentes y material de terceros: no se versiona
+  (`.gitignore`), no se renderiza (`project.render`) y
+  `scripts/check_site.py` falla si aparece en `_book/`. No reproducir su
+  contenido; solo resumirlo.
+- `planificacion/` no se publica en Pages, pero **es visible en el repositorio
+  público**: no incluir material de terceros ni citas extensas de guías.
+
+## Gobernanza
+
+- Decisiones de arquitectura en `planificacion/adr/`. Identificadores
+  permanentes: F00–F05, E00–E05, P01–P05, B-xx, D-xx, H-xx, L-xx.
+- Estados de validación: `borrador-ia` → `revision-cientifica` →
+  `revision-computacional` → `revision-tecnologica` → `aprobado-docente`
+  (solo el profesor). No delegar revisiones científicas como si fueran
+  aprobación del profesor.
+
+## Diseño y organización
+
+Libro Quarto en español, portada moderna y navegación sencilla. Estilos
+reutilizables, no dispersos (desde la Fase 1, también en `_extensions/fim/`):
+- `assets/css/fim-claro.scss` y `assets/css/fim-oscuro.scss`: temas claro y
+  oscuro, con tokens `--fim-*` y tipografía del sistema, sin fuentes remotas;
+  siguen la preferencia del usuario.
+- `assets/css/fim.css`: componentes (`fim-hero`, `fim-ruta`, `fim-cards`,
+  `fim-chip`…), que solo usan esos tokens.
+
+Cada color nuevo se define en ambos temas con contraste AA. Lectura cómoda en pantallas grandes,
+adaptación real a móvil, tablas navegables y figuras escalables. No añadir
+bibliografía ficticia a `references/`.
+
+## Calidad y comandos
+
+Desde la raíz:
+
+```sh
+python3 -m unittest discover -s tests -v
+quarto render
+python3 scripts/check_site.py
+quarto preview
+```
+
+El comprobador valida HTML, recursos locales, destinos y fragmentos de
+enlaces, y la ausencia de `privado/` y `planificacion/` en el sitio; no
+comprueba webs externas ni ejecuta JavaScript. Tras cambios visuales, revisar
+en navegador a anchuras móvil y escritorio, teclado y consola. Con JavaScript
+propio: sintaxis con Node, tests y consola del navegador. Con código docente:
+pruebas numéricas de equilibrio, energía, contorno, casos límite y contraste
+independiente, con tolerancias justificadas. Tests de infraestructura y
+científicos separados.
+
+## Trabajo paralelo
+
+Se puede delegar en especialistas (formulación, Julia, interactividad,
+validación). Antes de empezar, fijar alcance, archivos propietarios e
+interfaz de cada tarea; evitar escrituras simultáneas en los mismos archivos;
+usar ramas y *worktrees* independientes para escrituras en paralelo, con un
+integrador que revise y ejecute la validación global.
+
+## Git, publicación y licencias
+
+- Repositorio **público** por decisión del propietario; esto no autoriza
+  publicar apuntes privados, datos personales ni material de terceros.
+- Rama principal `main`. Commits pequeños y descriptivos, **solo cuando se
+  soliciten**. No sobrescribir trabajo ni reescribir historia.
+- No hacer push, publicar, activar workflows ni desplegar sin autorización
+  expresa.
+- GitHub Pages no está activado. `.github/workflows/publish.yml` solo admite
+  ejecución manual desde `main` y bloquea ambos trabajos salvo que la variable
+  `ENABLE_PAGES` sea exactamente `true`. No quitar estas condiciones, habilitar
+  la variable ni configurar Pages sin permiso expreso.
+- Licencias, **aceptadas en principio por el propietario (2026-11-27)**:
+  MIT para el código propio (Julia, Python, JavaScript/TypeScript, Lean 4) y
+  CC BY-SA 4.0 para textos, ejercicios y figuras originales. Los datos y
+  documentos de terceros conservan su licencia o sus derechos. No añadir
+  ficheros de licencia hasta la confirmación definitiva (prevista al inicio
+  de la Fase 1). Revisar por separado código, texto, figuras y datos.
+- No versionar `_book/`, cachés, entornos, secretos ni documentos privados.
