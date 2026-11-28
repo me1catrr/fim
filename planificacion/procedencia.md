@@ -23,6 +23,7 @@ que se incorporen al libro.
 | R-12 | Modelo de `LICENSE-CONTENIDO` y `CITATION.cff` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `LICENSE-CONTENIDO, CITATION.cff` | MIT | adaptar | Textos de FIM; exclusión de las fotos FOT-xx | — | 2026-11-28 | R. Castro Triguero (asistido por IA) |
 | R-13 | Patrón servidor + DevTools de `scripts/revisar_componentes.mjs` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `scripts/lib/navegador.mjs` | MIT | referencia | Código nuevo; solo se toma la idea | — | 2026-11-28 | R. Castro Triguero (asistido por IA) |
 | R-14 | Ideas de `::: retro` y parser con coma decimal | resonancia (github.com/me1catrr/resonancia) | `4491572` | `recursos/js/ejercicios.js` | MIT | referencia | Reimplementado en `ejercicios-core.js` | — | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-15 | Escritor JSON de `code/julia/FIM.jl/src/referencia.jl` (`escribir_referencia`) | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `scripts/generar_referencia_e01.jl` | MIT | adaptar | Escape JSON correcto (el original usaba `repr`), `nothing` → `null`, claves ordenadas, `NamedTuple` como objeto, bloque de metadatos, escritura atómica, lector y comparación tolerante | `code/julia/FIM.jl/test/test_referencia.jl` (nuevo) | 2026-11-28 | Línea Núcleo (asistida por IA); registrado por la coordinadora |
 
 Todos los componentes copiados o adaptados conservan en su cabecera el aviso
 MIT y la referencia a este registro. Los repositorios de origen no se han
