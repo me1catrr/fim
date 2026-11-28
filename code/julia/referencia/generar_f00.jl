@@ -94,6 +94,7 @@ documento = (
         biapoyada = (
             L_m = dato(Lv), P_kN = dato(Pv / kN),
             M_max_kNm = momento_maximo_biapoyada(Lv, Pv) / kN,
+            M_PL8_kNm = Pv * Lv / 8 / kN,          # error esperado: fórmula de carga repartida
         ),
         mohr = (
             sigma_x_MPa = dato(σx / MPa), sigma_y_MPa = dato(σy / MPa), tau_xy_MPa = dato(τ / MPa),
@@ -106,6 +107,7 @@ documento = (
         A2_mm2 = dato(d.area_tirante / mm2),
         alfa_grados = rad2deg(α),
         N1_kN = N[1] / kN, N2_kN = N[2] / kN,
+        N2_con_cos_kN = d.P / cos(α) / kN,     # error esperado: componente horizontal en lugar de vertical
         sigma2_MPa = tension_normal(N[2], d.area_tirante) / MPa,
     ),
 )

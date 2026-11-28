@@ -184,17 +184,23 @@ end
     @test abs(v("recuperacion.mohr.sigma_2_MPa")) ≤ RTOL * 80                      # «σ₂ resulta nula» (figura de Mohr)
 end
 
-@testset "index.qmd · valores de diagnóstico tecleados" begin
-    # El componente .diagnostico obliga hoy a escribir `valor="…"` a mano. Este
-    # test comprueba que esos valores coinciden con las claves del JSON que los
-    # justifican (F/k1 y F/k2: el alargamiento de un solo muelle), para que
-    # no queden desfasados.
+@testset "Errores esperados de los diagnósticos" begin
+    # Los diagnósticos «valor» leen estos valores del JSON (fuente=). Deben
+    # corresponder al error que describen y distinguirse de la respuesta
+    # correcta con holgura frente a la tolerancia del ejercicio (≤ 1 %).
+    v = valor_json
+    @test isapprox(v("diagnostico.muelles.F_sobre_k2_mm"), 3 / 1; rtol = RTOL)      # F/k2
+    @test isapprox(v("diagnostico.muelles.F_sobre_k1_mm"), 3 / 2; rtol = RTOL)      # F/k1 = u1
+    @test isapprox(v("recuperacion.biapoyada.M_PL8_kNm"), 8 * 3 / 8; rtol = RTOL)   # P L / 8
+    @test isapprox(v("primer_ejercicio.N2_con_cos_kN"), 10 / cos(atan(1.5, 2.0)); rtol = RTOL)
+    separado(a, b) = abs(a - b) > 0.05 * abs(b)
+    @test separado(v("diagnostico.muelles.F_sobre_k2_mm"), v("diagnostico.muelles.u2_mm"))
+    @test separado(v("diagnostico.muelles.F_sobre_k1_mm"), v("diagnostico.muelles.u2_mm"))
+    @test separado(v("recuperacion.biapoyada.M_PL8_kNm"), v("recuperacion.biapoyada.M_max_kNm"))
+    @test separado(v("primer_ejercicio.N2_con_cos_kN"), v("primer_ejercicio.N2_kN"))
+    # Ningún diagnóstico del capítulo teclea valores (ADR-002).
     qmd = read(joinpath(RAIZ, "chapters", "f00-preparacion", "index.qmd"), String)
-    bloque = match(r"\{#f00-diag-muelles .*?\n:::\n:::"s, qmd)
-    @test bloque !== nothing
-    valores = [parse(Float64, m[1]) for m in eachmatch(r"caso=\"valor\" valor=\"([^\"]+)\"", bloque.match)]
-    @test sort(valores) == sort([valor_json("diagnostico.muelles.F_sobre_k1_mm"),
-                                 valor_json("diagnostico.muelles.F_sobre_k2_mm")])
+    @test !occursin(r"caso=\"valor\" valor=", qmd)
 end
 
 end

@@ -366,13 +366,13 @@ $$
 
 Resuélvelo. ¿Cuánto vale el desplazamiento del extremo libre, $u_2$?
 
-::: {.diagnostico caso="valor" valor="3"}
+::: {.diagnostico caso="valor" fuente="f00 diagnostico.muelles.F_sobre_k2_mm"}
 Ese es el alargamiento del muelle 2 solo, $F/k_2$. El extremo libre se
 desplaza además lo que se alarga el muelle 1: en serie, las
 **flexibilidades** se suman. Repasa el [apartado 2.5](#sec-rec-algebra).
 :::
 
-::: {.diagnostico caso="valor" valor="1.5"}
+::: {.diagnostico caso="valor" fuente="f00 diagnostico.muelles.F_sobre_k1_mm"}
 Ese es $u_1 = F/k_1$, el desplazamiento del nudo intermedio. Te falta sumar el
 alargamiento del muelle 2. Repasa el [apartado 2.5](#sec-rec-algebra).
 :::
@@ -520,6 +520,12 @@ En una viga biapoyada con carga hacia abajo se tracciona la fibra
 ::: {.diagnostico caso="factor" factor="2"}
 Te sale el doble: cada apoyo recibe $P/2$, no $P$. El momento en el centro es
 $(P/2)\cdot(L/2)$.
+:::
+
+::: {.diagnostico caso="valor" fuente="f00 recuperacion.biapoyada.M_PL8_kNm"}
+Te sale la mitad, $P\,L/8$: ese es el momento máximo con la carga **repartida**
+uniformemente, $q\,L^2/8$ con $q\,L = P$. Aquí la carga es puntual y está en
+el centro: $M_\text{máx} = (P/2)\cdot(L/2)$.
 :::
 
 ::: pista
@@ -1187,6 +1193,13 @@ sistema es $\mathbf A\,\mathbf N = -\mathbf F$, con el signo menos.
 
 ::: {.diagnostico caso="unidades"}
 El código trabaja en N; el resultado se pide en kN (divide entre 1000).
+:::
+
+::: {.diagnostico caso="valor" fuente="f00 primer_ejercicio.N2_con_cos_kN"}
+Has usado $P/\cos\alpha$: es la componente equivocada. Quien sostiene la
+carga vertical es la componente **vertical** del tirante,
+$N_2\operatorname{sen}\alpha$; repasa la resolución manual del
+apartado 4.1 ($\textstyle\sum F_Y = 0$).
 :::
 
 ::: pista

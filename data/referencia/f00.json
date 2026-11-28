@@ -8,7 +8,7 @@
     "julia": "1.12.3",
     "condicion": 6.0,
     "huellas": {
-      "code/julia/referencia/generar_f00.jl": "sha256:06f284d68f4338fff3322870101cca0d3fd051cebac6916b3c343e7d37e887f9",
+      "code/julia/referencia/generar_f00.jl": "sha256:af08254fbb559906b04bba091ae98aabf4f275ce39506604f2c97e83fcdc3bfe",
       "code/julia/f00/primer_ejercicio.jl": "sha256:f6d22ed6b8d7a65125cab234d0a057539474e95615a578ca72bb75b2e8deca8f",
       "code/julia/f00/diagnostico.jl": "sha256:28313ca59551b60912b065d2a4f150bb5d53e591da3066ac83a04e32518248d7",
       "code/julia/FIM.jl/src/FIM.jl": "sha256:e0ce7e917404a2820abc796c5b276087a62ab33c24218ad9b18027894105f68d",
@@ -114,7 +114,8 @@
     "biapoyada": {
       "L_m": 3.0,
       "P_kN": 8.0,
-      "M_max_kNm": 6.0
+      "M_max_kNm": 6.0,
+      "M_PL8_kNm": 3.0
     },
     "mohr": {
       "sigma_x_MPa": 80.0,
@@ -134,6 +135,7 @@
     "alfa_grados": 36.86989764584402,
     "N1_kN": -13.333333333333336,
     "N2_kN": 16.666666666666668,
+    "N2_con_cos_kN": 12.5,
     "sigma2_MPa": 83.33333333333333
   }
 }
