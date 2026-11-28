@@ -1,3 +1,8 @@
 {
+  "f04-costilla-esfuerzos": "ffc7fc52914302ac4367b342c1e9e05e3a899cd1ee9c6133c2328bd3aedd305c",
+  "f04-ensamblaje": "372ee6f00c8871a41b78b7a853270cbb9df1309bd3bc985a0493575733822eb0",
+  "f04-flujo": "00ee4c8d181f9ef1385f71123d6c3c6a4dfba27912d68a8e925d90384683cd0c",
+  "f04-particion": "da58e95bed054e5c05473eacf648a892592ee6b1e72f58febfa798e1c386b638",
+  "f04-portico-esfuerzos": "380c27b388f57f9c0bcb4fab8e0cb53e62616fab41f5260076668809d816ca89",
   "muestra-tensor-deformacion": "3dc89a2f1d5afc077320a85fab8f17b76b423959f2e8c756ef01ce9e73608fb9"
 }

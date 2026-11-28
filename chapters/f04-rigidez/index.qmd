@@ -1,0 +1,989 @@
+---
+title: "F04 · Método directo de rigidez"
+subtitle: "¿Cómo programar un ordenador para resolver una estructura de muchas barras?"
+capitulo-id: F04
+preguntas: preguntas.yml
+resources:
+  - ../../data/referencia/f04.json
+---
+
+*F04 · Método directo de rigidez — 4 h presenciales · 6 h de trabajo posterior* (cifras de `temario.toml`).
+
+**Entregable:** E04 · Primer modelo matricial funcional: la costilla transversal del colector.
+
+## 01 · Objetivos de aprendizaje
+
+Al terminar la sesión y el trabajo posterior serás capaz de:
+
+1. **Numerar** los grados de libertad (gdl) de una estructura plana de barras y vigas y **escribir** la topología de cada elemento.
+2. **Deducir e interpretar** la matriz de rigidez de la barra articulada y del elemento viga-pórtico en ejes locales, y **transformarla** a globales con $\mathbf K_e = \mathbf T^{\mathsf T}\bar{\mathbf K}_e\mathbf T$.
+3. **Ensamblar** la matriz de rigidez y el vector de cargas globales, incluidas las cargas nodales equivalentes y los muelles.
+4. **Imponer** las condiciones de contorno por partición, **resolver** sin calcular inversas y **obtener** las reacciones.
+5. **Recuperar** los esfuerzos $N$, $V$ y $M$ de cada elemento con el convenio de ADR-010 y **dibujarlos** del lado traccionado.
+6. **Detectar** mecanismos antes de resolver y **verificar** el resultado con equilibrio, energía, simetría y referencias independientes.
+7. **Programar** en Julia, con `FIM.jl`, el primer modelo matricial de la costilla del colector (E04).
+
+Competencias de la guía de FIM a las que contribuye: cálculo de estructuras, aplicación de métodos numéricos y uso de las TIC. Corresponde al núcleo del cálculo matricial de Cálculo y Diseño de Estructuras (101251) y es el fundamento explícito de Cálculo Avanzado de Estructuras (655013).
+
+## 02 · Antes de venir a clase
+
+::: antes
+**30 minutos de trabajo autónomo.** Lee este apartado y la ficha histórica, repasa la rigidez axil de una barra ($EA/L$) y los coeficientes de rigidez de la viga ($4EI/L$, $2EI/L$, $6EI/L^2$, $12EI/L^3$) de ERM y de F03, y haz el test diagnóstico.
+:::
+
+**Lo que ya sabes.** En F02 calculaste desplazamientos con métodos energéticos; en F03 resolviste estructuras hiperestáticas eligiendo redundantes y escribiendo ecuaciones de compatibilidad: el **método de flexibilidad**, cuyas incógnitas son fuerzas. Funciona muy bien a mano, pero cada estructura exige decisiones de ingenio: qué redundante, qué corte, qué ecuación.
+
+**La idea de hoy.** El **método directo de rigidez** invierte el planteamiento: las incógnitas son los **desplazamientos de los nudos**. Cada barra se describe con una matriz que dice qué fuerzas hacen falta en sus extremos para imponer unos desplazamientos dados; las matrices se suman, nudo a nudo, en una matriz global; se imponen los apoyos y se resuelve un sistema lineal. Los pasos son siempre los mismos, sea la estructura isostática o hiperestática, tenga tres barras o tres mil: es un **algoritmo**, y por eso se puede programar.
+
+**Por qué importa en el proyecto.** La costilla transversal del colector, con sus dos brazos unidos al tubo de torsión, ya no se resuelve cómodamente a mano. En E04 la programarás con `FIM.jl`, y en F05 descubrirás que el método de los elementos finitos es este mismo algoritmo con otras matrices elementales.
+
+::: {.historia titulo="1956: rigidez y flecha de estructuras complejas"}
+En septiembre de 1956, M. J. Turner, R. W. Clough, H. C. Martin y L. J. Topp publicaron en el *Journal of the Aeronautical Sciences* (vol. 23, n.º 9, pp. 805–823) el artículo «Stiffness and deflection analysis of complex structures» («Análisis de la rigidez y la flecha de estructuras complejas»). Casi a la vez, entre 1954 y 1955, J. H. Argyris publicó en la revista *Aircraft Engineering* una serie de artículos titulada «Energy theorems and structural analysis» («Teoremas de energía y análisis estructural»).
+
+**El problema de origen.** Las dos publicaciones aparecieron en revistas de ingeniería aeronáutica, y el título de 1956 habla de estructuras «complejas»: muchas piezas y muchas incógnitas. Qué estructura concreta y qué medios de cálculo usaron sus autores queda pendiente de comprobar en las fuentes (ver abajo).
+
+**Conexión con este capítulo.** El título de 1956 resume la pregunta de la sesión: rigidez y flecha de estructuras con muchas piezas. La respuesta es una formulación **matricial**, que reduce el cálculo a operaciones repetitivas que un ordenador ejecuta sin cansarse. Clough acuñaría poco después el nombre de *elementos finitos*, al que llegarás en F05 (registro H-24).
+
+::: reflexion
+¿Qué decisiones de ingenio de F03 desaparecen cuando las incógnitas son los desplazamientos de los nudos? Lo trabajas en la última pregunta del test diagnóstico.
+:::
+
+::: fuentes
+- M. J. Turner, R. W. Clough, H. C. Martin y L. J. Topp, «Stiffness and deflection analysis of complex structures», *Journal of the Aeronautical Sciences* 23(9), 805–823, septiembre de 1956. <https://doi.org/10.2514/8.3664> (título, autores, volumen, número, páginas y fecha comprobados en los metadatos de Crossref el 28/11/2026). Registro H-23.
+- J. H. Argyris, «Energy theorems and structural analysis», *Aircraft Engineering*, serie de octubre de 1954 a mayo de 1955; la parte de febrero de 1955 es el vol. 27, n.º 2, pp. 42–58. <https://doi.org/10.1108/eb032525> (metadatos de Crossref comprobados el 28/11/2026). Registro H-22.
+- El contexto industrial concreto del artículo de 1956 (empresa, aeronave y ordenador empleados) queda **pendiente** de comprobar en el original o en una fuente secundaria verificada; por eso no se incluye aquí.
+:::
+:::
+
+**Test diagnóstico** (≈ 11 min, sin nota). La celosía de la @fig-f04-celosia, que resolverás en clase, es de acero con $E =$ {{< num f04 celosia.E_GPa dec=0 unidad=GPa >}}. La barra 2 mide $L_2 =$ {{< num f04 celosia.L.2 dec=1 unidad=m >}} y su sección es $A_2 =$ {{< num f04 celosia.A_cm2.2 dec=0 unidad=cm² >}}.
+
+{{< include figuras/_fig-celosia.qmd >}}
+
+{{< pregunta f04-d01 >}}
+
+{{< pregunta f04-d02 >}}
+
+{{< pregunta f04-d03 >}}
+
+{{< pregunta f04-d04 >}}
+
+## 03 · Fundamentos y formulación
+
+::: durante
+**Sesión presencial.** Teoría y formulación en pizarra (45 min) en dos bloques, con actividades breves. Las deducciones completas están en el texto para el repaso posterior; en clase se razona su significado físico. El guion de minutos está al final del capítulo.
+:::
+
+::: hipotesis
+En todo el capítulo:
+
+- **pequeños desplazamientos y pequeñas deformaciones**: el equilibrio se plantea en la geometría inicial;
+- material **elástico lineal**; elementos **prismáticos** (sección constante);
+- **barra articulada**: solo axil; **viga-pórtico**: Euler–Bernoulli con axil, sin deformación por cortante, con axil y flexión desacoplados;
+- estructuras **planas**, cargadas en su plano; análisis **estático**; sin pandeo (itinerario C).
+
+Ámbito de validez: estructuras de barras esbeltas en régimen elástico, con desplazamientos pequeños frente a sus dimensiones.
+:::
+
+::: convenio
+**Tres sistemas de referencia (ADR-012).** Los modelos del colector se calculan en el **sistema computacional 2D**: $X_{2D} = -z$ (a la derecha en el dibujo), $Y_{2D} = y$ (hacia arriba) y giro $\varphi = \theta_x$, antihorario positivo. Cada elemento tiene sus **ejes locales**: $\bar x$ del nudo $i$ al $j$ e $\bar y$ = $\bar x$ girado $+90°$.
+
+**Dos tipos de signo (ADR-010).** Las **acciones nodales** (fuerzas, momentos, desplazamientos y giros de los extremos) son positivas según los ejes del sistema en que se expresan. Los **esfuerzos internos** siguen el convenio de ERM: $N > 0$ a tracción, $M > 0$ si tracciona la fibra $\bar y < 0$ y $V > 0$ según $+\bar y$ en la cara de normal $+\bar x$, con $\mathrm dM/\mathrm d\bar x = -V$. Coincide con CALFEM en $N$, $V$ y $M$.
+:::
+
+### 3.0 · Punto de partida
+
+{{< include figuras/_fig-partida.qmd >}}
+
+::: {#f04-partida .ejercicio tipo="oral" nivel="1" clase="si" duracion="2"}
+En parejas, un minuto cada uno: una barra de rigidez axil $k$ tiene el extremo $i$ fijo. Si impones al extremo $j$ un alargamiento $\delta$, ¿qué fuerza hace falta en $j$? ¿Y qué fuerza aparece en $i$?
+
+::: solucion
+En $j$, $F_j = k\,\delta$ en el sentido del alargamiento; en $i$, la reacción $F_i = -k\,\delta$, igual y opuesta. Esa pareja de números, «fuerzas en los extremos producidas por un desplazamiento unidad», es exactamente una **columna de la matriz de rigidez** del elemento (3.2).
+:::
+:::
+
+### 3.1 · Grados de libertad y numeración
+
+Un **grado de libertad** es cada componente independiente del movimiento de un nudo. En el plano:
+
+- en una **celosía** de barras articuladas, cada nudo tiene dos: $(u_X, u_Y)$; los giros no intervienen, porque las barras no transmiten momentos;
+- en un **pórtico**, cada nudo tiene tres: $(u_X, u_Y, \varphi)$.
+
+Se numeran **nudo a nudo**, en ese orden y desde 1 (`numerar_gdl` de `FIM.jl`, como `create_dofs` de CALFEM Python): con $m$ gdl por nudo, el componente $k$ del nudo $n$ es el gdl $(n-1)\,m + k$. En la celosía de la @fig-f04-celosia ($m = 2$), el nudo 3 tiene los gdl 5 y 6.
+
+{{< include figuras/_fig-numeracion.qmd >}}
+
+La **topología** de un elemento es la lista de los gdl globales de sus extremos, primero los de $i$ y después los de $j$: la barra 3, del nudo 2 al 3, tiene la topología $(3, 4, 5, 6)$. Es la fila de la tabla `edof` de CALFEM y la devuelve `gdl_elemento`. El orden $i \to j$ fija además el eje $\bar x$ del elemento.
+
+::: {#f04-gdl .ejercicio tipo="numerico" nivel="1" clase="si" duracion="2" fuente="f04 e04.gdl_phi_nudo4" tolrel="0.001"}
+La costilla de E04 (@fig-f04-costilla, en el apartado 06) tiene 5 nudos con 3 gdl cada uno. ¿Qué número global tiene el giro $\varphi$ del nudo 4?
+
+::: {.diagnostico caso="valor" fuente="f04 e04.gdl_phi_nudo4_por_componentes"}
+Has numerado **por componentes** (primero todos los $u_X$, después los $u_Y$ y luego los $\varphi$). Es una numeración válida, pero no la del curso ni la de CALFEM: con `numerar_gdl`, los tres gdl de cada nudo son consecutivos.
+:::
+
+::: {.diagnostico caso="otro"}
+No coincide con ningún error típico. Comprueba la fórmula $(n-1)\,m + k$ con $n = 4$, $m = 3$ y $k = 3$, y que la numeración empieza en 1, no en 0.
+:::
+
+::: solucion
+$(4-1)\cdot 3 + 3 =$ {{< num f04 e04.gdl_phi_nudo4 dec=0 >}}. Los gdl del nudo 4 son el 10, el 11 y el 12.
+:::
+:::
+
+### 3.2 · Matriz de rigidez elemental de la barra
+
+Una barra articulada de longitud $L$, sección $A$ y módulo $E$ solo trabaja a axil. En sus **ejes locales**, con los gdl $(\bar u_i, \bar v_i, \bar u_j, \bar v_j)$, el axil es $N = \dfrac{EA}{L}(\bar u_j - \bar u_i)$, y las fuerzas en los extremos son $\bar f_i = -N$ y $\bar f_j = +N$ según $\bar x$:
+
+$$
+\begin{pmatrix}\bar f_{xi}\\ \bar f_{yi}\\ \bar f_{xj}\\ \bar f_{yj}\end{pmatrix}
+= \frac{EA}{L}
+\begin{pmatrix}
+1 & 0 & -1 & 0\\
+0 & 0 & 0 & 0\\
+-1 & 0 & 1 & 0\\
+0 & 0 & 0 & 0
+\end{pmatrix}
+\begin{pmatrix}\bar u_i\\ \bar v_i\\ \bar u_j\\ \bar v_j\end{pmatrix},
+\qquad \bar{\mathbf f}_e = \bar{\mathbf K}_e\,\bar{\mathbf u}_e .
+$$ {#eq-barra-local}
+
+{{< include figuras/_fig-columnas.qmd >}}
+
+**Significado físico.** La columna $k$ de $\bar{\mathbf K}_e$ son las fuerzas que hay que aplicar en los extremos para producir un desplazamiento unidad en el gdl $k$ con los demás nulos. Las filas de $\bar v$ son nulas: una barra articulada no ofrece rigidez transversal. Toda matriz de rigidez elemental es **simétrica** (reciprocidad) y **singular**: un movimiento de sólido rígido no la deforma y no requiere fuerzas. La de la barra tiene rango 1 (una sola forma de deformarse: alargarse) y su núcleo, dimensión 3 (dos traslaciones y un giro).
+
+::: {#f04-k-barra .ejercicio tipo="numerico" nivel="1" clase="si" duracion="2" fuente="f04 celosia.k_MN.1" tolrel="0.005"}
+La barra 1 de la celosía tiene $A_1 =$ {{< num f04 celosia.A_cm2.1 dec=0 unidad=cm² >}} y $L_1 =$ {{< num f04 celosia.L.1 dec=1 unidad=m >}}. ¿Cuánto vale el término $\bar K_{11} = EA/L$ de su matriz local, en MN/m (escribe solo el número)?
+
+::: {.diagnostico caso="unidades"}
+El orden de magnitud no cuadra: revisa el paso de cm² a m² ($10^{-4}$) y que se pide en MN/m ($10^{6}$ N/m).
+:::
+
+::: {.diagnostico caso="otro"}
+No coincide con ningún error típico. ¿Has multiplicado por $L$ en lugar de dividir?
+:::
+
+::: solucion
+$EA_1/L_1 =$ {{< num f04 celosia.k_MN.1 dec=0 >}}&nbsp;MN/m. Es la fuerza, en MN, que alarga la barra un metro (dentro de la hipótesis lineal, solo como medida de rigidez).
+:::
+:::
+
+### 3.3 · Transformación de ejes locales a globales
+
+Para sumar las contribuciones de barras con orientaciones distintas, todas deben expresarse en los **mismos ejes**: los globales. Si $\bar x$ forma el ángulo $\beta$ con $X_{2D}$ (@fig-f04-barra-local), con $c = \cos\beta$ y $s = \sin\beta$, los desplazamientos de cada nudo se proyectan así:
+
+$$
+\bar{\mathbf u}_e = \mathbf T\,\mathbf u_e,\qquad
+\mathbf T =
+\begin{pmatrix}
+c & s & 0 & 0\\
+-s & c & 0 & 0\\
+0 & 0 & c & s\\
+0 & 0 & -s & c
+\end{pmatrix}.
+$$ {#eq-transformacion}
+
+$\mathbf T$ es **ortogonal** ($\mathbf T^{-1} = \mathbf T^{\mathsf T}$), así que las fuerzas se transforman igual: $\mathbf f_e = \mathbf T^{\mathsf T}\bar{\mathbf f}_e$. Sustituyendo en @eq-barra-local:
+
+$$
+\mathbf K_e = \mathbf T^{\mathsf T}\bar{\mathbf K}_e\,\mathbf T
+= \frac{EA}{L}
+\begin{pmatrix}
+c^2 & cs & -c^2 & -cs\\
+cs & s^2 & -cs & -s^2\\
+-c^2 & -cs & c^2 & cs\\
+-cs & -s^2 & cs & s^2
+\end{pmatrix}.
+$$ {#eq-barra-global}
+
+{{< include figuras/_fig-barra-local.qmd >}}
+
+**Ejemplo: la barra 3 de la celosía**, del nudo 2 al 3. Sus nudos están en $(0;\ 1{,}2)$ y $(1{,}6;\ 0)$ m: $L =$ {{< num f04 celosia.e3.L dec=1 unidad=m >}}, $c =$ {{< num f04 celosia.e3.c dec=1 >}} y $s =$ {{< num f04 celosia.e3.s dec=1 >}} (el triángulo 3-4-5; $\beta =$ {{< num f04 celosia.e3.beta_grados dec=2 >}}°, porque baja de $i$ a $j$). Con $EA/L =$ {{< num f04 celosia.e3.k_MN dec=0 >}}&nbsp;MN/m, la primera fila de $\mathbf K_e$ es $(EA/L)\,(0{,}64;\ -0{,}48;\ -0{,}64;\ 0{,}48)$.
+
+::: {#f04-ke12 .ejercicio tipo="numerico" nivel="2" clase="si" duracion="3" fuente="f04 celosia.e3.Ke12_MN" tolrel="0.005"}
+Calcula el término $K_{e,12}$ de la matriz global de la barra 3, en MN/m (escribe solo el número, con su signo).
+
+::: {.diagnostico caso="signo"}
+Revisa el signo de $s$: la barra va del nudo 2 al 3 y **baja**, así que $s = \sin\beta < 0$ y $cs < 0$. Si inviertes el sentido ($j \to i$), $c$ y $s$ cambian de signo a la vez y $cs$ no cambia: el error está en la lectura de las coordenadas.
+:::
+
+::: {.diagnostico caso="valor" fuente="f04 celosia.e3.Ke11_MN"}
+Has calculado $K_{e,11} = (EA/L)\,c^2$. El término $(1, 2)$ acopla $u_X$ y $u_Y$ del mismo nudo: es $(EA/L)\,cs$.
+:::
+
+::: {.diagnostico caso="otro"}
+No coincide con ningún error típico. Comprueba $EA/L$ en MN/m y que usas $c = \Delta X/L$ y $s = \Delta Y/L$.
+:::
+
+::: solucion
+$K_{e,12} = \dfrac{EA}{L}\,cs =$ {{< num f04 celosia.e3.Ke12_MN dec=0 >}}&nbsp;MN/m. Un desplazamiento $u_X$ del nudo 2 alarga o acorta la barra inclinada, y eso exige también una fuerza vertical en el mismo nudo: en globales, las direcciones $X$ e $Y$ quedan acopladas.
+:::
+:::
+
+### 3.4 · Elemento viga-pórtico
+
+En un pórtico, las barras están unidas rígidamente y trabajan a axil y flexión. Con los seis gdl locales de la @fig-f04-viga-gdl, $(\bar u_i, \bar v_i, \varphi_i, \bar u_j, \bar v_j, \varphi_j)$, la matriz local superpone la de la barra (axil) y la de la viga de Euler–Bernoulli (flexión), que ya conoces de F03 como coeficientes de rigidez:
+
+$$
+\bar{\mathbf K}_e =
+\begin{pmatrix}
+\frac{EA}{L} & 0 & 0 & -\frac{EA}{L} & 0 & 0\\
+0 & \frac{12EI}{L^3} & \frac{6EI}{L^2} & 0 & -\frac{12EI}{L^3} & \frac{6EI}{L^2}\\
+0 & \frac{6EI}{L^2} & \frac{4EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{2EI}{L}\\
+-\frac{EA}{L} & 0 & 0 & \frac{EA}{L} & 0 & 0\\
+0 & -\frac{12EI}{L^3} & -\frac{6EI}{L^2} & 0 & \frac{12EI}{L^3} & -\frac{6EI}{L^2}\\
+0 & \frac{6EI}{L^2} & \frac{2EI}{L} & 0 & -\frac{6EI}{L^2} & \frac{4EI}{L}
+\end{pmatrix}.
+$$ {#eq-viga-local}
+
+Por ejemplo, la tercera columna es el **caso de giro unidad en $i$** con los demás gdl impedidos: momentos $4EI/L$ en $i$ y $2EI/L$ en $j$ (el «factor de transmisión» 1/2) y las fuerzas transversales que los equilibran. La transformación es la de la barra ampliada con el giro, que **no cambia** al girar los ejes en el plano, porque los dos sistemas comparten el eje perpendicular, $+x$:
+
+$$
+\mathbf T = \begin{pmatrix}\mathbf R & \mathbf 0\\ \mathbf 0 & \mathbf R\end{pmatrix},\qquad
+\mathbf R = \begin{pmatrix} c & s & 0\\ -s & c & 0\\ 0 & 0 & 1\end{pmatrix},\qquad
+\mathbf K_e = \mathbf T^{\mathsf T}\bar{\mathbf K}_e\mathbf T .
+$$
+
+Es `rigidez_viga2d` en `FIM.jl` y `beam2e` en CALFEM.
+
+**Cargas en el vano.** Una carga repartida no actúa en los nudos. Se sustituye por sus **cargas nodales equivalentes**: las reacciones de empotramiento perfecto cambiadas de signo. Con $q_{\bar y}$ uniforme, en locales:
+
+$$
+\bar{\mathbf f}_{e}^{\,\text{eq}} = \left(0,\ \tfrac{q_{\bar y} L}{2},\ \tfrac{q_{\bar y} L^2}{12},\ 0,\ \tfrac{q_{\bar y} L}{2},\ -\tfrac{q_{\bar y} L^2}{12}\right)
+$$
+
+(`cargas_nodales_equivalentes_viga2d`). Con elementos de Euler–Bernoulli, los desplazamientos nodales que se obtienen así son **exactos**; los esfuerzos dentro del vano se completan con la solución particular del elemento biempotrado.
+
+{{< include figuras/_fig-viga-gdl.qmd >}}
+
+::: {#f04-giro-T .ejercicio tipo="vf" nivel="1" clase="si" razonado="si" respuesta="f" duracion="2"}
+Al pasar de ejes locales a globales, el giro $\varphi$ de un nudo se transforma con $c$ y $s$, igual que los desplazamientos.
+
+::: razonamiento
+El giro en el plano es un vector perpendicular a él, según $+x$. Los ejes locales y los globales giran **alrededor** de ese eje, así que la componente del giro no cambia: $\bar\varphi = \varphi$. Por eso $\mathbf R$ tiene un 1 en la esquina.
+:::
+
+::: solucion
+Falso: $\bar\varphi = \varphi$. Solo se proyectan las traslaciones.
+:::
+:::
+
+### 3.5 · Ensamblaje
+
+La matriz global se obtiene **sumando** la de cada elemento en las posiciones que indica su topología: el término $(a, b)$ de $\mathbf K_e$ se suma en $K_{g_a g_b}$, donde $g_a$ y $g_b$ son los gdl globales de las posiciones $a$ y $b$ del elemento. Lo mismo con las cargas:
+
+$$
+\mathbf K = \sum_e \mathbf A_e^{\mathsf T}\mathbf K_e\mathbf A_e,\qquad
+\mathbf f = \mathbf f^{\text{nudos}} + \sum_e \mathbf A_e^{\mathsf T}\mathbf f_e^{\text{eq}},
+$$ {#eq-ensamblaje}
+
+con $\mathbf A_e$ la matriz booleana que extrae los gdl del elemento ($\mathbf u_e = \mathbf A_e\mathbf u$). En el código no se forma $\mathbf A_e$: es `K[g, g] += Ke` (`ensamblar!`, `assem` en CALFEM).
+
+**Por qué funciona.** Es el **equilibrio de cada nudo**: la fuerza exterior aplicada en un gdl es la suma de las fuerzas que ejercen todos los elementos que concurren en él, y la **compatibilidad** está garantizada porque todos los elementos de un nudo comparten sus desplazamientos.
+
+::: {#fig-f04-ensamblaje}
+{{< tikz f04-ensamblaje titulo="Ensamblaje de la matriz de rigidez de la celosía" desc="Arriba, la topología de cada barra: barra 1, gdl 1 2 5 6; barra 2, gdl 5 6 7 8; barra 3, gdl 3 4 5 6. Debajo, la matriz global de 8 por 8 con las filas y columnas numeradas del 1 al 8. En cada término al que contribuye alguna barra se escribe su número: la barra 1 llena el bloque de los gdl 1, 2, 5 y 6; la barra 2, el de 5 a 8; la barra 3, el de 3 a 6. Los términos de los gdl 5 y 6 reciben las tres barras (123). Los términos sin barra quedan vacíos (ceros). Líneas discontinuas separan los gdl libres, 5 y 6, de los prescritos. A la derecha: K, 8 por 8; libres: gdl 5 y 6; y K55 = k1 + 0,64 k3 = 139 MN/m." >}}
+
+Ensamblaje de la celosía: cada barra suma su matriz de 4×4 en las filas y columnas de su topología. El número de cada celda indica qué barras ocupan esa posición (aunque su aportación pueda ser cero, como la de la barra 2, vertical, en $K_{55}$). Discontinuas: separación entre gdl libres (5 y 6) y prescritos.
+:::
+
+Propiedades de $\mathbf K$ que conviene ver en la figura: es **simétrica**; es **dispersa** ($K_{ab} \neq 0$ solo si los gdl $a$ y $b$ comparten un elemento), y lo es más cuanto mayor es la estructura; y es **singular** antes de imponer los apoyos (la de la celosía, de 8×8, tiene rango {{< num f04 celosia.rango_K dec=0 >}}). Un término del bloque de una barra puede valer cero (la barra 2 es vertical y no aporta nada a $K_{55}$), pero la posición se rellena igual.
+
+::: {#f04-k55 .ejercicio tipo="numerico" nivel="2" clase="si" duracion="3" fuente="f04 celosia.K55_MN" tolrel="0.005"}
+Con las rigideces axiles $k_1 =$ {{< num f04 celosia.k_MN.1 dec=0 >}}, $k_2 =$ {{< num f04 celosia.k_MN.2 dec=0 >}} y $k_3 =$ {{< num f04 celosia.k_MN.3 dec=0 >}}&nbsp;MN/m, calcula $K_{55}$, el término de $u_X$ del nudo 3, en MN/m.
+
+::: {.diagnostico caso="valor" fuente="f04 celosia.k_MN.1"}
+Solo has sumado la barra 1. Al nudo 3 llegan las **tres** barras: suma la contribución $k\,c^2$ de cada una.
+:::
+
+::: {.diagnostico caso="otro"}
+No coincide con ningún error típico. Recuerda que el término diagonal de $u_X$ es $k\,c^2$ en cada barra: la barra 2 es vertical ($c = 0$) y la 3 tiene $c^2 = 0{,}64$.
+:::
+
+::: solucion
+$K_{55} = k_1\cdot 1 + k_2\cdot 0 + k_3\cdot 0{,}64 =$ {{< num f04 celosia.K55_MN dec=0 >}}&nbsp;MN/m: la rigidez horizontal del nudo 3 es la suma de las rigideces horizontales de las barras que llegan a él, como muelles en paralelo.
+:::
+:::
+
+### 3.6 · Condiciones de contorno y resolución
+
+Con los gdl divididos en **libres** ($L$, desplazamiento desconocido, fuerza conocida) y **prescritos** ($P$, desplazamiento conocido, reacción desconocida), el sistema $\mathbf K\mathbf u = \mathbf f + \mathbf r$ se parte en bloques:
+
+::: {#fig-f04-particion}
+{{< tikz f04-particion titulo="Partición del sistema en grados de libertad libres y prescritos" desc="Matriz K dividida en cuatro bloques: K LL arriba a la izquierda, K LP arriba a la derecha, K PL abajo a la izquierda y K PP abajo a la derecha. Multiplica al vector con u L, incógnita, arriba, y u P barra, prescrito, abajo. Es igual al vector con f L arriba y f P más r P abajo, donde r P son las reacciones. Debajo, los dos pasos: 1, incógnitas: K LL por u L igual a f L menos K LP por u P barra; 2, reacciones: r P igual a K PL por u L más K PP por u P barra menos f P." >}}
+
+Partición del sistema por gdl libres ($L$) y prescritos ($P$). Primero se resuelven los desplazamientos libres; después, con ellos, las reacciones.
+:::
+
+- **Condición esencial** (de F01): se prescribe el desplazamiento, $\mathbf u_P = \bar{\mathbf u}_P$ (cero en un apoyo fijo; distinto de cero en un asiento impuesto). Los apoyos de la @fig-f04-apoyos se traducen en gdl prescritos.
+- **Condición natural**: se prescribe la fuerza, a través de $\mathbf f_L$.
+- Un **muelle** no prescribe nada: su rigidez se ensambla como la de un elemento más (un muelle de giro a tierra, $k_\varphi$, se suma a la diagonal de su gdl).
+
+Las incógnitas salen de un sistema **simétrico y definido positivo** si no hay mecanismos, que se resuelve por **Cholesky**, sin calcular inversas (más preciso y del orden de tres veces más barato que invertir la matriz): es lo que hace `resolver` (`solveq` en CALFEM). Después, las **reacciones** son $\mathbf r = \mathbf K\mathbf u - \mathbf f$ en los gdl prescritos.
+
+{{< include figuras/_fig-apoyos.qmd >}}
+
+::: {#f04-singular .ejercicio tipo="opcion" nivel="2" clase="si" duracion="2" respuesta="2"}
+¿Por qué no se puede resolver $\mathbf K\mathbf u = \mathbf f$ con la matriz completa de 8×8 de la celosía, antes de quitar los gdl de los apoyos?
+
+::: opciones
+1. Porque el ordenador no puede invertir matrices de más de 4×4
+   - No es un problema de tamaño: los programas resuelven sistemas con millones de incógnitas.
+2. Porque $\mathbf K$ es singular: sin apoyos, la celosía puede moverse como un sólido rígido sin deformarse, y la solución no es única
+   - Correcto. Su rango es 3 de 8 (una forma de deformarse por barra): quedan 5 movimientos sin deformación, los tres rígidos del plano y dos giros relativos de unas barras respecto de otras alrededor del nudo 3. Los apoyos los eliminan.
+3. Porque las reacciones aún no se conocen y el sistema tendría más incógnitas que ecuaciones
+   - Es una forma de decirlo, pero la razón matemática es que $\mathbf K$ no tiene inversa: incluso sin reacciones desconocidas, $\mathbf K\mathbf u = \mathbf f$ no tendría solución única.
+:::
+
+::: solucion
+$\mathbf K$ es singular (rango {{< num f04 celosia.rango_K dec=0 >}} de 8). Al prescribir los gdl de los apoyos queda $\mathbf K_{LL}$, de 2×2, regular. Las condiciones esenciales no son un detalle: sin ellas el problema no tiene solución única (F01, 3.6).
+:::
+:::
+
+### 3.7 · Reacciones y esfuerzos
+
+Con $\mathbf u$ conocido, se recorren otra vez los elementos:
+
+1. desplazamientos del elemento: $\mathbf u_e = \mathbf u[\text{topología}]$ (`extraer_desplazamientos`);
+2. a ejes locales: $\bar{\mathbf u}_e = \mathbf T\mathbf u_e$;
+3. **acciones en los extremos**: $\bar{\mathbf f}_e = \bar{\mathbf K}_e\bar{\mathbf u}_e - \bar{\mathbf f}_e^{\,\text{eq}}$;
+4. **esfuerzos internos** con el convenio de ADR-010 (@fig-f04-viga-gdl): en el extremo $i$, $N = -\bar f_1$, $V = -\bar f_2$ y $M = -\bar f_3$; en el extremo $j$, $N = \bar f_4$, $V = \bar f_5$ y $M = \bar f_6$.
+
+En la barra articulada basta con $N = \dfrac{EA}{L}\big(c\,(u_{Xj} - u_{Xi}) + s\,(u_{Yj} - u_{Yi})\big)$ (`esfuerzos_barra2d`). En la viga, `esfuerzos_viga2d` evalúa $N$, $V$ y $M$ a lo largo del elemento a partir de la interpolación de Hermite, más la solución particular si hay carga en el vano (`beam2s` en CALFEM).
+
+**Cuidado con el signo de $M$.** Depende del sentido $i \to j$: si se invierte, $\bar y$ cambia de sentido y $M$ cambia de signo, mientras $N$ y $V$ se conservan (ADR-012 §4). Por eso los diagramas se dibujan **del lado de la fibra traccionada**, que no depende del sentido; y por eso, en el colector, los brazos se orientan siempre alejándose del eje de seguimiento.
+
+{{< include figuras/_fig-celosia-deformada.qmd >}}
+
+::: {#f04-n3 .ejercicio tipo="numerico" nivel="2" clase="si" duracion="3" fuente="f04 celosia.N_kN.3" tolrel="0.005" unidad="kN"}
+En la celosía resuelta, el nudo 3 se desplaza $u_{X3} =$ {{< num f04 celosia.uX3_mm dec=4 unidad=mm >}} y $u_{Y3} =$ {{< num f04 celosia.uY3_mm dec=4 unidad=mm >}}, y el nudo 2 está fijo. Calcula el axil de la barra 3 (del nudo 2 al 3), en kN.
+
+::: {.diagnostico caso="signo"}
+Revisa el signo de $s$ (la barra baja de $i$ a $j$: $s < 0$) y el convenio: $N > 0$ a tracción. El nudo 3 baja y se aleja del nudo 2: la barra se **alarga**.
+:::
+
+::: {.diagnostico caso="unidades"}
+Revisa unidades: los desplazamientos están en mm y $EA/L$ en MN/m.
+:::
+
+::: {.diagnostico caso="otro"}
+No coincide con ningún error típico. Posible causa: usar solo $u_{Y3}$ (la barra está inclinada: proyecta los dos componentes sobre $\bar x$).
+:::
+
+::: solucion
+$N_3 = \dfrac{EA}{L}\big(c\,u_{X3} + s\,u_{Y3}\big) =$ {{< num f04 celosia.N_kN.3 dec=2 unidad=kN >}}, de tracción. Las tres barras se resuelven igual en el problema resuelto 1.
+:::
+:::
+
+### 3.8 · Mecanismos y verificación
+
+**Mecanismos.** Si los apoyos y los elementos no impiden algún movimiento, $\mathbf K_{LL}$ es singular: hay un **modo** $\mathbf u_L \neq \mathbf 0$ con $\mathbf K_{LL}\mathbf u_L = \mathbf 0$, que no deforma ningún elemento (@fig-f04-mecanismos). Se detecta de dos formas:
+
+- un **término diagonal nulo**, $K_{ii} = 0$: ningún elemento ni apoyo aporta rigidez a ese gdl (caso b);
+- un **rango incompleto** con todos los $K_{ii} > 0$: hace falta el espectro de $\mathbf K_{LL}$ (casos a y c). `diagnosticar_rigidez` calcula los autovalores de la matriz escalada $\tilde{\mathbf K} = \mathbf S\mathbf K_{LL}\mathbf S$, con $\mathbf S = \operatorname{diag}(1/\sqrt{K_{ii}})$, que es adimensional aunque $\mathbf K$ mezcle N/m y N·m/rad, y su número de condición $\kappa$.
+
+`resolver` hace esta comprobación **antes** de factorizar y, si hay un mecanismo, explica qué gdl se mueven y qué movimiento es. CALFEM (`solveq`) no avisa: con un mecanismo devuelve números sin sentido o un error genérico. Un $\kappa$ muy grande (casi mecanismo) se avisa, porque la solución pierde unas $\log_{10}\kappa$ de sus 16 cifras.
+
+{{< include figuras/_fig-mecanismos.qmd >}}
+
+**Verificación.** Que el programa dé números no significa que sean correctos. Toda solución se contrasta con comprobaciones **independientes** del cálculo:
+
+::: verificacion
+- **Equilibrio global**: las reacciones equilibran las cargas reales (fuerzas y momentos), no las equivalentes.
+- **Equilibrio local**: en cada nudo, los esfuerzos de las barras equilibran la carga aplicada.
+- **Energía** (Clapeyron): $U = \tfrac12\mathbf u^{\mathsf T}\mathbf f$ debe coincidir con la suma de energías de los elementos, $\sum N^2L/(2EA) + \int M^2/(2EI)\,\mathrm dx$.
+- **Simetría**: estructura y carga simétricas dan respuesta simétrica.
+- **Casos límite y referencias**: un subconjunto del modelo con solución conocida (un voladizo, B-22) y resultados de otro programa (CALFEM, B-07).
+:::
+
+::: {#f04-mecanismo .ejercicio tipo="opcion" nivel="2" clase="si" duracion="3" respuesta="2,3"}
+En la celosía de la @fig-f04-celosia, marca **todas** las modificaciones que la convierten en un mecanismo.
+
+::: opciones
+1. Quitar la barra 1
+   - No: el nudo 3 sigue unido a dos nudos fijos por dos barras no alineadas (2 y 3), que lo fijan. La estructura pasa a ser isostática.
+2. Quitar las barras 1 y 2
+   - Correcto: al nudo 3 solo le queda la barra 3 y puede moverse perpendicularmente a ella (caso a de la figura).
+3. Liberar $u_X$ del nudo 4 (deslizadera)
+   - Correcto: al nudo 4 solo llega la barra 2, vertical, que no aporta rigidez horizontal: $K_{77} = 0$ (caso b).
+4. Liberar $u_Y$ del nudo 2 (deslizadera horizontal)
+   - No: la barra 3, inclinada, aporta rigidez vertical al nudo 2 ($K_{44} > 0$) y el nudo 3 está fijado por las barras 1 y 2. Compruébalo en el interactivo.
+:::
+
+::: solucion
+2 y 3. En el caso 3 el diagnóstico es inmediato ($K_{77} = 0$); en el 2, todos los $K_{ii}$ son positivos y hace falta el rango. Lo comprobarás en el interactivo P04.
+:::
+:::
+
+::: idea-clave
+**Del método de rigidez al MEF (F05).** Todo lo anterior, salvo las matrices elementales, es general: numeración, transformación, ensamblaje, contorno, resolución y verificación. En F05 las matrices de barra y viga, que aquí salen de la Resistencia de Materiales, se obtendrán de **funciones de forma** e integración (formulación débil), y los «elementos» serán trozos de un sólido continuo. El esqueleto del programa (@fig-f04-flujo, en 6.1) no cambiará.
+:::
+
+## 04 · Experimentación interactiva
+
+### P04 · Ensamblaje y mecanismos de una celosía
+
+Este interactivo ensambla y resuelve en el navegador la celosía del problema resuelto 1, con las mismas operaciones que `FIM.jl`: matrices elementales, ensamblaje, diagnóstico del rango de $\mathbf K_{LL}$ escalada, Cholesky y axiles. Puedes **quitar barras y apoyos** para ver qué términos de $\mathbf K$ cambian y cuándo aparece un mecanismo. Sus resultados se contrastan automáticamente con `data/referencia/f04.json` (`assets/js/rigidez-f04.test.js`).
+
+::: {#f04-p04-prediccion .ejercicio tipo="prediccion" nivel="2" clase="si" duracion="2" desbloquea="p04-interactivo" respuesta="2"}
+**Predice antes de experimentar.** Si quitas la barra 2 (la vertical), ¿qué ocurrirá con el desplazamiento vertical del nudo 3?
+
+::: opciones
+1. Será infinito: sin la barra vertical, nada sostiene el nudo
+   - Es tu predicción: compruébalo. Pista: ¿alguna de las barras que quedan tiene componente vertical?
+2. Aumentará, porque la estructura es más flexible, pero seguirá siendo finito
+   - Es tu predicción: compruébalo, y fíjate también en qué barra pasa a soportar la carga.
+3. No cambiará: la barra 2 no trabaja
+   - Es tu predicción: compruébalo. Pista: en la estructura completa, ¿cuánto vale $N_2$?
+:::
+
+::: solucion
+Sin la barra 2, el nudo 3 queda fijado por las barras 1 y 3, no alineadas: la estructura es isostática y estable. La barra 3, inclinada, es ahora la única que puede equilibrar la carga vertical: su axil y la flecha del nudo 3 aumentan (tabla de abajo).
+:::
+:::
+
+::: {#p04-interactivo}
+**Instrucciones.**
+
+1. Comprueba tu predicción quitando la barra 2.
+2. Quita las barras 1 y 2 y lee el diagnóstico: ¿qué gdl se mueven en el modo y en qué proporción? ¿Por qué esa proporción?
+3. Restituye las barras y libera $u_X$ del nudo 4; después, $u_Y$ del nudo 2. ¿Por qué uno es un mecanismo y el otro no?
+4. Observa la tabla de $\mathbf K$: ¿qué términos desaparecen al quitar una barra? ¿Cuáles de ellos entran en $\mathbf K_{LL}$?
+
+```{ojs}
+//| echo: false
+import {analizarCelosia, modeloDesdeReferencia, explicar, nombreGdl} from "../../assets/js/rigidez-f04.js"
+p04_ref = FileAttachment("../../data/referencia/f04.json").json()
+p04_modelo = modeloDesdeReferencia(p04_ref.celosia)
+```
+
+```{ojs}
+//| echo: false
+viewof p04_barras = Inputs.checkbox([1, 2, 3], {value: [1, 2, 3], label: "Barras", format: (b) => `barra ${b}`})
+viewof p04_apoyos = Inputs.checkbox([1, 2, 3, 4, 7, 8], {value: [1, 2, 3, 4, 7, 8], label: "gdl prescritos", format: (g) => `${g} (${nombreGdl(g)})`})
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+p04 = analizarCelosia(p04_modelo, {barras: [...p04_barras].sort((a, b) => a - b), prescritos: [...p04_apoyos]})
+p04_dibujo = {
+  const S = 140, ox = 70, oy = 230;
+  const P = (x, y) => [ox + S * x, oy - S * y];
+  const c = p04_modelo.coord;
+  const ns = "http://www.w3.org/2000/svg";
+  const fmt = (x, d = 3) => x.toFixed(d).replace(".", ",").replace("-", "−");
+  let desp = null, etiqueta = "";
+  if (p04.mecanismo && p04.modo) { desp = p04.modo.map((m) => 0.25 * m); etiqueta = "modo de mecanismo (sin deformación, escala arbitraria)"; }
+  else if (!p04.mecanismo) {
+    const umax = Math.max(...p04.u.map(Math.abs)) || 1;
+    desp = p04.u.map((u) => (0.2 * u) / umax);
+    etiqueta = `deformada exagerada (×${fmt(0.2 / umax, 0)})`;
+  }
+  const lineas = [];
+  p04_modelo.conect.forEach(([i, j], e) => {
+    const [x1, y1] = P(...c[i - 1]), [x2, y2] = P(...c[j - 1]);
+    const esta = p04_barras.includes(e + 1);
+    lineas.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:var(--fim-fig-${esta ? "trazo" : "tenue"});stroke-width:${esta ? 5 : 2};stroke-dasharray:${esta ? "none" : "4 5"}"/>`);
+    const xm = (x1 + x2) / 2, ym = (y1 + y2) / 2;
+    lineas.push(`<text x="${xm + 8}" y="${ym - 8}" style="fill:var(--fim-fig-texto);font-size:15px">${esta ? "" : "sin "}b${e + 1}${esta && !p04.mecanismo ? ": " + fmt(p04.N[e] / 1e3, 1) + " kN" : ""}</text>`);
+    if (desp && esta) {
+      const [a1, b1] = P(c[i - 1][0] + desp[2 * i - 2], c[i - 1][1] + desp[2 * i - 1]);
+      const [a2, b2] = P(c[j - 1][0] + desp[2 * j - 2], c[j - 1][1] + desp[2 * j - 1]);
+      lineas.push(`<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" style="stroke:var(--fim-fig-${p04.mecanismo ? "carga" : "desplazamiento"});stroke-width:2.5;stroke-dasharray:9 5"/>`);
+    }
+  });
+  c.forEach(([x, y], k) => {
+    const [px, py] = P(x, y);
+    lineas.push(`<circle cx="${px}" cy="${py}" r="5" style="fill:var(--fim-fig-trazo)"/>`);
+    lineas.push(`<text x="${px - 22}" y="${py + (y > 0 ? -10 : 24)}" style="fill:var(--fim-fig-texto);font-size:16px;font-weight:700">${k + 1}</text>`);
+    const gx = 2 * k + 1, gy = 2 * k + 2;
+    if (p04_apoyos.includes(gx)) lineas.push(`<path d="M${px - 14},${py - 12} V${py + 12} M${px - 14},${py - 12} l-7,7 M${px - 14},${py - 2} l-7,7 M${px - 14},${py + 8} l-7,7" style="stroke:var(--fim-fig-apoyo);stroke-width:2.2;fill:none"/>`);
+    if (p04_apoyos.includes(gy)) lineas.push(`<path d="M${px - 12},${py + 14} H${px + 12} M${px - 12},${py + 14} l-7,7 M${px - 2},${py + 14} l-7,7 M${px + 8},${py + 14} l-7,7" style="stroke:var(--fim-fig-apoyo);stroke-width:2.2;fill:none"/>`);
+  });
+  const [x3, y3] = P(...c[2]);
+  lineas.push(`<path d="M${x3},${y3 + 22} V${y3 + 62}" style="stroke:var(--fim-fig-carga);stroke-width:2.8"/><path d="M${x3},${y3 + 70} l-6,-13 h12 z" style="fill:var(--fim-fig-carga)"/><text x="${x3 + 8}" y="${y3 + 62}" style="fill:var(--fim-fig-carga);font-size:16px">80 kN</text>`);
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 400 330");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `Celosía con las barras ${p04_barras.join(", ") || "ninguna"} y los gdl prescritos ${p04_apoyos.join(", ") || "ninguno"}. ${p04.mecanismo ? "Mecanismo" : "Estable"}: ${explicar(p04)}`);
+  svg.style.maxWidth = "28rem"; svg.style.width = "100%";
+  svg.innerHTML = lineas.join("") + `<text x="10" y="322" style="fill:var(--fim-fig-tenue);font-size:14px">${etiqueta}</text>`;
+  return svg;
+}
+p04_tabla = {
+  const filas = [];
+  for (let a = 0; a < 8; a++) {
+    const celdas = [];
+    for (let b = 0; b < 8; b++) {
+      const q = p04.quien[a][b];
+      const libre = p04.libres.includes(a + 1) && p04.libres.includes(b + 1);
+      celdas.push(`<td style="text-align:center;min-width:2.2em;${libre ? "font-weight:700;outline:2px solid var(--fim-fig-desplazamiento);" : "color:var(--fim-fig-tenue);"}">${q.length ? q.join(",") : "·"}</td>`);
+    }
+    filas.push(`<tr><th scope="row">${a + 1}</th>${celdas.join("")}</tr>`);
+  }
+  return html`<div class="table-responsive"><table class="table table-sm" style="width:auto"><caption>Barras que aportan un término no nulo a cada K<sub>ab</sub>; recuadrados y en negrita, los de K<sub>LL</sub> (gdl libres).</caption>
+  <thead><tr><th></th>${[1, 2, 3, 4, 5, 6, 7, 8].map((k) => html`<th scope="col">${k}</th>`)}</tr></thead>
+  <tbody>${filas.map((f) => html([f]))}</tbody></table></div>`;
+}
+```
+
+```{ojs}
+//| echo: false
+html`<div style="overflow-x:auto">${p04_dibujo}</div>`
+```
+
+```{ojs}
+//| echo: false
+html`<div class="sim-lectura" aria-live="polite">
+<p><strong>${p04.mecanismo ? "Mecanismo." : "Estructura estable."}</strong> ${explicar(p04)}</p>
+${p04.mecanismo ? "" : html`<p>u<sub>X3</sub> = ${(p04.u[4] * 1e3).toFixed(4).replace(".", ",").replace("-", "−")} mm · u<sub>Y3</sub> = ${(p04.u[5] * 1e3).toFixed(4).replace(".", ",").replace("-", "−")} mm · κ(K̃) = ${p04.condicion.toFixed(2).replace(".", ",")}.</p>
+<p>Axiles: ${p04_barras.map((b) => `N<sub>${b}</sub> = ${(p04.N[b - 1] / 1e3).toFixed(2).replace(".", ",").replace("-", "−")} kN`).join(" · ")} (positivo a tracción).</p>`}
+</div>`
+```
+
+```{ojs}
+//| echo: false
+html`<div>${p04_tabla}</div>`
+```
+:::
+
+**Sin JavaScript**, los casos del guion (Julia, `f04.json`):
+
+::: {.table-responsive}
+| Configuración | gdl libres | rango de $\mathbf K_{LL}$ | Resultado |
+|:--|--:|--:|:--|
+| Completa | 2 | {{< num f04 p04.configuraciones.1.rango dec=0 >}} | Estable: $u_{Y3} =$ {{< num f04 p04.configuraciones.1.u_mm.6 dec=3 unidad=mm >}}; $N_2 =$ {{< num f04 p04.configuraciones.1.N_kN.2 dec=1 unidad=kN >}} |
+| Sin la barra 1 | 2 | {{< num f04 p04.configuraciones.2.rango dec=0 >}} | Estable: $u_{Y3} =$ {{< num f04 p04.configuraciones.2.u_mm.6 dec=3 unidad=mm >}} |
+| Sin la barra 2 | 2 | {{< num f04 p04.configuraciones.3.rango dec=0 >}} | Estable: $u_{Y3} =$ {{< num f04 p04.configuraciones.3.u_mm.6 dec=3 unidad=mm >}}; $N_3 =$ {{< num f04 p04.configuraciones.3.N_kN.3 dec=1 unidad=kN >}} |
+| Sin las barras 1 y 2 | 2 | {{< num f04 p04.configuraciones.4.rango dec=0 >}} | Mecanismo: modo $(u_5, u_6) \propto$ ({{< num f04 p04.configuraciones.4.modo.5 dec=2 >}}; {{< num f04 p04.configuraciones.4.modo.6 dec=2 >}}), perpendicular a la barra 3 |
+| $u_X$ del nudo 4 libre | 3 | {{< num f04 p04.configuraciones.5.rango dec=0 >}} | Mecanismo: $K_{77} = 0$ |
+| $u_Y$ del nudo 2 libre | 3 | {{< num f04 p04.configuraciones.6.rango dec=0 >}} | Estable: $u_{Y3} =$ {{< num f04 p04.configuraciones.6.u_mm.6 dec=3 unidad=mm >}} |
+
+: Configuraciones del interactivo P04: rango de la rigidez reducida y resultado. {.striped}
+:::
+
+::: {#f04-p04-interpreta .ejercicio tipo="opcion" nivel="3" clase="si" duracion="3" respuesta="3"}
+**Interpreta.** Al liberar $u_X$ del nudo 4, el diagnóstico es $K_{77} = 0$; al quitar las barras 1 y 2, todos los $K_{ii}$ libres son positivos y aun así hay mecanismo. ¿Qué conclusión es correcta?
+
+::: opciones
+1. Basta con comprobar la diagonal: si todos los $K_{ii} > 0$, no hay mecanismo
+   - El segundo caso lo desmiente: $K_{55}$ y $K_{66}$ son positivos, pero su combinación en la dirección perpendicular a la barra 3 no tiene rigidez.
+2. Un mecanismo solo aparece al quitar apoyos, nunca al quitar barras
+   - Quitar las barras 1 y 2 no toca los apoyos y produce un mecanismo.
+3. La diagonal detecta los gdl aislados; para los mecanismos que combinan varios gdl hace falta el rango de $\mathbf K_{LL}$, y el modo dice qué combinación se mueve
+   - Correcto. Por eso `resolver` mira primero la diagonal (barato) y después el espectro de la matriz escalada.
+:::
+
+::: solucion
+La 3. En el modo de las barras 1 y 2, $(u_5, u_6)$ es proporcional a $(0{,}6;\ 0{,}8)$: perpendicular a la barra 3, que no se alarga.
+:::
+:::
+
+## 05 · Problemas resueltos
+
+### Problema resuelto 1 · Celosía de tres barras, paso a paso
+
+**Enunciado.** Resuelve a mano la celosía de la @fig-f04-celosia: desplazamientos del nudo 3, reacciones y axiles. Verifica el resultado.
+
+::: {.clase-dato clase="SIN"}
+**Datos adaptados de CALFEM** (ejemplo `exs_bar2` de CALFEM Python 3.6.16, © 2018-2026 Division of Structural Mechanics, Lund University, licencia MIT): nudos en $(0, 0)$, $(0;\ 1{,}2)$, $(1{,}6;\ 0)$ y $(1{,}6;\ 1{,}2)$ m; $E =$ {{< num f04 celosia.E_GPa dec=0 unidad=GPa >}}; $A =$ {{< num f04 celosia.A_cm2.1 dec=0 >}}, {{< num f04 celosia.A_cm2.2 dec=0 >}} y {{< num f04 celosia.A_cm2.3 dec=0 >}}&nbsp;cm² en las barras 1, 2 y 3; $P =$ {{< num f04 celosia.P_kN dec=0 unidad=kN >}} hacia abajo en el nudo 3. No es una pieza del colector: es el caso B-07 de contraste con CALFEM.
+:::
+
+::: {.resolucion titulo="Resolución"}
+**1. Numeración y topología.** 4 nudos × 2 = {{< num f04 celosia.n_gdl dec=0 >}} gdl. Barra 1: $(1, 2, 5, 6)$; barra 2: $(5, 6, 7, 8)$; barra 3: $(3, 4, 5, 6)$. Prescritos: 1, 2, 3, 4, 7 y 8. Libres: 5 y 6.
+
+**2. Matrices elementales** (@eq-barra-global):
+
+| Barra | $L$ (m) | $c$ | $s$ | $EA/L$ (MN/m) |
+|:--|--:|--:|--:|--:|
+| 1 (1→3) | {{< num f04 celosia.L.1 dec=1 >}} | 1 | 0 | {{< num f04 celosia.k_MN.1 dec=0 >}} |
+| 2 (3→4) | {{< num f04 celosia.L.2 dec=1 >}} | 0 | 1 | {{< num f04 celosia.k_MN.2 dec=0 >}} |
+| 3 (2→3) | {{< num f04 celosia.L.3 dec=1 >}} | 0,8 | −0,6 | {{< num f04 celosia.k_MN.3 dec=0 >}} |
+
+: Geometría y rigidez axil de las barras. {.striped}
+
+**3. Ensamblaje de $\mathbf K_{LL}$.** Solo hacen falta los términos de los gdl 5 y 6 (@fig-f04-ensamblaje):
+
+$$
+\mathbf K_{LL} =
+\begin{pmatrix}
+k_1 + 0{,}64\,k_3 & -0{,}48\,k_3\\
+-0{,}48\,k_3 & k_2 + 0{,}36\,k_3
+\end{pmatrix},
+$$
+
+es decir, $K_{55} =$ {{< num f04 celosia.K55_MN dec=0 >}}, $K_{56} =$ {{< num f04 celosia.K56_MN dec=0 >}} y $K_{66} =$ {{< num f04 celosia.K66_MN dec=0 >}}&nbsp;MN/m.
+
+**4. Resolución** ($\mathbf u_P = \mathbf 0$, $\mathbf f_L = (0, -P)$). Por la regla de Cramer (con 2×2 es lo más rápido a mano; el programa usa Cholesky): $u_{X3} =$ {{< num f04 celosia.uX3_mm dec=4 unidad=mm >}} y $u_{Y3} =$ {{< num f04 celosia.uY3_mm dec=4 unidad=mm >}}. El nudo baja y se desplaza hacia la izquierda.
+
+**5. Axiles.** $N = (EA/L)\big(c\,\Delta u_X + s\,\Delta u_Y\big)$:
+
+| Barra | $N$ (kN) | Trabajo | $\sigma = N/A$ (MPa) |
+|:--|--:|:--|--:|
+| 1 | {{< num f04 celosia.N_kN.1 dec=2 >}} | compresión | {{< num f04 celosia.tension_MPa.1 dec=1 >}} |
+| 2 | {{< num f04 celosia.N_kN.2 dec=2 >}} | tracción | {{< num f04 celosia.tension_MPa.2 dec=1 >}} |
+| 3 | {{< num f04 celosia.N_kN.3 dec=2 >}} | tracción | {{< num f04 celosia.tension_MPa.3 dec=1 >}} |
+
+: Axiles y tensiones de las barras (Julia, `f04.json`). {.striped}
+
+**6. Reacciones.** $\mathbf r = \mathbf K\mathbf u - \mathbf f$ en los prescritos: nudo 1, $R_X =$ {{< num f04 celosia.r_kN.1 dec=2 unidad=kN >}}; nudo 2, $R_X =$ {{< num f04 celosia.r_kN.3 dec=2 unidad=kN >}} y $R_Y =$ {{< num f04 celosia.r_kN.4 dec=2 unidad=kN >}}; nudo 4, $R_Y =$ {{< num f04 celosia.r_kN.8 dec=2 unidad=kN >}}. Las demás son nulas.
+
+**7. Verificación.**
+
+- *Equilibrio global*: $\sum R_X = 0$ y $\sum R_Y =$ {{< num f04 celosia.r_kN.4 dec=2 >}} + {{< num f04 celosia.r_kN.8 dec=2 >}} $= 80$ kN.
+- *Equilibrio del nudo 3*, con los axiles y sin $\mathbf K$ (@fig-f04-nudo3): $-N_1 - 0{,}8\,N_3 = 0$ y $N_2 + 0{,}6\,N_3 - P = 0$.
+- *Energía*: $\tfrac12\mathbf u^{\mathsf T}\mathbf f = \tfrac12 P\,|u_{Y3}| =$ {{< num f04 celosia.U dec=2 >}}&nbsp;J, igual a $\sum N^2L/(2EA)$.
+- *Referencia independiente*: CALFEM (`exs_bar2`) da los mismos desplazamientos, reacciones y axiles, con diferencias relativas del orden de $10^{-16}$ (contraste B-07 de la línea Núcleo).
+
+**8. Discusión.** La estructura es **hiperestática** (test diagnóstico), pero el método no lo ha necesitado saber: la compatibilidad está en que las tres barras comparten $u_5$ y $u_6$.
+:::
+
+
+{{< include figuras/_fig-nudo3.qmd >}}
+
+::: {#f04-pr1-uy .ejercicio tipo="numerico" nivel="2" clase="si" duracion="4" fuente="f04 celosia.uY3_mm" tolrel="0.005" unidad="mm"}
+Antes de abrir la resolución, resuelve el sistema 2×2 y da $u_{Y3}$ en mm.
+
+::: pista
+$\det\mathbf K_{LL} = K_{55}K_{66} - K_{56}^2$ y, por Cramer, $u_{Y3} = K_{55}\,(-P)/\det\mathbf K_{LL}$.
+:::
+
+::: {.diagnostico caso="signo"}
+La carga es hacia abajo ($-Y_{2D}$): el nudo baja y $u_{Y3} < 0$.
+:::
+
+::: {.diagnostico caso="unidades"}
+Revisa unidades: con $\mathbf K$ en MN/m y $P$ en MN, $u$ sale en m.
+:::
+
+::: {.diagnostico caso="otro"}
+No coincide con ningún error típico. Posibles causas: olvidar el acoplamiento $K_{56}$ (resolver $u_{Y3} = -P/K_{66}$) o el signo de $s$ en la barra 3.
+:::
+
+::: solucion
+$u_{Y3} =$ {{< num f04 celosia.uY3_mm dec=4 unidad=mm >}}.
+:::
+:::
+
+### Problema resuelto 2 · Pórtico con carga repartida
+
+**Enunciado.** El pórtico de la @fig-f04-portico tiene el pilar izquierdo empotrado y el derecho articulado; el dintel soporta una carga uniforme $q$ y el nudo 2, una carga horizontal $H$. Obtén los desplazamientos, las reacciones y el diagrama de momentos flectores.
+
+{{< include figuras/_fig-portico.qmd >}}
+
+::: {.clase-dato clase="SIN"}
+**Datos adaptados de CALFEM** (ejemplo `exs_beam2` de CALFEM Python 3.6.16, MIT): luz 6 m y altura 4 m; $E = 200$ GPa; pilares con $A = 20$ cm² e $I = 1600$ cm⁴; dintel con $A = 60$ cm² e $I = 5400$ cm⁴; $q =$ {{< num f04 portico.q_kN_m dec=0 >}}&nbsp;kN/m; $H =$ {{< num f04 portico.H_kN dec=0 unidad=kN >}}. Caso B-07 de contraste con CALFEM.
+:::
+
+::: {.resolucion titulo="Resolución"}
+**1. Modelo.** 4 nudos × 3 = 12 gdl. Elemento 1: pilar del nudo 2 al 1; elemento 2: pilar del 3 al 4; elemento 3: dintel del 2 al 3. Prescritos: los tres gdl del nudo 1 (empotramiento) y $u_X$, $u_Y$ del nudo 4 (articulación). Quedan 7 libres.
+
+**2. Cargas.** $H$ se aplica directamente en el gdl 4. La carga del dintel, $q_{\bar y} = -q$ en sus ejes locales, se convierte en cargas nodales equivalentes: fuerzas de {{< num f04 portico.fe_dintel_kN.1 dec=0 unidad=kN >}} en cada extremo y momentos de {{< num f04 portico.fe_dintel_kNm.1 dec=0 unidad=kN·m >}} en el nudo 2 y +{{< num f04 portico.fe_dintel_kNm.2 dec=0 unidad=kN·m >}} en el 3.
+
+**3. Ensamblaje y resolución** con `rigidez_viga2d`, `cargas_nodales_equivalentes_viga2d`, `ensamblar!` y `resolver` (código en el apartado 06). El nudo 2 se desplaza $u_X =$ {{< num f04 portico.uX2_mm dec=3 unidad=mm >}} y gira $\varphi =$ {{< num f04 portico.phi2_mrad dec=3 >}}&nbsp;mrad.
+
+**4. Reacciones.** Nudo 1: $R_X =$ {{< num f04 portico.reacciones_kN.R1.1 dec=2 unidad=kN >}}, $R_Y =$ {{< num f04 portico.reacciones_kN.R1.2 dec=2 unidad=kN >}} y $M =$ {{< num f04 portico.reacciones_kN.M1_kNm dec=3 unidad=kN·m >}}. Nudo 4: $R_X =$ {{< num f04 portico.reacciones_kN.R4.1 dec=2 unidad=kN >}} y $R_Y =$ {{< num f04 portico.reacciones_kN.R4.2 dec=2 unidad=kN >}}.
+
+**5. Esfuerzos** (`esfuerzos_viga2d`, con la solución particular en el dintel). Axiles: pilar izquierdo {{< num f04 portico.esfuerzos.1.N_kN.1 dec=2 unidad=kN >}}, pilar derecho {{< num f04 portico.esfuerzos.2.N_kN.1 dec=2 unidad=kN >}} y dintel {{< num f04 portico.esfuerzos.3.N_kN.1 dec=2 unidad=kN >}}. El flector máximo del dintel está donde $V = 0$, a {{< num f04 portico.x_M_max_dintel dec=3 unidad=m >}} del nudo 2: $M_{\max} =$ {{< num f04 portico.M_max_dintel_kNm dec=2 unidad=kN·m >}}.
+
+**6. Signos y orientación.** En el nudo 2, el pilar da $M =$ {{< num f04 portico.esfuerzos.1.M_kNm.1 dec=2 >}} y el dintel {{< num f04 portico.esfuerzos.3.M_kNm.1 dec=2 >}}&nbsp;kN·m: **valores opuestos y la misma fibra traccionada**, la exterior. El pilar va de la cabeza a la base, así que su fibra $\bar y < 0$ es la exterior; en el dintel, que va de 2 a 3, la fibra $\bar y < 0$ es la inferior, la interior. Por eso el diagrama se dibuja del lado traccionado y no con el signo.
+
+**7. Verificación.** Equilibrio global: $\sum R_X = -H$, $\sum R_Y = q\cdot 6$ m y momentos respecto del nudo 1 nulos; $M = 0$ en la articulación; equilibrio de momentos del nudo 2; $\mathrm dM/\mathrm d\bar x = -V$ en el dintel. CALFEM (`exs_beam2`) da los mismos desplazamientos y diagramas con diferencias relativas $< 10^{-13}$.
+:::
+
+::: {#fig-f04-portico-m}
+{{< tikz f04-portico-esfuerzos titulo="Diagrama de momentos flectores del pórtico" desc="Pórtico de 6 m de luz y 4 m de altura con el diagrama de momentos dibujado del lado traccionado. Pilar izquierdo: momento lineal de 8,2 kN·m en la cabeza a 0,4 en la base, por fuera. Pilar derecho: lineal de 15,7 en la cabeza a 0 en la articulación de la base, por fuera. Dintel: momentos negativos de −8,2 y −15,7 kN·m en los extremos, que traccionan la cara superior, y una parábola que tracciona la cara inferior, con máximo de 33,1 kN·m a 2,87 m del nudo izquierdo. Los valores llevan el signo de cada barra según su sentido i a j: el pilar izquierdo da +8,2 y el dintel −8,2 en la misma esquina." >}}
+
+Momentos flectores del pórtico (kN·m), dibujados del lado traccionado. Cada valor lleva el signo de ADR-010 en su barra: en la esquina del nudo 2, el pilar da un valor positivo y el dintel, el mismo negativo, porque sus fibras $\bar y < 0$ están en caras opuestas.
+:::
+
+::: {#f04-pr2-mmax .ejercicio tipo="numerico" nivel="3" clase="si" duracion="4" fuente="f04 portico.M_max_dintel_kNm" tolrel="0.001" unidad="kN·m"}
+Con los momentos de extremo del dintel, $M(0) =$ {{< num f04 portico.esfuerzos.3.M_kNm.1 dec=4 >}} y $M(6) =$ {{< num f04 portico.esfuerzos.3.M_kNm.2 dec=4 >}}&nbsp;kN·m, y $q =$ {{< num f04 portico.q_kN_m dec=0 >}}&nbsp;kN/m, calcula el **máximo** flector positivo del dintel, en kN·m.
+
+::: pista
+$M(x) = M(0)\,(1 - x/L) + M(L)\,x/L + q\,x(L - x)/2$. El máximo está donde $\mathrm dM/\mathrm dx = 0$, es decir, donde $V = 0$.
+:::
+
+::: {.diagnostico caso="valor" fuente="f04 portico.M_centro_dintel_kNm"}
+Has calculado $M$ en el **centro** del dintel. Como los momentos de extremo son distintos, el máximo se desplaza hacia el extremo con menos momento negativo: busca donde $V = 0$.
+:::
+
+::: {.diagnostico caso="signo"}
+El máximo positivo tracciona la fibra inferior del dintel: $M > 0$ con el convenio de ADR-010 y el dintel orientado de 2 a 3.
+:::
+
+::: {.diagnostico caso="otro"}
+No coincide con ningún error típico. Posible causa: sumar $qL^2/8$ al promedio de los momentos de extremo (eso da el valor en el centro, no el máximo).
+:::
+
+::: solucion
+$x_{\max} =$ {{< num f04 portico.x_M_max_dintel dec=3 unidad=m >}} y $M_{\max} =$ {{< num f04 portico.M_max_dintel_kNm dec=2 unidad=kN·m >}}.
+:::
+:::
+
+## 06 · Programación científica
+
+### 6.1 · Especificación y predicción: la costilla de E04
+
+En la práctica guiada programarás el **primer modelo matricial del colector**: la costilla transversal, con los dos brazos unidos al tubo de torsión. Se trabaja en VS Code con la extensión de Julia y la biblioteca docente `FIM.jl`; Claude Code u otro asistente es opcional y siempre hay una vía equivalente sin servicios de pago (la plantilla y los tests bastan). El programa sigue el esquema de CALFEM:
+
+::: {#fig-f04-flujo}
+{{< tikz f04-flujo titulo="Esquema de un programa de cálculo matricial" desc="Ocho cajas en columna unidas por flechas. 1, datos: nudos, conectividad, E, A, I y cargas. 2, numeración de los gdl. 3, para cada elemento: Ke, fe y ensamblar, con una flecha de retorno marcada bucle. 4, contorno: gdl prescritos y muelles. 5, ¿mecanismo?, rango de K LL, con una flecha de vuelta al paso 4 marcada sí. 6, resolver: u L y reacciones r = K u − f. 7, esfuerzos N, V, M (ADR-010). 8, verificar: equilibrio, energía, simetría y referencias." >}}
+
+Esquema de un programa de cálculo matricial: los pasos de CALFEM con las funciones de `FIM.jl`. Solo el paso 3 depende del tipo de elemento; en F05 cambiará la forma de calcular $\mathbf K_e$, no el esquema.
+:::
+
+::: {.advertencia}
+**Aviso fijo del ejercicio vertebrador.** Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles.
+:::
+
+{{< include figuras/_fig-costilla.qmd >}}
+
+::: {.clase-dato clase="SIN"}
+**Geometría y propiedades sintéticas.** La función `geometria_colector`, que leerá la geometría común de E00, todavía no existe (hito N3 de `FIM.jl`). Mientras tanto, la costilla se forma con **dos brazos como el de B-22** (ADR-012 §4): $L =$ {{< num f04 e04.L dec=1 unidad=m >}}, $\alpha =$ {{< num f04 e04.alpha_grados dec=0 >}}°, pesos $P =$ {{< num f04 e04.P dec=0 unidad=N >}} en $L/2$ y en $L$ (apoyos de espejo), $A =$ {{< num f04 e04.A_cm2 dec=0 >}}&nbsp;cm² e $I =$ {{< num f04 e04.I_cm4 dec=0 >}}&nbsp;cm⁴. No son dimensiones del colector real ni de La Africana. $E =$ {{< num f04 e04.E_GPa dec=0 unidad=GPa >}} es NOR (especificación §5).
+:::
+
+::: {.clase-dato clase="HIP"}
+**Modelo** (especificación §6 y §7): brazos como vigas-pórtico de Euler–Bernoulli, unidos rígidamente en $O$; estructura central idealizada como un nudo; en $O$, $u_X = u_Y = 0$ y el giro restringido por el muelle $k_\varphi$ de la estructura central hasta el accionamiento. **Caso base:** $k_\varphi \to \infty$ (giro impedido, sección del accionamiento). Los espejos cargan, pero no rigidizan.
+:::
+
+**Especificación del programa.** Entradas en SI: nudos en el sistema computacional 2D, conectividad orientada desde $O$ (ADR-012 §4), $E$, $A$, $I$, cargas y $k_\varphi$. Salidas: $\mathbf u$ (m, rad), reacciones (N, N·m) y $N$, $V$, $M$ por elemento (ADR-010). Comprobaciones: las del apartado 3.8.
+
+::: {#f04-jl-prediccion .ejercicio tipo="opcion" nivel="2" clase="si" duracion="3" respuesta="3"}
+**Predice antes de ejecutar.** Con $\theta = 0$ (estructura y carga simétricas), ¿qué esperas en $O$?
+
+::: opciones
+1. Un momento de reacción igual al de empotramiento de un brazo, $P\,(L/2 + L)\cos\alpha$
+   - Ese es el momento en la raíz de **cada** brazo; en $O$ concurren los dos.
+2. Momentos de empotramiento con el mismo signo en los dos brazos, porque son simétricos
+   - La física es simétrica, pero los signos no: piensa hacia dónde apunta $\bar y$ en el brazo izquierdo, orientado desde $O$ hacia fuera.
+3. Momento de reacción nulo, y momentos de signo opuesto en las raíces de los dos brazos, que traccionan los dos la fibra superior
+   - Es tu predicción: compruébala con el programa y con la @fig-f04-costilla-m.
+:::
+
+::: solucion
+Por simetría, los momentos de los dos brazos se equilibran en el nudo $O$ y el accionamiento no recibe momento: $M_O = 0$ (y, con un muelle finito, $\varphi_O = 0$). En el brazo derecho $\bar y$ apunta hacia arriba-izquierda y en el izquierdo hacia abajo-izquierda, así que el mismo estado físico (fibra superior traccionada) da $M$ de signo opuesto.
+:::
+:::
+
+### 6.2 · Implementación con la biblioteca del curso
+
+Las funciones de `FIM.jl` siguen la metodología de CALFEM con nombres en español (correspondencia en ADR-011): `numerar_gdl` ≈ `create_dofs`, `rigidez_barra2d` ≈ `bar2e`, `rigidez_viga2d` ≈ `beam2e`, `ensamblar!` ≈ `assem`, `resolver` ≈ `solveq`, `extraer_desplazamientos` ≈ `extract_ed`, `esfuerzos_viga2d` ≈ `beam2s`. Este es el código que genera las cifras del capítulo (`code/julia/referencia/generar_f04.jl`). Primero, la celosía del problema resuelto 1:
+
+{{< codigo archivo="code/julia/referencia/generar_f04.jl" region="celosia_datos" lang="julia" >}}
+
+{{< codigo archivo="code/julia/referencia/generar_f04.jl" region="celosia_ensamblaje" lang="julia" >}}
+
+{{< codigo archivo="code/julia/referencia/generar_f04.jl" region="celosia_resolucion" lang="julia" >}}
+
+El pórtico añade el giro como tercer gdl y las cargas nodales equivalentes, que se ensamblan a la vez que la matriz:
+
+{{< codigo archivo="code/julia/referencia/generar_f04.jl" region="portico_datos" lang="julia" >}}
+
+{{< codigo archivo="code/julia/referencia/generar_f04.jl" region="portico_ensamblaje" lang="julia" >}}
+
+Y la costilla de E04, que completarás en clase paso a paso:
+
+{{< codigo archivo="code/julia/referencia/generar_f04.jl" region="costilla_datos" lang="julia" >}}
+
+{{< codigo archivo="code/julia/referencia/generar_f04.jl" region="costilla_ensamblaje" lang="julia" >}}
+
+{{< codigo archivo="code/julia/referencia/generar_f04.jl" region="costilla_contorno" lang="julia" >}}
+
+{{< codigo archivo="code/julia/referencia/generar_f04.jl" region="costilla_resolucion" lang="julia" >}}
+
+**Resultados del caso base** ($\theta = 0$, $k_\varphi \to \infty$):
+
+| Magnitud | Brazo derecho | Brazo izquierdo |
+|:--|--:|--:|
+| $M$ en la raíz (kN·m) | {{< num f04 e04.M_emp_der_kNm dec=3 >}} | {{< num f04 e04.M_emp_izq_kNm dec=3 >}} |
+| $N$ en el tramo interior (kN) | {{< num f04 e04.esfuerzos.1.N_kN.1 dec=3 >}} | {{< num f04 e04.esfuerzos.3.N_kN.1 dec=3 >}} |
+| $V$ en el tramo interior (kN) | {{< num f04 e04.esfuerzos.1.V_kN.1 dec=3 >}} | {{< num f04 e04.esfuerzos.3.V_kN.1 dec=3 >}} |
+| $u_X$ de la punta (mm) | {{< num f04 e04.punta.uX_mm dec=3 >}} | {{< num f04 e04.u_mm.13 dec=3 >}} |
+| $u_Y$ de la punta (mm) | {{< num f04 e04.punta.uY_mm dec=3 >}} | {{< num f04 e04.u_mm.14 dec=3 >}} |
+| $\varphi$ de la punta (mrad) | {{< num f04 e04.punta.phi_mrad dec=3 >}} | {{< num f04 e04.u_mm.15 dec=3 >}} |
+
+: E04, caso base: esfuerzos (ADR-010) y movimientos de la punta en el sistema 2D (Julia, `f04.json`). Los desplazamientos de la punta izquierda en mm y su giro en mrad. {.striped}
+
+La reacción en $O$ es $R_Y =$ {{< num f04 e04.reacciones.RY_kN dec=2 unidad=kN >}} hacia arriba, con $R_X = 0$ y momento nulo.
+
+::: {#fig-f04-costilla-m}
+{{< tikz f04-costilla-esfuerzos titulo="E04: momentos flectores de la costilla" desc="La costilla en V con el diagrama de momentos de cada brazo dibujado del lado traccionado, la fibra superior, que en los dos brazos mira hacia el interior de la V. El momento crece linealmente desde cero en las puntas, cambia de pendiente en los nudos de mitad, con valores de −1,52 en el derecho y +1,52 en el izquierdo, y alcanza −4,57 kN·m en la raíz del brazo derecho y +4,57 en la del izquierdo. Debajo: en O, brazo derecho −4,57 y brazo izquierdo +4,57; M en kN·m según ADR-010, del lado traccionado, la fibra superior en los dos brazos." >}}
+
+E04, caso base: momentos flectores (kN·m) del lado traccionado. Los dos brazos tienen la fibra superior traccionada, pero sus $M$ tienen signo opuesto porque el $\bar y$ del brazo izquierdo, orientado desde $O$ hacia fuera, apunta hacia abajo (ADR-012 §4).
+:::
+
+::: {#f04-jl-flecha .ejercicio tipo="numerico" nivel="2" clase="si" duracion="4" fuente="f04 e04.flecha_normal_mm" tolrel="0.005" unidad="mm"}
+Ejecuta el modelo y calcula la **flecha normal** de la punta derecha, $\delta = -\mathbf u_3\cdot\bar{\mathbf y}$, con $\bar{\mathbf y} = (-\sin\alpha, \cos\alpha)$, en mm.
+
+::: pista
+`u[gdl[3, 1:2]]` son $(u_X, u_Y)$ del nudo 3. Proyecta sobre $\bar{\mathbf y}$ del brazo derecho y cambia el signo (la flecha es hacia $-\bar y$).
+:::
+
+::: {.diagnostico caso="signo"}
+La punta baja respecto del brazo: con $\delta = -\mathbf u\cdot\bar{\mathbf y}$ la flecha es positiva.
+:::
+
+::: {.diagnostico caso="unidades"}
+`u` está en metros: multiplica por 1000.
+:::
+
+::: {.diagnostico caso="otro"}
+No coincide con ningún error típico. Posibles causas: dar $u_Y$ en lugar de la componente normal, o proyectar sobre $\bar{\mathbf x}$ (eso es el acortamiento axil, mucho menor).
+:::
+
+::: solucion
+$\delta =$ {{< num f04 e04.flecha_normal_mm dec=3 unidad=mm >}}, igual a la del voladizo de B-22 por superposición, $\delta = P\cos\alpha\,[L^3/3 + (L/2)^2(3L - L/2)/6]/(EI) =$ {{< num f04 e04.flecha_normal_ana_mm dec=3 unidad=mm >}}: con el giro de $O$ impedido, cada brazo es un voladizo. El acortamiento axil de la punta es solo de {{< num f04 e04.acortamiento_um dec=2 >}}&nbsp;μm.
+:::
+:::
+
+### 6.3 · Tests independientes y detección de errores
+
+El generador `generar_f04.jl` se detiene sin escribir nada si alguna de estas comprobaciones falla; la integración continua lo vuelve a ejecutar en cada cambio:
+
+::: verificacion
+- **Celosía**: $\mathbf K_{LL}$ calculada a mano y resuelta por Cramer; equilibrio global y del nudo 3 con los axiles; energía $\tfrac12\mathbf u^{\mathsf T}\mathbf f = \sum N^2L/(2EA)$.
+- **Pórtico**: equilibrio global de fuerzas y momentos con las cargas reales; $M = 0$ en la articulación; equilibrio de momentos del nudo 2; $\mathrm dM/\mathrm d\bar x = -V$; máximo donde $V = 0$.
+- **E04 frente a B-22** (subconjunto con solución analítica): flecha normal, acortamiento axil, momento de empotramiento $-P(3L/2)\cos\alpha$, $N$ y $V$ por tramos.
+- **E04, simetría y equilibrio**: $u_X(5) = -u_X(3)$, $u_Y(5) = u_Y(3)$, $\varphi_5 = -\varphi_3$; $R_Y = 4P$ y momento de reacción nulo.
+- **E04, energía**: $\tfrac12\mathbf u^{\mathsf T}\mathbf f =$ {{< num f04 e04.U dec=4 >}}&nbsp;J, igual a $2\int(M^2/2EI + N^2/2EA)\,\mathrm ds$ del voladizo integrada a mano ({{< num f04 e04.U_ana dec=4 >}}&nbsp;J).
+- **Muelle y mecanismo**: con $k_\varphi =$ {{< num f04 e04.muelle.kphi_kNm_rad dec=0 >}}&nbsp;kN·m/rad (SIN) y carga simétrica, $\varphi_O = 0$; con $k_\varphi = 0$, `resolver` detecta el mecanismo (abajo).
+- **Contraste con CALFEM**: la celosía y el pórtico reproducen `exs_bar2` y `exs_beam2` (B-07) con diferencias relativas $\le 5\cdot10^{-14}$.
+
+Tolerancias: $10\,\kappa\,\varepsilon$ en desplazamientos, con $\kappa$ el número de condición escalado de cada resolución (en el caso base de E04, $\kappa =$ {{< num f04 e04.condicion dec=0 >}}), multiplicada por el factor de amplificación del redondeo en $M$ y $V$, que se recuperan con cancelación.
+:::
+
+**El mecanismo de $k_\varphi = 0$.** Sin muelle de giro, la costilla puede girar alrededor de $O$ (@fig-f04-costilla-mecanismo). La matriz reducida, de {{< num f04 e04.mecanismo.n_libres dec=0 >}}×{{< num f04 e04.mecanismo.n_libres dec=0 >}}, tiene rango {{< num f04 e04.mecanismo.rango dec=0 >}}, y `resolver` lo explica antes de intentar factorizar. Su diagnóstico reconoce el modo como un *giro rígido de los nudos 1, 2, 3, 4, 5 alrededor del nudo 1 (0.0, 0.0)* y propone la solución: un empotramiento, un muelle de giro con rigidez positiva o un elemento que triangule la estructura. Con carga simétrica, el momento de las cargas respecto de $O$ es nulo: la carga no activa el mecanismo, pero la matriz sigue sin poder factorizarse (especificación §7). **Mecanismo y carga compatible son cosas distintas.**
+
+{{< include figuras/_fig-costilla-mecanismo.qmd >}}
+
+::: {#f04-jl-error .ejercicio tipo="error" nivel="3" clase="si" duracion="4" respuesta="2"}
+**Detecta el error del ingeniero.** Un compañero programa la costilla y obtiene una flecha de la punta que no coincide con la de B-22, aunque el equilibrio global se cumple. ¿En qué paso está el error?
+
+::: pasos
+1. `coord` con los nudos en el sistema 2D y `conect = [1 2; 2 3; 1 4; 4 5]`
+   - Correcto: brazos orientados desde $O$ hacia fuera (ADR-012 §4).
+2. Para cada elemento, `Ke = rigidez_local_viga2d(E, A, I, L)` y `ensamblar!(K, gdl_elemento(gdl, nodos), Ke)`
+   - **Aquí está el error**: ensambla la matriz **local**, sin transformar. En brazos inclinados, las direcciones $\bar x$ e $\bar y$ de cada elemento se suman como si fueran $X$ e $Y$. Hay que usar `rigidez_viga2d(ex, ey; E, A, I)`, que calcula $\mathbf T^{\mathsf T}\bar{\mathbf K}\mathbf T$. El equilibrio global se cumple igual, porque $\mathbf r = \mathbf K\mathbf u - \mathbf f$ siempre cuadra con la $\mathbf K$ que se ha usado: por eso no basta como verificación.
+3. `prescritos = gdl[1, :]` (giro de $O$ impedido)
+   - Correcto para el caso base, $k_\varphi \to \infty$.
+4. `f[gdl[n, 2]] = -P` para los nudos 2 a 5
+   - Correcto: pesos verticales, según $-Y_{2D}$.
+:::
+
+::: solucion
+Paso 2. Un test contra una referencia **independiente** (B-22) lo detecta; el equilibrio global, no. Con $\alpha = 0$ el error desaparecería, por eso conviene probar con elementos inclinados (benchmark B-16, invariancia ante rotación).
+:::
+:::
+
+### 6.4 · Registro del uso de IA {.sin-figura motivo="registro textual del uso de IA en el informe; no hay geometría ni resultados que representar"}
+
+Si usas un asistente de IA, registra en la sección E04 del informe el **prompt razonado** (con la especificación, el sistema de referencia y el convenio de signos), qué parte del código propuso, qué **tests** escribiste tú y qué errores detectaste. Un error típico de los asistentes es mezclar convenios: numeración desde 0, ejes locales de otro texto o el signo de $M$ cambiado. Un código que no pasa los tests independientes no se entrega.
+
+::: {#f04-ia .ejercicio tipo="reflexion" nivel="2" clase="si" duracion="2"}
+Escribe el prompt que darías a un asistente para obtener la función que ensambla la costilla. ¿Qué cuatro datos tienes que incluir para que el resultado sea comprobable?
+
+::: solucion
+Como mínimo: (1) el **sistema de referencia** (computacional 2D de ADR-012) y el orden de los gdl por nudo $(u_X, u_Y, \varphi)$, numerados desde 1; (2) la **orientación** de cada elemento ($\bar x$ de $i$ a $j$, brazos desde $O$ hacia fuera) y el convenio de $N$, $V$, $M$ (ADR-010); (3) las **unidades** (SI) y el contorno, incluido el muelle $k_\varphi$; (4) que use las funciones de `FIM.jl` en lugar de reescribirlas, y que entregue **tests** contra B-22 y contra el mecanismo con $k_\varphi = 0$.
+:::
+:::
+
+## 07 · Trabajo posterior
+
+::: despues
+**6 h de trabajo autónomo obligatorio.** Es la sección **E04** del informe Quarto reproducible (medios de ejecución práctica, 16 %), que defenderás en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). E04 es **individual**.
+:::
+
+| Tarea | Contenido | min |
+|:--|:--|--:|
+| 1. Funciones de clase | Reproduce con `FIM.jl`, desde un fichero vacío, la celosía y el pórtico de los problemas resueltos; compara cada cifra con `f04.json` y explica las diferencias, si las hay | 60 |
+| 2. Tests | Al menos seis tests independientes: simetría, rango y núcleo de las matrices elementales (B-15); invariancia ante rotación de una barra (B-16); equilibrio global; energía; subconjunto B-22; mecanismo con $k_\varphi = 0$ capturado como `MecanismoError` | 60 |
+| 3. Orientación y muelle | Costilla con $\theta = 0°$, 15° y 30° (SIN), primero con el giro impedido y después con $k_\varphi$ finito: comprueba que el momento de reacción es el momento de las cargas respecto de $O$ y que $\varphi_O = -M_{\text{cargas}}/k_\varphi$. ¿Qué brazo trabaja más? | 60 |
+| 4. Costilla con tirantes (E03 → E04) | Añade a cada brazo el tirante de E03 como barra articulada (en la numeración de tres gdl por nudo, `componentes = 1:2`) y comprueba que un brazo aislado con su tirante reproduce B-13 (`data/referencia/b13.json`) | 60 |
+| 5. Referencias independientes | Contrasta la celosía y el pórtico con los resultados de CALFEM (B-07) que facilita el profesorado, y la costilla con la analítica de B-22; tabla de diferencias relativas con su tolerancia justificada | 30 |
+| 6. Sección E04 del informe | Modelo (figura con nudos, elementos, gdl, apoyos y cargas, y la clase de dato de cada valor), código, resultados, diagramas $N$, $V$, $M$ del lado traccionado, verificaciones y registro del uso de IA | 90 |
+| **Total** | | **360** |
+
+: Trabajo posterior de F04 (minutos orientativos; total de `temario.toml`). {.striped}
+
+{{< include figuras/_fig-costilla-tirantes.qmd >}}
+
+Criterio de calidad del informe: cada número sale de código ejecutado (no tecleado), cada valor lleva su clase de dato, cada resultado tiene al menos una verificación independiente y las hipótesis están declaradas. Cuando exista `geometria_colector` (hito N3), E04 se rehará con la geometría común de E00, sin cambiar el resto del programa: es la prueba de que el código es general.
+
+## 08 · Autoevaluación
+
+Al final de la sesión (≈ 8 min, sin nota, intentos ilimitados). Si fallas alguna, la solución indica el apartado que conviene repasar. Para la cuarta pregunta: la costilla se gira $\theta =$ {{< num f04 e04.orientacion.theta_grados dec=0 >}}° alrededor de $O$, y `resolver` da un momento de reacción de {{< num f04 e04.orientacion.M_reaccion_kNm dec=3 unidad=kN·m >}} (@fig-f04-costilla-giro).
+
+{{< include figuras/_fig-costilla-giro.qmd >}}
+
+{{< pregunta f04-a01 >}}
+
+{{< pregunta f04-a02 >}}
+
+{{< pregunta f04-a03 >}}
+
+{{< pregunta f04-a04 >}}
+
+{{< pregunta f04-a05 >}}
+
+## 09 · Para profundizar {.sin-figura motivo="ampliación voluntaria en texto; sus figuras serían las de F05"}
+
+::: {.profundizar titulo="Matrices dispersas y numeración"}
+Contenido voluntario; no computa en la carga.
+
+En una estructura de $n$ nudos, cada fila de $\mathbf K$ tiene solo los términos de los nudos vecinos: casi todos son ceros. Guardar y factorizar solo los no nulos (en Julia, `SparseArrays` y `cholesky` disperso) reduce la memoria de $O(n^2)$ a $O(n)$. La **numeración** importa: los términos no nulos de la factorización de Cholesky quedan dentro del **perfil** de la matriz, y una numeración que mantenga juntos los nudos vecinos lo estrecha. Los programas de elementos finitos reordenan los gdl automáticamente antes de factorizar.
+:::
+
+::: {.profundizar titulo="Propiedades de K y verificación formal (Lean 4)"}
+La matriz ensamblada es simétrica y semidefinida positiva porque cada $\mathbf K_e$ lo es y $\mathbf A_e^{\mathsf T}\mathbf K_e\mathbf A_e$ conserva ambas propiedades; es definida positiva tras imponer el contorno si y solo si no hay mecanismos. Un enunciado formal del ensamblaje en Lean 4 es una profundización prevista en `planificacion/lean-formalizaciones.md`; todavía no está implementado.
+:::
+
+::: {.profundizar titulo="Del método directo de rigidez a los elementos finitos"}
+Clough usó por primera vez el término *elemento finito* en 1960, en un trabajo sobre análisis de tensión plana (registro H-24, verificado en fuente secundaria): los elementos ya no son barras, sino trozos de una chapa, ensamblados con este mismo método. En F05 obtendrás la matriz de la barra como $\int \mathbf B^{\mathsf T}EA\,\mathbf B\,\mathrm dx$ con funciones de forma, y verás que coincide con @eq-barra-local.
+:::
+
+::: {.sabias titulo="CALFEM, un programa pensado para aprender"}
+El nombre CALFEM es el acrónimo de *Computer Aided Learning of the Finite Element Method*. Lo desarrolla la División de Mecánica Estructural de la Universidad de Lund desde finales de los años setenta, primero en FORTRAN y después en MATLAB; hoy tiene también versión en Python. Como en `FIM.jl`, el programa no es una caja cerrada: el usuario escribe el ensamblaje con funciones pequeñas y visibles (`bar2e`, `assem`, `solveq`…), que son las que adapta `FIM.jl` (ADR-011).
+
+::: fuentes
+- CALFEM for MATLAB, manual: <https://calfem-matlab-manual.readthedocs.io> (consultado el 28/11/2026). Registro H-26; la fecha de origen («finales de los setenta») es imprecisa en las fuentes.
+- CALFEM Python, repositorio y licencia MIT: <https://github.com/CALFEM/calfem-python> (etiqueta v3.6.16, consultada el 28/11/2026).
+:::
+:::
+
+## 10 · Referencias
+
+**Fuentes históricas** (registros de `planificacion/fuentes-historia-datos.md`):
+
+- Turner, M. J., Clough, R. W., Martin, H. C. y Topp, L. J. (1956). Stiffness and deflection analysis of complex structures. *Journal of the Aeronautical Sciences*, 23(9), 805–823. <https://doi.org/10.2514/8.3664> (H-23).
+- Argyris, J. H. (1954–1955). Energy theorems and structural analysis. *Aircraft Engineering*, serie; parte de febrero de 1955: 27(2), 42–58. <https://doi.org/10.1108/eb032525> (H-22).
+- Clough, R. W. (1960). The finite element method in plane stress analysis. *Proc. 2nd ASCE Conference on Electronic Computation*, Pittsburgh, 345–378 (H-24, verificado en fuente secundaria).
+
+**Software y referencias numéricas:**
+
+- CALFEM Python 3.6.16 (Division of Structural Mechanics, Lund University; licencia MIT): ejemplos `exs_bar2` y `exs_beam2`, cuyos datos se adaptan en los problemas resueltos. <https://github.com/CALFEM/calfem-python>. Metodología y nombres de funciones leídos como documentación (ADR-001); correspondencia en ADR-011.
+- Julia (la versión con la que se generó `f04.json` consta en sus metadatos) y la biblioteca docente `FIM.jl` (`code/julia/FIM.jl/`, solo biblioteca estándar).
+- Quarto con Observable JS; el runtime OJS de Quarto carga Observable Inputs desde jsdelivr (interactivo P04; ADR-013, con la tabla equivalente sin JavaScript ni red).
+
+**Datos** (clase de dato entre paréntesis):
+
+- Acero: $E = 210$ GPa (NOR; especificación del colector §5, CTE DB SE-A, registro D-07).
+- Celosía y pórtico (SIN): adaptados de CALFEM, como se indica arriba.
+- Costilla de E04 (SIN/IDE): dos brazos de B-22 (ADR-012 §4); $k_\varphi$ y $\theta$ sintéticos.
+
+## Guion de la sesión (240 min)
+
+| Actividad | Tipo (`temario.toml`) | min |
+|:--|:--|--:|
+| Activación: punto de partida (3.0) | evaluacion-formativa | 2 |
+| Teoría I: gdl, barra, transformación y viga-pórtico (3.1–3.4), con 4 actividades | docencia | 22 |
+| Teoría II: ensamblaje, contorno, esfuerzos, mecanismos y verificación (3.5–3.8), con 4 actividades | docencia | 23 |
+| Interactivo P04: predecir, experimentar, interpretar | problemas | 13 |
+| Problema resuelto 1: celosía de tres barras, a mano | problemas | 17 |
+| Descanso | descanso | 20 |
+| Problema resuelto 2: pórtico y diagrama de momentos | problemas | 15 |
+| Programación Julia guiada: celosía, pórtico y costilla de E04 (6.1–6.4) | practica-julia | 100 |
+| Verificación, interpretación y defensa del trabajo posterior de F03 (E03) | defensa | 20 |
+| Autoevaluación final (08) | evaluacion-formativa | 8 |
+| **Total** | | **240** |

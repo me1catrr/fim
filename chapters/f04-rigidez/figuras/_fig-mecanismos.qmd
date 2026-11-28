@@ -1,0 +1,36 @@
+::: {#fig-f04-mecanismos}
+```{=html}
+<svg class="fim-fig" id="svg-f04-mecanismos" viewBox="0 0 400 265" data-niveles="tecnica">
+  <title>Tres mecanismos típicos de un modelo matricial</title>
+  <desc>Tres casos, con el movimiento sin deformación en discontinuo. (a) Un nudo libre al que llega una sola barra articulada, anclada en el otro extremo: el nudo puede moverse perpendicularmente a la barra sin alargarla. (b) Una barra vertical articulada arriba cuyo nudo inferior apoya en una deslizadera horizontal: el desplazamiento horizontal del nudo no alarga la barra, así que su término diagonal de rigidez es nulo. (c) Una estructura en V unida a una sola articulación en su vértice, sin muelle de giro: puede girar como un sólido rígido alrededor de la articulación.</desc>
+  <path class="fim-fig-trazo" d="M35,165 L115,105" style="stroke-width:5"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(35,165)"/>
+  <circle class="fim-fig-punto" cx="115" cy="105" r="4.5"/>
+  <path class="fim-fig-desplazamiento" d="M119,110 L141,139" marker-end="url(#fim-m-desplazamiento)"/>
+  <text x="70" y="235" text-anchor="middle" font-size="16">(a) nudo con</text>
+  <text x="70" y="255" text-anchor="middle" font-size="16">una sola barra</text>
+  <path class="fim-fig-trazo" d="M200,50 L200,140" style="stroke-width:5"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(200,50) rotate(180)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(200,140)"/>
+  <circle class="fim-fig-punto" cx="200" cy="140" r="4.5"/>
+  <path class="fim-fig-desplazamiento" d="M208,126 H248" marker-end="url(#fim-m-desplazamiento)"/>
+  <text x="200" y="235" text-anchor="middle" font-size="16">(b) gdl sin</text>
+  <text x="200" y="255" text-anchor="middle" font-size="16">rigidez</text>
+  <path class="fim-fig-trazo" d="M330,150 L386.2,123.8" style="stroke-width:5"/>
+  <path class="fim-fig-trazo" d="M330,150 L273.8,123.8" style="stroke-width:5"/>
+  <path class="fim-fig-deformada" d="M330,150 L378.2,111" style="stroke-width:2.6"/>
+  <path class="fim-fig-deformada" d="M330,150 L269.1,138.2" style="stroke-width:2.6"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(330,150)"/>
+  <path class="fim-fig-desplazamiento" d="M374,94 A34,34 0 0 0 324,78" fill="none" marker-end="url(#fim-m-desplazamiento)"/>
+  <text x="330" y="235" text-anchor="middle" font-size="16">(c) giro rígido</text>
+  <text x="330" y="255" text-anchor="middle" font-size="16">del conjunto</text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-desplazamiento fim-fig-halo" x="96" y="168">⊥ barra</text>
+    <text class="fim-fig-mat" x="200" y="205" text-anchor="middle">K<tspan class="fim-fig-sub" dy="5">ii</tspan><tspan dy="-5"></tspan> = 0</text>
+    <text class="fim-fig-mat" x="330" y="205" text-anchor="middle">k<tspan class="fim-fig-sub" dy="5">φ</tspan><tspan dy="-5"></tspan> = 0</text>
+  </g>
+</svg>
+```
+
+Mecanismos: movimientos que no deforman ningún elemento. La rigidez reducida $\mathbf K_{LL}$ es singular. En (b) se detecta sin calcular autovalores, porque el término diagonal es nulo ($K_{ii} = 0$); en (a) y (c), $K_{ii} > 0$ en todos los gdl y hace falta el rango (autovalores). El caso (c) es la costilla de E04 con $k_\varphi = 0$.
+:::

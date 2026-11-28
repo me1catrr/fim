@@ -1,0 +1,30 @@
+::: {#fig-f04-costilla-tirantes}
+```{=html}
+<svg class="fim-fig" id="svg-f04-costilla-tirantes" viewBox="0 0 400 300" data-niveles="tecnica">
+  <title>Tarea 4: costilla con tirantes</title>
+  <desc>Esquema de la tarea 4 del trabajo posterior. La costilla en V de E04, articulada en O, con un punto de anclaje fijo encima de O. Desde el anclaje salen dos tirantes rectos, uno a la punta de cada brazo, que se modelan como barras articuladas. La posición del anclaje es una hipótesis que fija el estudiante, coherente con E03.</desc>
+  <path class="fim-fig-trazo" d="M200,215 L278.7,178.3" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M278.7,178.3 L357.3,141.6" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M200,215 L121.3,178.3" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M121.3,178.3 L42.7,141.6" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M200,97.2 L357.3,141.6" style="stroke-width:2.6"/>
+  <path class="fim-fig-trazo" d="M200,97.2 L42.7,141.6" style="stroke-width:2.6"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(200,215)"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(200,97.2) rotate(180)"/>
+  <circle class="fim-fig-punto" cx="200" cy="215" r="4.5"/>
+  <circle class="fim-fig-punto" cx="278.7" cy="178.3" r="4.5"/>
+  <circle class="fim-fig-punto" cx="357.3" cy="141.6" r="4.5"/>
+  <circle class="fim-fig-punto" cx="121.3" cy="178.3" r="4.5"/>
+  <circle class="fim-fig-punto" cx="42.7" cy="141.6" r="4.5"/>
+  <circle class="fim-fig-punto" cx="200" cy="97.2" r="4.5"/>
+  <text x="212" y="103.2">anclaje (HIP)</text>
+  <text x="287.3" y="101.6">tirante</text>
+  <text x="212" y="255">O</text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-tenue" x="200" y="290" text-anchor="middle">barras articuladas: gdl (u_X, u_Y) de sus nudos</text>
+  </g>
+</svg>
+```
+
+Tarea 4: cada tirante es una barra articulada que se ensambla en la numeración de tres gdl por nudo con `gdl_elemento(gdl, nodos; componentes = 1:2)`. La posición del anclaje es una hipótesis (HIP), como en E03 (B-13). Esquema sin cargas ni cotas.
+:::
