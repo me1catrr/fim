@@ -139,8 +139,13 @@ Cabecera: *«F0x · Título — 4 h presenciales · N h de trabajo posterior»*.
       cálculo · Ingeniería en el mundo real · ¿Sabías que…? · Cuando la
       ingeniería falla.
 13. **Apoyo visual** (decisión del profesor, 2026-11-28; ADR-014):
-    - cada bloque conceptual importante tiene una figura o una interacción
-      que ayuda a comprenderlo, sin figuras decorativas;
+    - **directiva de máxima densidad gráfica** (profesor, 2026-11-28):
+      todas las sesiones, secciones y subsecciones, de teoría y de prácticas,
+      llevan **tantas figuras y gráficos explicativos como sea posible**.
+      Incluye esquemas, diagramas, gráficas de resultados, figuras de
+      enunciado y de solución, e interactivos;
+    - cada figura tiene una función didáctica concreta (explicar, plantear,
+      comparar, verificar); no se añaden figuras decorativas;
     - figuras de ejercicios, problemas y autoevaluación propias, con
       geometría, cargas, apoyos, cotas y signos coherentes con ADR-010 y
       ADR-012;
