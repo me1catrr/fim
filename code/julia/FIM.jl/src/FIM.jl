@@ -33,7 +33,8 @@ export escribir_referencia, leer_referencia, diferencias_referencia, CONVENCIONE
 # Elementos (ADR-011)
 export geometria_barra2d, transformacion_barra2d, transformacion_viga2d,
        rigidez_local_barra2d, rigidez_local_viga2d, rigidez_barra2d, rigidez_viga2d,
-       rigidez_muelle, fuerza_muelle
+       rigidez_muelle, fuerza_muelle,
+       cargas_nodales_equivalentes_barra2d, cargas_nodales_equivalentes_viga2d
 # Topología, ensamblaje y extracción
 export numerar_gdl, gdl_elemento, coordenadas_elemento, ensamblar!, extraer_desplazamientos
 # Resolución
