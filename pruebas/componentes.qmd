@@ -154,3 +154,119 @@ Ver `tests/fixtures/referencia/componentes.json`.
 ## Fotografías {#sec-fotos}
 
 {{< foto FOT-03 >}}
+
+## Figuras {#sec-figuras}
+
+Lenguaje gráfico común (ADR-014): tokens `--fim-fig-*`, símbolos de
+`_extensions/fim/figuras/simbolos.svg`, figuras TikZ tematizadas y dos niveles
+de detalle. Geometría sintética de prueba; no es una figura docente revisada.
+
+::: {#fig-prueba-voladizo}
+```{=html}
+<svg class="fim-fig" id="prueba-voladizo" viewBox="0 0 400 242" data-niveles="conceptual">
+  <title>Voladizo con carga puntual en el extremo libre</title>
+  <desc>Viga en voladizo de longitud L, empotrada en el extremo izquierdo i y
+    libre en el extremo derecho j, con una carga puntual P hacia abajo en j. La
+    línea discontinua es la deformada, exagerada: la flecha δ en j es hacia
+    abajo. Reacciones en el empotramiento: fuerza R_A hacia arriba, con punta
+    hueca, y momento M_A antihorario. Ejes locales x̄ de i a j e ȳ hacia arriba
+    (ADR-010). Cota L bajo la viga.</desc>
+  <!-- Pieza y apoyo -->
+  <rect class="fim-fig-cuerpo" x="70" y="103" width="260" height="14"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(70,110)"/>
+  <!-- Deformada exacta del voladizo, w(ξ) = δ(3ξ² − ξ³)/2, como Bézier cúbica -->
+  <path class="fim-fig-deformada" d="M70,110 C156.7,110 243.3,137 330,164"/>
+  <!-- Carga -->
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(330,103)"/>
+  <!-- Vista conceptual: rótulos en palabras -->
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-carga" x="342" y="62">carga</text>
+    <text class="fim-fig-deformada" x="262" y="186" text-anchor="middle">deformada</text>
+    <text class="fim-fig-apoyo" x="40" y="172">empotramiento</text>
+  </g>
+  <!-- Vista técnica: nomenclatura, reacciones, ejes y cotas -->
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-carga fim-fig-mat" x="342" y="64">P</text>
+    <circle class="fim-fig-punto" cx="70" cy="110" r="3.5"/>
+    <circle class="fim-fig-punto" cx="330" cy="110" r="3.5"/>
+    <text class="fim-fig-mat" x="104" y="96">i</text>
+    <text class="fim-fig-mat" x="308" y="96">j</text>
+    <path class="fim-fig-desplazamiento" d="M356,112 V162" marker-end="url(#fim-m-desplazamiento)"/>
+    <text class="fim-fig-desplazamiento fim-fig-mat" x="364" y="144">δ</text>
+    <use href="#fim-s-reaccion" class="fim-fig-reaccion" transform="translate(86,117)"/>
+    <text class="fim-fig-reaccion fim-fig-mat" x="96" y="170">R<tspan class="fim-fig-sub" dy="5">A</tspan></text>
+    <use href="#fim-s-momento" class="fim-fig-reaccion" transform="translate(70,110)"/>
+    <text class="fim-fig-reaccion fim-fig-mat" x="24" y="76">M<tspan class="fim-fig-sub" dy="5">A</tspan></text>
+    <use href="#fim-s-ejes-locales" class="fim-fig-eje" transform="translate(160,66)"/>
+    <text class="fim-fig-eje fim-fig-mat" x="222" y="72">x̄</text>
+    <text class="fim-fig-eje fim-fig-mat" x="168" y="18">ȳ</text>
+    <path class="fim-fig-guia" d="M70,146 V234 M330,170 V234"/>
+    <path class="fim-fig-cota" d="M70,226 H330" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+    <text class="fim-fig-cota fim-fig-mat fim-fig-halo" x="200" y="218" text-anchor="middle">L</text>
+  </g>
+</svg>
+```
+
+Voladizo de prueba con dos niveles de detalle. Sin JavaScript se ve la vista
+técnica; con él, el selector permite alternar entre la conceptual y la técnica.
+:::
+
+::: {#fig-prueba-simbolos}
+```{=html}
+<svg class="fim-fig" id="prueba-simbolos" viewBox="0 0 400 540">
+  <title>Biblioteca de símbolos de las figuras de FIM</title>
+  <desc>Catálogo en cuatro filas. Primera: empotramiento, articulación fija y
+    apoyo deslizante, cada uno con un tramo de barra. Segunda: carga puntual
+    hacia abajo, momento antihorario y carga distribuida uniforme sobre un
+    tramo. Tercera: ejes de la sección (y hacia arriba, z hacia la izquierda, x
+    hacia el lector), ejes computacionales 2D (X₂D a la derecha, Y₂D hacia
+    arriba, giro φ antihorario) y galga extensométrica. Cuarta: cota con
+    flechas en los dos extremos y reacción vertical con punta hueca.</desc>
+  <!-- Fila 1: apoyos -->
+  <path class="fim-fig-trazo" d="M70,70 H118"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(70,70)"/>
+  <text class="fim-fig-nota" x="76" y="130" text-anchor="middle">empotramiento</text>
+  <path class="fim-fig-trazo" d="M168,50 H232"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(200,50)"/>
+  <text class="fim-fig-nota" x="200" y="130" text-anchor="middle">articulación</text>
+  <path class="fim-fig-trazo" d="M298,50 H362"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(330,50)"/>
+  <text class="fim-fig-nota" x="330" y="130" text-anchor="middle">deslizante</text>
+  <!-- Fila 2: acciones -->
+  <path class="fim-fig-trazo" d="M40,215 H100"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(70,215)"/>
+  <text class="fim-fig-nota" x="70" y="252" text-anchor="middle">carga puntual</text>
+  <use href="#fim-s-momento" class="fim-fig-carga" transform="translate(200,200)"/>
+  <text class="fim-fig-nota" x="200" y="252" text-anchor="middle">momento</text>
+  <g transform="translate(290,170)">
+    <rect width="80" height="44" fill="url(#fim-p-carga-distribuida)"/>
+    <path class="fim-fig-carga" d="M0,0 H80"/>
+  </g>
+  <path class="fim-fig-trazo" d="M282,215 H378"/>
+  <text class="fim-fig-nota" x="330" y="252" text-anchor="middle">distribuida</text>
+  <!-- Fila 3: sistemas de referencia e instrumentación -->
+  <use href="#fim-s-ejes-seccion" class="fim-fig-eje" transform="translate(96,370)"/>
+  <text class="fim-fig-nota" x="62" y="418" text-anchor="middle">sección</text>
+  <use href="#fim-s-ejes-2d" class="fim-fig-eje" transform="translate(170,370)"/>
+  <text class="fim-fig-nota" x="210" y="418" text-anchor="middle">2D</text>
+  <use href="#fim-s-galga" class="fim-fig-trazo" transform="translate(338,350)"/>
+  <text class="fim-fig-nota" x="330" y="418" text-anchor="middle">galga</text>
+  <!-- Fila 4: cota y reacción -->
+  <path class="fim-fig-guia" d="M30,462 V490 M220,462 V490"/>
+  <path class="fim-fig-cota" d="M30,482 H220" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-nota" x="125" y="472" text-anchor="middle">cota</text>
+  <path class="fim-fig-trazo" d="M300,470 H360"/>
+  <use href="#fim-s-reaccion" class="fim-fig-reaccion" transform="translate(330,472)"/>
+  <text class="fim-fig-nota" x="322" y="515" text-anchor="end">reacción</text>
+</svg>
+```
+
+Biblioteca mínima de símbolos, con el color y la forma de cada familia.
+:::
+
+::: {#fig-prueba-tikz}
+{{< tikz muestra-tensor-deformacion titulo="Tensor de deformaciones plano" desc="Matriz simétrica de 2 por 2 del tensor de deformaciones: en la diagonal, los alargamientos unitarios épsilon x y épsilon y; fuera de la diagonal, la mitad de la distorsión angular gamma xy. Debajo, dos rótulos explican cada grupo de términos." >}}
+
+Figura TikZ compilada con `scripts/compilar_tikz.py`: fondo transparente y
+colores del tema claro u oscuro.
+:::

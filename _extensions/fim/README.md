@@ -175,3 +175,136 @@ versiones:
   valida el resultado.
 - **Comprobación:** `scripts/check_site.py` rechaza originales, derivados en
   un render no local y cualquier JPEG con metadatos.
+
+## Figuras (`figura.lua`, `tikz.lua`, `figuras/simbolos.svg`)
+
+Política gráfica de ADR-014: **SVG propio** para la geometría mecánica,
+**TikZ** para los diagramas matemáticos y **FigureLabs** solo para
+ilustraciones (registro en `assets/figures/REGISTRO-FIGURELABS.md`; de
+momento ninguna se incorpora). Toda figura mecánica cumple ADR-010 y ADR-012
+y la revisa el revisor científico.
+
+### Lenguaje gráfico: tokens `--fim-fig-*`
+
+Definidos en `fim-claro.scss` y `fim-oscuro.scss`. Contraste ≥ 4,5:1 sobre
+`fim-fig-fondo`, `fim-fig-relleno`, `fim-surface` y `fim-card` en los dos
+temas (lo comprueba `assets/js/contraste.test.js`).
+
+El color nunca es la única señal: cada familia tiene además su trazo, su
+punta y **siempre un rótulo** (P, q, R_A, δ, N, V, M, L…).
+
+| Familia | Token y clase | Trazo y punta | Uso |
+|:--|:--|:--|:--|
+| Carga | `carga` | Continuo grueso, punta rellena | Acciones aplicadas: P, q, M |
+| Reacción | `reaccion` | Continuo grueso, **punta hueca** | Reacciones de apoyo |
+| Desplazamiento | `desplazamiento` / `deformada` | **Discontinuo**, punta abierta (chevrón) | δ, giros, deformada exagerada |
+| Esfuerzo | `esfuerzo` / `diagrama` | Continuo; área translúcida en diagramas | N, V, M (ADR-010) |
+| Apoyo | `apoyo` | Continuo con rayado | Empotramientos, articulaciones, deslizaderas |
+| Cota | `cota` | Fino, flechas en los dos extremos, líneas guía | Longitudes y ángulos |
+| Eje | `eje` | Medio, punta rellena, rótulo en cursiva | Sistemas de ADR-010 y ADR-012 |
+| Pieza, texto, notas | `trazo`, `texto`, `tenue`; cuerpo con `relleno` | — | Barras, chapas, secciones, rótulos |
+
+### Escala tipográfica (legible a 375 px)
+
+- **Ancho del viewBox ≤ 400** unidades; sin `width` ni `height`: la figura
+  ocupa la columna (máximo 28 rem en escritorio; `fim-fig-ancha` la deja
+  ocupar la columna completa).
+- **Rótulos de 18 unidades** (texto, notas y subíndices) y **magnitudes de
+  21** (`fim-fig-mat`, cursiva matemática). A 375 px la columna mide 324 px:
+  18 unidades son 14,6 px, por encima del texto secundario del libro
+  (0,82 rem = 13,9 px). `revisar_componentes.mjs` lo mide en Chrome.
+- Rótulo sobre líneas: `fim-fig-halo` (borde del color de fondo).
+
+### SVG en línea
+
+````
+::: {#fig-voladizo}
+```{=html}
+<svg class="fim-fig" id="voladizo" viewBox="0 0 400 242" data-niveles="conceptual">
+  <title>Título breve</title>
+  <desc>Descripción textual completa: geometría, cargas, apoyos, ejes y signos.</desc>
+  <rect class="fim-fig-cuerpo" x="70" y="103" width="260" height="14"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(70,110)"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(330,103)"/>
+  <g class="fim-fig-tecnica">…ejes, cotas, nomenclatura…</g>
+  <g class="fim-fig-solo-conceptual">…rótulos en palabras…</g>
+</svg>
+```
+
+Pie de la figura (Quarto la numera: @fig-voladizo).
+:::
+````
+
+**Contrato** (`figura.lua`; si no se cumple, el render falla):
+
+- `class="fim-fig"`, un `<svg>` por bloque;
+- `<title>` y `<desc>` no vacíos: el filtro añade `role="img"`, ids y
+  `aria-labelledby`;
+- `viewBox` con ancho ≤ 400 y sin `width`/`height`;
+- **sin colores escritos a mano** (`#…`, `rgb()`, `hsl()`): solo clases
+  `fim-fig-*` o `var(--fim-fig-…)`;
+- `data-niveles="conceptual|tecnica"` exige elementos `.fim-fig-tecnica`.
+
+**Dos niveles de detalle** (`data-niveles`, `assets/js/figuras.js`):
+
+- `.fim-fig-tecnica`: ejes, cotas, nomenclatura, signos y parámetros;
+- `.fim-fig-solo-conceptual`: rótulos en palabras de la vista conceptual;
+- **sin JavaScript** se ve la vista técnica completa;
+- con JavaScript, un grupo de dos botones (`aria-pressed`, región viva)
+  alterna las vistas; el valor de `data-niveles` es la vista inicial;
+- al imprimir se ve siempre la técnica.
+
+### Biblioteca de símbolos (`figuras/simbolos.svg`)
+
+Se inserta una vez en cada página que la usa. Cada símbolo se dibuja
+alrededor de su punto de inserción (0,0) y toma el color de la clase del
+`<use>`: `<use href="#fim-s-…" class="fim-fig-…" transform="translate(x,y) rotate(a)"/>`.
+
+| Símbolo | Punto (0,0) y orientación |
+|:--|:--|
+| `fim-s-empotramiento` | Muro vertical; la pieza llega desde +x |
+| `fim-s-articulacion`, `fim-s-deslizante` | Rótula en (0,0), apoyo hacia +y (abajo) |
+| `fim-s-carga-puntual` | Punta en (0,0), llega desde arriba |
+| `fim-s-reaccion` | Punta hueca en (0,0), llega desde abajo |
+| `fim-s-momento` | Antihorario = positivo alrededor de +x (ADR-012); horario con `scale(-1,1)` |
+| `fim-s-hacia-lector` (⊙), `fim-s-hacia-dentro` (⊗) | Centro en (0,0) |
+| `fim-s-ejes-seccion` | Global físico en la sección: y ↑, z ←, x ⊙ (ADR-010/012) |
+| `fim-s-ejes-2d` | Computacional 2D: X₂D = −z →, Y₂D = y ↑, φ antihorario (ADR-012) |
+| `fim-s-ejes-locales` | x̄ →, ȳ ↑ sin rótulos (giran con la barra; se rotulan aparte) |
+| `fim-s-galga` | Centrada, alineada con +x |
+
+**Trazos de longitud libre:**
+
+- puntas `marker-end="url(#fim-m-FAMILIA)"`, con `FAMILIA` = `carga`,
+  `reaccion`, `esfuerzo`, `desplazamiento`, `eje`, `cota` o `trazo`;
+- cotas con `marker-start` y `marker-end` a la vez;
+- carga distribuida: rectángulo con `fill="url(#fim-p-carga-distribuida)"`,
+  de 44 de alto y ancho múltiplo de 20.
+
+### TikZ → SVG tematizado (`scripts/compilar_tikz.py`, `tikz.lua`)
+
+```
+{{< tikz nombre titulo="…" desc="…" >}}
+```
+
+- **Fuentes:** `assets/figures/tikz/nombre.tex`, con
+  `\documentclass[12pt,border=2pt]{standalone}` y `\usepackage{fim}`.
+- **Colores y estilos:** solo los colores `fim…` de `fim.sty` (mismos
+  valores que el tema claro) y sus estilos `carga`, `reaccion`, `esfuerzo`,
+  `desplazamiento`, `apoyo`, `cota`, `eje`, `cuerpo`, `guia`.
+  - Para aclarar, `opacity`; nunca mezclas como `fimcarga!30`.
+  - Sin tamaños menores que `\normalsize`.
+  - Ancho natural ≤ 277 pt.
+- **Datos:** los números salen de `data/referencia/*.json` con
+  `\fimdato{f01.e01.clave}` (ADR-002).
+- **Compilación:** `python3 scripts/compilar_tikz.py`, con pdflatex y
+  pdftocairo.
+  - Fondo transparente.
+  - Cada color pasa a `var(--fim-fig-…, #claro)`, con ids `fimtk-nombre-…` y
+    sin tamaño fijo.
+  - Un sello SHA-256 de las fuentes queda en `sellos.json`.
+- **En la página:** el shortcode inserta el SVG **en línea**, para que siga
+  el tema claro u oscuro (una `<img>` no vería el CSS del libro). Ancho
+  máximo de 1,8 px por punto; cada figura TikZ, una vez por página.
+- **CI sin LaTeX:** `python3 scripts/compilar_tikz.py --comprobar` comprueba
+  sellos, contrato de las fuentes y SVG (`tests/test_figuras.py`).

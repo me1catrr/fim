@@ -40,4 +40,18 @@ $code-block-bg: #131e28;
   --fim-mal: #ff9b7a;
   --fim-sobre-acento: #0c141c;
   --fim-violeta: #b9a4f5;
+  /* Lenguaje gráfico de las figuras (ADR-014): mismos nombres que el tema
+     claro, con contraste ≥ 4,5 sobre fondo, relleno, superficie y tarjeta. */
+  --fim-fig-trazo: #e6edf2;
+  --fim-fig-texto: #d5dfe6;
+  --fim-fig-tenue: #9aacb8;
+  --fim-fig-fondo: #0c141c;
+  --fim-fig-relleno: #1c2a36;
+  --fim-fig-carga: #ff9b7a;
+  --fim-fig-reaccion: #8cc4f0;
+  --fim-fig-desplazamiento: #5fd8c2;
+  --fim-fig-esfuerzo: #b9a4f5;
+  --fim-fig-apoyo: #b8c5cf;
+  --fim-fig-cota: #a9b9c4;
+  --fim-fig-eje: #f2b544;
 }

@@ -743,3 +743,105 @@ details.bloque-profundizar > summary { color: var(--fim-violeta); }
   color: var(--fim-text);
   font-size: 0.92rem;
 }
+
+/* =====================================================================
+   Figuras (ADR-014). Contrato en _extensions/fim/README.md, «Figuras».
+   Colores: tokens --fim-fig-* de fim-claro.scss y fim-oscuro.scss.
+   Escala: viewBox de 400 unidades de ancho como máximo. A 375 px la columna
+   mide 324 px y los rótulos de 18 unidades miden 14,6 px, por encima del texto
+   secundario del libro (0,82 rem = 13,9 px); en escritorio la figura no pasa
+   de 28 rem (rótulos de unos 21 px). TikZ: el ancho máximo lo fija tikz.lua.
+   ===================================================================== */
+svg.fim-fig {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+  margin: 0.5rem auto;
+  overflow: visible;
+  color: var(--fim-fig-texto);
+  font-family: inherit;
+}
+svg.fim-fig.fim-fig-ancha { max-width: 100%; }
+
+/* Rótulos: texto y notas 18; magnitudes en cursiva matemática 21, subíndices 18. */
+.fim-fig text, .fim-fig text[class] { fill: currentColor; stroke: none; font-size: 18px; }
+.fim-fig text.fim-fig-mat, .fim-fig .fim-fig-mat {
+  font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Times New Roman", serif;
+  font-style: italic;
+  font-size: 21px;
+}
+.fim-fig .fim-fig-mat tspan.fim-fig-sub { font-size: 18px; font-style: normal; }
+.fim-fig .fim-fig-nota { color: var(--fim-fig-tenue); }
+.fim-fig text.fim-fig-halo { paint-order: stroke; stroke: var(--fim-fig-fondo); stroke-width: 5px; stroke-linejoin: round; }
+
+/* Familias semánticas: el color nunca es la única señal (trazo, punta y rótulo). */
+.fim-fig .fim-fig-trazo { color: var(--fim-fig-trazo); }
+.fim-fig .fim-fig-tenue { color: var(--fim-fig-tenue); }
+.fim-fig .fim-fig-carga { color: var(--fim-fig-carga); }
+.fim-fig .fim-fig-reaccion { color: var(--fim-fig-reaccion); }
+.fim-fig .fim-fig-desplazamiento,
+.fim-fig .fim-fig-deformada { color: var(--fim-fig-desplazamiento); }
+.fim-fig .fim-fig-esfuerzo,
+.fim-fig .fim-fig-diagrama { color: var(--fim-fig-esfuerzo); }
+.fim-fig .fim-fig-apoyo { color: var(--fim-fig-apoyo); }
+.fim-fig .fim-fig-cota { color: var(--fim-fig-cota); }
+.fim-fig .fim-fig-eje { color: var(--fim-fig-eje); }
+
+/* Trazos de longitud libre: grosor y discontinuidad propios de cada familia. */
+.fim-fig :is(path, line, polyline, polygon, circle, ellipse, rect, use):is(
+  .fim-fig-trazo, .fim-fig-tenue, .fim-fig-carga, .fim-fig-reaccion, .fim-fig-desplazamiento,
+  .fim-fig-deformada, .fim-fig-esfuerzo, .fim-fig-apoyo, .fim-fig-cota, .fim-fig-eje, .fim-fig-guia) {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fim-fig .fim-fig-trazo { stroke-width: 2.4; }
+.fim-fig .fim-fig-carga, .fim-fig .fim-fig-reaccion, .fim-fig .fim-fig-esfuerzo { stroke-width: 2.8; }
+.fim-fig .fim-fig-desplazamiento { stroke-width: 2.2; stroke-dasharray: 7 5; }
+.fim-fig .fim-fig-deformada { stroke-width: 2.6; stroke-dasharray: 10 5; }
+.fim-fig .fim-fig-apoyo { stroke-width: 2.2; }
+.fim-fig .fim-fig-cota { stroke-width: 1.3; }
+.fim-fig .fim-fig-eje { stroke-width: 2; }
+.fim-fig .fim-fig-guia { color: var(--fim-fig-tenue); stroke-width: 1.2; stroke-dasharray: 4 4; }
+/* Los símbolos (<use>) llevan sus propios grosores y su trazo continuo. */
+.fim-fig use[class] { stroke-dasharray: none; }
+
+/* Cuerpos (barras, chapas, secciones) y diagramas de esfuerzos. */
+.fim-fig .fim-fig-cuerpo { fill: var(--fim-fig-relleno); stroke: var(--fim-fig-trazo); stroke-width: 2; }
+.fim-fig .fim-fig-diagrama { fill: currentColor; fill-opacity: 0.16; stroke: currentColor; stroke-width: 2; }
+.fim-fig .fim-fig-punto { fill: var(--fim-fig-trazo); stroke: none; }
+
+/* Dos niveles de detalle. Sin JavaScript se ve la vista técnica completa;
+   assets/js/figuras.js añade el selector y cambia data-vista. */
+.fim-fig .fim-fig-solo-conceptual { display: none; }
+svg.fim-fig[data-vista="conceptual"] .fim-fig-tecnica { display: none; }
+svg.fim-fig[data-vista="conceptual"] .fim-fig-solo-conceptual { display: inline; }
+
+.fim-fig-vistas {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 0.25rem auto 0.4rem;
+}
+.fim-fig-vista {
+  padding: 0.25rem 0.85rem;
+  border: 1px solid var(--fim-accent);
+  background: transparent;
+  color: var(--fim-accent);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fim-fig-vista:first-child { border-radius: 0.45rem 0 0 0.45rem; }
+.fim-fig-vista:last-child { border-radius: 0 0.45rem 0.45rem 0; border-left: 0; }
+.fim-fig-vista[aria-pressed="true"] { background: var(--fim-accent); color: var(--fim-sobre-acento); }
+.fim-fig-vista[aria-pressed="true"]::before { content: "\2713\00A0"; }
+
+@media print {
+  .fim-fig-vistas { display: none; }
+  svg.fim-fig[data-vista] .fim-fig-tecnica { display: inline; }
+  svg.fim-fig[data-vista] .fim-fig-solo-conceptual { display: none; }
+}
