@@ -1,0 +1,257 @@
+---
+title: "Informe técnico del colector cilindroparabólico (E00–E05)"
+subtitle: "Bloque III · Fundamentos de Ingeniería Estructural · FIM · Universidad de Córdoba"
+author: "Nombre y apellidos del estudiante"
+date: today
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+  pdf:
+    toc: true
+    number-sections: true
+    documentclass: scrreprt
+    papersize: a4
+# Los fragmentos Julia de esta plantilla están desactivados (eval: false).
+# Cuando tengas tu propio código, cambia a «eval: true» o quita esta clave.
+execute:
+  eval: false
+  echo: true
+---
+
+<!--
+PLANTILLA DEL INFORME PROGRESIVO E00–E05 · FIM, Bloque III.
+Código de la plantilla: MIT. Textos de la plantilla: CC BY-SA 4.0. Lo que tú
+escribas es tuyo.
+
+Cómo usarla
+  1. Copia este fichero en una carpeta tuya, fuera del repositorio de FIM.
+  2. Rellénalo sesión a sesión: cada apartado indica CUÁNDO se completa.
+  3. HTML:  quarto render plantilla-informe.qmd --to html
+     PDF:   quarto render plantilla-informe.qmd --to pdf
+     El PDF necesita una distribución LaTeX. Si no la tienes:
+     «quarto install tinytex» (instálala tú; la plantilla no la instala).
+  4. Todo número del informe debe salir de tu código Julia (o de un dato con
+     fuente). No escribas a mano resultados que no hayas calculado.
+
+Evaluación: E00–E04 son individuales; E05 se hace y se presenta en grupo.
+-->
+
+::: {.callout-warning title="Aviso fijo del ejercicio vertebrador"}
+Secuencia de modelos docentes idealizados; no es un cálculo industrial
+certificado ni reproduce planos constructivos no disponibles.
+:::
+
+# Identificación y objetivos {.unnumbered}
+
+| Campo | Contenido |
+|:--|:--|
+| Estudiante | *(nombre y apellidos)* |
+| Grupo de E05 | *(se rellena en F05; E00–E04 son individuales)* |
+| Versión de Julia y de Quarto | *(por ejemplo, la salida de `versioninfo()` y `quarto --version`)* |
+| Repositorio o carpeta del trabajo | *(opcional)* |
+
+**Objetivo del informe.** Modelizar, calcular y verificar paso a paso el
+soporte estructural de un colector cilindroparabólico inspirado en la planta
+termosolar La Africana: de la geometría (E00) al modelo de elementos finitos
+(E05).
+
+*(Escribe aquí, con tus palabras y en tres o cuatro líneas, qué esperas
+aprender y qué decisión de ingeniería apoya cada modelo.)*
+
+# Convenios, unidades y clases de dato {.unnumbered}
+
+Completa esta sección en **F00** y revísala en cada sesión. Todo el informe
+debe respetarla.
+
+- **Unidades.** SI: N, m, Pa, rad. Si usas otras (kN, MPa, mm), decláralas en
+  cada tabla y figura.
+- **Sistemas de referencia** (ADR-012 del libro):
+  - global físico: x según el eje de seguimiento, y hacia arriba, z hacia la
+    izquierda en la sección; la estructura transversal está en el plano y–z;
+  - computacional 2D: $X_{2D} = -z$, $Y_{2D} = y$, giro positivo alrededor de $+x$;
+  - local de barra: x̄ del nudo i al j, ȳ = x̄ girado +90°.
+- **Convenio de signos** (ADR-010 del libro): tracción positiva; N positivo a
+  tracción; M positivo si tracciona la fibra inferior; V positivo según +ȳ en
+  la cara de normal +x̄; dM/dx = −V. Distingue siempre las acciones nodales
+  (en ejes locales) de los esfuerzos internos N, V y M.
+- **Clases de dato** (ADR-007 del libro). Marca cada dato con una:
+
+| Código | Significado |
+|:--|:--|
+| DOC-LA | Documentado · La Africana (con fuente) |
+| DOC-OP | Documentado · otras plantas o colectores (con fuente) |
+| NOR | Valor normativo o de referencia publicado |
+| MED | Medido experimentalmente |
+| NUM | Resultado numérico de un modelo identificado |
+| IDE | Geometría idealizada |
+| SIN | Parámetro sintético |
+| HIP | Hipótesis docente |
+
+# Cuaderno de seguimiento {.unnumbered}
+
+Actualízalo **al final de cada sesión**. Es parte de la defensa oral.
+
+| Sesión | Hipótesis que he adoptado | Cálculos que he verificado (y cómo) | Cuestiones pendientes |
+|:--|:--|:--|:--|
+| F00 | | | |
+| F01 | | | |
+| F02 | | | |
+| F03 | | | |
+| F04 | | | |
+| F05 | | | |
+
+# E00 · Geometría y sistemas de referencia
+
+::: {.callout-note title="Cuándo"}
+**F00** (preparación autónoma), en forma **simbólica**. Las tareas de
+secciones, masas, centro de gravedad y peso propio **se resuelven en F02**,
+junto con E02 (apartado [E02](#sec-e02)).
+:::
+
+## Parámetros del colector
+
+| Parámetro | Símbolo | Definición | Unidad | Clase de dato | Fuente |
+|:--|:--|:--|:--|:--|:--|
+| Apertura | W | | m | | |
+| Distancia focal | f | | m | | |
+| Ángulo de borde | φ_r | | rad | | |
+| Profundidad de la parábola | h_p | | m | | |
+| Posición del eje de seguimiento | e_g | | m | HIP *(se fija en F02)* | |
+| Longitud de módulo | L_m | | m | | |
+| *(añade los que necesites)* | | | | | |
+
+## Geometría
+
+*(Escribe la ecuación de la parábola en sus ejes propios y las relaciones
+entre W, f, φ_r y h_p. Deduce cada relación; no la copies sin justificar.)*
+
+*(Inserta aquí una figura propia de la sección transversal con los tres
+sistemas de referencia. Debe tener pie y texto alternativo.)*
+
+*(Figura pendiente: inclúyela con `![Pie de la figura](ruta.svg){#fig-e00-seccion fig-alt="Texto alternativo"}`
+y cítala en el texto como `@fig-e00-seccion`.)*
+
+## Comprobaciones de E00
+
+- *(Dimensiones: cada expresión es homogénea.)*
+- *(Casos límite: qué ocurre con φ_r si f crece o si W tiende a cero.)*
+
+# E01 · Materiales y comportamiento elástico
+
+::: {.callout-note title="Cuándo"}
+**F01**. Capítulo: [Elasticidad y Mecánica del Medio Continuo](https://me1catrr.github.io/fim/chapters/f01-elasticidad/index.html).
+:::
+
+- **Hipótesis:** *(pequeñas deformaciones, material elástico lineal e
+  isótropo…: decláralas y justifícalas.)*
+- **Material:** *(propiedades con su clase de dato y su fuente.)*
+- **Estado tensional en un punto crítico:** *(del tensor de deformaciones al
+  de tensiones; tensión o deformación plana, y por qué.)*
+
+```{julia}
+#| label: e01-material
+# Tu código Julia de E01: matriz constitutiva, tensiones y principales.
+# Usa las funciones de FIM.jl que has visto en clase.
+```
+
+*(Tabla de resultados con unidades, generada por tu código.)*
+
+# E02 · Acciones, secciones y propiedades geométricas {#sec-e02}
+
+::: {.callout-note title="Cuándo"}
+**F02**. Incluye las tareas aplazadas de E00: secciones, masas, centroide
+frente a centro de masas, centro de gravedad del conjunto giratorio, e_g y
+peso propio.
+:::
+
+- **Secciones y propiedades geométricas:** *(áreas, inercias, centroides.)*
+- **Masas y centro de gravedad:** *(distingue centroide geométrico y centro de
+  masas; di cuándo coinciden.)*
+- **Acciones:** *(peso propio y del espejo; orientación θ del colector.)*
+- **Brazo aislado:** *(modelo, flecha, giro y energía.)*
+
+```{julia}
+#| label: e02-brazo
+# Tu código Julia de E02.
+```
+
+# E03 · Compatibilidad y método de la flexibilidad
+
+::: {.callout-note title="Cuándo"}
+**F03**. Brazo reforzado: problema hiperestático.
+:::
+
+- **Grado de hiperestaticidad y estructura base:** *(justifícalos.)*
+- **Ecuación de compatibilidad:** *(dedúcela.)*
+- **Resultados y comparación con E02:** *(¿qué gana el refuerzo?)*
+
+```{julia}
+#| label: e03-flexibilidad
+# Tu código Julia de E03.
+```
+
+# E04 · Método matricial de rigidez
+
+::: {.callout-note title="Cuándo"}
+**F04**. Estructura transversal completa.
+:::
+
+- **Modelo:** *(nudos, barras, apoyos y numeración de grados de libertad, con
+  una figura.)*
+- **Ensamblaje y resolución:** *(qué compruebas antes de resolver: simetría,
+  rango, mecanismos.)*
+- **Esfuerzos y reacciones:** *(con los signos de ADR-010.)*
+
+```{julia}
+#| label: e04-rigidez
+# Tu código Julia de E04.
+```
+
+# E05 · Integración estructural del colector
+
+::: {.callout-note title="Cuándo"}
+**F05**. **En grupo.** Modelo integrador, análisis paramétrico y verificación.
+:::
+
+- **Discretización y modelo de elementos finitos:** *(justifica la malla.)*
+- **Análisis paramétrico:** *(orientación θ, viento…)*
+- **Comparación entre modelos E02–E05:** *(qué cambia y por qué.)*
+
+```{julia}
+#| label: e05-integracion
+# Vuestro código Julia de E05.
+```
+
+# Verificaciones {.unnumbered}
+
+Rellena esta tabla en cada apartado. Un programa que se ejecuta no está
+verificado: lo está cuando coincide con soluciones independientes y respeta
+las hipótesis.
+
+| Comprobación | E00 | E01 | E02 | E03 | E04 | E05 |
+|:--|:--|:--|:--|:--|:--|:--|
+| Coherencia dimensional | | | | | | |
+| Equilibrio (fuerzas y momentos) | | | | | | |
+| Compatibilidad | | | | | | |
+| Condiciones de contorno (esenciales y naturales) | | | | | | |
+| Signos según ADR-010 y ejes según ADR-012 | | | | | | |
+| Contraste analítico frente a computacional (con tolerancia) | | | | | | |
+| Casos límite | | | | | | |
+
+# Conclusiones {.unnumbered}
+
+*(Qué has aprendido sobre el comportamiento del colector, qué limitaciones
+tienen tus modelos y qué harías a continuación.)*
+
+# Bibliografía {.unnumbered}
+
+*(Cita las fuentes de cada dato documentado y las referencias que hayas
+usado. No cites lo que no hayas consultado.)*
+
+# Anexos {.unnumbered}
+
+*(Código Julia completo, tablas extensas y registro del uso de asistentes de
+IA: qué pediste, qué aceptaste, qué corregiste y cómo lo verificaste.)*

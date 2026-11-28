@@ -8,6 +8,8 @@ project:
     - "!privado/"
     - "!planificacion/"
     - "!plantillas/"
+    # Plantilla del informe E00–E05: fuera del libro hasta que se decida publicarla.
+    - "!proyecto/"
     - "!pruebas/"
   # Módulos JS de los componentes (sin tests). Ver _extensions/fim/README.md.
   resources:
