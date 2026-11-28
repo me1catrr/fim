@@ -106,7 +106,8 @@ json_texto(x) = sprint(FIM.escribir_json, x)
             @test m["convenciones"]["unidades"]["fuerza"] == "N"
             @test m["convenciones"]["unidades"]["momento"] == "N·m"
             @test occursin("ADR-010", m["convenciones"]["signos"]["documento"])
-            @test occursin("X2D = -z", m["convenciones"]["sistemas"]["computacional_2d"])
+            @test occursin("X₂D = −z", m["convenciones"]["sistemas"]["computacional_2d"])
+            @test occursin("tracción", primero)                 # UTF-8 sin escapar
 
             # Ninguna ruta absoluta personal en el fichero.
             @test !occursin(raiz, primero)
