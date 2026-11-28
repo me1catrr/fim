@@ -1,0 +1,23 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-voladizo" viewBox="0 0 400 250" data-niveles="tecnica">
+  <title>Repaso de E02: voladizo con una carga en el extremo</title>
+  <desc>Viga horizontal de longitud L empotrada en el extremo izquierdo A y libre en el derecho B. Una carga P vertical hacia abajo actúa en B. En discontinuo, la deformada exagerada: la viga baja cada vez más hacia la derecha y la flecha máxima, δ₀ = PL³/(3EI), está en B. Debajo, la cota L.</desc>
+  <rect class="fim-fig-cuerpo" x="60" y="104" width="260" height="12"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(60,110)"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(320,104)"/>
+  <text class="fim-fig-mat fim-fig-carga" x="332" y="62">P</text>
+  <path class="fim-fig-deformada" fill="none" d="M60.0,110.0 L70.8,110.2 L81.7,110.6 L92.5,111.3 L103.3,112.4 L114.2,113.6 L125.0,115.2 L135.8,116.9 L146.7,118.9 L157.5,121.1 L168.3,123.5 L179.2,126.0 L190.0,128.8 L200.8,131.6 L211.7,134.7 L222.5,137.8 L233.3,141.1 L244.2,144.5 L255.0,148.0 L265.8,151.5 L276.7,155.1 L287.5,158.8 L298.3,162.5 L309.2,166.3 L320.0,170.0"/>
+  <path class="fim-fig-desplazamiento" d="M352,112 V168" marker-end="url(#fim-m-desplazamiento)"/>
+  <text x="76" y="96">A</text>
+  <text x="300" y="96">B</text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-mat fim-fig-desplazamiento fim-fig-halo" x="360" y="148">δ<tspan class="fim-fig-sub" dy="5">0</tspan></text>
+    <path class="fim-fig-cota" d="M60,214 H320" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+    <text class="fim-fig-mat fim-fig-halo" x="190" y="206" text-anchor="middle">L</text>
+    <text class="fim-fig-mat" x="190" y="244" text-anchor="middle">δ<tspan class="fim-fig-sub" dy="5">0</tspan><tspan dy="-5"> = PL³/(3EI)</tspan></text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="190" y="230" text-anchor="middle">la flecha crece hacia el extremo libre</text>
+  </g>
+</svg>
+```

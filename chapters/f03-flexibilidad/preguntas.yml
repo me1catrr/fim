@@ -1,0 +1,179 @@
+# Banco de preguntas de F03 · Hiperestaticidad, flexibilidad y equilibrio.
+# Contrato: _extensions/fim/README.md (pregunta.lua). Microevaluación formativa:
+# intentos ilimitados (sin `intentos`), retroalimentación en cada opción,
+# solución explicada y cifras desde data/referencia/f03.json (`fuente`).
+# Los datos se dan en el texto del capítulo con el shortcode `num`.
+# Estado científico: borrador-ia.
+preguntas:
+
+  # ---------------------------------------------------------------------------
+  # Antes de clase · test diagnóstico (autónomo, dentro de los 30 min)
+  # ---------------------------------------------------------------------------
+  - id: f03-d01
+    tipo: numerico
+    nivel: 1
+    duracion: 3
+    enunciado: >-
+      Con los datos del voladizo de E02 dados arriba, calcula la flecha de su
+      extremo libre, $\delta_0 = PL^3/(3EI)$, en **mm**.
+    fuente: "f03 e03.delta0_mm"
+    tolrel: 0.01
+    unidad: mm
+    pistas:
+      - "Todo en SI: $P$ en N, $L$ en m, $E$ en Pa e $I$ en m⁴; la flecha sale en m."
+    diagnosticos:
+      - caso: unidades
+        texto: "El orden de magnitud falla en un factor $10^{3}$: revisa el paso de m a mm o de kN a N."
+      - caso: factor
+        factor: 0.375
+        texto: "Has usado $PL^3/(8EI)$, la flecha de una carga **uniforme** $q = P/L$. Aquí la carga es puntual: $PL^3/(3EI)$."
+      - caso: otro
+        texto: "Comprueba que elevas $L$ al cubo y que $I$ está en m⁴, no en cm⁴."
+    solucion: >-
+      $\delta_0 = PL^3/(3EI)$ con los datos de B-13 (el valor está en el bloque plegable de resultados, debajo del test). Es la flecha de
+      E02, la referencia con la que compararemos el brazo reforzado.
+
+  - id: f03-d02
+    tipo: opcion
+    nivel: 1
+    duracion: 2
+    enunciado: >-
+      ¿Cuántas ecuaciones de equilibrio independientes da un sólido rígido
+      **plano**?
+    opciones:
+      - texto: "Dos: suma de fuerzas horizontales y verticales"
+        correcta: false
+        feedback: "Falta el equilibrio de momentos, que en el plano es una tercera ecuación independiente."
+      - texto: "Tres: $\\sum F_X = 0$, $\\sum F_Y = 0$ y $\\sum M = 0$"
+        correcta: true
+        feedback: "Correcto. Por eso una pieza plana con más de tres reacciones independientes no se resuelve solo con equilibrio."
+      - texto: "Seis"
+        correcta: false
+        feedback: "Seis son las del sólido rígido en el espacio. En el plano quedan tres."
+    solucion: "Tres. Es la base para contar el grado de hiperestaticidad en 3.1."
+
+  - id: f03-d03
+    tipo: vf
+    nivel: 1
+    duracion: 2
+    razonado: si
+    enunciado: >-
+      En una estructura elástica lineal con pequeños desplazamientos, la flecha
+      producida por dos cargas que actúan a la vez es la suma de las flechas que
+      produce cada una por separado.
+    respuesta: v
+    razonamiento: >-
+      Es el principio de superposición: las ecuaciones de equilibrio,
+      compatibilidad y comportamiento son lineales y se plantean en la
+      geometría inicial. Todo el método de flexibilidad descansa en él.
+    solucion: "Verdadero, mientras el material sea lineal y los desplazamientos pequeños."
+
+  - id: f03-d04
+    tipo: opcion
+    nivel: 2
+    duracion: 3
+    enunciado: >-
+      Al brazo en voladizo de E02 le añadimos un tirante articulado entre su
+      extremo y un punto fijo por encima del empotramiento. ¿Qué esperas?
+    opciones:
+      - texto: "Que la flecha baje, y que el reparto de la carga entre brazo y tirante dependa de sus rigideces"
+        correcta: true
+        feedback: "Es la idea del capítulo: cuando el equilibrio no basta, se reparte según la rigidez. En E03 lo calcularás."
+      - texto: "Que el tirante recoja exactamente la mitad de la carga"
+        correcta: false
+        feedback: "El equilibrio no impone ningún reparto concreto; la mitad sería una casualidad. Lo fija la compatibilidad de desplazamientos."
+      - texto: "Que el tirante no trabaje, porque el empotramiento ya basta para equilibrar la carga"
+        correcta: false
+        feedback: "El tirante solo no trabajaría si fuera infinitamente flexible. Al bajar el extremo, el tirante se alarga y tira hacia arriba."
+    solucion: >-
+      La flecha baja y el reparto depende de las rigideces del brazo y del
+      tirante. Con los datos de B-13, el tirante recoge casi toda la carga.
+
+  # ---------------------------------------------------------------------------
+  # Autoevaluación final (≈ 8 min)
+  # ---------------------------------------------------------------------------
+  - id: f03-a01
+    tipo: numerico
+    nivel: 1
+    duracion: 1
+    enunciado: >-
+      ¿Cuál es el grado de hiperestaticidad del pórtico **a)** de la figura
+      anterior (dos pilares empotrados en la base y nudos rígidos en cabeza)?
+    fuente: "f03 gh.portico_biempotrado"
+    tol: 0.1
+    pistas:
+      - "Cuenta las reacciones (tres en cada empotramiento) y resta las tres ecuaciones de equilibrio del conjunto."
+    diagnosticos:
+      - caso: otro
+        texto: "Seis reacciones menos tres ecuaciones: si te sale otro número, revisa cuántas reacciones tiene un empotramiento plano (dos fuerzas y un momento). Repasa 3.1."
+    solucion: "GH = 6 − 3 = 3. Si se corta el dintel, quedan dos voladizos isostáticos: tres esfuerzos liberados."
+
+  - id: f03-a02
+    tipo: opcion
+    nivel: 2
+    duracion: 2
+    enunciado: >-
+      En el pórtico **b)**, con una rótula en la cabeza del pilar izquierdo,
+      ¿qué ocurre con el grado de hiperestaticidad?
+    opciones:
+      - texto: "Baja a 2: la rótula libera el momento flector en ese punto, que pasa a ser una condición conocida (M = 0)"
+        correcta: true
+        feedback: "Correcto. Cada liberación interna aporta una ecuación de condición y resta un grado."
+      - texto: "Sigue siendo 3: las reacciones no cambian"
+        correcta: false
+        feedback: "Las reacciones siguen siendo seis, pero la rótula añade la ecuación M = 0 en ese punto."
+      - texto: "Pasa a 0: el pórtico se convierte en un mecanismo"
+        correcta: false
+        feedback: "Una sola rótula no basta para formar un mecanismo en un pórtico biempotrado. Harían falta cuatro."
+    solucion: "GH = 6 − 3 − 1 = 2. Repasa 3.1."
+
+  - id: f03-a03
+    tipo: vf
+    nivel: 2
+    duracion: 2
+    razonado: si
+    enunciado: >-
+      La matriz de flexibilidad $\mathbf F$ de una estructura base estable es
+      simétrica y definida positiva.
+    respuesta: v
+    razonamiento: >-
+      Es simétrica por la reciprocidad de Maxwell ($f_{ij} = f_{ji}$) y
+      definida positiva porque $\tfrac12\mathbf X^{\mathsf T}\mathbf F\mathbf X$
+      es la energía de deformación que almacena la base bajo las redundantes,
+      positiva para cualquier $\mathbf X \neq \mathbf 0$.
+    solucion: "Verdadero. Por eso el sistema $\\mathbf F\\mathbf X = -\\boldsymbol\\delta_0$ tiene solución única (3.4)."
+
+  - id: f03-a04
+    tipo: opcion
+    nivel: 2
+    duracion: 2
+    enunciado: >-
+      En el método de **equilibrio** (rigidez), ¿cuáles son las incógnitas y de
+      dónde salen las ecuaciones?
+    opciones:
+      - texto: "Desplazamientos y giros de los nudos; ecuaciones de equilibrio en los nudos"
+        correcta: true
+        feedback: "Correcto. Es el planteamiento de F04: $\\mathbf K\\mathbf u = \\mathbf f$. La compatibilidad se cumple por construcción."
+      - texto: "Las redundantes; ecuaciones de compatibilidad"
+        correcta: false
+        feedback: "Eso es el método de flexibilidad. Los dos métodos son duales (3.6)."
+      - texto: "Los esfuerzos de todas las barras; solo equilibrio"
+        correcta: false
+        feedback: "Solo con equilibrio no se resuelve una hiperestática: falta la información del material y la compatibilidad."
+    solucion: "Desplazamientos y equilibrio. Repasa 3.6."
+
+  - id: f03-a05
+    tipo: numerico
+    nivel: 2
+    duracion: 1
+    enunciado: >-
+      En E03, ¿qué porcentaje de la carga $P$ recoge el tirante con los datos
+      de B-13? (Escribe solo el número.)
+    fuente: "f03 e03.fraccion_pct"
+    tolrel: 0.005
+    pistas:
+      - "Es $100\\,X\\sin\\alpha/P$, o también la parte de $f_{11}$ que corresponde a la flexión del brazo."
+    diagnosticos:
+      - caso: otro
+        texto: "Si has dado $100\\,X/P$, te falta proyectar el esfuerzo del tirante sobre la vertical ($\\sin\\alpha$). Repasa el problema resuelto 2."
+    solucion: "Casi toda la carga. El brazo solo se queda con el resto, y por eso su flecha y su flector bajan en la misma proporción."

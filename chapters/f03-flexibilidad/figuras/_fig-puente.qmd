@@ -1,0 +1,26 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-puente" viewBox="0 0 400 365">
+  <title>El mismo problema por flexibilidad y por rigidez: dos muelles en paralelo</title>
+  <desc>Modelo de muelles del brazo con tirante cuando el brazo es axialmente rígido: una placa, que representa el punto B, apoyada sobre dos muelles en paralelo, el del brazo a flexión, de rigidez k_b, y el del tirante, k_t. La carga P actúa sobre la placa, que baja δ. Debajo, dos columnas. Flexibilidad: la incógnita es una fuerza, X, y la ecuación es de compatibilidad, f₁₁X + δ₁P = 0. Rigidez: la incógnita es un desplazamiento, δ, y la ecuación es de equilibrio, (k_b + k_t)δ = P. Para cada muelle, la flexibilidad es la inversa de la rigidez, f = 1/k.</desc>
+  <text class="fim-fig-mat" x="200" y="26" text-anchor="middle">f = 1/k</text>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(200,120)"/>
+  <text class="fim-fig-mat fim-fig-carga" x="212" y="82">P</text>
+  <rect class="fim-fig-cuerpo" x="120" y="120" width="160" height="10"/>
+  <path class="fim-fig-trazo" fill="none" d="M150,230 V214 l-10,-6 l20,-12 l-20,-12 l20,-12 l-20,-12 l20,-12 l-10,-6 V130"/>
+  <path class="fim-fig-trazo" fill="none" d="M250,230 V214 l-10,-6 l20,-12 l-20,-12 l20,-12 l-20,-12 l20,-12 l-10,-6 V130"/>
+  <path class="fim-fig-apoyo" d="M110,230 H290 M120,230 l-10,10 M140,230 l-10,10 M160,230 l-10,10 M180,230 l-10,10 M200,230 l-10,10 M220,230 l-10,10 M240,230 l-10,10 M260,230 l-10,10 M280,230 l-10,10"/>
+  <text class="fim-fig-mat" x="100" y="188">k<tspan class="fim-fig-sub" dy="5">b</tspan></text>
+  <text class="fim-fig-mat" x="268" y="188">k<tspan class="fim-fig-sub" dy="5">t</tspan></text>
+  <path class="fim-fig-desplazamiento" d="M310,124 V158" marker-end="url(#fim-m-desplazamiento)"/>
+  <text class="fim-fig-mat fim-fig-desplazamiento" x="320" y="150">δ</text>
+  <path class="fim-fig-guia" d="M200,256 V360"/>
+  <text x="100" y="276" text-anchor="middle">Flexibilidad</text>
+  <text class="fim-fig-tenue" x="100" y="302" text-anchor="middle">incógnita: X</text>
+  <text class="fim-fig-tenue" x="100" y="328" text-anchor="middle">compatibilidad</text>
+  <text class="fim-fig-mat" x="100" y="356" text-anchor="middle">f<tspan class="fim-fig-sub" dy="5">11</tspan><tspan dy="-5">X + δ</tspan><tspan class="fim-fig-sub" dy="5">1P</tspan><tspan dy="-5"> = 0</tspan></text>
+  <text x="300" y="276" text-anchor="middle">Rigidez</text>
+  <text class="fim-fig-tenue" x="300" y="302" text-anchor="middle">incógnita: δ</text>
+  <text class="fim-fig-tenue" x="300" y="328" text-anchor="middle">equilibrio</text>
+  <text class="fim-fig-mat" x="300" y="356" text-anchor="middle">(k<tspan class="fim-fig-sub" dy="5">b</tspan><tspan dy="-5"> + k</tspan><tspan class="fim-fig-sub" dy="5">t</tspan><tspan dy="-5">)δ = P</tspan></text>
+</svg>
+```

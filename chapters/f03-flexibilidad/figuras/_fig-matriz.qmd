@@ -1,0 +1,37 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-matriz" viewBox="0 0 400 400" data-niveles="tecnica">
+  <title>Coeficientes de flexibilidad de la viga continua de tres vanos</title>
+  <desc>Arriba, la viga real: tres vanos iguales sobre una articulación y tres apoyos deslizantes, con carga uniforme w; GH = 2. En medio, la estructura base (biapoyada de luz 3L) con una fuerza unidad hacia arriba en el primer apoyo interior: la viga sube f₁₁ en ese punto y f₂₁ en el segundo apoyo interior, algo menos. Abajo, la base con la carga w: los dos puntos bajan δ₁₀ y δ₂₀, iguales por simetría. Deformadas exageradas y en discontinuo.</desc>
+  <g transform="translate(20,10)"><rect width="360" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H360"/></g>
+  <rect class="fim-fig-cuerpo" x="20" y="54" width="360" height="12"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(20,60)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(140,60)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(260,60)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(380,60)"/>
+  <text class="fim-fig-mat" x="160" y="112">1</text><text class="fim-fig-mat" x="280" y="112">2</text>
+  <text class="fim-fig-tenue" x="200" y="140" text-anchor="middle">real: GH = 2</text>
+
+  <rect class="fim-fig-cuerpo" x="20" y="194" width="360" height="12"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(20,200)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(380,200)"/>
+  <path class="fim-fig-deformada" fill="none" d="M20.0,200.0 L35.0,196.3 L50.0,192.6 L65.0,189.1 L80.0,185.8 L95.0,182.7 L110.0,180.0 L125.0,177.8 L140.0,176.0 L155.0,174.8 L170.0,174.1 L185.0,173.9 L200.0,174.1 L215.0,174.8 L230.0,175.9 L245.0,177.3 L260.0,179.0 L275.0,181.0 L290.0,183.3 L305.0,185.7 L320.0,188.4 L335.0,191.2 L350.0,194.0 L365.0,197.0 L380.0,200.0"/>
+  <path class="fim-fig-carga" d="M140,262 V208" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga" x="150" y="258">1</text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-mat fim-fig-desplazamiento fim-fig-halo" x="112" y="160">f<tspan class="fim-fig-sub" dy="5">11</tspan></text>
+    <text class="fim-fig-mat fim-fig-desplazamiento fim-fig-halo" x="250" y="162">f<tspan class="fim-fig-sub" dy="5">21</tspan></text>
+    <path class="fim-fig-guia" d="M140,170 V194 M260,170 V194"/>
+  </g>
+
+  <g transform="translate(20,280)"><rect width="360" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H360"/></g>
+  <rect class="fim-fig-cuerpo" x="20" y="324" width="360" height="12"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(20,330)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(380,330)"/>
+  <path class="fim-fig-deformada" fill="none" d="M20.0,330.0 L35.0,333.4 L50.0,336.7 L65.0,339.8 L80.0,342.8 L95.0,345.6 L110.0,348.0 L125.0,350.2 L140.0,352.0 L155.0,353.4 L170.0,354.5 L185.0,355.1 L200.0,355.3 L215.0,355.1 L230.0,354.5 L245.0,353.4 L260.0,352.0 L275.0,350.2 L290.0,348.0 L305.0,345.6 L320.0,342.8 L335.0,339.8 L350.0,336.7 L365.0,333.4 L380.0,330.0"/>
+  <g class="fim-fig-tecnica">
+    <path class="fim-fig-guia" d="M140,352 V370 M260,352 V370"/>
+    <text class="fim-fig-mat fim-fig-desplazamiento" x="122" y="392">δ<tspan class="fim-fig-sub" dy="5">10</tspan></text>
+    <text class="fim-fig-mat fim-fig-desplazamiento" x="242" y="392">δ<tspan class="fim-fig-sub" dy="5">20</tspan></text>
+  </g>
+</svg>
+```

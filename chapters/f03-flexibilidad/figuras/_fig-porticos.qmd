@@ -1,0 +1,21 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-porticos" viewBox="0 0 400 230">
+  <title>Dos pórticos planos para contar su grado de hiperestaticidad</title>
+  <desc>a) Pórtico de un vano: dos pilares empotrados en su base y unidos en cabeza por un dintel con nudos rígidos. b) El mismo pórtico con una articulación (rótula) en la cabeza del pilar izquierdo, entre el pilar y el dintel.</desc>
+  <rect class="fim-fig-cuerpo" x="35" y="55" width="130" height="10"/>
+  <rect class="fim-fig-cuerpo" x="35" y="55" width="10" height="125"/>
+  <rect class="fim-fig-cuerpo" x="155" y="55" width="10" height="125"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(40,180) rotate(-90)"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(160,180) rotate(-90)"/>
+  <text x="80" y="222">a)</text>
+
+  <rect class="fim-fig-cuerpo" x="235" y="55" width="130" height="10"/>
+  <rect class="fim-fig-cuerpo" x="235" y="55" width="10" height="125"/>
+  <rect class="fim-fig-cuerpo" x="355" y="55" width="10" height="125"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(240,180) rotate(-90)"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(360,180) rotate(-90)"/>
+  <circle class="fim-fig-trazo" cx="240" cy="72" r="6" style="fill:var(--fim-fig-fondo)"/>
+  <text x="256" y="100" class="fim-fig-tenue">rótula</text>
+  <text x="280" y="222">b)</text>
+</svg>
+```

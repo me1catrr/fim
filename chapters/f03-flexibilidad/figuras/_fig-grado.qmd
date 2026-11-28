@@ -1,0 +1,31 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-grado" viewBox="0 0 400 350">
+  <title>Grado de hiperestaticidad de cuatro vigas</title>
+  <desc>Cuatro vigas planas. Arriba a la izquierda, biapoyada (articulación fija y apoyo deslizante): 3 reacciones, GH = 0. Arriba a la derecha, empotrada y apoyada: 4 reacciones, GH = 1. Abajo a la izquierda, biempotrada: 6 reacciones, GH = 3. Abajo a la derecha, viga continua de tres vanos sobre una articulación y tres apoyos deslizantes: 5 reacciones, GH = 2. En una pieza abierta sin articulaciones internas, GH = r − 3.</desc>
+  <rect class="fim-fig-cuerpo" x="30" y="64" width="140" height="10"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(30,69)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(170,69)"/>
+  <text x="100" y="134" text-anchor="middle">biapoyada</text>
+  <text class="fim-fig-mat" x="100" y="160" text-anchor="middle">r = 3 → GH = 0</text>
+
+  <rect class="fim-fig-cuerpo" x="240" y="64" width="130" height="10"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(240,69)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(370,69)"/>
+  <text x="305" y="134" text-anchor="middle">empotrada y apoyada</text>
+  <text class="fim-fig-mat" x="305" y="160" text-anchor="middle">r = 4 → GH = 1</text>
+
+  <rect class="fim-fig-cuerpo" x="40" y="234" width="120" height="10"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(40,239)"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(160,239) rotate(180)"/>
+  <text x="100" y="304" text-anchor="middle">biempotrada</text>
+  <text class="fim-fig-mat" x="100" y="330" text-anchor="middle">r = 6 → GH = 3</text>
+
+  <rect class="fim-fig-cuerpo" x="222" y="234" width="162" height="10"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(222,239)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(276,239)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(330,239)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(384,239)"/>
+  <text x="303" y="304" text-anchor="middle">continua de 3 vanos</text>
+  <text class="fim-fig-mat" x="303" y="330" text-anchor="middle">r = 5 → GH = 2</text>
+</svg>
+```

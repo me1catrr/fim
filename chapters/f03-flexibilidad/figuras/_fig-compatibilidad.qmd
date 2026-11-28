@@ -1,0 +1,35 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-compatibilidad" viewBox="0 0 400 400" data-niveles="tecnica">
+  <title>Compatibilidad por superposición en la viga empotrada y apoyada</title>
+  <desc>Tres filas. Arriba, la estructura base (voladizo) con la carga w: el extremo B baja δ₁₀. En medio, la misma base con la redundante X hacia arriba en B: B sube f₁₁·X, donde f₁₁ es la flecha producida por X = 1. Abajo, la estructura real, suma de las dos: como el apoyo B no se mueve, la condición de compatibilidad es δ₁₀ + f₁₁·X = 0. Deformadas exageradas, en discontinuo; las escalas de las tres filas son distintas.</desc>
+  <g transform="translate(40,10)"><rect width="260" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H260"/></g>
+  <rect class="fim-fig-cuerpo" x="40" y="54" width="260" height="12"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(40,60)"/>
+  <path class="fim-fig-deformada" fill="none" d="M40.0,60.0 L50.8,60.2 L61.7,60.7 L72.5,61.4 L83.3,62.5 L94.2,63.8 L105.0,65.3 L115.8,67.0 L126.7,68.8 L137.5,70.9 L148.3,73.0 L159.2,75.3 L170.0,77.7 L180.8,80.2 L191.7,82.7 L202.5,85.3 L213.3,88.0 L224.2,90.7 L235.0,93.4 L245.8,96.1 L256.7,98.9 L267.5,101.7 L278.3,104.4 L289.2,107.2 L300.0,110.0"/>
+  <path class="fim-fig-desplazamiento" d="M322,62 V108" marker-end="url(#fim-m-desplazamiento)"/>
+  <text class="fim-fig-mat fim-fig-carga" x="310" y="30">w</text>
+  <text class="fim-fig-mat fim-fig-desplazamiento fim-fig-halo" x="332" y="96">δ<tspan class="fim-fig-sub" dy="5">10</tspan></text>
+
+  <text class="fim-fig-mat" x="12" y="160">+</text>
+  <rect class="fim-fig-cuerpo" x="40" y="184" width="260" height="12"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(40,190)"/>
+  <path class="fim-fig-deformada" fill="none" d="M40.0,190.0 L50.8,189.9 L61.7,189.6 L72.5,189.1 L83.3,188.4 L94.2,187.6 L105.0,186.6 L115.8,185.4 L126.7,184.1 L137.5,182.6 L148.3,181.0 L159.2,179.3 L170.0,177.5 L180.8,175.6 L191.7,173.6 L202.5,171.4 L213.3,169.3 L224.2,167.0 L235.0,164.7 L245.8,162.3 L256.7,159.9 L267.5,157.5 L278.3,155.0 L289.2,152.5 L300.0,150.0"/>
+  <path class="fim-fig-carga" d="M300,252 V198" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-mat fim-fig-carga" x="310" y="248">X</text>
+  <path class="fim-fig-desplazamiento" d="M330,188 V152" marker-end="url(#fim-m-desplazamiento)"/>
+  <text class="fim-fig-mat fim-fig-desplazamiento fim-fig-halo" x="338" y="176">f<tspan class="fim-fig-sub" dy="5">11</tspan><tspan dy="-5">X</tspan></text>
+
+  <text class="fim-fig-mat" x="12" y="300">=</text>
+  <g transform="translate(40,280)"><rect width="260" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H260"/></g>
+  <rect class="fim-fig-cuerpo" x="40" y="324" width="260" height="12"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(40,330)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(300,330)"/>
+  <path class="fim-fig-deformada" fill="none" d="M40.0,330.0 L50.8,330.4 L61.7,331.5 L72.5,333.2 L83.3,335.2 L94.2,337.5 L105.0,339.9 L115.8,342.4 L126.7,344.7 L137.5,346.8 L148.3,348.6 L159.2,350.1 L170.0,351.2 L180.8,351.9 L191.7,352.1 L202.5,351.8 L213.3,351.0 L224.2,349.7 L235.0,347.9 L245.8,345.7 L256.7,343.1 L267.5,340.2 L278.3,336.9 L289.2,333.5 L300.0,330.0"/>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-mat" x="40" y="392">δ<tspan class="fim-fig-sub" dy="5">B</tspan><tspan dy="-5"> = δ</tspan><tspan class="fim-fig-sub" dy="5">10</tspan><tspan dy="-5"> + f</tspan><tspan class="fim-fig-sub" dy="5">11</tspan><tspan dy="-5">X = 0</tspan></text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="40" y="392">B no se mueve: los dos efectos se anulan</text>
+  </g>
+</svg>
+```

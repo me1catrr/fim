@@ -1,0 +1,932 @@
+---
+title: "F03 · Hiperestaticidad, flexibilidad y equilibrio"
+subtitle: "¿Qué ocurre cuando el equilibrio no basta?"
+capitulo-id: F03
+preguntas: preguntas.yml
+resources:
+  - ../../data/referencia/f03.json
+---
+
+*F03 · Hiperestaticidad, flexibilidad y equilibrio — 4 h presenciales · 4 h 30 min de trabajo posterior* (cifras de `temario.toml`).
+
+**Entregable:** E03 · Brazo reforzado con tirante.
+
+## 01 · Objetivos de aprendizaje
+
+Al terminar la sesión y el trabajo posterior serás capaz de:
+
+1. **Determinar** el grado de hiperestaticidad de vigas, pórticos y estructuras con barras articuladas, y **distinguir** una estructura hiperestática de un mecanismo.
+2. **Elegir** una estructura base isostática y estable y **justificar** la elección de las redundantes.
+3. **Formular** las ecuaciones de compatibilidad con coeficientes de flexibilidad e **interpretar** la matriz de flexibilidad (simetría de Maxwell, energía positiva).
+4. **Resolver** a mano hiperestáticas sencillas (grado 1 y 2) y **obtener** sus reacciones y diagramas $N$, $V$ y $M$ por superposición.
+5. **Relacionar** el método de flexibilidad con el de equilibrio (rigidez): incógnitas, ecuaciones y la relación $\mathbf F = \mathbf K_c^{-1}$, como paso previo al método directo de rigidez de F04.
+6. **Programar y verificar** en Julia el método de flexibilidad y **contrastarlo** con el motor de rigidez de `FIM.jl`.
+7. **Aplicarlo** al brazo reforzado del colector (E03), **cuantificar** cómo se reparte la carga entre brazo y tirante y **compararlo** con el brazo aislado de E02.
+
+Competencias de la guía de FIM a las que contribuye: cálculo de estructuras, conocimientos de las ciencias de la ingeniería y uso de las TIC. Cubre lo esencial de las estructuras hiperestáticas y de los métodos de compatibilidad de ERM-II y de Cálculo y Diseño de Estructuras, y prepara el método directo de rigidez de F04.
+
+## 02 · Antes de venir a clase
+
+::: antes
+**30 minutos de trabajo autónomo.** Lee este apartado y la ficha histórica sobre Maxwell, y haz el test diagnóstico. Si fallas la primera pregunta, repasa la flecha del voladizo (F02) antes de la sesión.
+:::
+
+**Lo que ya sabes.** En F02 calculaste la flecha del brazo aislado del colector (E02) como un voladizo: una estructura **isostática**, en la que las tres ecuaciones de equilibrio del plano bastan para conocer las reacciones y los esfuerzos, y solo después se usan el material y la geometría para obtener desplazamientos.
+
+**Lo nuevo.** Si al brazo le añadimos un tirante, como en la tipología de refuerzo de E03, aparece una incógnita más que ecuaciones de equilibrio: **el equilibrio no basta**. La ecuación que falta sale de la **compatibilidad**: el extremo del brazo y el extremo del tirante son el mismo punto y tienen que moverse juntos. Cuánto se lleva cada uno depende de su **rigidez**: el elemento más rígido atrae más carga. Es una idea que conviene interiorizar como ingeniero, porque explica por qué reforzar una estructura cambia el reparto de esfuerzos en todas sus piezas, y no solo en la que se añade.
+
+::: {#fig-f03-voladizo}
+{{< include figuras/_fig-voladizo.qmd >}}
+
+Repaso de E02: el voladizo con una carga en el extremo. Su flecha, $\delta_0 = PL^3/(3EI)$, es la referencia con la que compararemos el brazo reforzado.
+:::
+
+::: {.historia titulo="Maxwell y las celosías que el equilibrio no resolvía"}
+En 1864, James Clerk Maxwell publicó en el *Philosophical Magazine* una nota de seis páginas, «On the calculation of the equilibrium and stiffness of frames». El problema de origen era práctico: las celosías de los puentes y las cubiertas de su época tenían a menudo más barras de las estrictamente necesarias, y entonces el equilibrio de los nudos no bastaba para calcular sus esfuerzos.
+
+**La idea.** Maxwell planteó el cálculo de esas estructuras a partir de los alargamientos de las barras y de la condición de que la celosía siga «encajando» después de deformarse, es decir, a partir de la **compatibilidad**. En el mismo trabajo aparece el resultado que hoy llamamos **teorema de reciprocidad de Maxwell**: el desplazamiento del punto 2 causado por una carga unidad en 1 es igual al desplazamiento de 1 causado por una carga unidad en 2. En la notación de este capítulo, $f_{21} = f_{12}$: la matriz de flexibilidad es simétrica.
+
+**Conexión con este capítulo.** El método que usarás hoy, con estructura base, redundantes y coeficientes de flexibilidad, es la versión sistemática de esa idea. Christian Otto Mohr llegó a planteamientos equivalentes en la década siguiente, con el principio de los trabajos virtuales (véase el apartado 09).
+
+::: reflexion
+¿Por qué una barra «de más» no puede calcularse solo con el equilibrio de los nudos, pero sí cuando se conoce cuánto se alarga cada barra?
+:::
+
+::: fuentes
+- J. C. Maxwell, «On the calculation of the equilibrium and stiffness of frames», *Philosophical Magazine*, serie 4, 27 (182), 294–299, 1864. [DOI 10.1080/14786446408643668](https://doi.org/10.1080/14786446408643668) (metadatos verificados en Crossref; registro H-13 de `planificacion/fuentes-historia-datos.md`).
+- Sobre Mohr y los trabajos virtuales: registro H-16 (artículo de 1874; título exacto **pendiente** de comprobar en el original).
+:::
+:::
+
+**Test diagnóstico** (≈ 10 min, sin nota). Para la primera pregunta, usa el voladizo de E02 con los datos sintéticos de B-13: $P =$ {{< num f03 e03.P_kN dec=0 unidad=kN >}}, $L =$ {{< num f03 e03.datos.L dec=0 unidad=m >}}, $E =$ {{< num f03 e03.E_GPa dec=0 unidad=GPa >}} e $I =$ {{< num f03 e03.I_cm4 dec=0 >}}&nbsp;cm⁴.
+
+{{< pregunta f03-d01 >}}
+
+{{< pregunta f03-d02 >}}
+
+{{< pregunta f03-d03 >}}
+
+{{< pregunta f03-d04 >}}
+
+::: {.resolucion titulo="Resultado del voladizo (ábrelo después de responder)"}
+$\delta_0 = PL^3/(3EI) =$ {{< num f03 e03.delta0_mm dec=2 unidad=mm >}} (Julia, `data/referencia/f03.json`). Es la flecha de E02 con los datos de B-13.
+:::
+
+## 03 · Fundamentos y formulación
+
+::: durante
+**Sesión presencial.** Teoría y formulación en pizarra (60 min) con actividades breves intercaladas. Secuencia: principios físicos → formulación matemática → resolución manual. El guion de minutos está al final del capítulo.
+:::
+
+::: hipotesis
+En todo el capítulo:
+
+- **pequeños desplazamientos** y material **elástico lineal**: vale el principio de superposición y el equilibrio se plantea en la geometría inicial;
+- piezas de **Euler–Bernoulli** (sin deformación por cortante) y barras articuladas que solo trabajan a axil;
+- se incluye la deformación axil cuando interviene en la compatibilidad (por ejemplo, en el brazo de E03); en las vigas cargadas transversalmente sin axil se omite;
+- apoyos ideales: sin asientos ni holguras. Los asientos, los apoyos elásticos y los efectos térmicos son ampliación (apartado 09);
+- sin inestabilidad: el pandeo de piezas comprimidas queda fuera del núcleo.
+:::
+
+::: convenio
+**Signos (ADR-010):** $N$ positivo a tracción; $M$ positivo si tracciona la fibra inferior; $V$ positivo según $+\bar y$ en la cara de normal $+\bar x$, con $\mathrm dM/\mathrm d\bar x = -V$. Los diagramas de $M$ se dibujan del **lado traccionado**.
+
+**Redundantes y desplazamientos:** cada redundante $X_i$ tiene un sentido positivo elegido; el desplazamiento $\delta_i$ que se le asocia se mide en el **mismo punto, la misma dirección y el mismo sentido**. Así, $f_{ii} > 0$ siempre.
+
+**Ejes (ADR-012):** los modelos planos se dibujan en el sistema computacional 2D, con $X_{2D} = -z$ hacia la derecha e $Y_{2D} = y$ hacia arriba; los giros antihorarios son positivos.
+:::
+
+### 3.0 · Punto de partida
+
+Dos minutos para activar la pregunta de la sesión.
+
+::: {#fig-f03-equilibrio}
+{{< include figuras/_fig-equilibrio.qmd >}}
+
+Cuándo basta el equilibrio. a) Voladizo: tres reacciones y tres ecuaciones. b) El mismo voladizo con un apoyo más en B: cuatro reacciones y tres ecuaciones.
+:::
+
+::: {#f03-partida .ejercicio tipo="opcion" nivel="1" clase="si" duracion="2" respuesta="2"}
+En la viga b) de la figura, ¿qué información, además del equilibrio, permite calcular $R_B$?
+
+::: opciones
+1. Ninguna: basta con tomar momentos respecto de A
+   - Tomar momentos respecto de A da una ecuación con dos incógnitas, $M_A$ y $R_B$. Las tres ecuaciones del plano no alcanzan para cuatro reacciones.
+2. Que el apoyo B no se mueve verticalmente, junto con la rigidez $EI$ de la viga
+   - Correcto. Es una condición de **compatibilidad** (un desplazamiento conocido) que, con la relación entre cargas y flechas, da la ecuación que falta.
+3. Que la carga se reparte por igual entre A y B
+   - El reparto no es igual ni se puede suponer: lo determina la compatibilidad. Lo calcularás en el problema resuelto 1.
+:::
+
+::: solucion
+Compatibilidad: $\delta_B = 0$. Y para traducirla en una ecuación sobre $R_B$ hace falta saber cuánto baja B por cada carga, lo que depende de $EI$.
+:::
+:::
+
+### 3.1 · Grado de hiperestaticidad
+
+El **grado de hiperestaticidad** (GH) es el número de incógnitas estáticas que **no** se pueden obtener con el equilibrio. Para una estructura plana formada por piezas:
+
+$$
+\mathrm{GH} = \underbrace{r + 3c}_{\text{incógnitas}} - \underbrace{(3 + e)}_{\text{ecuaciones}} ,
+$$ {#eq-gh}
+
+donde $r$ es el número de reacciones, $c$ el de **anillos cerrados** (cada contorno cerrado de piezas rígidamente unidas añade tres esfuerzos internos desconocidos) y $e$ el de **ecuaciones de condición** de las liberaciones internas (una rótula entre dos piezas añade $M = 0$; en general, una rótula a la que llegan $m$ piezas aporta $m - 1$ ecuaciones). Para una pieza abierta sin articulaciones internas queda $\mathrm{GH} = r - 3$.
+
+Para una **celosía** de nudos articulados con $b$ barras, $n$ nudos y $r$ reacciones, $\mathrm{GH} = b + r - 2n$.
+
+| GH | Clasificación | Qué significa |
+|:--|:--|:--|
+| $< 0$ | Mecanismo | Faltan vínculos: hay movimientos sin deformación |
+| $= 0$ | Isostática | El equilibrio basta, **si además es estable** |
+| $> 0$ | Hiperestática | Hacen falta GH ecuaciones de compatibilidad |
+
+: Clasificación por el grado de hiperestaticidad. {.striped}
+
+::: {.advertencia}
+El recuento es **necesario pero no suficiente**. Una viga con tres apoyos deslizantes paralelos tiene $r = 3$ y $\mathrm{GH} = 0$, pero puede desplazarse en la dirección de los apoyos: es un mecanismo. La disposición de los vínculos importa. En F04 lo detectará la matriz de rigidez reducida, que será singular.
+:::
+
+::: {#fig-f03-grado}
+{{< include figuras/_fig-grado.qmd >}}
+
+Grado de hiperestaticidad de cuatro vigas con el recuento $\mathrm{GH} = r - 3$.
+:::
+
+::: {#f03-gh-continua .ejercicio tipo="numerico" nivel="1" clase="si" duracion="2" fuente="f03 gh.continua_3_vanos" tol="0.1"}
+¿Cuál es el grado de hiperestaticidad de la viga continua de tres vanos de la figura (una articulación fija y tres apoyos deslizantes)?
+
+::: pista
+Cuenta las reacciones: dos en la articulación y una en cada apoyo deslizante.
+:::
+
+::: {.diagnostico caso="otro"}
+Con $r = 5$ y tres ecuaciones de equilibrio queda $\mathrm{GH} = 5 - 3$. Si te sale 3, has contado dos reacciones en algún apoyo deslizante; si te sale 5, has olvidado restar las tres ecuaciones de equilibrio.
+:::
+
+::: solucion
+$\mathrm{GH} = 5 - 3 = 2$: las dos reacciones de los apoyos interiores son candidatas naturales a redundantes (3.4).
+:::
+:::
+
+### 3.2 · Estructura base y redundantes
+
+El método de flexibilidad convierte la estructura hiperestática en una **isostática** que se sabe calcular:
+
+1. Se eligen GH incógnitas estáticas, las **redundantes** $X_1, \dots, X_n$ (reacciones o esfuerzos internos).
+2. Se suprimen los vínculos correspondientes: queda la **estructura base**, que tiene que ser **isostática y estable**.
+3. La estructura real equivale a la base sometida a **las cargas y a las redundantes**, con los valores de $X_i$ que hacen que los vínculos suprimidos se cumplan.
+
+La elección no es única. Una buena base es aquella cuyas flechas y giros se conocen de memoria o se calculan con facilidad (voladizos, vigas biapoyadas) y que conduce a una matriz de flexibilidad bien condicionada.
+
+::: {#fig-f03-bases}
+{{< include figuras/_fig-bases.qmd >}}
+
+Dos estructuras base de la viga empotrada y apoyada. Base 1: se suprime el apoyo B y la redundante es la reacción $R_B$. Base 2: se libera el giro en A y la redundante es el momento de empotramiento $M_A$.
+:::
+
+::: {#f03-base .ejercicio tipo="opcion" nivel="2" clase="si" duracion="3" respuesta="1,2"}
+Para la viga empotrada en A y apoyada en B, ¿qué estructuras base son **válidas**? Marca todas las correctas.
+
+::: opciones
+1. Suprimir el apoyo B (voladizo); redundante $R_B$
+   - Válida: el voladizo es isostático y estable. Es la base del problema resuelto 1.
+2. Sustituir el empotramiento por una articulación (biapoyada); redundante $M_A$
+   - Válida: la biapoyada es isostática y estable. La compatibilidad es entonces «giro nulo en A».
+3. Suprimir la restricción horizontal de A; redundante $H_A$
+   - No: el recuento da $\mathrm{GH} = 0$, pero nada impide que la viga se traslade en horizontal sin deformarse. Es un **mecanismo**: el recuento es necesario, pero no suficiente (3.1).
+4. Suprimir a la vez el apoyo B y el momento en A
+   - No: se suprimen dos vínculos en una estructura de grado 1 y queda un mecanismo (la viga gira alrededor de A).
+:::
+
+::: solucion
+1 y 2. La base debe ser isostática **y estable**: suprimir vínculos que dejen un movimiento sin deformación produce un mecanismo.
+:::
+:::
+
+### 3.3 · Compatibilidad y coeficientes de flexibilidad
+
+Con la base 1 de la viga empotrada y apoyada, la flecha de B en la estructura real es la suma de la producida por la carga y la producida por la redundante (principio de superposición):
+
+$$
+\delta_B = \delta_{10} + f_{11}\,X_1 = 0 ,
+$$ {#eq-compatibilidad-1}
+
+donde:
+
+- $\delta_{10}$ es el desplazamiento del punto y dirección de $X_1$ en la base sometida **solo a las cargas**;
+- $f_{11}$, el **coeficiente de flexibilidad**, es el desplazamiento del mismo punto y dirección en la base sometida **solo a $X_1 = 1$**. Sus unidades son de desplazamiento por unidad de fuerza (m/N) o de giro por unidad de momento (rad/(N·m)).
+
+Si el vínculo suprimido tiene un movimiento conocido $\Delta_1$ (un asiento, por ejemplo), la ecuación es $\delta_{10} + f_{11}X_1 = \Delta_1$; aquí $\Delta_1 = 0$.
+
+::: {#fig-f03-compatibilidad}
+{{< include figuras/_fig-compatibilidad.qmd >}}
+
+Compatibilidad por superposición: la carga hace bajar B; la redundante lo hace subir; en la estructura real los dos efectos se anulan.
+:::
+
+Para la viga del problema resuelto 1 (datos sintéticos de B-11: $L =$ {{< num f03 pr1.L dec=0 unidad=m >}}, $w =$ {{< num f03 pr1.w_kN dec=0 >}}&nbsp;kN/m, $E =$ {{< num f03 pr1.E_GPa dec=0 unidad=GPa >}}, $I =$ {{< num f03 pr1.I_cm4 dec=0 >}}&nbsp;cm⁴), las tablas del voladizo dan $f_{11} = L^3/(3EI) =$ {{< num f03 pr1.f11_um_kN dec=1 >}}&nbsp;μm/kN y $\delta_{10} = -wL^4/(8EI)$, negativa porque B **baja** y $X_1$ se ha tomado hacia arriba.
+
+::: {#f03-delta10 .ejercicio tipo="numerico" nivel="1" clase="si" duracion="3" fuente="f03 pr1.d10_mm" tolrel="0.01" unidad="mm"}
+Calcula $\delta_{10}$ en mm, con el signo del convenio (positivo en el sentido de $X_1$, hacia arriba).
+
+::: {.diagnostico caso="signo"}
+Has dado el valor absoluto o el signo contrario: la carga hace **bajar** B y $X_1$ es positiva hacia arriba, así que $\delta_{10} < 0$. Si te equivocas aquí, la redundante saldrá con el signo cambiado.
+:::
+
+::: {.diagnostico caso="unidades"}
+Revisa el paso de m a mm o de kN/m a N/m.
+:::
+
+::: {.diagnostico caso="factor" factor="2.6666666666666665"}
+Has usado $wL^4/(3EI)$, como si la carga total $wL$ estuviera concentrada en el extremo. La carga uniforme da $wL^4/(8EI)$.
+:::
+
+::: solucion
+$\delta_{10} = -wL^4/(8EI) =$ {{< num f03 pr1.d10_mm dec=2 unidad=mm >}}. Con @eq-compatibilidad-1, $X_1 = -\delta_{10}/f_{11} = 3wL/8$.
+:::
+:::
+
+### 3.4 · Matriz de flexibilidad
+
+Con GH = $n$ redundantes, hay una ecuación de compatibilidad por cada vínculo suprimido, y el desplazamiento en $i$ recibe la contribución de **todas** las redundantes:
+
+$$
+\begin{aligned}
+&\textstyle\sum_{j} f_{ij}\,X_j + \delta_{i0} = \Delta_i ,\\
+&\mathbf F\,\mathbf X = \boldsymbol\Delta - \boldsymbol\delta_0 ,
+\end{aligned}
+$$ {#eq-matriz-flexibilidad}
+
+con $i = 1, \dots, n$, donde $f_{ij}$ es el desplazamiento en el punto y dirección de $X_i$ causado por $X_j = 1$ en la estructura base. Propiedades de $\mathbf F$:
+
+- es **simétrica**, $f_{ij} = f_{ji}$, por la reciprocidad de Maxwell (apartado 09);
+- es **definida positiva** si la base es estable: $\tfrac12\mathbf X^{\mathsf T}\mathbf F\mathbf X$ es la energía de deformación de la base bajo las redundantes, que es positiva para todo $\mathbf X \neq \mathbf 0$. Por eso el sistema tiene solución única.
+
+El sistema se **resuelve**, no se invierte: en Julia, `X = F \ (Δ - δ0)`.
+
+::: {#fig-f03-matriz}
+{{< include figuras/_fig-matriz.qmd >}}
+
+Viga continua de tres vanos: estructura base biapoyada de luz $3L$ y significado de $f_{11}$, $f_{21}$, $\delta_{10}$ y $\delta_{20}$.
+:::
+
+**Ejemplo.** Viga continua de tres vanos iguales de luz $L =$ {{< num f03 matriz.L dec=0 unidad=m >}} con carga uniforme $w =$ {{< num f03 matriz.w_kN dec=0 >}}&nbsp;kN/m y la misma sección que antes (datos sintéticos). Redundantes: las reacciones de los dos apoyos interiores, hacia arriba. Con las fórmulas de la viga biapoyada de luz $3L$:
+
+$$
+\mathbf F = \frac{L^3}{EI}\begin{pmatrix} 4/9 & 7/18\\ 7/18 & 4/9\end{pmatrix},
+$$
+
+$$
+\boldsymbol\delta_0 = -\frac{11\,wL^4}{12\,EI}\begin{pmatrix}1\\ 1\end{pmatrix},
+$$
+
+es decir, $f_{11} = f_{22} =$ {{< num f03 matriz.f11_um_kN dec=1 >}}&nbsp;μm/kN, $f_{12} = f_{21} =$ {{< num f03 matriz.f12_um_kN dec=1 >}}&nbsp;μm/kN y $\delta_{10} = \delta_{20} =$ {{< num f03 matriz.d0_mm.1 dec=2 unidad=mm >}}.
+
+::: {#f03-matriz-X .ejercicio tipo="numerico" nivel="2" clase="si" duracion="4" fuente="f03 matriz.X1_kN" tolrel="0.005" unidad="kN"}
+Resuelve el sistema y da la reacción de cada apoyo interior, $X_1 = X_2$, en kN.
+
+::: pista
+Por simetría $X_1 = X_2 = X$, y la primera ecuación queda $(f_{11} + f_{12})\,X = -\delta_{10}$.
+:::
+
+::: {.diagnostico caso="valor" fuente="f03 matriz.X_sin_acoplamiento_kN"}
+Has resuelto $f_{11}X_1 = -\delta_{10}$ sin el término $f_{12}X_2$: cada redundante también mueve el otro apoyo. Ignorar el acoplamiento casi duplica la reacción.
+:::
+
+::: {.diagnostico caso="unidades"}
+Revisa las unidades: μm/kN por kN da μm; $\delta_{10}$ está en mm.
+:::
+
+::: solucion
+$X = -\delta_{10}/(f_{11} + f_{12}) = \tfrac{11}{12}\cdot\tfrac{18}{15}\,wL = 1{,}1\,wL =$ {{< num f03 matriz.X1_kN dec=1 unidad=kN >}}. Las reacciones extremas son $(3wL - 2X)/2 =$ {{< num f03 matriz.R_ext_kN dec=1 unidad=kN >}} y el flector sobre los apoyos interiores vale {{< num f03 matriz.M_apoyo_kNm dec=1 unidad=kN·m >}}. El motor de rigidez de `FIM.jl` da las mismas reacciones (apartado 06).
+:::
+:::
+
+::: {#f03-maxwell-vf .ejercicio tipo="vf" nivel="1" clase="si" razonado="si" respuesta="v" duracion="2"}
+En el ejemplo, $f_{12}$ es la flecha del primer apoyo interior producida por una carga unidad en el segundo, y coincide con $f_{21}$.
+
+::: razonamiento
+Es la reciprocidad de Maxwell. Comprobarlo numéricamente es un buen test de cualquier programa que calcule $\mathbf F$.
+:::
+
+::: solucion
+Verdadero: $f_{12} = f_{21} = 7L^3/(18EI)$.
+:::
+:::
+
+### 3.5 · Resolución de hiperestáticas sencillas
+
+Una vez conocidas las redundantes, la estructura real **es** la base con las cargas y las $X_j$: todos sus esfuerzos y desplazamientos se obtienen por superposición,
+
+$$
+\begin{aligned}
+M &= M_0 + \textstyle\sum_{j} X_j\,m_j ,\\
+N &= N_0 + \textstyle\sum_{j} X_j\,n_j ,
+\end{aligned}
+$$ {#eq-superposicion}
+
+donde $M_0$ y $N_0$ son los esfuerzos de la base con las cargas y $m_j$, $n_j$ los de la base con $X_j = 1$. Lo mismo vale para las reacciones y los cortantes.
+
+**Procedimiento:** (1) GH; (2) base y redundantes; (3) $\boldsymbol\delta_0$; (4) $\mathbf F$; (5) $\mathbf F\mathbf X = \boldsymbol\Delta - \boldsymbol\delta_0$; (6) superposición; (7) **verificación**: equilibrio global, compatibilidad en los vínculos suprimidos, signos y un caso límite.
+
+::: {#fig-f03-superposicion}
+{{< include figuras/_fig-superposicion.qmd >}}
+
+Superposición de flectores en la viga empotrada y apoyada (a la misma escala, del lado traccionado): la redundante compensa la mayor parte del momento del voladizo.
+:::
+
+::: {#f03-mmax .ejercicio tipo="numerico" nivel="2" clase="si" duracion="4" fuente="f03 pr1.M_max_kNm" tolrel="0.01" unidad="kN·m"}
+Con $X_1 = 3wL/8$, obtén el **flector máximo positivo** del vano en kN·m.
+
+::: pista
+El máximo está donde $V = -\mathrm dM/\mathrm dx = 0$, es decir, a una distancia $X_1/w$ del apoyo B.
+:::
+
+::: {.diagnostico caso="signo"}
+El flector máximo del vano tracciona la fibra inferior: es positivo con ADR-010. El negativo es el del empotramiento.
+:::
+
+::: {.diagnostico caso="otro"}
+No coincide con ningún error típico. Posibles causas: dar $wL^2/8$ (el máximo de la viga **biapoyada**) o evaluar $M$ en el centro del vano en lugar de donde $V = 0$.
+:::
+
+::: solucion
+$M_{\max} = X_1^2/(2w) = 9wL^2/128 =$ {{< num f03 pr1.M_max_kNm dec=3 unidad=kN·m >}}, en $x =$ {{< num f03 pr1.x_max dec=2 unidad=m >}} desde A.
+:::
+:::
+
+### 3.6 · Del método de flexibilidad al de equilibrio
+
+El mismo problema puede plantearse al revés. En el **método de equilibrio** (o de rigidez), las incógnitas son los **desplazamientos y giros** de los nudos, que se eligen de modo que la compatibilidad se cumpla por construcción; las ecuaciones son de **equilibrio** en los nudos.
+
+::: {.table-responsive}
+| | Flexibilidad (fuerzas) | Equilibrio (rigidez) |
+|:--|:--|:--|
+| Incógnitas | Redundantes $\mathbf X$ (fuerzas) | Desplazamientos $\mathbf u$ |
+| Número de incógnitas | GH | Grados de libertad libres |
+| Ecuaciones | Compatibilidad | Equilibrio |
+| Matriz | $\mathbf F$ (flexibilidad) | $\mathbf K$ (rigidez) |
+| Se satisface por construcción | Equilibrio | Compatibilidad |
+| Elección previa | Estructura base (no única) | Ninguna: los nudos están dados |
+
+: Los dos métodos clásicos son duales. {.striped}
+:::
+
+**Un grado de libertad.** En la viga empotrada y apoyada, la única incógnita del método de equilibrio es el giro $\varphi_B$. Con B fijado a giro, la carga produce el momento de empotramiento perfecto $wL^2/12$; al soltar B, el giro $\varphi_B$ produce un momento $4EI\varphi_B/L$ en B. El equilibrio de momentos en B da
+
+$$
+\frac{4EI}{L}\,\varphi_B = \frac{wL^2}{12}
+\quad\Rightarrow\quad
+\varphi_B = \frac{wL^3}{48EI} ,
+$$
+
+que vale {{< num f03 pr1.phi_B_mrad dec=3 >}}&nbsp;mrad, antihorario, y el flector en A resulta $-\left(wL^2/12 + 2EI\varphi_B/L\right) = -wL^2/8$, el mismo que por flexibilidad.
+
+**Muelles en serie y en paralelo.** Para un elemento, flexibilidad y rigidez son inversas, $f = 1/k$. Las flexibilidades se suman en **serie** (mismo esfuerzo); las rigideces, en **paralelo** (mismo desplazamiento). En el brazo con tirante de E03, si se desprecia el acortamiento del brazo, el extremo B está sostenido por dos «muelles» en paralelo, el brazo a flexión, $k_b = 3EI/L^3 =$ {{< num f03 e03.k_b_kN_mm dec=3 >}}&nbsp;kN/mm, y el tirante, $k_t = E_tA_t\sin^2\alpha/L_t =$ {{< num f03 e03.k_t_kN_mm dec=2 >}}&nbsp;kN/mm, de modo que $\delta = P/(k_b + k_t) =$ {{< num f03 e03.delta_axil_rigido_mm dec=3 unidad=mm >}}.
+
+::: {#fig-f03-puente}
+{{< include figuras/_fig-puente.qmd >}}
+
+El mismo problema por los dos métodos: en flexibilidad la incógnita es una fuerza y la ecuación es de compatibilidad; en rigidez, un desplazamiento y la ecuación es de equilibrio.
+:::
+
+**La relación matricial.** Si en la estructura base se dejan como grados de libertad «maestros» los desplazamientos de los puntos de las redundantes y se eliminan los demás por **condensación estática** (no tienen carga aplicada), se obtiene una rigidez condensada $\mathbf K_c$ que relaciona las fuerzas en esos puntos con sus desplazamientos. Es la inversa de la flexibilidad:
+
+$$
+\mathbf K_c\,\mathbf F = \mathbf I .
+$$ {#eq-puente}
+
+En el apartado 06 se comprueba numéricamente con la viga de tres vanos: $\mathbf K_c$ sale del ensamblaje de `FIM.jl` y $\mathbf F$ de las fórmulas de la viga biapoyada, y su producto difiere de la identidad en menos de $10^{-9}$. **¿Por qué el ordenador prefiere la rigidez?** Porque no exige elegir una base (que no es única ni automática), las matrices elementales se ensamblan de forma mecánica y la matriz resultante es dispersa. Es el método directo de rigidez de F04, y el de los elementos finitos de F05.
+
+::: {#f03-puente-incognitas .ejercicio tipo="opcion" nivel="2" clase="si" duracion="2" respuesta="2"}
+En E03 (brazo con tirante, figura del problema resuelto 2), ¿cuántas incógnitas tiene cada método si se modela el brazo como pieza de pórtico y el tirante como barra articulada?
+
+::: opciones
+1. Una en los dos métodos
+   - En flexibilidad, sí: GH = 1. Pero en rigidez las incógnitas son los movimientos libres de B, que son más.
+2. Una en flexibilidad (el esfuerzo del tirante) y tres en rigidez ($u_B$, $v_B$ y $\varphi_B$)
+   - Correcto. A y C están fijos, así que solo se mueve B. Para una estructura tan pequeña, la flexibilidad es más corta a mano; para cien barras, la rigidez es la única vía práctica.
+3. Tres en flexibilidad y una en rigidez
+   - Al revés: las incógnitas de flexibilidad son GH; las de rigidez, los grados de libertad libres.
+:::
+
+::: solucion
+Una frente a tres: GH = 1 y tres grados de libertad libres. Es el modelo de `FIM.jl` para B-13 (numeración en la ficha del benchmark).
+:::
+:::
+
+## 04 · Experimentación interactiva
+
+### ¿Quién se queda la carga? Reparto entre brazo y tirante
+
+Este interactivo resuelve E03 por flexibilidad en el navegador, con las mismas fórmulas que el generador de Julia, mientras cambias el **área del tirante** y la **altura de su anclaje**. Sirve para descubrir cómo depende el reparto de una carga de la **rigidez relativa** de los elementos que la comparten. Sus valores se contrastan automáticamente con `data/referencia/f03.json` y con el motor de rigidez de `FIM.jl` (`assets/js/f03-reparto.test.js`).
+
+::: {#f03-reparto-prediccion .ejercicio tipo="prediccion" nivel="2" clase="si" duracion="2" desbloquea="f03-interactivo" respuesta="3"}
+**Predice antes de experimentar.** Con los datos de B-13, el tirante recoge una parte $X\sin\alpha$ de la carga $P$. Si **duplicas** el área del tirante, ¿qué ocurre con esa parte?
+
+::: opciones
+1. Se duplica: el tirante es el doble de rígido
+   - Es tu predicción: compruébala. Pista: ¿puede el tirante recoger más del 100 % de la carga?
+2. No cambia: el reparto lo fija la geometría
+   - Es tu predicción: compruébala moviendo el control del área.
+3. Aumenta poco: el tirante ya recoge casi toda la carga y el reparto se satura
+   - Es tu predicción: compruébala y fíjate en la forma de la curva.
+:::
+
+::: solucion
+Aumenta poco: de {{< num f03 e03.fraccion_pct dec=1 >}}&nbsp;% a {{< num f03 e03.doble_At_fraccion_pct dec=1 >}}&nbsp;%. La fracción vale $f_b/f_{11}$, con $f_b = \sin^2\alpha\,L^3/(3EI)$ la parte de flexión del brazo: cuando el tirante ya es mucho más rígido que el brazo, hacerlo aún más rígido apenas cambia nada.
+:::
+:::
+
+::: {#f03-interactivo}
+**Instrucciones.**
+
+1. Comprueba tu predicción: lleva el área a 2 veces la de B-13 ($\log_{10} 2 \approx 0{,}3$).
+2. Lleva el área al mínimo: ¿qué estructura recuperas? Compara la flecha con la de E02.
+3. Con el área de B-13, baja la altura $h$ del anclaje: ¿desde qué ángulo deja de ser eficaz el tirante?
+
+```{ojs}
+//| echo: false
+import {reparto, fmt} from "../../assets/js/f03-reparto.js"
+f03_ref = FileAttachment("../../data/referencia/f03.json").json()
+```
+
+```{ojs}
+//| echo: false
+viewof f03_logk = Inputs.range([-2, 2], {value: 0, step: 0.05, label: "log₁₀ (A_t / A_t de B-13)"})
+viewof f03_h = Inputs.range([0.05, 2], {value: 1, step: 0.05, label: "Altura del anclaje h (m)"})
+```
+
+```{ojs}
+//| echo: false
+f03_d = f03_ref.e03.datos
+f03_k = 10 ** f03_logk
+f03_r = reparto({...f03_d, At: f03_d.At * f03_k, h: f03_h})
+f03_curva = d3.range(-2, 2.0001, 0.05).map(e => {
+  const r = reparto({...f03_d, At: f03_d.At * 10 ** e, h: f03_h});
+  return {k: 10 ** e, tirante: 100 * r.fraccion, flecha: 100 * r.deltaRel};
+})
+f03_grafico = {
+  const svg = Plot.plot({
+    width: 620, height: 340, marginLeft: 52, marginBottom: 44,
+    style: {fontSize: "14px", background: "transparent"},
+    x: {type: "log", domain: [0.01, 100], ticks: [0.01, 0.1, 1, 10, 100], tickFormat: d => fmt(d, d < 1 ? 2 : 0), label: "A_t / A_t de B-13 (escala logarítmica)", labelAnchor: "center", grid: true},
+    y: {domain: [0, 100], label: "% de P · % de δ₀", grid: true},
+    marks: [
+      Plot.line(f03_curva, {x: "k", y: "tirante", stroke: "var(--fim-fig-esfuerzo)", strokeWidth: 3}),
+      Plot.line(f03_curva, {x: "k", y: "flecha", stroke: "var(--fim-fig-desplazamiento)", strokeWidth: 2.5, strokeDasharray: "8 5"}),
+      Plot.ruleX([1], {stroke: "currentColor", strokeOpacity: 0.4, strokeDasharray: "3 3"}),
+      Plot.dot([{k: f03_k, y: 100 * f03_r.fraccion}], {x: "k", y: "y", r: 6, fill: "var(--fim-fig-esfuerzo)"}),
+      Plot.dot([{k: f03_k, y: 100 * f03_r.deltaRel}], {x: "k", y: "y", r: 6, symbol: "diamond", fill: "var(--fim-fig-desplazamiento)"}),
+      Plot.text([{k: 60, y: 100 * reparto({...f03_d, At: f03_d.At * 60, h: f03_h}).fraccion - 6, t: "tirante"}], {x: "k", y: "y", text: "t", fill: "currentColor"}),
+      Plot.text([{k: 60, y: 100 * reparto({...f03_d, At: f03_d.At * 60, h: f03_h}).deltaRel + 7, t: "flecha"}], {x: "k", y: "y", text: "t", fill: "currentColor"}),
+    ],
+  });
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `Reparto de la carga en función del área del tirante. Con ${fmt(f03_k, 2)} veces el área de B-13 y h = ${fmt(f03_h, 2)} m, el tirante recoge el ${fmt(100 * f03_r.fraccion)} % de P y la flecha es el ${fmt(100 * f03_r.deltaRel)} % de la de E02.`);
+  return svg;
+}
+html`<div style="overflow-x:auto">${f03_grafico}</div>
+<p class="small">Leyenda (también por trazo): línea continua y círculo, porcentaje de P que recoge el tirante; línea discontinua y rombo, flecha de B en porcentaje de la de E02 (δ/δ₀). La vertical punteada marca el área de B-13.</p>`
+```
+
+```{ojs}
+//| echo: false
+html`<div class="sim-lectura" aria-live="polite">
+<p><strong>A<sub>t</sub> = ${fmt(f03_k, 2)} × A<sub>t</sub> de B-13 · h = ${fmt(f03_h, 2)} m · α = ${fmt(f03_r.alfaDeg)}°.</strong></p>
+<div style="display:flex;height:1.6rem;border:1px solid currentColor;border-radius:4px;overflow:hidden" role="img" aria-label="Reparto de P: tirante ${fmt(100 * f03_r.fraccion)} %, brazo ${fmt(100 * (1 - f03_r.fraccion))} %">
+  <div style="width:${100 * f03_r.fraccion}%;background:var(--fim-fig-esfuerzo)"></div>
+  <div style="width:${100 * (1 - f03_r.fraccion)}%;background:var(--fim-fig-relleno)"></div>
+</div>
+<p>Tirante: X sen α = ${fmt(100 * f03_r.fraccion)} % de P (X = ${fmt(f03_r.X / 1000, 2)} kN, tracción) · brazo: ${fmt(100 * (1 - f03_r.fraccion))} % de P.</p>
+<p>Flecha de B: δ = ${fmt(f03_r.delta * 1000, 3)} mm, ${fmt(f03_r.delta0 / f03_r.delta)} veces menor que en E02 (δ₀ = ${fmt(f03_r.delta0 * 1000, 2)} mm).
+Brazo: N = ${fmt(f03_r.Nbrazo / 1000, 2)} kN (compresión), M<sub>A</sub> = ${fmt(f03_r.MA / 1000, 3)} kN·m.</p>
+<p>Términos de f<sub>11</sub>: flexión del brazo ${fmt(100 * f03_r.fb / f03_r.f11)} % · axil del brazo ${fmt(100 * f03_r.fa / f03_r.f11)} % · tirante ${fmt(Number.isFinite(f03_r.ft) ? 100 * f03_r.ft / f03_r.f11 : 100)} %.</p></div>`
+```
+:::
+
+**Sin JavaScript**, la misma información para los casos del guion (Julia, `f03.json`; flexibilidad contrastada con el motor de rigidez):
+
+::: {.table-responsive}
+| $A_t$ / $A_t$ de B-13 | Carga en el tirante (tanto por uno de $P$) | $\delta/\delta_0$ |
+|:--|--:|--:|
+| 0 (sin tirante, E02) | {{< num f03 barrido_At.1.fraccion dec=3 >}} | {{< num f03 barrido_At.1.delta_rel dec=3 >}} |
+| 0,01 | {{< num f03 barrido_At.2.fraccion dec=3 >}} | {{< num f03 barrido_At.2.delta_rel dec=3 >}} |
+| 0,1 | {{< num f03 barrido_At.4.fraccion dec=3 >}} | {{< num f03 barrido_At.4.delta_rel dec=3 >}} |
+| 1 (B-13) | {{< num f03 barrido_At.7.fraccion dec=3 >}} | {{< num f03 barrido_At.7.delta_rel dec=3 >}} |
+| 2 | {{< num f03 barrido_At.8.fraccion dec=3 >}} | {{< num f03 barrido_At.8.delta_rel dec=3 >}} |
+| 100 | {{< num f03 barrido_At.11.fraccion dec=3 >}} | {{< num f03 barrido_At.11.delta_rel dec=3 >}} |
+
+: Fracción de la carga que recoge el tirante (en tanto por uno) y flecha relativa a E02, según el área del tirante (h = 1 m). {.striped}
+:::
+
+::: {.table-responsive}
+| $h$ (m) | $\alpha$ (°) | Carga en el tirante (tanto por uno) | $\delta/\delta_0$ |
+|:--|--:|--:|--:|
+| 0,05 | {{< num f03 barrido_h.1.alfa_deg dec=1 >}} | {{< num f03 barrido_h.1.fraccion dec=3 >}} | {{< num f03 barrido_h.1.delta_rel dec=3 >}} |
+| 0,25 | {{< num f03 barrido_h.3.alfa_deg dec=1 >}} | {{< num f03 barrido_h.3.fraccion dec=3 >}} | {{< num f03 barrido_h.3.delta_rel dec=3 >}} |
+| 0,5 | {{< num f03 barrido_h.4.alfa_deg dec=1 >}} | {{< num f03 barrido_h.4.fraccion dec=3 >}} | {{< num f03 barrido_h.4.delta_rel dec=3 >}} |
+| 1 (B-13) | {{< num f03 barrido_h.5.alfa_deg dec=1 >}} | {{< num f03 barrido_h.5.fraccion dec=3 >}} | {{< num f03 barrido_h.5.delta_rel dec=3 >}} |
+| 2 | {{< num f03 barrido_h.7.alfa_deg dec=1 >}} | {{< num f03 barrido_h.7.fraccion dec=3 >}} | {{< num f03 barrido_h.7.delta_rel dec=3 >}} |
+
+: Influencia de la altura del anclaje con el área de B-13. {.striped}
+:::
+
+::: {#f03-reparto-interpreta .ejercicio tipo="opcion" nivel="3" clase="si" duracion="3" respuesta="2"}
+**Interpreta.** A la vista de lo que has experimentado, ¿qué regla describe el reparto de la carga?
+
+::: opciones
+1. Cada elemento recoge una parte proporcional a su área
+   - No: con el área de B-13, el tirante tiene una sección mucho menor que el brazo y aun así recoge casi toda la carga. Lo que cuenta es la rigidez **en la dirección del movimiento de B**, no el tamaño.
+2. Se reparte según las rigideces relativas: el elemento más rígido atrae la carga, y el reparto se satura cuando uno domina
+   - Correcto. La fracción del tirante es $f_b/f_{11}$: la flexibilidad del camino «sin tirante» frente a la total. Con el tirante muy rígido el límite no es el 100 %, sino $f_b/(f_b + f_a)$, porque queda el acortamiento del brazo.
+3. El tirante siempre recoge la mitad, porque hay dos caminos para la carga
+   - El equilibrio no impone ningún reparto; la mitad solo aparecería con dos caminos de igual rigidez.
+:::
+
+::: solucion
+La carga se reparte según la rigidez. El tirante pierde eficacia cuando se tumba: con $h$ pequeño, $\sin\alpha \to 0$ y deja de aportar rigidez vertical, aunque su área sea grande. Es lo que comprobarás con las configuraciones de refuerzo del trabajo posterior.
+:::
+:::
+
+## 05 · Problemas resueltos
+
+### Problema resuelto 1 · Viga empotrada y apoyada (B-11) por flexibilidad
+
+**Enunciado.** Viga de longitud $L$, empotrada en A y con apoyo deslizante en B, con carga uniforme $w$ hacia abajo. Calcula las reacciones y los diagramas de cortantes y flectores por el método de flexibilidad y verifica el resultado.
+
+::: {.clase-dato clase="SIN"}
+Datos del benchmark B-11: $L =$ {{< num f03 pr1.L dec=0 unidad=m >}}, $w =$ {{< num f03 pr1.w_kN dec=0 >}}&nbsp;kN/m, $E =$ {{< num f03 pr1.E_GPa dec=0 unidad=GPa >}}, $I =$ {{< num f03 pr1.I_cm4 dec=0 >}}&nbsp;cm⁴. Son sintéticos: no son datos del colector.
+:::
+
+::: {.resolucion titulo="Resolución"}
+**1. Grado.** $r = 4$ (tres en el empotramiento y una en B): $\mathrm{GH} = 1$.
+
+**2. Base y redundante.** Base 1 (voladizo); $X_1 = R_B$, hacia arriba.
+
+**3. Término de carga.** $\delta_{10} = -wL^4/(8EI) =$ {{< num f03 pr1.d10_mm dec=2 unidad=mm >}}.
+
+**4. Flexibilidad.** $f_{11} = L^3/(3EI) =$ {{< num f03 pr1.f11_um_kN dec=1 >}}&nbsp;μm/kN.
+
+**5. Compatibilidad.** $f_{11}X_1 + \delta_{10} = 0 \Rightarrow X_1 = 3wL/8 =$ {{< num f03 pr1.X_kN dec=2 unidad=kN >}}.
+
+**6. Superposición.** $R_A = wL - X_1 =$ {{< num f03 pr1.R_A_kN dec=2 unidad=kN >}}. Con $x$ desde A, $M(x) = -w(L-x)^2/2 + X_1(L-x)$ y $V = -\mathrm dM/\mathrm dx$: $M_A =$ {{< num f03 pr1.M_A_kNm dec=2 unidad=kN·m >}} (tracciona la fibra superior), $M = 0$ en $x = L/4$ y $M_{\max} =$ {{< num f03 pr1.M_max_kNm dec=3 unidad=kN·m >}} en $x =$ {{< num f03 pr1.x_max dec=2 unidad=m >}}.
+
+**7. Verificación.** (a) Equilibrio: $R_A + R_B = wL$ y momentos en A: $M_A^{\text{reac}} = wL^2/2 - X_1 L = wL^2/8$. (b) Compatibilidad: el giro de B, $\varphi_B = wL^3/(48EI) =$ {{< num f03 pr1.phi_B_mrad dec=3 >}}&nbsp;mrad, coincide con el del método de equilibrio (3.6). (c) Caso límite: sin el apoyo B ($X_1 = 0$) se recupera el voladizo. (d) Contraste independiente: el motor de rigidez de `FIM.jl` da las mismas reacciones, momento y giro (`b11.json`; el generador lo comprueba con tolerancia relativa de $10^{-9}$).
+:::
+
+::: {#fig-f03-pr1}
+{{< include figuras/_fig-pr1.qmd >}}
+
+Problema resuelto 1: viga, cortantes y flectores (ADR-010). La guía vertical une el cero del cortante con el máximo del flector.
+:::
+
+::: {#f03-pr1-X .ejercicio tipo="numerico" nivel="1" clase="si" duracion="3" fuente="f03 pr1.X_kN" tolrel="0.005" unidad="kN"}
+Antes de abrir la resolución, calcula la reacción $R_B = X_1$ en kN.
+
+::: {.diagnostico caso="valor" fuente="f03 pr1.X_reparto_igual_kN"}
+Has repartido la carga total por igual entre A y B, como en una viga biapoyada. El empotramiento es más rígido que el apoyo y atrae más carga: la compatibilidad da $3wL/8$ en B y $5wL/8$ en A.
+:::
+
+::: {.diagnostico caso="signo"}
+El signo cambiado suele venir de tomar $\delta_{10} > 0$ con $X_1$ hacia arriba. Revisa el convenio de 3.3.
+:::
+
+::: solucion
+$X_1 = -\delta_{10}/f_{11} = 3wL/8 =$ {{< num f03 pr1.X_kN dec=2 unidad=kN >}}.
+:::
+:::
+
+### Problema resuelto 2 · E03: brazo reforzado con tirante
+
+::: {.advertencia}
+**Aviso fijo del ejercicio vertebrador.** Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles.
+:::
+
+**Enunciado.** El brazo del colector, que en E02 trabajaba como voladizo, se refuerza con un tirante articulado entre su extremo B y un anclaje C situado por encima del empotramiento (especificación del colector, §7 y §10, modelo E03). Calcula el esfuerzo del tirante, la flecha de B y los esfuerzos del brazo; compáralos con E02 y verifica el resultado con el motor de rigidez.
+
+::: {#fig-f03-e03}
+{{< include figuras/_fig-e03.qmd >}}
+
+E03: brazo AB empotrado en A y tirante CB articulado, con la carga $P$ en B (sistema computacional 2D de ADR-012).
+:::
+
+::: {.clase-dato clase="SIN"}
+Datos del benchmark B-13 (verificado en `FIM.jl`): $L =$ {{< num f03 e03.datos.L dec=0 unidad=m >}}, $h =$ {{< num f03 e03.datos.h dec=0 unidad=m >}}, brazo con $E =$ {{< num f03 e03.E_GPa dec=0 unidad=GPa >}}, $A =$ {{< num f03 e03.A_cm2 dec=0 >}}&nbsp;cm² e $I =$ {{< num f03 e03.I_cm4 dec=0 >}}&nbsp;cm⁴; tirante con $E_t =$ {{< num f03 e03.Et_GPa dec=0 unidad=GPa >}} y $A_t =$ {{< num f03 e03.At_cm2 dec=0 >}}&nbsp;cm²; $P =$ {{< num f03 e03.P_kN dec=0 unidad=kN >}}. Son parámetros sintéticos: los valores ligados al colector quedan pendientes de los datos de perfiles con fuente verificada (línea Núcleo, hito N3).
+:::
+
+::: {.clase-dato clase="HIP"}
+**Modelo.** Brazo de Euler–Bernoulli **con deformación axil**; tirante articulado en sus dos extremos, solo a axil; uniones ideales; sin pandeo del brazo comprimido (en B-13, $N/P_{cr}$ es inferior al 2 %; ficha del benchmark).
+:::
+
+::: {.resolucion titulo="Resolución"}
+**1. Grado.** Dos piezas, brazo y tirante: $2 \times 3 = 6$ ecuaciones de equilibrio. Incógnitas: tres reacciones en A, dos en C y las dos componentes de la fuerza en la articulación B, en total 7. $\mathrm{GH} = 7 - 6 = 1$. Dicho de otro modo: el tirante es una barra articulada sin carga intermedia, su esfuerzo tiene la dirección CB y es **una sola** incógnita, que el equilibrio del brazo no determina.
+
+**2. Base y redundante.** Se corta el tirante: la base es el voladizo AB, y la redundante es el esfuerzo del tirante $X$ (tracción positiva). Sobre B, el tirante tira con $X$ dirigida de B hacia C: una componente vertical $X\sin\alpha$ hacia arriba y una horizontal $X\cos\alpha$ que **comprime** el brazo. Geometría: $L_t = \sqrt{L^2 + h^2} =$ {{< num f03 e03.Lt dec=3 unidad=m >}} y $\alpha =$ {{< num f03 e03.alfa_deg dec=1 >}}°.
+
+**3. Compatibilidad.** El alargamiento del tirante, $X L_t/(E_tA_t)$, debe ser igual al desplazamiento de B proyectado sobre la dirección CB. Ordenando,
+
+$$
+f_{11}X + \delta_{1P} = 0,\qquad
+\delta_{1P} = -\frac{P\sin\alpha\,L^3}{3EI},
+$$
+
+$$
+\begin{aligned}
+f_{11} = {}& \underbrace{\frac{\sin^2\alpha\,L^3}{3EI}}_{\text{flexión}}
++ \underbrace{\frac{\cos^2\alpha\,L}{EA}}_{\text{axil}}\\
+&+ \underbrace{\frac{L_t}{E_tA_t}}_{\text{tirante}} .
+\end{aligned}
+$$
+
+| Término de $f_{11}$ | μm/kN | % de $f_{11}$ |
+|:--|--:|--:|
+| Flexión del brazo | {{< num f03 e03.f_flexion_um_kN dec=1 >}} | {{< num f03 e03.f_flexion_pct dec=2 >}} |
+| Axil del brazo | {{< num f03 e03.f_axil_um_kN dec=2 >}} | {{< num f03 e03.f_axil_pct dec=2 >}} |
+| Tirante | {{< num f03 e03.f_tirante_um_kN dec=2 >}} | {{< num f03 e03.f_tirante_pct dec=2 >}} |
+| **Total** | {{< num f03 e03.f11_um_kN dec=1 >}} | 100 |
+
+: Términos del coeficiente de flexibilidad de E03 (Julia, `f03.json`). {.striped}
+
+**4. Redundante.** $X = -\delta_{1P}/f_{11} =$ {{< num f03 e03.X_kN dec=3 unidad=kN >}} (tracción). El tirante recoge $X\sin\alpha$, el {{< num f03 e03.fraccion_pct dec=2 >}}&nbsp;% de $P$.
+
+**5. Superposición.** El brazo es el voladizo con una carga vertical neta $F = P - X\sin\alpha =$ {{< num f03 e03.F_kN dec=3 unidad=kN >}} y un axil $N = -X\cos\alpha =$ {{< num f03 e03.N_brazo_kN dec=3 unidad=kN >}} (compresión). Por tanto, $V = -F$, $M_A = -FL =$ {{< num f03 e03.M_A_kNm dec=3 unidad=kN·m >}} y la flecha es $\delta = FL^3/(3EI) =$ {{< num f03 e03.delta_mm dec=3 unidad=mm >}}.
+
+**6. Comparación con E02.** Sin tirante, $\delta_0 =$ {{< num f03 e03.delta0_mm dec=2 unidad=mm >}} y $M_A = -PL =$ {{< num f03 e03.M0_A_kNm dec=1 unidad=kN·m >}}: el tirante reduce la flecha y el flector del empotramiento {{< num f03 e03.reduccion dec=2 >}} veces, a cambio de comprimir el brazo y de transmitir al anclaje C una fuerza de {{< num f03 e03.X_kN dec=2 unidad=kN >}}.
+
+**7. Verificación.** (a) **Contraste con el motor de rigidez** (`FIM.jl`, un elemento de pórtico y una barra; B-13): $X$ y $\delta$ coinciden con tolerancia relativa de $10^{-12}$. (b) **Menabrea**: la energía $U(X)$ es mínima en la solución (el generador lo comprueba). (c) **Clapeyron**: $\tfrac12P\delta = U$ (ficha de B-13). (d) **Casos límite**: con $A_t \to 0$ se recupera E02; con el brazo axialmente rígido, $\delta = P/(k_b + k_t)$ (3.6). (e) **Signos** (ADR-010): tirante traccionado, brazo comprimido, $V < 0$ y $M_A < 0$ (tracciona la fibra superior).
+:::
+
+::: {#fig-f03-e03-diagramas}
+{{< include figuras/_fig-e03-diagramas.qmd >}}
+
+Flectores del brazo en E02 y en E03 a la misma escala, y axil del brazo en E03. El tirante cambia el modo de trabajo del brazo: de flexión a compresión.
+:::
+
+::: {#f03-e03-X .ejercicio tipo="numerico" nivel="2" clase="si" duracion="5" fuente="f03 e03.X_kN" tolrel="0.002" unidad="kN"}
+Calcula el esfuerzo del tirante $X$ en kN con los tres términos de $f_{11}$.
+
+::: pista
+Empieza por $\sin\alpha$, $\cos\alpha$ y $L_t$; después, cada término de $f_{11}$ en m/N. El de flexión domina, pero los otros dos no son despreciables con cuatro cifras.
+:::
+
+::: {.diagnostico caso="valor" fuente="f03 e03.X_sin_axil_brazo_kN"}
+Has olvidado el término del **axil del brazo**, $\cos^2\alpha\,L/(EA)$. Es pequeño, pero cambia la cuarta cifra; B-13 lo incluye porque el elemento de pórtico de `FIM.jl` contiene la deformación axil.
+:::
+
+::: {.diagnostico caso="valor" fuente="f03 e03.X_error_sen_kN"}
+Has supuesto que el tirante recoge toda la carga, $X = P$. Eso ignora a la vez la proyección ($X\sin\alpha$ es la parte vertical) y la compatibilidad (el brazo también trabaja).
+:::
+
+::: {.diagnostico caso="signo"}
+Un tirante que sostiene el extremo del brazo está **traccionado**: $X > 0$ con el convenio de ADR-010.
+:::
+
+::: solucion
+$X = P\sin\alpha\,\dfrac{L^3/(3EI)}{f_{11}} =$ {{< num f03 e03.X_kN dec=3 unidad=kN >}}.
+:::
+:::
+
+## 06 · Programación científica
+
+### 6.1 · Especificación y algoritmo
+
+En la práctica guiada programarás el método de flexibilidad como funciones pequeñas y transparentes, y lo contrastarás con el motor de rigidez de `FIM.jl`. Se trabaja en VS Code con la extensión de Julia; Claude Code u otro asistente es opcional, y siempre hay una vía equivalente sin servicios de pago (la plantilla y los tests bastan).
+
+**Especificación.** Entradas en SI: geometría (m), $E$ (Pa), $A$ (m²), $I$ (m⁴), cargas (N, N/m). Salidas: $\mathbf F$ (m/N), $\boldsymbol\delta_0$ (m), $\mathbf X$ (N) y los esfuerzos por superposición. Convenio: redundantes y desplazamientos en el mismo sentido; ADR-010 en los esfuerzos.
+
+::: {#fig-f03-flujo}
+{{< include figuras/_fig-flujo.qmd >}}
+
+Algoritmo del método de flexibilidad tal como se programa en el laboratorio.
+:::
+
+::: {#f03-jl-prediccion .ejercicio tipo="opcion" nivel="1" clase="si" duracion="2" respuesta="2"}
+**Predice antes de ejecutar.** ¿Qué debe cumplir la matriz `F` que calcula tu programa para la viga de tres vanos, sea cual sea la luz?
+
+::: opciones
+1. `F[1, 2] == 0`, porque cada apoyo solo afecta a su propio punto
+   - No: una carga en un punto de una viga mueve todos sus puntos. Ignorar $f_{12}$ es el error que diagnostica la pregunta de 3.4.
+2. `issymmetric(F)` e `isposdef(F)`
+   - Correcto: Maxwell y energía positiva. Son dos tests independientes de la fórmula de flecha que uses.
+3. `F == I`
+   - $\mathbf F$ tiene unidades de m/N y depende de la luz y de $EI$; la identidad aparece en $\mathbf K_c\mathbf F$ (3.6).
+:::
+
+::: solucion
+Simetría y definición positiva. Si tu `flecha_biapoyada_puntual` tiene un error en la rama $x > a$, la simetría falla.
+:::
+:::
+
+### 6.2 · Implementación explícita de la flexibilidad {.sin-figura motivo="código Julia; las figuras de los modelos están en 3.4, 3.6 y en los problemas resueltos"}
+
+Las «tablas» de la estructura base, como funciones (`code/julia/referencia/generar_f03.jl`):
+
+{{< codigo archivo="code/julia/referencia/generar_f03.jl" region="formulas_base" lang="julia" >}}
+
+La matriz de flexibilidad de la viga de tres vanos y la compatibilidad, sin inversas:
+
+{{< codigo archivo="code/julia/referencia/generar_f03.jl" region="matriz_flexibilidad" lang="julia" >}}
+
+Y E03, término a término (es la función que reproduce el interactivo):
+
+{{< codigo archivo="code/julia/referencia/generar_f03.jl" region="e03_flexibilidad" lang="julia" >}}
+
+::: {#f03-jl-X .ejercicio tipo="numerico" nivel="1" clase="si" duracion="3" fuente="f03 matriz.X1_kN" tolrel="0.001" unidad="kN"}
+Ejecuta el bloque de la matriz de flexibilidad y escribe `X[1]` en kN.
+
+::: {.diagnostico caso="unidades"}
+`X` sale en N: divide entre 1000 o escribe el número con su unidad (`N`) y se convierte.
+:::
+
+::: {.diagnostico caso="valor" fuente="f03 matriz.X_sin_acoplamiento_kN"}
+Has resuelto solo con la diagonal de `F`: comprueba que construyes la matriz completa con la comprensión `[… for i in 1:2, j in 1:2]`.
+:::
+
+::: solucion
+`X[1]` = {{< num f03 matriz.X1_kN dec=2 unidad=kN >}}, es decir, $1{,}1\,wL$.
+:::
+:::
+
+### 6.3 · Contraste con el motor de rigidez {.sin-figura motivo="contraste numérico; el reparto se representa en el interactivo del apartado 04"}
+
+El motor de rigidez de `FIM.jl` resuelve la viga de tres vanos sin usar ninguna fórmula de flecha: ensambla tres elementos de pórtico con sus cargas nodales equivalentes y resuelve $\mathbf K\mathbf u = \mathbf f$ por partición (F04):
+
+{{< codigo archivo="code/julia/referencia/generar_f03.jl" region="continua_rigidez" lang="julia" >}}
+
+Y el puente de 3.6: la rigidez condensada de la base en los gdl de las redundantes, multiplicada por la $\mathbf F$ de las fórmulas, da la identidad:
+
+{{< codigo archivo="code/julia/referencia/generar_f03.jl" region="puente_condensacion" lang="julia" >}}
+
+::: verificacion
+- **Dos métodos independientes**: flexibilidad con fórmulas de la base frente a rigidez con el ensamblaje de `FIM.jl` (viga de tres vanos, B-11 y B-13).
+- **Propiedades**: $\mathbf F$ simétrica y definida positiva; $\mathbf K_c\mathbf F = \mathbf I$ con error en norma infinito menor que $10^{-9}$ (se obtiene del orden de $10^{-15}$).
+- **Formas cerradas**: $X = 3wL/8$, $M_A = -wL^2/8$, $M_{\max} = 9wL^2/128$, $\varphi_B = wL^3/(48EI)$, $X = 1{,}1\,wL$ en la viga de tres vanos.
+- **Energía**: el mínimo de $U(X)$ de Menabrea en la solución de E03.
+- **Casos límite**: $A_t = 0$ reproduce E02 con el motor (sin tirante) y con la flexibilidad.
+- **Barrido del interactivo**: once áreas y siete alturas del tirante, resueltas por los dos métodos, coinciden con tolerancia relativa de $10^{-8}$.
+- **Reproducibilidad**: la integración continua regenera `f03.json` y exige el mismo resultado (`comprobar_referencias.jl`), y el módulo del interactivo reproduce el JSON (`node:test`).
+
+Tolerancias: $10^{-10}$ a $10^{-12}$ relativas entre fórmulas cerradas; $10^{-9}$ frente a los JSON de los benchmarks; $10^{-8}$ en el barrido, porque con el tirante cien veces más rígido el número de condición escalado de la rigidez reducida crece y la flecha sale de la diferencia $P - X\sin\alpha$, que amplifica el error relativo.
+:::
+
+::: {#f03-jl-error .ejercicio tipo="error" nivel="3" clase="si" duracion="4" respuesta="2"}
+**Detecta el error del ingeniero.** Un compañero programa E03 y su esfuerzo del tirante sale **negativo**. ¿En qué paso está el error?
+
+::: pasos
+1. `fb = s^2 * L^3 / (3E * I)`; `fa = c^2 * L / (E * A)`; `ft = Lt / (Et * At)`
+   - Correcto: los tres términos de $f_{11}$ son positivos, como debe ser.
+2. `d1P = P * s * L^3 / (3E * I)`
+   - **Aquí está el error**: la carga hace que B se **acerque** a C en la dirección del tirante, es decir, se mueve en sentido contrario al alargamiento asociado a $X > 0$. Con ese convenio, $\delta_{1P} < 0$. El signo cambiado da $X < 0$.
+3. `X = -d1P / (fb + fa + ft)`
+   - Correcto: es $f_{11}X + \delta_{1P} = 0$.
+4. `F = P - X * s`
+   - Correcto: la carga que se queda el brazo.
+:::
+
+::: solucion
+Paso 2: el signo del término de carga. Un test de signo (tirante traccionado, ADR-010) y el caso límite $A_t \to 0$ lo detectan.
+:::
+:::
+
+### 6.4 · Registro del uso de IA {.sin-figura motivo="texto de procedimiento"}
+
+Si usas un asistente de IA, registra en la sección E03 del informe: el **prompt razonado** (con la especificación, el convenio de signos de las redundantes y las hipótesis), qué parte del código propuso, qué **tests independientes** escribiste tú (simetría de $\mathbf F$, caso límite, contraste con `FIM.jl`) y qué errores detectaste. La IA no sustituye la verificación: un código generado que no pasa los tests no se entrega.
+
+::: {#f03-ia .ejercicio tipo="reflexion" nivel="2" clase="si" duracion="2"}
+Escribe el prompt que darías a un asistente para obtener una función que calcule el esfuerzo del tirante de E03. ¿Qué tres datos tienes que incluir para poder comprobar el resultado?
+
+::: solucion
+Como mínimo: (1) el **convenio de signos** de la redundante (tracción positiva) y del desplazamiento asociado; (2) las **hipótesis** (el brazo con deformación axil; el tirante, articulado) y las unidades SI; (3) un **caso de contraste** conocido (B-13 y su `b13.json`, o el límite $A_t \to 0$ que reproduce E02). Y pedir los tests, no solo el código.
+:::
+:::
+
+## 07 · Trabajo posterior
+
+::: despues
+**4 h 30 min de trabajo autónomo obligatorio.** Es la sección **E03** del informe Quarto reproducible (medios de ejecución práctica, 16 %), que defenderás en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). E03 es **individual**.
+:::
+
+::: {#fig-f03-configuraciones}
+{{< include figuras/_fig-configuraciones.qmd >}}
+
+Configuraciones de refuerzo que se comparan en la tarea 3: tirante con el anclaje a la altura $h$ (B-13), tirante con el anclaje a $h/2$ y puntal inferior.
+:::
+
+| Tarea | Contenido | min |
+|:--|:--|--:|
+| 1. Hiperestática sencilla | Viga continua de dos vanos iguales con carga uniforme (B-12): resuélvela a mano por flexibilidad con dos bases distintas (reacción central y momento sobre el apoyo central), dibuja $V$ y $M$ y contrasta las reacciones con `data/referencia/b12.json` | 50 |
+| 2. Compatibilidad en Julia | Programa una función de flexibilidad de E03 con los tres términos de $f_{11}$; reproduce el barrido del área del tirante y compáralo con `resolver_b13` de `FIM.jl` | 70 |
+| 3. Configuraciones de refuerzo | Compara las tres configuraciones de la figura con el mismo volumen de acero en el refuerzo: flecha de B, esfuerzo del refuerzo, axil y flector del brazo. ¿Cuál elegirías y por qué? En el puntal, ¿qué comprobación adicional exige la compresión? | 60 |
+| 4. Tests | Al menos cuatro tests independientes con tolerancias justificadas: simetría de $\mathbf F$, caso límite $A_t \to 0$, signo del esfuerzo del tirante y contraste con el motor de rigidez | 30 |
+| 5. Sección E03 del informe | Modelo con su **clase de dato** e hipótesis; tabla de los términos de $f_{11}$; comparación con E02; verificación; registro del uso de IA | 60 |
+| **Total** | | **270** |
+
+: Trabajo posterior de F03 (minutos orientativos; total de `temario.toml`). {.striped}
+
+Criterio de calidad del informe: cada número sale de código ejecutado (no tecleado), cada valor lleva su clase de dato, cada resultado tiene al menos una verificación independiente y las hipótesis están declaradas. E04 reutilizará tu función de E03 como test del primer modelo matricial.
+
+## 08 · Autoevaluación
+
+Al final de la sesión (≈ 8 min, sin nota, intentos ilimitados). Si fallas alguna, la solución indica el apartado que conviene repasar. Las dos primeras preguntas se refieren a estos pórticos:
+
+::: {#fig-f03-porticos}
+{{< include figuras/_fig-porticos.qmd >}}
+
+Pórticos de la autoevaluación: a) biempotrado con nudos rígidos; b) el mismo con una rótula en la cabeza del pilar izquierdo.
+:::
+
+{{< pregunta f03-a01 >}}
+
+{{< pregunta f03-a02 >}}
+
+{{< pregunta f03-a03 >}}
+
+{{< pregunta f03-a04 >}}
+
+{{< pregunta f03-a05 >}}
+
+## 09 · Para profundizar
+
+::: {.profundizar titulo="Reciprocidad: Maxwell y Betti"}
+Contenido voluntario; no computa en la carga.
+
+**Maxwell (1864).** En una estructura elástica lineal, la flecha en 2 producida por una carga unidad en 1 es igual a la flecha en 1 producida por una carga unidad en 2: $f_{21} = f_{12}$.
+
+::: {#fig-f03-maxwell}
+{{< include figuras/_fig-maxwell.qmd >}}
+
+Reciprocidad de Maxwell en una viga biapoyada: $f_{12} = f_{21}$, aunque las deformadas sean distintas.
+:::
+
+**Betti (1872)** lo generalizó: si un sistema de cargas $\mathbf P^{(1)}$ produce desplazamientos $\mathbf u^{(1)}$ y otro $\mathbf P^{(2)}$ produce $\mathbf u^{(2)}$, entonces $\mathbf P^{(1)}\cdot\mathbf u^{(2)} = \mathbf P^{(2)}\cdot\mathbf u^{(1)}$. La demostración es un argumento de energía: aplicar los dos sistemas en orden distinto debe dar el mismo trabajo total. En forma matricial es la simetría de $\mathbf F$ y de $\mathbf K$. Un enunciado formal en Lean 4 es una profundización prevista en `planificacion/lean-formalizaciones.md`; todavía no está implementado.
+:::
+
+::: {.profundizar titulo="Apoyos elásticos, movimientos impuestos y efectos térmicos"}
+- **Apoyo elástico** de rigidez $k$ en el punto de la redundante: el vínculo cede $\Delta = -X/k$, y la ecuación pasa a $(f_{11} + 1/k)X + \delta_{10} = 0$. El muelle se suma en **serie** con la estructura. En el colector, el giro de la estructura central se modela así, con el muelle $k_\varphi$ de E04 (especificación §7).
+- **Movimiento impuesto** (asiento $\Delta_1$ de un apoyo): $f_{11}X + \delta_{10} = \Delta_1$. En una isostática un asiento no produce esfuerzos; en una hiperestática, sí.
+- **Efecto térmico**: un incremento uniforme $\Delta T$ alarga una barra libre $\alpha\,\Delta T\,L$; si la barra es un tirante de una hiperestática, ese término entra en $\delta_{10}$. Con el acero del colector, $\alpha =$ {{< num f01 material.alpha_micro dec=1 >}}·10⁻⁶&nbsp;K⁻¹ (CTE DB SE-A, registro D-07; véase F01). En el tirante de E03 un calentamiento lo alarga y **descarga** parte de su esfuerzo: compruébalo con tu función de E03.
+:::
+
+::: {.idea-calculo titulo="El trabajo mínimo: Menabrea y Castigliano"}
+**El problema.** A mediados del siglo XIX, el cálculo de las estructuras hiperestáticas (celosías y vigas continuas de los puentes de ferrocarril) carecía de un principio general para elegir, entre los infinitos repartos de esfuerzos que cumplen el equilibrio, el que realmente se produce.
+
+**La idea.** En 1858, Luigi Federico Menabrea presentó en la Academia de Ciencias de París un «nuevo principio»: la estructura adopta el reparto de esfuerzos que hace **mínimo** el trabajo de deformación. Su demostración era insuficiente. Alberto Castigliano la puso sobre bases sólidas en su tesis de 1873 y en su libro de 1879, y de ahí vienen los teoremas que llevan su nombre. En este capítulo aparece como comprobación: $\partial U/\partial X = 0$ reproduce la ecuación de compatibilidad de E03.
+
+**Conexión.** Que la solución minimice una energía es también la base de la formulación débil y de los elementos finitos de F05.
+
+::: fuentes
+- L. F. Menabrea, «Nouveau principe sur la distribution des tensions dans les systèmes élastiques», *Comptes rendus de l'Académie des sciences* 46, p. 1056, 1858. Verificado en fuente secundaria: D. Capecchi y G. Ruta, *Meccanica* 45, 2010, [doi:10.1007/s11012-009-9237-8](https://link.springer.com/doi/10.1007/s11012-009-9237-8) (registro H-12).
+- A. Castigliano, *Intorno ai sistemi elastici*, tesis, Turín, 1873 ([facsímil en la Biblioteca de Arquitectura de la Universidad de Génova](https://architettura.unige.it/bma/PDF/Castigliano_1873_Tesi.pdf)); *Théorie de l'équilibre des systèmes élastiques et ses applications*, Turín, Negro, 1879 (registro H-15; facsímil de 1879 no localizado).
+:::
+:::
+
+::: {.profundizar titulo="Otros métodos clásicos"}
+- **Ecuación de los tres momentos** (Clapeyron, 1857): para vigas continuas, las redundantes son los momentos sobre los apoyos y cada ecuación de compatibilidad (giros iguales a ambos lados de un apoyo) relaciona solo tres de ellos; la matriz $\mathbf F$ queda tridiagonal. Registro H-11 (páginas pendientes de comprobar).
+- **Mohr (1874)** aplicó los trabajos virtuales a las estructuras hiperestáticas (registro H-16; título pendiente), y **Müller-Breslau** sistematizó las líneas de influencia (registro H-17).
+- **Distribución de momentos** de Hardy Cross (1930–1932): un método iterativo de equilibrio para pórticos que dominó el cálculo manual hasta la llegada de los ordenadores. *Trans. ASCE* 96, 1–10, 1932, [DOI 10.1061/TACEAT.0004333](https://doi.org/10.1061/TACEAT.0004333) (registro H-20).
+:::
+
+## 10 · Referencias
+
+**Fuentes históricas** (registros de `planificacion/fuentes-historia-datos.md`):
+
+- Maxwell, J. C. (1864). On the calculation of the equilibrium and stiffness of frames. *Philosophical Magazine*, 27, 294–299. [DOI 10.1080/14786446408643668](https://doi.org/10.1080/14786446408643668) (H-13).
+- Menabrea, L. F. (1858). Nouveau principe sur la distribution des tensions dans les systèmes élastiques. *Comptes rendus de l'Académie des sciences*, 46, 1056 (H-12).
+- Capecchi, D. y Ruta, G. (2010). *Meccanica*, 45. [doi:10.1007/s11012-009-9237-8](https://link.springer.com/doi/10.1007/s11012-009-9237-8) (fuente secundaria de H-12).
+- Castigliano, A. (1873). *Intorno ai sistemi elastici* (tesis). Turín (H-15).
+- Cross, H. (1932). Analysis of continuous frames by distributing fixed-end moments. *Transactions of the ASCE*, 96, 1–10. [DOI 10.1061/TACEAT.0004333](https://doi.org/10.1061/TACEAT.0004333) (H-20).
+
+**Bibliografía científica:**
+
+- Timoshenko, S. P. y Young, D. H. (1965). *Theory of Structures* (2.ª ed.). McGraw-Hill. Referencia general para el método de flexibilidad y las vigas hiperestáticas (apartado 03).
+
+**Datos** (clase de dato entre paréntesis):
+
+- Benchmarks B-11 y B-13 de `planificacion/benchmarks.md`, con sus fichas y JSON (`data/referencia/b11.json` y `b13.json`) (SIN; resultados NUM).
+- Viga de tres vanos del apartado 3.4 (SIN): datos elegidos para este capítulo, con la sección de B-11.
+- Especificación del colector, §7 y §10: modelo E03 (HIP).
+
+**Software:**
+
+- Julia (la versión con la que se generó `f03.json` consta en sus metadatos) y la biblioteca docente `FIM.jl` (`code/julia/FIM.jl/`, solo biblioteca estándar): `rigidez_viga2d`, `cargas_nodales_equivalentes_viga2d`, `ensamblar!`, `resolver`, `esfuerzos_viga2d` y el ejemplo de B-13.
+- Quarto con Observable JS; el runtime OJS de Quarto carga Observable Plot, Inputs y d3 desde jsdelivr (interactivo del apartado 04; ADR-013, con la alternativa de las tablas sin JavaScript).
+- CALFEM (`beam2e`, `bar2e`), como documentación de la metodología: <https://github.com/CALFEM/calfem-matlab> (licencia MIT).
+
+## Guion de la sesión (240 min)
+
+| Actividad | Tipo (`temario.toml`) | min |
+|:--|:--|--:|
+| Activación: dudas del test diagnóstico y pregunta 3.0 | evaluacion-formativa | 2 |
+| Teoría I: grado de hiperestaticidad, estructura base y compatibilidad (3.1–3.3), con 3 actividades | docencia | 30 |
+| Problema resuelto 1 (B-11) por flexibilidad, con su actividad | problemas | 20 |
+| Teoría II: matriz de flexibilidad y resolución por superposición (3.4–3.5), con 3 actividades | docencia | 20 |
+| Descanso | descanso | 20 |
+| Teoría III: del método de flexibilidad al de equilibrio (3.6), con 1 actividad | docencia | 10 |
+| Interactivo: predecir, experimentar, interpretar | problemas | 15 |
+| Problema resuelto 2 (E03): brazo reforzado con tirante | problemas | 30 |
+| Programación Julia guiada (6.1–6.4) | practica-julia | 65 |
+| Verificación, interpretación y defensa del trabajo posterior de F02 (E02) | defensa | 20 |
+| Autoevaluación final (08) | evaluacion-formativa | 8 |
+| **Total** | | **240** |

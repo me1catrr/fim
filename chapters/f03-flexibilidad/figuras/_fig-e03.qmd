@@ -1,0 +1,25 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-e03" viewBox="0 0 400 380" data-niveles="tecnica">
+  <title>E03: brazo reforzado con un tirante (benchmark B-13)</title>
+  <desc>Sistema computacional 2D de ADR-012, con X₂D hacia la derecha (X₂D = −z) e Y₂D hacia arriba. El brazo AB es horizontal, de longitud L, empotrado en A y unido en su extremo B, mediante una articulación, a un tirante que sube hasta el anclaje articulado C, situado en la vertical de A a una altura h. El tirante forma con el brazo el ángulo α en B, con tan α = h/L. Una carga P vertical hacia abajo actúa en B. Datos sintéticos de B-13: L = {{< num f03 e03.datos.L dec=0 >}} m, h = {{< num f03 e03.datos.h dec=0 >}} m, P = {{< num f03 e03.P_kN dec=0 >}} kN, α = {{< num f03 e03.alfa_deg dec=1 >}}°.</desc>
+  <path class="fim-fig-trazo" d="M70,100 L330,230"/>
+  <rect class="fim-fig-cuerpo" x="70" y="224" width="260" height="12"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(70,230)"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(70,100) rotate(90)"/>
+  <circle class="fim-fig-trazo" cx="330" cy="230" r="5" style="fill:var(--fim-fig-fondo)"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(330,224)"/>
+  <text class="fim-fig-mat fim-fig-carga" x="342" y="186">P</text>
+  <text x="82" y="256">A</text><text x="340" y="256">B</text><text x="82" y="92">C</text>
+  <text x="180" y="210">brazo</text>
+  <text x="170" y="140">tirante</text>
+  <g class="fim-fig-tecnica">
+    <path class="fim-fig-cota" fill="none" d="M280,230 A50,50 0 0 1 285.3,207.6"/>
+    <text class="fim-fig-mat fim-fig-halo" x="256" y="218">α</text>
+    <path class="fim-fig-cota" d="M70,272 H330" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+    <text class="fim-fig-mat fim-fig-halo" x="200" y="266" text-anchor="middle">L</text>
+    <path class="fim-fig-cota" d="M24,100 V230" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+    <text class="fim-fig-mat fim-fig-halo" x="6" y="172">h</text>
+    <use href="#fim-s-ejes-2d" class="fim-fig-eje" transform="translate(40,350)"/>
+  </g>
+</svg>
+```

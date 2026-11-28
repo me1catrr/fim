@@ -1,0 +1,41 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-equilibrio" viewBox="0 0 400 360" data-niveles="tecnica">
+  <title>Cuándo basta el equilibrio: voladizo frente a viga empotrada y apoyada</title>
+  <desc>Arriba, un voladizo empotrado en A con carga uniforme w: en el empotramiento hay tres reacciones desconocidas (H_A, V_A y el momento M_A) y el plano da tres ecuaciones de equilibrio, así que el equilibrio basta (isostática). Abajo, la misma viga con un apoyo deslizante añadido en el extremo B: aparece una cuarta reacción, R_B, vertical; con cuatro incógnitas y tres ecuaciones, el equilibrio no basta (hiperestática de grado 1).</desc>
+  <text x="14" y="22">a)</text>
+  <g transform="translate(60,46)"><rect width="200" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H200"/></g>
+  <text class="fim-fig-mat fim-fig-carga" x="236" y="36">w</text>
+  <rect class="fim-fig-cuerpo" x="60" y="90" width="200" height="12"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(60,96)"/>
+  <use href="#fim-s-momento" class="fim-fig-reaccion" transform="translate(60,96)"/>
+  <path class="fim-fig-reaccion" d="M92,160 V106" marker-end="url(#fim-m-reaccion)"/>
+  <text class="fim-fig-mat fim-fig-reaccion" x="100" y="156">V<tspan class="fim-fig-sub" dy="5">A</tspan></text>
+  <text class="fim-fig-mat fim-fig-reaccion fim-fig-halo" x="14" y="64">M<tspan class="fim-fig-sub" dy="5">A</tspan></text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-mat" x="280" y="88">r = 3</text>
+    <text x="280" y="114">isostática</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text x="280" y="88">el equilibrio</text>
+    <text x="280" y="114">basta</text>
+  </g>
+  <text x="14" y="196">b)</text>
+  <g transform="translate(60,216)"><rect width="200" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H200"/></g>
+  <text class="fim-fig-mat fim-fig-carga" x="236" y="206">w</text>
+  <rect class="fim-fig-cuerpo" x="60" y="260" width="200" height="12"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(60,266)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(260,266)"/>
+  <use href="#fim-s-momento" class="fim-fig-reaccion" transform="translate(60,266)"/>
+  <path class="fim-fig-reaccion" d="M92,330 V276" marker-end="url(#fim-m-reaccion)"/>
+  <text class="fim-fig-mat fim-fig-reaccion" x="100" y="326">V<tspan class="fim-fig-sub" dy="5">A</tspan></text>
+  <path class="fim-fig-reaccion" d="M260,352 V314" marker-end="url(#fim-m-reaccion)"/>
+  <text class="fim-fig-mat fim-fig-reaccion" x="270" y="350">R<tspan class="fim-fig-sub" dy="5">B</tspan></text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-mat" x="290" y="258">r = 4</text>
+    <text x="290" y="284">GH = 1</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text x="290" y="258">no basta</text>
+  </g>
+</svg>
+```

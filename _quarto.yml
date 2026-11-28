@@ -34,6 +34,7 @@ book:
   chapters:
     - index.qmd
     - chapters/f01-elasticidad/index.qmd
+    - chapters/f03-flexibilidad/index.qmd
   search: true
   sidebar:
     title: "FIM · Bloque III"
