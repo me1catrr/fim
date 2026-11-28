@@ -68,7 +68,7 @@ main:has(.fim-hero) #title-block-header {
 .fim-hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 1.5rem;
   overflow: hidden;
@@ -152,11 +152,9 @@ main:has(.fim-hero) #title-block-header {
   background: #f2b544;
 }
 
-.fim-hero-arte {
-  width: 100%;
-  max-width: 22rem;
-  justify-self: end;
-}
+/* Sin dibujo decorativo: la figura de anatomía del colector, justo debajo,
+   es la referencia visual de la portada (decisión del profesor, 2026-11-28). */
+.fim-hero-texto { max-width: 46rem; }
 
 /* Cifras clave bajo la cabecera. */
 .fim-cifras {
@@ -293,6 +291,26 @@ main:has(.fim-hero) #title-block-header {
   white-space: normal;
 }
 
+/* Estado de cada capítulo (estado.lua, leído de _versiones.yml). El texto dice
+   el estado; el borde discontinuo marca lo que aún no está disponible. */
+.fim-chip-estado, .fim-chip-dedicacion { white-space: normal; border-radius: 0.6rem; }
+.fim-chip-estado[data-estado="preparacion"] { border-style: dashed; color: var(--fim-muted); }
+.fim-chip-estado[data-estado="aprobado-docente"] { border-color: var(--fim-ok); color: var(--fim-ok); }
+a.fim-chip-enlace {
+  border-color: var(--fim-accent);
+  color: var(--fim-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+a.fim-chip-enlace:hover { background: var(--fim-accent-soft); }
+
+/* Reparto de horas (temario.lua, {{< temario grafico >}}): cada parte con su
+   número en la barra y en la leyenda; el color solo acompaña. */
+.fim-fig .fim-temario-presencial { fill: var(--fim-fig-relleno); stroke: var(--fim-fig-trazo); stroke-width: 1.5; }
+.fim-fig .fim-temario-f00 { fill: var(--fim-fig-esfuerzo); fill-opacity: 0.45; stroke: var(--fim-fig-esfuerzo); stroke-width: 1.5; }
+.fim-fig .fim-temario-antes { fill: var(--fim-fig-eje); fill-opacity: 0.55; stroke: var(--fim-fig-eje); stroke-width: 1.5; }
+.fim-fig .fim-temario-despues { fill: var(--fim-fig-desplazamiento); fill-opacity: 0.35; stroke: var(--fim-fig-desplazamiento); stroke-width: 1.5; }
+
 /* ---------- Tarjetas «Comprender · … · Aplicar» ---------- */
 
 .fim-cards {
@@ -422,10 +440,6 @@ mjx-container[display="true"] {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .fim-hero-arte {
-    display: none;
-  }
-
   .fim-cifras {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -494,7 +508,7 @@ mjx-container[display="true"] {
     border: 1px solid #999;
   }
 
-  .fim-hero::before, .fim-hero-arte {
+  .fim-hero::before {
     display: none;
   }
 
@@ -812,6 +826,7 @@ svg.fim-fig.fim-fig-ancha { max-width: 100%; }
 .fim-fig .fim-fig-cuerpo { fill: var(--fim-fig-relleno); stroke: var(--fim-fig-trazo); stroke-width: 2; }
 .fim-fig .fim-fig-diagrama { fill: currentColor; fill-opacity: 0.16; stroke: currentColor; stroke-width: 2; }
 .fim-fig .fim-fig-punto { fill: var(--fim-fig-trazo); stroke: none; }
+.fim-fig .fim-fig-diagrama.fim-fig-rayado { fill: url(#fim-p-rayado-esfuerzo); fill-opacity: 1; }
 
 /* Dos niveles de detalle. Sin JavaScript se ve la vista técnica completa;
    assets/js/figuras.js añade el selector y cambia data-vista. */
@@ -845,3 +860,16 @@ svg.fim-fig[data-vista="conceptual"] .fim-fig-solo-conceptual { display: inline;
   svg.fim-fig[data-vista] .fim-fig-tecnica { display: inline; }
   svg.fim-fig[data-vista] .fim-fig-solo-conceptual { display: none; }
 }
+
+/* Roseta interactiva de E01 (assets/js/roseta.js): controles bajo la figura. */
+.fim-roseta-controles { max-width: 28rem; margin: 0.4rem auto 0; }
+.fim-roseta-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin-bottom: 0.4rem; }
+.fim-roseta-fila label { font-weight: 600; }
+.fim-roseta-fila input[type="range"] { flex: 1 1 10rem; min-width: 0; accent-color: var(--fim-accent); }
+.fim-roseta-psi { min-width: 3.5ch; font-variant-numeric: tabular-nums; font-weight: 700; }
+.fim-roseta-check { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 400 !important; }
+.fim-roseta-estado { min-height: 1.5em; margin: 0.2rem 0; color: var(--fim-text); font-size: 0.92rem; }
+svg.fim-roseta-curva { margin-top: 0.2rem; }
+.fim-fig .fim-roseta-solo-js { display: none; }
+svg.fim-fig.fim-roseta-js .fim-roseta-solo-js { display: inline; }
+svg.fim-fig.fim-roseta-js[data-vista="conceptual"] .fim-fig-tecnica .fim-roseta-solo-js { display: none; }

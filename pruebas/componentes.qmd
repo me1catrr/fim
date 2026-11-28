@@ -213,7 +213,7 @@ técnica; con él, el selector permite alternar entre la conceptual y la técnic
 
 ::: {#fig-prueba-simbolos}
 ```{=html}
-<svg class="fim-fig" id="prueba-simbolos" viewBox="0 0 400 540">
+<svg class="fim-fig" id="prueba-simbolos" viewBox="0 0 400 650">
   <title>Biblioteca de símbolos de las figuras de FIM</title>
   <desc>Catálogo en cuatro filas. Primera: empotramiento, articulación fija y
     apoyo deslizante, cada uno con un tramo de barra. Segunda: carga puntual
@@ -221,7 +221,9 @@ técnica; con él, el selector permite alternar entre la conceptual y la técnic
     tramo. Tercera: ejes de la sección (y hacia arriba, z hacia la izquierda, x
     hacia el lector), ejes computacionales 2D (X₂D a la derecha, Y₂D hacia
     arriba, giro φ antihorario) y galga extensométrica. Cuarta: cota con
-    flechas en los dos extremos y reacción vertical con punta hueca.</desc>
+    flechas en los dos extremos y reacción vertical con punta hueca. Quinta:
+    cota angular θ entre dos rectas, marca de ángulo recto y signos ⊕ y ⊖ de
+    los diagramas de esfuerzos.</desc>
   <!-- Fila 1: apoyos -->
   <path class="fim-fig-trazo" d="M70,70 H118"/>
   <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(70,70)"/>
@@ -258,10 +260,49 @@ técnica; con él, el selector permite alternar entre la conceptual y la técnic
   <path class="fim-fig-trazo" d="M300,470 H360"/>
   <use href="#fim-s-reaccion" class="fim-fig-reaccion" transform="translate(330,472)"/>
   <text class="fim-fig-nota" x="322" y="515" text-anchor="end">reacción</text>
+  <!-- Fila 5: ángulos y signos -->
+  <path class="fim-fig-trazo" d="M40,600 H150 M40,600 L135.26,545"/>
+  <path class="fim-fig-cota" d="M110,600 A70,70 0 0 0 100.62,565" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat" x="122" y="585">θ</text>
+  <text class="fim-fig-nota" x="95" y="635" text-anchor="middle">cota angular</text>
+  <path class="fim-fig-trazo" d="M210,600 H270 M210,600 V545"/>
+  <use href="#fim-s-angulo-recto" class="fim-fig-cota" transform="translate(210,600)"/>
+  <text class="fim-fig-nota" x="240" y="635" text-anchor="middle">recto</text>
+  <use href="#fim-s-signo-mas" class="fim-fig-esfuerzo" transform="translate(325,580)"/>
+  <use href="#fim-s-signo-menos" class="fim-fig-esfuerzo" transform="translate(365,580)"/>
+  <text class="fim-fig-nota" x="345" y="635" text-anchor="middle">signos</text>
 </svg>
 ```
 
 Biblioteca mínima de símbolos, con el color y la forma de cada familia.
+:::
+
+::: {#fig-prueba-diagrama}
+```{=html}
+<svg class="fim-fig" id="prueba-diagrama" viewBox="0 0 400 230">
+  <title>Diagrama de momentos flectores de un voladizo con carga en el extremo</title>
+  <desc>Arriba, voladizo de longitud L empotrado a la izquierda con una carga
+    puntual P hacia abajo en el extremo libre. Abajo, su diagrama de momentos
+    flectores sobre una línea de referencia: un triángulo rayado, dibujado por
+    encima de la línea porque se tracciona la fibra superior, que vale −PL en el
+    empotramiento y cero en el extremo libre. El signo negativo se marca con ⊖
+    (ADR-010: M positivo si tracciona la fibra inferior).</desc>
+  <rect class="fim-fig-cuerpo" x="70" y="40" width="270" height="14"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(70,47)"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(340,40)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="352" y="22">P</text>
+  <path class="fim-fig-guia" d="M70,70 V200 M340,70 V200"/>
+  <path class="fim-fig-diagrama fim-fig-rayado" d="M70,190 V120 L340,190 Z"/>
+  <path class="fim-fig-trazo" d="M60,190 H350"/>
+  <use href="#fim-s-signo-menos" class="fim-fig-esfuerzo" transform="translate(140,170)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="78" y="112">−PL</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="362" y="196">M</text>
+  <text class="fim-fig-nota" x="200" y="222" text-anchor="middle">lado traccionado: fibra superior</text>
+</svg>
+```
+
+Diagrama de momentos de prueba: rayado perpendicular a la barra, dibujado del
+lado de la fibra traccionada (ADR-012) y con el signo marcado con ⊖.
 :::
 
 ::: {#fig-prueba-tikz}
@@ -269,4 +310,11 @@ Biblioteca mínima de símbolos, con el color y la forma de cada familia.
 
 Figura TikZ compilada con `scripts/compilar_tikz.py`: fondo transparente y
 colores del tema claro u oscuro.
+:::
+
+::: {#fig-prueba-curva}
+{{< tikz muestra-curva-galga titulo="Lectura de una galga según su dirección" desc="Curva de la deformación normal épsilon en función del ángulo theta, entre menos 90 y 90 grados, para el estado de deformación de E01: máximo cerca de 12 grados y mínimo cerca de menos 78 grados. Tres puntos marcan las lecturas de la roseta a 0, 45 y 90 grados." >}}
+
+Curva de resultados con pgfplots y `\fimdato`: los números salen de
+`data/referencia/f01.json`.
 :::

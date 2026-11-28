@@ -44,6 +44,17 @@
     <path d="M10,44 L5.5,32 L14.5,32 z" style="fill:var(--fim-fig-carga)"/>
   </pattern>
 
+  <!-- ===== Diagramas de esfuerzos N, V, M (ADR-010) =====
+       Rayado perpendicular al eje local x̄ de la barra, cada 8 unidades. Se
+       dibuja en coordenadas locales (un <g> girado con la barra), así el
+       rayado gira con ella:
+       <path class="fim-fig-diagrama" fill="url(#fim-p-rayado-esfuerzo)" d="…"/>.
+       El signo se marca con fim-s-signo-mas / fim-s-signo-menos (no solo color);
+       M se dibuja del lado de la fibra traccionada (ADR-012). -->
+  <pattern id="fim-p-rayado-esfuerzo" width="8" height="8" patternUnits="userSpaceOnUse">
+    <path d="M4,0 V8" stroke-width="1.4" style="stroke:var(--fim-fig-esfuerzo)"/>
+  </pattern>
+
   <!-- ===== Apoyos (clase recomendada: fim-fig-apoyo) ===== -->
   <!-- Empotramiento: muro en x = 0, la pieza llega desde +x; rayado hacia −x. -->
   <g id="fim-s-empotramiento" fill="none" stroke="currentColor">
@@ -67,6 +78,15 @@
     <circle r="4.5" stroke-width="2" style="fill:var(--fim-fig-fondo)"/>
   </g>
 
+  <!-- Muelle de giro k_φ (E04, ADR-012): espiral centrada en el nudo (0,0) y
+       unida a un apoyo fijo; representa la rigidez a torsión de la estructura
+       central. Clase recomendada: fim-fig-apoyo. -->
+  <g id="fim-s-muelle-giro" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <path d="M4.00,-0.00 L4.11,-0.76 L4.08,-1.56 L3.88,-2.38 L3.52,-3.17 L2.99,-3.90 L2.32,-4.54 L1.50,-5.07 L0.57,-5.44 L-0.44,-5.63 L-1.51,-5.63 L-2.59,-5.43 L-3.64,-5.02 L-4.63,-4.39 L-5.51,-3.58 L-6.24,-2.58 L-6.78,-1.44 L-7.11,-0.19 L-7.21,1.14 L-7.05,2.50 L-6.64,3.83 L-5.97,5.10 L-5.06,6.24 L-3.92,7.22 L-2.60,7.99 L-1.12,8.51 L0.46,8.75 L2.09,8.70 L3.71,8.34 L5.28,7.68 L6.72,6.72 L7.98,5.48 L9.01,4.01 L9.77,2.35 L10.22,0.54 L10.33,-1.36 L10.08,-3.28 L9.48,-5.15 L8.52,-6.90 L7.24,-8.48 L5.67,-9.81 L3.84,-10.86 L1.83,-11.56 L-0.31,-11.88 L-2.51,-11.80 L-4.69,-11.32 L-6.77,-10.43 L-8.68,-9.15 L-10.36,-7.52 L-11.72,-5.59 L-12.72,-3.41 L-13.31,-1.05 L-13.46,1.41 L-13.15,3.90 L-12.38,6.31 L-11.17,8.57 L-9.55,10.60 L-7.55,12.32 L-5.24,13.66 L-2.70,14.57 L-0.00,15.00"/>
+    <path d="M-0.00,15.00 L-0.00,28 M-12,28 H12"/>
+    <path d="M-10,28 l-7,7 M-2,28 l-7,7 M6,28 l-7,7 M14,28 l-7,7" stroke-width="1.4"/>
+  </g>
+
   <!-- ===== Acciones ===== -->
   <!-- Carga puntual (clase fim-fig-carga): punta en (0,0), llega desde −y
        (hacia abajo en el dibujo). Otra dirección: rotate(a) sobre la punta. -->
@@ -86,6 +106,24 @@
     <path d="M16.85,14.14 A22,22 0 1 0 -16.85,14.14" stroke-width="2.6" fill="none"/>
     <path d="M-9.78,22.57 L-20.68,17.36 L-13.02,10.93 z" fill="currentColor" stroke="none"/>
     <circle r="2.6" fill="currentColor" stroke="none"/>
+  </g>
+
+  <!-- Signo de una zona de un diagrama: ⊕ positivo, ⊖ negativo (ADR-010). -->
+  <g id="fim-s-signo-mas" stroke="currentColor" stroke-width="1.8">
+    <circle r="9" style="fill:var(--fim-fig-fondo)"/>
+    <path d="M-5,0 H5 M0,-5 V5"/>
+  </g>
+  <g id="fim-s-signo-menos" stroke="currentColor" stroke-width="1.8">
+    <circle r="9" style="fill:var(--fim-fig-fondo)"/>
+    <path d="M-5,0 H5"/>
+  </g>
+
+  <!-- ===== Ángulos (clase fim-fig-cota) =====
+       Ángulo recto: vértice en (0,0), entre las direcciones +x y −y del dibujo
+       (derecha y arriba); se orienta con rotate(a). Una cota angular es un arco
+       centrado en el vértice con marker-start y marker-end = url(#fim-m-cota). -->
+  <g id="fim-s-angulo-recto" fill="none" stroke="currentColor" stroke-width="1.5">
+    <path d="M13,0 V-13 H0"/>
   </g>
 
   <!-- ===== Sistemas de referencia (clase fim-fig-eje) ===== -->

@@ -190,6 +190,18 @@ servidor externo ni rama `gh-pages`.
 
 ---
 
+## Parte F. Bibliografía docente verificada (BD-xx)
+
+Libros de texto que los capítulos citan como lectura de apoyo. Se registran
+solo los datos comprobados en una fuente fiable. Se citan, no se copian, y
+su convenio de signos puede no coincidir con ADR-010.
+
+| ID | Entrada | Año | Fuente (URL) | Estado | Notas / capítulo |
+|---|---|---|---|---|---|
+| BD-01 | M. Cervera y E. Blanco, *Resistencia de Materiales*, Ediciones CIMNE. | febrero de 2015 | Página del autor, sección «Teaching Books»: https://cervera.rmee.upc.edu/#books (enlaza https://www.researchgate.net/publication/309763299_Resistencia_de_Materiales) | verificado (página del autor, texto literal, 2026-11-28) | F00 (recuperación de ERM-I). La misma página lista *Strength of Materials* (CIMNE, julio de 2023) y *Mecánica de Estructuras. Libro 1: Resistencia de Materiales* (Ediciones UPC, Politex, septiembre de 2002, DOI 10.13140/RG.2.1.4664.1763). **Pendientes:** ISBN, licencia, índice y convenio de V y M. |
+
+---
+
 ## Pendientes principales
 
 1. Apertura y focal oficiales de SENERtrough (ficha técnica de Sener).

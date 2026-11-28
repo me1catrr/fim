@@ -162,6 +162,44 @@ versiones:
    `scripts/estado_informatico.py`. La etiqueta visible nunca dice
    «validado».
 
+## Estado de un capítulo en la portada (`estado.lua`)
+
+**Uso:** `{{< estado F01 >}}`.
+
+- **Etiqueta:** muestra el estado científico y editorial y la versión,
+  leídos de `_versiones.yml`, que asigna el profesor; nunca se teclean.
+- **Enlace:** añade «Abrir F01 →» solo si existe `chapters/f01-*/index.qmd`
+  **y** está en `book.chapters`, de modo que el enlace funcione en el libro
+  publicado.
+- **Sin entrada en `_versiones.yml`:** muestra «En preparación», con borde
+  discontinuo.
+- **Errores:** un estado desconocido o un identificador fuera de F00–F05
+  hacen fallar el render. Los estados válidos son los de
+  `estado_capitulo.lua`; lo comprueba `tests/test_portada.py`.
+
+## Dedicaciones desde el temario (`temario.lua`)
+
+**Uso:** las horas se leen de `temario.toml`, la fuente única que valida
+`scripts/comprobar_temario.py`, y nunca se teclean.
+
+- `{{< temario F01 antes >}}` y `{{< temario F01 despues >}}`: «30 min» y
+  «3 h 30 min».
+- `{{< temario F01 sesion >}}`: «4 h», con el descanso incluido.
+- `{{< temario F00 autonomo >}}`: la preparación autónoma de F00.
+- `{{< temario F01 dedicacion >}}`: «30 min antes · 4 h presenciales ·
+  3 h 30 min después». En F00 da «3 h de preparación autónoma».
+- `{{< temario total antes|despues|presencial|autonomo|sesiones >}}`: los
+  totales del bloque.
+- `{{< temario grafico >}}`: figura SVG accesible con el reparto de las
+  horas (presencial, F00, antes y después).
+  - Cada parte lleva un número, que enlaza la barra con la leyenda sin
+    depender del color.
+  - Va dentro de `::: {#fig-…}` con su pie.
+
+**Errores:** una unidad o un campo desconocidos hacen fallar el render, y
+también un total autónomo distinto de `horas_autonomas`.
+`tests/test_portada.py` contrasta las cifras con `tomllib`.
+
 ## Fotografías locales (`foto.lua`)
 
 **Uso:** `{{< foto FOT-03 >}}`, con el catálogo público en `data/fotos.yml`.
@@ -254,6 +292,49 @@ Pie de la figura (Quarto la numera: @fig-voladizo).
   alterna las vistas; el valor de `data-niveles` es la vista inicial;
 - al imprimir se ve siempre la técnica.
 
+### Datos de referencia e interactivos (ADR-002)
+
+Las cifras de una figura salen de `data/referencia/*.json` (o de la carpeta
+del metadato `fim-referencia`), nunca escritas a mano:
+
+- `data-fim-datos="f01 e01[; f01 material]"` en el `<svg>`: el filtro vuelca
+  en `data-fim-valores` (JSON) los **números** de esos subárboles, con claves
+  `e01.eps_a_me` (listas desde 1). Lo lee el módulo interactivo.
+- Las cifras visibles se escriben con `{{< num f01 e01.eps_a_me dec=0 >}}`
+  **dentro del propio SVG** (Quarto expande los shortcodes en el HTML en
+  bruto). Así, **sin JavaScript**, la figura ya muestra los valores de
+  referencia.
+- `data-fim-interactivo="nombre"` carga `assets/js/nombre.js` (si no existe,
+  el render falla). El módulo trabaja sobre el SVG estático y añade sus
+  controles; sus cálculos van en un núcleo puro con tests contra el JSON.
+- Si falta el JSON o la ruta, el render falla (y `num` falla si falta el número).
+
+**Roseta de E01** (`data-fim-interactivo="roseta"`, `assets/js/roseta.js` y
+`roseta-core.js`; demostración en `pruebas/roseta-e01.qmd`):
+
+- **Partes del SVG** que mueve el módulo: `data-roseta="giro"`, que es el
+  grupo de las galgas; `etiqueta-a|b|c`, `etiqueta-45`, `arco-psi`,
+  `etiqueta-psi`, `principal`, `lectura-a|b|c`, `psi` y `suma`.
+- **Atributos del `<svg>`:** el centro `data-roseta-cx` y `data-roseta-cy`,
+  y el radio de los rótulos, `data-roseta-r-etiqueta`.
+- **Controles:**
+  - giro ψ ∈ [−90°, 90°] con deslizador y teclado, y botón «Volver a ψ = 0°»;
+  - casilla de la dirección principal;
+  - curva ε(θ) con las tres lecturas;
+  - región viva con las lecturas y εa + εc.
+- **Secuencia:** predecir (`tipo="prediccion"` con `desbloquea`), experimentar
+  e interpretar (θp con `fuente="f01 e01.theta_p_deg"`).
+- **Uso en un capítulo** (una vez por página; el SVG vive en
+  `assets/figures/roseta/_roseta-e01.qmd`, de la línea Visual):
+
+  ```
+  ::: {#fig-e01-roseta-interactiva}
+  {{< include ../../assets/figures/roseta/_roseta-e01.qmd >}}
+
+  Pie de la figura.
+  :::
+  ```
+
 ### Biblioteca de símbolos (`figuras/simbolos.svg`)
 
 Se inserta una vez en cada página que la usa. Cada símbolo se dibuja
@@ -272,6 +353,21 @@ alrededor de su punto de inserción (0,0) y toma el color de la clase del
 | `fim-s-ejes-2d` | Computacional 2D: X₂D = −z →, Y₂D = y ↑, φ antihorario (ADR-012) |
 | `fim-s-ejes-locales` | x̄ →, ȳ ↑ sin rótulos (giran con la barra; se rotulan aparte) |
 | `fim-s-galga` | Centrada, alineada con +x |
+
+| `fim-s-signo-mas` (⊕), `fim-s-signo-menos` (⊖) | Centro en (0,0); signo de una zona de un diagrama |
+| `fim-s-angulo-recto` | Vértice en (0,0), entre la derecha y arriba; `rotate(a)` |
+
+**Diagramas de esfuerzos N, V, M** (ADR-010 y ADR-012):
+
+- área con `class="fim-fig-diagrama fim-fig-rayado"`: rayado perpendicular
+  al eje de la barra (patrón `fim-p-rayado-esfuerzo`). En una barra
+  inclinada se dibuja dentro de un `<g transform="rotate(…)">`, para que el
+  rayado gire con ella;
+- signo de cada zona con ⊕/⊖, no solo con color, y valores rotulados;
+- M se dibuja del lado de la fibra traccionada.
+
+**Cota angular:** arco centrado en el vértice con `class="fim-fig-cota"`,
+`marker-start` y `marker-end` = `url(#fim-m-cota)` y el ángulo rotulado.
 
 **Trazos de longitud libre:**
 
@@ -302,9 +398,44 @@ alrededor de su punto de inserción (0,0) y toma el color de la clase del
   - Fondo transparente.
   - Cada color pasa a `var(--fim-fig-…, #claro)`, con ids `fimtk-nombre-…` y
     sin tamaño fijo.
-  - Un sello SHA-256 de las fuentes queda en `sellos.json`.
+  - Un sello SHA-256 queda en `sellos.json`. Cubre el `.tex`, `fim.sty`, las
+    tablas `datos/*.dat` y **solo los valores citados con `\fimdato`**, no el
+    JSON entero: regenerar el JSON sin cambiar esos números (por ejemplo, sus
+    `metadatos.huellas`) no desfasa la figura.
 - **En la página:** el shortcode inserta el SVG **en línea**, para que siga
   el tema claro u oscuro (una `<img>` no vería el CSS del libro). Ancho
   máximo de 1,8 px por punto; cada figura TikZ, una vez por página.
+- **Curvas de resultados:** pgfplots con la paleta, en ejes, rejilla,
+  leyenda y series. Cada serie se distingue también por el trazo: continuo,
+  discontinuo, punto y raya o puntos. Los datos salen de `\fimdato` o de
+  `datos/*.dat` generados con FIM.jl.
 - **CI sin LaTeX:** `python3 scripts/compilar_tikz.py --comprobar` comprueba
   sellos, contrato de las fuentes y SVG (`tests/test_figuras.py`).
+
+### Cobertura gráfica (`scripts/comprobar_figuras.py`)
+
+**Directiva del profesor** (2026-11-28, «máxima densidad gráfica»): cada
+sección y subsección, de teoría y de prácticas, lleva figuras o gráficos
+explicativos con función didáctica.
+
+**Qué hace el script:**
+
+- Lista los `###` (y los `##` sin subsecciones) de `chapters/**` que no
+  tienen ninguna figura, interactivo ni diagrama.
+- Cuenta como figura: `::: {#fig-…}`, una imagen, `<svg class="fim-fig">`,
+  `{{< tikz >}}`, `{{< foto >}}`, un include de `assets/figures/` o un bloque
+  `{ojs}`, `{mermaid}` o `{dot}`.
+- Quedan fuera los objetivos, las referencias y el guion de la sesión.
+- Resuelve los `{{< include … >}}` relativos al fichero que los incluye, de
+  forma recursiva (por ejemplo, `figuras/_fig-*.qmd`). Un ciclo o un include
+  inexistente se avisan; dentro de un bloque de código no se resuelven.
+
+**Excepciones:** se declaran en el título, con
+`### Título {.sin-figura motivo="…"}`.
+
+**Modos:**
+
+- **Informe** (por defecto): no falla.
+- **`--estricto`**: falla si algo falta. Se activará cuando lo decida el
+  profesor.
+

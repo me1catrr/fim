@@ -11,7 +11,7 @@ se versiona ni se incorpora al libro**: sus resultados son borradores locales
 (ADR-014, «FigureLabs»).
 
 **Cupo propuesto:** 10 ilustraciones en todo el bloque, a confirmar por el
-profesor. Usadas: **1** (ninguna incorporada).
+profesor. Usadas: **1** (ninguna incorporada); una propuesta más sin generar.
 
 ## Reglas (ADR-014)
 
@@ -36,3 +36,4 @@ profesor. Usadas: **1** (ninguna incorporada).
 | N.º | Fecha | Prompt (resumen) | Datos enviados | Resultado | Revisión técnica | Licencia | Uso |
 |:--|:--|:--|:--|:--|:--|:--|:--|
 | 1 | 2026-11-28 | Prototipo P06: roseta extensométrica rectangular de E01 (galgas a 0°, 45° y 90°) con los ejes de ADR-012 | No consta en P06; por confirmar con quien lo generó | Trabajo `job_2126718515594235906`, 50 créditos | **No apta como referencia:** las galgas no parten de un punto común, el arco de 45° no nace en el vértice y un rótulo está duplicado (ADR-014, tabla de P06) | Por verificar | **No incorporada.** Sirvió para decidir la política gráfica; la roseta de E01 se dibuja en SVG propio |
+| 2 | 2026-11-28 | **Propuesta, no generada.** Ilustración para la portada: un lazo de colectores cilindroparabólicos en un campo solar genérico, con el tubo receptor y los brazos visibles, sin rótulos ni cotas | Ninguno (no se ha enviado nada) | — | Si se genera: revisar que el reflector sea parabólico, que el receptor esté en el foco y que no reproduzca una planta concreta | Por verificar | **Sin incorporar.** La portada usa SVG propio (anatomía, recorrido E00–E05 y lenguaje gráfico). Solo se generaría si el profesor lo pide y tras verificar la licencia |

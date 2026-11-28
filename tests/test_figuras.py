@@ -74,6 +74,33 @@ class SellosTikZ(unittest.TestCase):
         self.assertEqual(antes[0], c.sello(sin / c.TIKZ / "f1.tex", sin))
         self.assertNotEqual(antes[1], c.sello(con / c.TIKZ / "f1.tex", con))
 
+    def test_el_sello_depende_solo_de_los_valores_citados(self):
+        """Regenerar el JSON (huellas, valores no citados) no desfasa el SVG; un valor citado, sí."""
+        b = proyecto("\\documentclass[12pt]{standalone}\n\\usepackage{fim}\n"
+                     "\\fimdato{f01.e01.eps_a_me} \\fimdato{f01.e01.lista.2}\n% \\fimdato{f01.e01.comentada}\n")
+        ref = b / c.REFERENCIA / "f01.json"
+        tex = b / c.TIKZ / "f1.tex"
+        datos = {"metadatos": {"huellas": {"generar_f01.jl": "sha256:aaa"}, "fecha": "2026-11-28"},
+                 "e01": {"eps_a_me": 500.0, "eps_b_me": 300.0, "lista": [1, 2.5]}}
+        ref.write_text(json.dumps(datos), encoding="utf-8")
+        s0 = c.sello(tex, b)
+        self.assertEqual(c.claves_fimdato(tex), ["f01.e01.eps_a_me", "f01.e01.lista.2"], "los comentarios no cuentan")
+        datos["metadatos"]["huellas"]["generar_f01.jl"] = "sha256:bbb"
+        datos["metadatos"]["fecha"] = "2026-11-29"
+        datos["e01"]["eps_b_me"] = 301.0                     # no citado
+        ref.write_text(json.dumps(datos, indent=2), encoding="utf-8")
+        self.assertEqual(c.sello(tex, b), s0, "huellas, formato y valores no citados no cambian el sello")
+        datos["e01"]["lista"][1] = 2.6                       # citado (lista desde 1)
+        ref.write_text(json.dumps(datos), encoding="utf-8")
+        self.assertNotEqual(c.sello(tex, b), s0, "un valor citado cambia el sello")
+
+    def test_clave_citada_inexistente(self):
+        b = proyecto("\\documentclass[12pt]{standalone}\n\\usepackage{fim}\n\\fimdato{f01.e01.no_existe}\n")
+        svg_valido(b)
+        self.assertTrue(any("no existe en f01.json" in e for e in c.comprobar(b)), c.comprobar(b))
+        with self.assertRaises(KeyError):
+            c.valor_citado(b, "f01.ok")                      # booleano: no es un número
+
     def test_las_tablas_de_datos_forman_parte_del_sello(self):
         b = proyecto()
         (b / c.DATOS).mkdir()
@@ -191,7 +218,9 @@ class BibliotecaSimbolos(unittest.TestCase):
         "fim-s-ejes-seccion", "fim-s-ejes-2d", "fim-s-ejes-locales", "fim-s-galga",
         "fim-m-carga", "fim-m-reaccion", "fim-m-esfuerzo", "fim-m-desplazamiento", "fim-m-eje",
         "fim-m-cota", "fim-m-trazo", "fim-p-carga-distribuida",
+        "fim-p-rayado-esfuerzo", "fim-s-signo-mas", "fim-s-signo-menos", "fim-s-angulo-recto",
     }
+    ESPERADOS = ESPERADOS | {"fim-s-muelle-giro"}  # E04: rigidez a torsión k_φ
 
     def test_xml_ids_y_colores(self):
         texto = self.RUTA.read_text(encoding="utf-8")
@@ -225,6 +254,9 @@ class BibliotecaSimbolos(unittest.TestCase):
         self.assertEqual(usados - self.ESPERADOS, set())
 
 
+DATOS_PRUEBA = json.dumps({"e01": {"eps_a_me": 500.26, "neg": -3, "texto": "no", "ok": True, "anidado": {"x": 2}},
+                           "lista": [1, 2.5]})
+
 SVG_OK = """```{=html}
 <svg class="fim-fig" id="fprueba" viewBox="0 0 400 200"%s>
 <title>Título</title><desc>Descripción completa.</desc>
@@ -248,12 +280,17 @@ class ContratoFiguras(unittest.TestCase):
         "color rgb": SVG_OK % ("", '<path fill="rgb(1,2,3)" d="M0 0"/>'),
         "niveles sin técnica": SVG_OK % (' data-niveles="conceptual"', ""),
         "niveles desconocidos": SVG_OK % (' data-niveles="ambas"', '<g class="fim-fig-tecnica"/>'),
+        "datos inexistentes": SVG_OK % (' data-fim-datos="prueba no.existe"', ""),
+        "datos mal escritos": SVG_OK % (' data-fim-datos="prueba"', ""),
+        "JSON inexistente": SVG_OK % (' data-fim-datos="nada e01"', ""),
+        "interactivo sin módulo": SVG_OK % (' data-fim-interactivo="no-existe"', ""),
         "tikz sin desc": '{{< tikz muestra titulo="T" >}}',
         "tikz inexistente": '{{< tikz no-existe titulo="T" desc="D" >}}',
     }
 
     def test_cada_figura_mal_formada_hace_fallar_el_render(self):
-        extra = {"assets/figures/tikz/muestra.svg": '<svg viewBox="0 0 100 50"><path d="M0 0"/></svg>'}
+        extra = {"assets/figures/tikz/muestra.svg": '<svg viewBox="0 0 100 50"><path d="M0 0"/></svg>',
+                 "data/referencia/prueba.json": DATOS_PRUEBA}
         for nombre, cuerpo in self.CASOS.items():
             with self.subTest(nombre):
                 codigo, salida = render_minimo(cuerpo, extra=extra)
@@ -290,6 +327,35 @@ class ContratoFiguras(unittest.TestCase):
         self.assertIn('style="max-width:270px"', html, "1,8 px por punto TeX")
         self.assertIn(">T &lt; 2</title>", html, "el título se escapa")
         self.assertEqual(len(re.findall(r"Figura&nbsp;\d", html)), 2, "Quarto numera las dos figuras")
+
+    def test_datos_de_referencia_e_interactivo(self):
+        cuerpo = SVG_OK % (' data-fim-datos="prueba e01; prueba lista" data-fim-interactivo="demo"',
+                           '<text><tspan>{{< num prueba e01.eps_a_me dec=1 >}}</tspan> με '
+                           '<tspan>{{< num prueba e01.neg dec=0 unidad=MPa >}}</tspan></text>')
+        with tempfile.TemporaryDirectory() as tmp:
+            import shutil
+            import subprocess
+            tmp = Path(tmp)
+            shutil.copytree(RAIZ / "_extensions", tmp / "_extensions")
+            (tmp / "data/referencia").mkdir(parents=True)
+            shutil.copy(RAIZ / "data" / "fotos.yml", tmp / "data" / "fotos.yml")
+            (tmp / "data/referencia/prueba.json").write_text(DATOS_PRUEBA, encoding="utf-8")
+            (tmp / "assets/js").mkdir(parents=True)
+            (tmp / "assets/js/demo.js").write_text("// demo\n", encoding="utf-8")
+            (tmp / "_quarto.yml").write_text("project:\n  type: default\nfilters:\n  - fim\n", encoding="utf-8")
+            (tmp / "doc.qmd").write_text(f"---\ntitle: prueba\n---\n\n{cuerpo}\n", encoding="utf-8")
+            r = subprocess.run([QUARTO, "render", "doc.qmd"], cwd=tmp, capture_output=True, text=True, timeout=180)
+            self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-1500:])
+            html = (tmp / "doc.html").read_text(encoding="utf-8")
+        import html as h
+        m = re.search(r'data-fim-valores="([^"]*)"', html)
+        self.assertIsNotNone(m, "faltan los valores inyectados")
+        valores = json.loads(h.unescape(m.group(1)))
+        self.assertEqual(valores, {"e01.eps_a_me": 500.26, "e01.neg": -3.0, "e01.anidado.x": 2.0,
+                                   "lista.1": 1.0, "lista.2": 2.5}, "solo números, con rutas y listas desde 1")
+        self.assertIn("<tspan>500,3</tspan>", html, "num dentro del SVG: coma decimal")
+        self.assertRegex(html, r"<tspan>−3(&nbsp;|\u00a0)MPa</tspan>", "signo menos tipográfico y unidad")
+        self.assertIn("assets/js/demo.js", html)
 
     def test_sin_simbolos_ni_niveles_no_se_inserta_nada(self):
         cuerpo = SVG_OK.replace('<use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(50,100)"/>',
