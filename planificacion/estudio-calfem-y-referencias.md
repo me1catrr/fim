@@ -119,7 +119,7 @@ Datos de licencia y versión obtenidos de la API de GitHub el 2026-11-27.
 
 ## 4. Mapeo de nombres CALFEM → `FIM.jl`
 
-> **Decisión del profesor (2026-11-27, ADR-011):** nomenclatura descriptiva en español con correspondencia explícita con CALFEM; una sola implementación. La tabla siguiente incorpora los nombres acordados (`rigidez_viga2d`, `esfuerzos_viga2d`, `extraer_desplazamientos`, `matriz_constitutiva`). Los esfuerzos de `FIM.jl` siguen el [convenio de signos](convenio-signos.md) (V_FIM = −V_CALFEM).
+> **Decisión del profesor (2026-11-27, ADR-011):** nomenclatura descriptiva en español con correspondencia explícita con CALFEM; una sola implementación. La tabla siguiente incorpora los nombres acordados (`rigidez_viga2d`, `esfuerzos_viga2d`, `extraer_desplazamientos`, `matriz_constitutiva`). Los esfuerzos de `FIM.jl` siguen el [convenio de signos](convenio-signos.md): coinciden con CALFEM en N, V y M, sin conversión (ADR-010, 2026-11-28).
 
 **Opción propuesta: identificadores en español sin tildes, `snake_case`, patrón `<magnitud>_<elemento><dim>`, con `!` para funciones que mutan.**
 
@@ -141,7 +141,8 @@ Justificación:
 | Viga E–B (solo flexión) | `beam1e` / `beam1s` | `cfc.beam1e` / `beam1s` | `rigidez_viga1d` / `esfuerzos_viga1d` | F02, F04 |
 | Viga espacial | `beam3e` / `beam3s` | `cfc.beam3e` / `beam3s` | `rigidez_viga3d` / `esfuerzos_viga3d` (ampliación) | — |
 | Viga-pórtico plano | `beam2e` / `beam2s` | `cfc.beam2e` / `beam2s` | `rigidez_viga2d` / `esfuerzos_viga2d` | F04 |
-| Cargas equivalentes | `fe` de `beam2e` | ídem | `cargas_nodales_equivalentes_viga2d(…)` | F04 |
+| Cargas equivalentes (barra) | `fe` de `bar2e` | ídem | `cargas_nodales_equivalentes_barra2d(…)` | F04 |
+| Cargas equivalentes (viga) | `fe` de `beam2e` | ídem | `cargas_nodales_equivalentes_viga2d(…)` | F04 |
 | Viga Timoshenko | `beam2te` / `beam2ts` | `cfc.beam2te` / `beam2ts` | `rigidez_timoshenko2d` (ampliación) | F05 |
 | Numeración de gdl | matriz `Dof` manual | `cfc.create_dofs` | `numerar_gdl(nnodos, gdl_por_nodo)` | F04 |
 | Topología | `Edof` (con nº) | `edof` (sin nº, base 1) | `topologia::Matrix{Int}` (sin nº, base 1) | F04 |

@@ -138,6 +138,15 @@ Cabecera: *«F0x · Título — 4 h presenciales · N h de trabajo posterior»*.
     - cinco cajas: Historia de la ingeniería · La idea que cambió el
       cálculo · Ingeniería en el mundo real · ¿Sabías que…? · Cuando la
       ingeniería falla.
+13. **Apoyo visual** (decisión del profesor, 2026-11-28; ADR-014):
+    - cada bloque conceptual importante tiene una figura o una interacción
+      que ayuda a comprenderlo, sin figuras decorativas;
+    - figuras de ejercicios, problemas y autoevaluación propias, con
+      geometría, cargas, apoyos, cotas y signos coherentes con ADR-010 y
+      ADR-012;
+    - política híbrida: SVG, TikZ, FigureLabs y JS + SVG según la familia;
+    - fuentes editables, accesibilidad, modo claro y oscuro, y procedencia
+      registrada.
 
 ---
 
@@ -225,7 +234,9 @@ Progresión: F00 Geometría → F01 Elasticidad → F02 Resistencia y energía (
 | OJS, Observable Plot, D3, SVG | Conceptos complejos durante la explicación |
 | Svelte + TS + Vite (en `interactive/`) | Solo para interactivos de mayor complejidad (ensamblaje, editor de la costilla), si P02 lo justifica |
 | MapLibre | Mapa de contexto en F00, si aporta |
-| FigureLabs | Ilustraciones originales (portada, geometría del colector), con autorización |
+| SVG propio | Base técnica: esquemas mecánicos, figuras de ejercicios y diagramas de esfuerzos (ADR-014) |
+| TikZ | Diagramas matemáticos y tipográficamente densos; se versionan el `.tex` y el SVG generado (ADR-014) |
+| FigureLabs | Ilustraciones conceptuales, históricas e industriales y portada, con revisión técnica y licencia verificada; nunca figuras con cotas o signos (ADR-014) |
 | Reveal.js y Typst | Diapositivas de clase y cuadernos imprimibles (más adelante) |
 
 - **Vista sin JS.** Toda página tiene una vista útil sin JS. Teclado, foco, contraste AA y movimiento reducido son obligatorios.
@@ -240,6 +251,7 @@ Progresión: F00 Geometría → F01 Elasticidad → F02 Resistencia y energía (
 | P03 | Geometría paramétrica del colector, idéntica a E00 | F00 |
 | P04 | Del campo solar a la discretización (Closeread frente a implementación propia) | F00/F05 |
 | P05 | Mapa de contexto de la planta (MapLibre; teselas, atribución y términos verificados) | F00 |
+| P06 | Misma figura (roseta de E01) en SVG, TikZ y FigureLabs para fijar la política gráfica (ADR-014) | Transversal |
 
 - **Criterios de cada prototipo:**
   - utilidad docente (comprender una ecuación, descubrir relaciones, intuición física, detectar errores, uso real en clase);

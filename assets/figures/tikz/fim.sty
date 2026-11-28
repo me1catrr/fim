@@ -1,0 +1,59 @@
+% Estilo común de las figuras TikZ de FIM (ADR-014).
+% Adaptado de resistencia@3b2d487, recursos/tikz/resistencia.sty (MIT, © 2026
+% Rafael Castro Triguero). Cambios en FIM: paleta = valores del tema claro de
+% los tokens --fim-fig-* (assets/css/fim-claro.scss), que compilar_tikz.py
+% sustituye por var(--fim-fig-…) para seguir el tema claro u oscuro; estilos
+% semánticos (carga, reacción, desplazamiento, esfuerzo, apoyo, cota, eje);
+% \fimdato{archivo.ruta} para los números de data/referencia (ADR-002).
+%
+% Reglas (las comprueba compilar_tikz.py --comprobar):
+%   * \documentclass[12pt,border=2pt]{standalone} y \usepackage{fim};
+%   * solo colores fim…; para aclarar, opacity (nunca fimcarga!30);
+%   * texto \normalsize o mayor; ancho natural ≤ 277 pt (unos 9,7 cm).
+\ProvidesPackage{fim}[2026/11/28 Estilo de figuras TikZ de FIM]
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,positioning,decorations.markings,patterns}
+
+% Paleta: mismos valores que el tema claro (cada uno distinto de los demás).
+\definecolor{fimtrazo}{HTML}{0F2233}
+\definecolor{fimtexto}{HTML}{1D2B36}
+\definecolor{fimtenue}{HTML}{546673}
+\definecolor{fimfondo}{HTML}{FFFFFF}
+\definecolor{fimrelleno}{HTML}{EAF0F4}
+\definecolor{fimcarga}{HTML}{B0361A}
+\definecolor{fimreaccion}{HTML}{1F5A8A}
+\definecolor{fimdesplazamiento}{HTML}{0B6E63}
+\definecolor{fimesfuerzo}{HTML}{5B3FA8}
+\definecolor{fimapoyo}{HTML}{3B4D5A}
+\definecolor{fimcota}{HTML}{4A5C69}
+\definecolor{fimeje}{HTML}{8A5300}
+
+% El texto por defecto es fimtexto, no el negro de LaTeX.
+\AtBeginDocument{\color{fimtexto}}
+
+\tikzset{
+  >={Stealth[length=3mm,width=2.4mm]},
+  every picture/.style={line cap=round, line join=round},
+  every node/.append style={text=fimtexto},
+  trazo/.style={draw=fimtrazo, line width=0.9pt},
+  cuerpo/.style={draw=fimtrazo, fill=fimrelleno, line width=0.8pt},
+  carga/.style={-{Stealth[length=3.4mm,width=2.8mm]}, draw=fimcarga, line width=1.1pt},
+  reaccion/.style={-{Stealth[length=3.6mm,width=3mm,open,fill=fimfondo]}, draw=fimreaccion, line width=1.1pt},
+  desplazamiento/.style={-{Straight Barb[length=2.6mm]}, draw=fimdesplazamiento, line width=0.9pt, dashed},
+  esfuerzo/.style={-{Stealth[length=3.4mm,width=2.8mm]}, draw=fimesfuerzo, line width=1.1pt},
+  apoyo/.style={draw=fimapoyo, line width=0.9pt},
+  cota/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, draw=fimcota, line width=0.5pt},
+  eje/.style={-{Stealth[length=2.8mm,width=2.2mm]}, draw=fimeje, line width=0.8pt},
+  guia/.style={draw=fimtenue, line width=0.5pt, dash pattern=on 2pt off 2pt},
+  nota/.style={text=fimtenue},
+}
+
+% Números de data/referencia/*.json: \fimdato{f01.e01.eps_a_me}. compilar_tikz.py
+% genera fim-datos.tex con las claves de los JSON citados (listas desde 1).
+\newcommand{\fimdato}[1]{%
+  \ifcsname fimdato@#1\endcsname\csname fimdato@#1\endcsname
+  \else\PackageError{fim}{\string\fimdato{#1}: clave inexistente en data/referencia}{}\fi}
+\InputIfFileExists{fim-datos.tex}{}{}

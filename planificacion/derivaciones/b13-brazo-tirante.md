@@ -13,6 +13,9 @@ L-07 y L-08).
 
 ## 1. Planteamiento
 
+- **Ejes:** sistema computacional 2D de ADR-012 (X₂D = −z, Y₂D = y). Los
+  «x, y» de esta derivación y de su figura son X₂D e Y₂D (nota del
+  2026-11-28, revisión de N1, H8).
 - **Geometría:** brazo AB horizontal de longitud L, empotrado en A = (0, 0),
   extremo B = (L, 0). Tirante articulado entre C = (0, h) y B.
   L_t = √(L² + h²); sen α = h / L_t; cos α = L / L_t (α: ángulo entre el
@@ -63,9 +66,11 @@ En la forma canónica f₁₁ X + δ₁P = 0, el término de carga vale
 - flecha de B: δ = (P − X sen α) L³ / (3EI);
 - desplazamiento horizontal de B: u_B = −X cos α L / (EA);
 - axil del brazo: N_AB = −X cos α (compresión);
-- reacciones en A: H_A = X cos α, V_A = P − X sen α,
-  M_A = −(P − X sen α) L (momento de empotramiento antihorario sobre el
-  brazo; flector negativo, que tracciona la fibra superior);
+- reacciones en A: H_A = X cos α, V_A = P − X sen α y **momento de
+  reacción +(P − X sen α) L**, antihorario y positivo según ADR-010. El
+  **flector** en el empotramiento es M(0) = −(P − X sen α) L: negativo,
+  tracciona la fibra superior. Corregido el 2026-11-28 a partir de la
+  revisión de N1 (H7), porque antes se confundían reacción y flector;
 - reacción en C: X(−cos α, sen α).
 
 ## 3. Comprobaciones energéticas

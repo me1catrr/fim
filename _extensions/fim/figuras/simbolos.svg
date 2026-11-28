@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="fim-fig-simbolos" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+<!-- Biblioteca de símbolos de las figuras de FIM (ADR-014). Código original de
+     FIM (MIT). figura.lua la inserta una sola vez en cada página cuya figura
+     usa un símbolo (#fim-s-…), una punta (#fim-m-…) o un patrón (#fim-p-…).
+
+     Escala común: figuras con viewBox de 400 unidades de ancho (contrato en
+     _extensions/fim/README.md). Cada símbolo se dibuja alrededor de su punto de
+     inserción (0,0) y se coloca con
+       <use href="#fim-s-…" class="fim-fig-…" transform="translate(x,y) rotate(a)"/>
+     El color sale de la clase semántica del <use> (currentColor); los rellenos
+     de fondo y la rejilla de la galga, de los tokens fim-fig-*. Las puntas y
+     los patrones tienen color fijo por familia, porque no heredan del trazo
+     que los usa. Ejes y signos: ADR-010 y ADR-012. -->
+<defs>
+  <!-- ===== Puntas de flecha para trazos de longitud libre (marker-end) ===== -->
+  <marker id="fim-m-carga" viewBox="0 0 13 10" refX="12" refY="5" markerWidth="13" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M0,0 L13,5 L0,10 z" style="fill:var(--fim-fig-carga)"/>
+  </marker>
+  <marker id="fim-m-reaccion" viewBox="0 0 14 11" refX="12.5" refY="5.5" markerWidth="14" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M1,1 L13,5.5 L1,10 z" stroke-width="1.8" stroke-linejoin="miter" style="fill:var(--fim-fig-fondo);stroke:var(--fim-fig-reaccion)"/>
+  </marker>
+  <marker id="fim-m-esfuerzo" viewBox="0 0 13 10" refX="12" refY="5" markerWidth="13" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M0,0 L13,5 L0,10 z" style="fill:var(--fim-fig-esfuerzo)"/>
+  </marker>
+  <marker id="fim-m-desplazamiento" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--fim-fig-desplazamiento)"/>
+  </marker>
+  <marker id="fim-m-eje" viewBox="0 0 12 9" refX="11" refY="4.5" markerWidth="12" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M0,0 L12,4.5 L0,9 L3,4.5 z" style="fill:var(--fim-fig-eje)"/>
+  </marker>
+  <marker id="fim-m-cota" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M0,0 L10,4 L0,8 z" style="fill:var(--fim-fig-cota)"/>
+  </marker>
+  <marker id="fim-m-trazo" viewBox="0 0 12 9" refX="11" refY="4.5" markerWidth="12" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M0,0 L12,4.5 L0,9 z" style="fill:var(--fim-fig-trazo)"/>
+  </marker>
+
+  <!-- ===== Carga distribuida uniforme: patrón de flechas cada 20 unidades =====
+       Uso: <g transform="translate(x0,y0)"><rect width="L" height="44"
+       fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga"
+       d="M0,0 H L"/></g>, con L múltiplo de 20; las puntas tocan y0 + 44. -->
+  <pattern id="fim-p-carga-distribuida" width="20" height="44" patternUnits="userSpaceOnUse">
+    <path d="M10,0 V33" stroke-width="2" style="stroke:var(--fim-fig-carga)"/>
+    <path d="M10,44 L5.5,32 L14.5,32 z" style="fill:var(--fim-fig-carga)"/>
+  </pattern>
+
+  <!-- ===== Apoyos (clase recomendada: fim-fig-apoyo) ===== -->
+  <!-- Empotramiento: muro en x = 0, la pieza llega desde +x; rayado hacia −x. -->
+  <g id="fim-s-empotramiento" fill="none" stroke="currentColor">
+    <path d="M0,-30 V30" stroke-width="3.2" stroke-linecap="square"/>
+    <path d="M0,-30 l-11,11 M0,-20 l-11,11 M0,-10 l-11,11 M0,0 l-11,11 M0,10 l-11,11 M0,20 l-11,11" stroke-width="1.6"/>
+  </g>
+  <!-- Articulación fija: rótula en (0,0), triángulo hacia +y y suelo rayado. -->
+  <g id="fim-s-articulacion" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M0,0 L-14,24 H14 z"/>
+    <path d="M-22,24 H22"/>
+    <path d="M-18,24 l-8,8 M-8,24 l-8,8 M2,24 l-8,8 M12,24 l-8,8 M22,24 l-8,8" stroke-width="1.6"/>
+    <circle r="4.5" stroke-width="2" style="fill:var(--fim-fig-fondo)"/>
+  </g>
+  <!-- Apoyo deslizante: articulación sobre rodillos; reacción solo normal al suelo. -->
+  <g id="fim-s-deslizante" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M0,0 L-14,20 H14 z"/>
+    <circle cx="-7" cy="24.5" r="4" stroke-width="1.8"/>
+    <circle cx="7" cy="24.5" r="4" stroke-width="1.8"/>
+    <path d="M-22,29 H22"/>
+    <path d="M-18,29 l-8,8 M-8,29 l-8,8 M2,29 l-8,8 M12,29 l-8,8 M22,29 l-8,8" stroke-width="1.6"/>
+    <circle r="4.5" stroke-width="2" style="fill:var(--fim-fig-fondo)"/>
+  </g>
+
+  <!-- ===== Acciones ===== -->
+  <!-- Carga puntual (clase fim-fig-carga): punta en (0,0), llega desde −y
+       (hacia abajo en el dibujo). Otra dirección: rotate(a) sobre la punta. -->
+  <g id="fim-s-carga-puntual" stroke="currentColor">
+    <path d="M0,-56 V-13" stroke-width="2.8" fill="none"/>
+    <path d="M0,0 L-6.5,-15 L6.5,-15 z" fill="currentColor" stroke="none"/>
+  </g>
+  <!-- Reacción (clase fim-fig-reaccion): punta hueca en (0,0), llega desde +y
+       (hacia arriba en el dibujo). La punta hueca la distingue de una carga. -->
+  <g id="fim-s-reaccion" stroke="currentColor">
+    <path d="M0,56 V15" stroke-width="2.8" fill="none"/>
+    <path d="M0,1 L-6.5,15.5 L6.5,15.5 z" stroke-width="1.9" stroke-linejoin="miter" style="fill:var(--fim-fig-fondo)"/>
+  </g>
+  <!-- Momento antihorario: positivo alrededor de +x (hacia el lector), ADR-012.
+       Horario: transform="… scale(-1,1)". -->
+  <g id="fim-s-momento" stroke="currentColor">
+    <path d="M16.85,14.14 A22,22 0 1 0 -16.85,14.14" stroke-width="2.6" fill="none"/>
+    <path d="M-9.78,22.57 L-20.68,17.36 L-13.02,10.93 z" fill="currentColor" stroke="none"/>
+    <circle r="2.6" fill="currentColor" stroke="none"/>
+  </g>
+
+  <!-- ===== Sistemas de referencia (clase fim-fig-eje) ===== -->
+  <!-- Sentido perpendicular al dibujo: ⊙ hacia el lector, ⊗ hacia dentro. -->
+  <g id="fim-s-hacia-lector" stroke="currentColor">
+    <circle r="7.5" stroke-width="1.8" style="fill:var(--fim-fig-fondo)"/>
+    <circle r="2.4" fill="currentColor" stroke="none"/>
+  </g>
+  <g id="fim-s-hacia-dentro" stroke="currentColor" stroke-width="1.8">
+    <circle r="7.5" style="fill:var(--fim-fig-fondo)"/>
+    <path d="M-5.3,-5.3 L5.3,5.3 M-5.3,5.3 L5.3,-5.3"/>
+  </g>
+  <!-- Global físico en la sección (ADR-010/012): y ↑, z ←, x ⊙ hacia el lector. -->
+  <g id="fim-s-ejes-seccion" stroke="currentColor" fill="none">
+    <path d="M0,-9 V-58" stroke-width="2"/>
+    <path d="M0,-66 L-5,-54 L5,-54 z" fill="currentColor" stroke="none"/>
+    <path d="M-9,0 H-58" stroke-width="2"/>
+    <path d="M-66,0 L-54,-5 L-54,5 z" fill="currentColor" stroke="none"/>
+    <circle r="7.5" stroke-width="1.8" style="fill:var(--fim-fig-fondo)"/>
+    <circle r="2.4" fill="currentColor" stroke="none"/>
+    <g fill="currentColor" stroke="none" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','Times New Roman',serif" font-style="italic" font-size="21">
+      <text x="8" y="-56">y</text>
+      <text x="-68" y="-10">z</text>
+      <text x="10" y="22">x</text>
+    </g>
+  </g>
+  <!-- Computacional 2D (ADR-012): X₂D = −z →, Y₂D = y ↑, giro φ antihorario. -->
+  <g id="fim-s-ejes-2d" stroke="currentColor" fill="none">
+    <path d="M9,0 H58" stroke-width="2"/>
+    <path d="M66,0 L54,-5 L54,5 z" fill="currentColor" stroke="none"/>
+    <path d="M0,-9 V-58" stroke-width="2"/>
+    <path d="M0,-66 L-5,-54 L5,-54 z" fill="currentColor" stroke="none"/>
+    <path d="M18.07,-5.87 A19,19 0 0 0 9.50,-16.45" stroke-width="1.6"/>
+    <path d="M0.84,-21.45 L11.75,-20.35 L7.25,-12.56 z" fill="currentColor" stroke="none"/>
+    <circle r="7.5" stroke-width="1.8" style="fill:var(--fim-fig-fondo)"/>
+    <circle r="2.4" fill="currentColor" stroke="none"/>
+    <g fill="currentColor" stroke="none" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','Times New Roman',serif" font-size="21">
+      <text x="62" y="24" font-style="italic">X<tspan font-size="18" font-style="normal" dy="5">2D</tspan></text>
+      <text x="8" y="-60" font-style="italic">Y<tspan font-size="18" font-style="normal" dy="5">2D</tspan></text>
+      <text x="20" y="-24" font-style="italic">φ</text>
+    </g>
+  </g>
+  <!-- Ejes locales de barra (ADR-010): x̄ de i a j, ȳ = x̄ girado +90°. Sin
+       rótulos, porque giran con la barra: x̄ e ȳ se rotulan aparte. -->
+  <g id="fim-s-ejes-locales" stroke="currentColor" fill="none">
+    <path d="M0,0 H48" stroke-width="2"/>
+    <path d="M56,0 L44,-5 L44,5 z" fill="currentColor" stroke="none"/>
+    <path d="M0,0 V-48" stroke-width="2"/>
+    <path d="M0,-56 L-5,-44 L5,-44 z" fill="currentColor" stroke="none"/>
+    <circle r="2.6" fill="currentColor" stroke="none"/>
+  </g>
+
+  <!-- ===== Instrumentación ===== -->
+  <!-- Galga extensométrica: centrada en (0,0) y alineada con +x; mide la
+       deformación normal en esa dirección (rejilla con fim-fig-desplazamiento). -->
+  <g id="fim-s-galga">
+    <rect x="-30" y="-12" width="60" height="24" rx="2" stroke="currentColor" stroke-width="1.5" style="fill:var(--fim-fig-fondo)"/>
+    <path d="M-23,-7.5 H23 M-23,-3.75 H23 M-23,0 H23 M-23,3.75 H23 M-23,7.5 H23" fill="none" stroke-width="1.5" style="stroke:var(--fim-fig-desplazamiento)"/>
+    <path d="M-30,-4 H-40 M-30,4 H-40" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  </g>
+</defs>
+</svg>

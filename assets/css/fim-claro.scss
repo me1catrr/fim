@@ -1,5 +1,8 @@
 /*-- scss:defaults --*/
 // Tema claro de FIM. Sin fuentes remotas: pila tipográfica del sistema.
+// Cosmo importa Source Sans Pro desde fonts.googleapis.com: se desactiva
+// (AGENTS.md, «sin fuentes remotas»; ADR-013 no cubre fuentes).
+$web-font-path: false;
 
 $font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $font-family-monospace: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
@@ -37,4 +40,20 @@ $code-block-bg: #f4f7f9;
   --fim-mal: #a3361b;
   --fim-sobre-acento: #ffffff;
   --fim-violeta: #5b3fa8;
+  /* Lenguaje gráfico de las figuras (ADR-014). Cada valor del tema claro es
+     distinto: compilar_tikz.py los identifica por su color en el SVG de TikZ
+     (assets/figures/tikz/fim.sty usa los mismos). Contraste ≥ 4,5 sobre
+     fondo, relleno, superficie y tarjeta: lo comprueba contraste.test.js. */
+  --fim-fig-trazo: #0f2233;
+  --fim-fig-texto: #1d2b36;
+  --fim-fig-tenue: #546673;
+  --fim-fig-fondo: #ffffff;
+  --fim-fig-relleno: #eaf0f4;
+  --fim-fig-carga: #b0361a;
+  --fim-fig-reaccion: #1f5a8a;
+  --fim-fig-desplazamiento: #0b6e63;
+  --fim-fig-esfuerzo: #5b3fa8;
+  --fim-fig-apoyo: #3b4d5a;
+  --fim-fig-cota: #4a5c69;
+  --fim-fig-eje: #8a5300;
 }

@@ -51,6 +51,23 @@ Cada fichero tiene un único escritor.
 línea** con su capítulo en `book.chapters` (`_quarto.yml`). La coordinadora
 resuelve ese conflicto al integrar.
 
+**Excepción controlada de regeneración** (decisión de la coordinadora del
+2026-11-28, a raíz de la revisión de N0):
+
+- **Obligación:** todo PR de Núcleo que cambie `FIM.jl/src` o
+  `Manifest.toml` regenera en el mismo PR todos los `data/referencia/*.json`
+  afectados, también los de otras líneas, para que `main` no quede con la
+  comprobación de reproducibilidad en rojo.
+- **Límites:** Núcleo solo ejecuta los generadores ajenos; no edita
+  generadores, capítulos ni bancos de otras líneas.
+- **Cómo se declara en el PR:**
+  - cada JSON ajeno regenerado y su diferencia;
+  - si solo cambian metadatos o huellas, basta con avisar a la línea
+    propietaria;
+  - un **cambio numérico por encima de la tolerancia de reproducibilidad**
+    es un cambio científico: requiere la aprobación del profesor y aviso a
+    la línea afectada.
+
 ## 3. Contrato · Núcleo (`feat/nucleo-fimjl`)
 
 - **Fuentes de verdad:**
@@ -71,12 +88,20 @@ resuelve ese conflicto al integrar.
   - **N0 · Esqueleto:**
     - `code/julia/FIM.jl` (`Project.toml` y `Manifest.toml`, solo stdlib,
       Julia ≥ 1.10, SI);
-    - `src/referencia.jl` (`escribir_referencia`, que añade unidades,
-      convenio, versión y commit);
+    - `src/referencia.jl` (`escribir_referencia`, que añade unidades SI,
+      convenios de ADR-010 y ADR-012, versiones de Julia y de `FIM.jl`, la
+      huella SHA-256 del generador y del código de `FIM.jl` y la fecha
+      declarada por el generador). **Sin commit**: el JSON no puede contener
+      el identificador del commit que lo incluye; se obtiene con `git log`
+      del propio JSON. Desviación **aceptada por el profesor el
+      2026-11-28**, al aprobar la fusión de N0;
     - `test/runtests.jl`;
     - trabajo Julia en `pruebas.yml`: `Pkg.test`, cada
-      `code/julia/*/test/runtests.jl` y comprobación de que regenerar
-      `data/referencia/*.json` no produce diferencias.
+      `code/julia/*/test/runtests.jl` y comprobación de reproducibilidad.
+      Regenerar `data/referencia/*.json` da los mismos bytes en la misma
+      plataforma y, entre plataformas, solo diferencias de redondeo dentro
+      de una **tolerancia de reproducibilidad** justificada, distinta de la
+      tolerancia de verificación científica (`benchmarks.md`).
     - **Se acepta si:**
       - `Pkg.test` y la CI pasan;
       - `escribir_referencia` está probado;
@@ -209,7 +234,11 @@ Nunca hay más de un capítulo esperando la revisión científica del profesor.
 
 | Línea | Rama | Estado | Pruebas | Estado científico | Bloqueos | Siguiente acción |
 |:--|:--|:--|:--|:--|:--|:--|
-| Coordinación | `coord/oleada-1` | C0 en preparación | Batería local | — | — | PR de C0 y aprobación del profesor |
-| Núcleo | `feat/nucleo-fimjl` | Sin empezar | — | — | C0 fusionado | N0 |
-| F01 | `feat/f01-elasticidad` | Sin empezar | — | `borrador-ia` | C0 fusionado | Prueba de OJS y propuesta de tensiones |
-| F00 | `feat/f00-preparacion` | Sin empezar | — | `borrador-ia` | C0 fusionado | Diagnóstico y entorno |
+| Coordinación | `coord/oleada-1-integracion-n1` | C0 (#1) y ajustes de N0/N1 (#5, `a243905`) fusionados. ADR-013 (CDN) y tablero en PR propio | CI | — | — | Aprobación del profesor |
+| Núcleo · N0 | PR #2 | **Fusionado** (`85afbf9`) con aprobación del profesor | CI verde | — | — | — |
+| Núcleo · N1 + B-13 | PR #4 | **Fusionado** (`262834e`) con aprobación del profesor. Dos revisiones científicas sin críticos; H1–H20 cerrados | CI verde; 354 tests | Revisado por el profesor antes de fusionar | — | — |
+| Núcleo · N1b | PR #6 | **Fusionado** (`d174a3f`) con aprobación del profesor. H-01–H-12 cerrados (H-10: R-16) | CI verde; 607 tests | Revisión ligera | — | — |
+| Núcleo · N2 | Rama nueva desde `main` | Sin empezar | — | — | — | B-01 (test de F01) y cobertura B-02…B-24 |
+| F01 · propuesta | PR #3 | Integrada en N1b; obsoleta | — | — | — | Cerrar sin fusionar |
+| F01 | `claude/f01-elasticidad-ac27e8` (sin publicar) | Capítulo escrito. Revisión científica de la coordinadora: sin críticos, 5 importantes, corregidos salvo H-01 | Batería local en verde | `borrador-ia` | — | H-01 (`using FIM`), PR en borrador, revisión docente |
+| F00 | `feat/f00-preparacion` (PR #7, borrador) | Entregado | CI | `borrador-ia` | Revisión de F01 | Revisor científico tras cerrar F01 |

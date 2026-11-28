@@ -1,0 +1,262 @@
+{
+  "metadatos": {
+    "esquema": 2,
+    "generador": "code/julia/referencia/generar_b11.jl",
+    "fecha": "2026-11-28",
+    "estado": "borrador-ia",
+    "fim_jl": "0.1.0",
+    "julia": "1.12.3",
+    "condicion": 1550.1319455325443,
+    "huellas": {
+      "code/julia/referencia/generar_b11.jl": "sha256:0dbc704f67fd7903645a24286f8f9adc25921793775a502371d5ddb86ef058d6",
+      "code/julia/FIM.jl/analiticas/benchmarks_distribuidas.jl": "sha256:4a1171686ecef30eb16f5cb58f9c3d2cb8380d20077c00caeba50e9277c1fad4",
+      "code/julia/FIM.jl/ejemplos/benchmarks_distribuidas.jl": "sha256:89368a428661594d84458e5ece953066b060c81676fcf121c45f5330c0ac4e28",
+      "code/julia/FIM.jl/ejemplos/benchmarks_basicos.jl": "sha256:95521862c3e8fdc18f321b5a44b6c45c99cf12656eae2030437ce9d919ce20c9",
+      "code/julia/FIM.jl/src/FIM.jl": "sha256:e0ce7e917404a2820abc796c5b276087a62ab33c24218ad9b18027894105f68d",
+      "code/julia/FIM.jl/src/elementos.jl": "sha256:9714868d0f7ff800fa5aaae83302c27df3768a65f577e8752fd606d9be66e036",
+      "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:dfa01b2f194c8487c5f421fff6a8cbd5e97114b8b273ab9bf7425a983f079c32",
+      "code/julia/FIM.jl/src/referencia.jl": "sha256:85f5ed1c0ca7c635adb02abc5cbaaf0e96665045c7f194f6ca6157290037a9f5",
+      "code/julia/FIM.jl/src/resolucion.jl": "sha256:38ca105e6b766eb5a52ab5143cd23452aa7865e669d4703e9ca30b60ce6c305a",
+      "code/julia/FIM.jl/src/tensiones.jl": "sha256:79ebfcbaed27eaa568914201da75c46c9b83dc45b40652a9d321e903b2559433",
+      "code/julia/FIM.jl/src/topologia.jl": "sha256:fe3c3c14163c13782f172e02139e32525cbc6cf0a4ecee1b12098661909bec32",
+      "code/julia/FIM.jl/src/verificacion.jl": "sha256:95bb4b539c246f4f8017dce2a5a1ecb78e70ccc3082ddec430a3b78541f61642",
+      "code/julia/FIM.jl/Manifest.toml": "sha256:127c7ca04c3bc4372ba3630a6e974ec95f1c1c930e28a902698e5f7db950af61"
+    },
+    "convenciones": {
+      "unidades": {
+        "documento": "especificación del colector §2: SI coherente (N, m, Pa, kg, s, rad)",
+        "longitud": "m",
+        "masa": "kg",
+        "tiempo": "s",
+        "fuerza": "N",
+        "momento": "N·m",
+        "carga_distribuida": "N/m",
+        "tension": "Pa",
+        "modulo_elastico": "Pa",
+        "deformacion": "adimensional (m/m)",
+        "area": "m²",
+        "inercia": "m⁴",
+        "densidad": "kg/m³",
+        "aceleracion": "m/s²",
+        "angulo": "rad (en el texto y en los interactivos, grados)",
+        "giro": "rad",
+        "energia": "J",
+        "densidad_energia": "J/m³",
+        "rigidez_traslacion": "N/m",
+        "rigidez_giro": "N·m/rad"
+      },
+      "tensiones": {
+        "documento": "planificacion/convenio-signos.md §1",
+        "signo": "tracción positiva",
+        "indices": "σ_ij: componente en la dirección j sobre el plano de normal i; positiva si apunta en el sentido positivo del eje j en la cara de normal exterior positiva",
+        "deformaciones": "ε_ij = (∂u_i/∂x_j + ∂u_j/∂x_i)/2, alargamiento positivo; distorsión ingenieril γ_ij = 2ε_ij (i ≠ j), positiva si el ángulo recto entre las fibras disminuye",
+        "voigt": "[εx, εy, εz, γxy, γxz, γyz] y [σx, σy, σz, τxy, τxz, τyz] (orden de hooke de CALFEM); estados planos [εx, εy, γxy] y [σx, σy, τxy]",
+        "principales": "λ₁ ≥ λ₂ ≥ λ₃; v₃ = v₁ × v₂ (base dextrógira)",
+        "cambio_de_base": "Q con los vectores de la nueva base por filas; A' = Q A Qᵀ",
+        "ejes": "(x, y, z) del punto material, declarados en cada problema; no se mezclan con los sistemas de ADR-012 sin declarar la transformación"
+      },
+      "signos": {
+        "documento": "ADR-010 (planificacion/convenio-signos.md)",
+        "axil": "N > 0 a tracción",
+        "flector": "M > 0 si tracciona la fibra inferior (ȳ < 0)",
+        "cortante": "V > 0 según +ȳ en la cara de normal +x̄",
+        "equilibrio": "dN/dx̄ = −q_x̄; dV/dx̄ = −q_ȳ; dM/dx̄ = −V",
+        "sentido_del_elemento": "el signo de M depende del sentido i→j: al invertirlo, M cambia de signo y N y V se conservan; los diagramas de M se dibujan del lado traccionado y los brazos se orientan alejándose del eje de seguimiento (ADR-012 §4)",
+        "acciones_nodales": "fuerzas y desplazamientos positivos según los ejes del sistema en que se expresan (X₂D, Y₂D en globales; x̄, ȳ en locales), en ambos extremos; giros y momentos antihorarios positivos (alrededor de +x físico)",
+        "calfem": "coincide con CALFEM en N, V y M (sin conversión)"
+      },
+      "sistemas": {
+        "documento": "ADR-012",
+        "global_fisico": "triedro dextrógiro; x: eje de seguimiento; y: vertical hacia arriba; z: hacia la izquierda en la sección; gravedad (0, −g, 0)",
+        "computacional_2d": "X₂D = −z, Y₂D = y; φ = θ_x, antihorario positivo; u_X = −u_z, u_Y = u_y; gravedad (0, −g)",
+        "local_barra": "x̄ de i a j; ȳ = x̄ girado +90° en el plano X₂D–Y₂D",
+        "gdl": "barra articulada: (u_X, u_Y) por nodo; viga-pórtico: (u_X, u_Y, φ) por nodo; numeración nodo a nodo, base 1"
+      }
+    }
+  },
+  "benchmark": "B-11",
+  "titulo": "Viga empotrada–apoyada con carga uniforme w",
+  "catalogo": "planificacion/benchmarks.md",
+  "aviso": "Datos sintéticos de prueba (clase SIN, ADR-007); no son datos del colector.",
+  "clases_de_dato": {
+    "datos": "SIN",
+    "analitica": "NUM",
+    "matricial": "NUM"
+  },
+  "hipotesis": ["pequeños desplazamientos", "material elástico lineal", "Euler–Bernoulli (sin deformación por cortante)", "sección constante", "carga uniforme w hacia abajo en ejes locales (qȳ = −w)", "sin carga axial"],
+  "modelo": {
+    "sistema": "computacional 2D (ADR-012)",
+    "elementos": "4 elementos viga-pórtico por vano (rigidez_viga2d), carga con cargas_nodales_equivalentes_viga2d",
+    "apoyos": ["x = 0: empotramiento", "x = L: deslizadera"],
+    "carga": "w hacia abajo en toda la viga (qȳ = −w)"
+  },
+  "datos": {
+    "E": 2.1e11,
+    "A": 0.002,
+    "I": 4.0e-6,
+    "w": 10000.0,
+    "n": 4,
+    "L": 2.0
+  },
+  "unidades": {
+    "E": "Pa",
+    "A": "m²",
+    "I": "m⁴",
+    "w": "N/m",
+    "n": "elementos por vano",
+    "L": "m",
+    "x": "m",
+    "v": "m",
+    "phi": "rad",
+    "x_esfuerzos": "m",
+    "M": "N·m",
+    "V": "N",
+    "R": "N (reacciones verticales); N·m (momentos)",
+    "U": "J",
+    "U_h": "J",
+    "reacciones_Y": "N",
+    "reacciones_M": "N·m",
+    "amplificacion_esfuerzos": "1"
+  },
+  "analitica": {
+    "x": [0.0, 0.5, 1.0, 1.5, 2.0],
+    "v": [0.0, -0.0004650297619047619, -0.000992063492063492, -0.0008370535714285714, 0.0],
+    "phi": [0.0, -0.0013640873015873015, -0.000496031746031746, 0.0011160714285714285, 0.001984126984126984],
+    "x_esfuerzos": [0.0, 0.25, 0.5, 0.5, 0.75, 1.0, 1.0, 1.25, 1.5, 1.5, 1.75, 2.0],
+    "M": [-5000.0, -2187.5, 0.0, 0.0, 1562.5, 2500.0, 2500.0, 2812.5, 2500.0, 2500.0, 1562.5, 0.0],
+    "V": [-12500.0, -10000.0, -7500.0, -7500.0, -5000.0, -2500.0, -2500.0, 0.0, 2500.0, 2500.0, 5000.0, 7500.0],
+    "R": {
+      "A": 12500.0,
+      "B": 7500.0,
+      "M_A": 5000.0
+    },
+    "U": 5.9523809523809526,
+    "U_h": 5.942046957671958
+  },
+  "matricial": {
+    "x": [0.0, 0.5, 1.0, 1.5, 2.0],
+    "v": [0.0, -0.00046502976190476047, -0.000992063492063489, -0.0008370535714285687, 0.0],
+    "phi": [0.0, -0.0013640873015872974, -0.0004960317460317443, 0.0011160714285714246, 0.001984126984126978],
+    "x_esfuerzos": [0.0, 0.25, 0.5, 0.5, 0.75, 1.0, 1.0, 1.25, 1.5, 1.5, 1.75, 2.0],
+    "M": [-4999.9999999999845, -2187.499999999993, -7.389644451905042e-13, -7.389644451905042e-13, 1562.499999999996, 2499.999999999993, 2499.999999999993, 2812.4999999999905, 2499.9999999999873, 2499.999999999993, 1562.4999999999964, -7.389644451905042e-13],
+    "V": [-12499.99999999997, -9999.99999999997, -7499.999999999971, -7499.999999999994, -4999.999999999994, -2499.9999999999936, -2499.999999999988, 1.1657341758564144e-11, 2500.000000000012, 2499.999999999988, 4999.999999999988, 7499.999999999988],
+    "reacciones_Y": [12499.999999999969, 7499.999999999986],
+    "reacciones_M": [4999.9999999999845],
+    "U_h": 5.942046957671939
+  },
+  "tolerancias": {
+    "criterio": "|a − b| ≤ atol + rtol·|b| (b: referencia analítica)",
+    "condicion": 63.309128904537104,
+    "rtol": 1.5167673540380977e-13,
+    "atol_desplazamiento": 2.889080674358281e-14,
+    "atol_giro": 1.4445403371791405e-14,
+    "atol_fuerza": 3.0335347080761955e-9,
+    "atol_momento": 6.067069416152391e-9,
+    "atol_energia": 5.778161348716563e-10,
+    "amplificacion_esfuerzos": 24.4851251684408,
+    "justificacion": "rtol = 10·κ·eps + 50·eps (rtol_resolucion), con κ el número de condición de la rigidez reducida escalada; atol = rtol × magnitud característica"
+  },
+  "reproducibilidad": {
+    "condicion_declarada": 1550.1319455325443,
+    "nota": "metadatos.condicion fija solo la tolerancia de reproducibilidad del JSON (rtol = 100·κ·eps en scripts/comprobar_referencias.jl)"
+  },
+  "comprobaciones": [
+    {
+      "nombre": "flechas nodales frente a la analítica",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "giros nodales frente a la analítica",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "M en extremos y centro de los elementos frente a la analítica",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "V en extremos y centro de los elementos frente a la analítica",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "reacción en el empotramiento = 5wL/8",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "momento de empotramiento wL²/8 antihorario",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "reacción en el apoyo = 3wL/8",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "u_X = 0 en todos los nudos (sin carga axial)",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "energía: U − ½fᵀu = Σ w²L_e⁵/(1440EI) (error de la solución particular)",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "M = 0 en x = 2.0 m (extremo articulado o libre)",
+      "categoria": "contorno",
+      "cumple": true
+    },
+    {
+      "nombre": "M < 0 en el empotramiento",
+      "categoria": "signos",
+      "cumple": true
+    },
+    {
+      "nombre": "K simétrica bit a bit",
+      "categoria": "rigidez",
+      "cumple": true
+    },
+    {
+      "nombre": "K reducida de rango completo",
+      "categoria": "rigidez",
+      "cumple": true
+    },
+    {
+      "nombre": "desplazamientos prescritos exactamente nulos",
+      "categoria": "contorno",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de fuerzas X (= Σ(Ku)_X)",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de fuerzas Y (= Σ(Ku)_Y)",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de momentos en el origen",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "Clapeyron: ½uᵀKu = ½fᵀu",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    }
+  ],
+  "resumen_comprobaciones": {
+    "verificacion_independiente": 8,
+    "consistencia_interna": 5,
+    "contorno": 2,
+    "signos": 1,
+    "rigidez": 2
+  }
+}

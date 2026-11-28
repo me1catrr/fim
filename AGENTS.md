@@ -232,6 +232,27 @@ Siempre debe existir una vía equivalente sin servicios de IA de pago.
 - Teclado, foco visible, contraste AA, etiquetas, alternativas textuales y
   movimiento reducido. No comunicar información solo mediante color.
   Toda página debe ser útil sin JavaScript.
+- **Política gráfica híbrida (ADR-014; decisión del profesor del
+  2026-11-28):**
+  - **SVG propio** es la base técnica para esquemas mecánicos, figuras de
+    ejercicios y diagramas de esfuerzos;
+  - **TikZ**, para diagramas matemáticos (se versionan el `.tex` y el SVG);
+  - **JS + SVG**, para simulaciones;
+  - **FigureLabs**, solo para ilustraciones conceptuales, históricas,
+    industriales y para la portada, siempre con revisión técnica. Nunca para
+    figuras con cotas o signos, ni como referencia numérica. No se le envían
+    fotografías privadas ni material de `privado/`;
+  - en todas las figuras: tokens `--fim-*`, escala legible en móvil,
+    accesibilidad, modo claro y oscuro, fuente editable, procedencia
+    registrada y ADR-010 y ADR-012 en lo mecánico;
+  - reutilizar antes que duplicar: la cadena TikZ con sellos de
+    `resistencia` y su registro de FigureLabs.
+  - Cada bloque conceptual importante lleva apoyo visual o interacción, sin
+    figuras decorativas.
+- Las bibliotecas que gestiona el runtime de Quarto (OJS, Plot, Inputs, d3
+  y MathJax) se cargan desde CDN (ADR-013, aceptado el 2026-11-28). Sin red,
+  cada interactivo conserva su alternativa textual. El JS propio de
+  `assets/js/` no añade dependencias externas.
 
 ## Historia y datos
 
@@ -396,10 +417,17 @@ científicos separados.
   soliciten**. No sobrescribir trabajo ni reescribir historia.
 - No hacer push, publicar, activar workflows ni desplegar sin autorización
   expresa.
-- GitHub Pages no está activado. `.github/workflows/publish.yml` solo admite
-  ejecución manual desde `main` y bloquea ambos trabajos salvo que la variable
-  `ENABLE_PAGES` sea exactamente `true`. No quitar estas condiciones, habilitar
-  la variable ni configurar Pages sin permiso expreso.
+- **GitHub Pages está activado** desde el 2026-11-28, por autorización expresa
+  del profesor: <https://me1catrr.github.io/fim/>.
+  - Origen: GitHub Actions; variable `ENABLE_PAGES = true`.
+  - `.github/workflows/publish.yml` solo admite ejecución manual desde `main`,
+    repite toda la batería y valida el sitio antes de desplegar.
+  - Cada publicación nueva requiere autorización expresa: no lanzar el
+    workflow por iniciativa propia ni quitar sus condiciones.
+  - Para dejar de publicar: `ENABLE_PAGES = false` (no retira el sitio ya
+    publicado; para eso, desactivar Pages en Settings).
+- `main` está protegida (ruleset «Proteger main»): PR obligatorio y CI en
+  verde; sin force-push ni borrado (`planificacion/proteccion-main.md`).
 - Licencias **confirmadas por el propietario (2026-11-28)**:
   - `LICENSE`: MIT para el código propio (Julia, Python, JavaScript/TypeScript,
     Lua, Lean 4).

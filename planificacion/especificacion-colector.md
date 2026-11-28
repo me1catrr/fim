@@ -151,8 +151,6 @@ esfuerzos internos y correspondencia con CALFEM, está en
 
 En ejes propios: η = ξ² / (4f), con ξ ∈ [−W/2, W/2].
 
-| Parámetro | Símbolo | Relación | Clase |
-|:--|:--|:--|:--|
 | Parámetro | Símbolo | Valor de referencia | Clase y fuente |
 |:--|:--|:--|:--|
 | Apertura | W | 5,76 m | DOC-OP: LS-3 y EuroTrough ET150 (G-02, G-03). Price et al. (2002) dan 5,76 m; otra fuente da 5,77 m (discrepancia de 1 cm) |
@@ -190,7 +188,7 @@ atribuirle ningún dimensionado.
 | Propiedad | Valor | Clase | Nota |
 |:--|:--|:--|:--|
 | Material estructural | Acero estructural (S275 o S355) | HIP | SENERtrough usa acero al carbono (fuente secundaria, G-05); la calidad concreta no es pública |
-| Módulo de elasticidad E | 210 GPa | NOR | CTE DB SE-A, tabla 4.1 (D-07); vigencia frente al Código Estructural pendiente |
+| Módulo de elasticidad E | 210 GPa | NOR | CTE DB SE-A, apartado 4.2 (D-07); vigencia frente al Código Estructural pendiente |
 | Coeficiente de Poisson ν | 0,3 | NOR | Ídem |
 | Módulo de cortante G | 81 GPa (≈ E / (2(1 + ν))) | NOR | Ídem |
 | Densidad ρ | 7850 kg/m³ | NOR | Ídem |

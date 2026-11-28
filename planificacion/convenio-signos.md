@@ -18,7 +18,7 @@ Fase 0 · 2026-11-27; revisado y **aceptado por el profesor el 2026-11-28**
 |:--|:--|:--|:--|
 | Tensiones | Tracción positiva; σ_ij es la componente en la dirección j sobre el plano de normal i; positiva si apunta en el sentido positivo del eje en la cara de normal exterior positiva | `resistencia` (E01, `CLAUDE.md` §3; material del propio profesor) | Coherente con ERM-I; **mantener** |
 | Ejes de dibujo | Triedro dextrógiro. **Sección:** y hacia arriba, z hacia la izquierda, x (eje de la pieza) hacia el lector. **Alzado:** x a la derecha, y hacia arriba, z hacia el lector. Gravedad (0, −g, 0) | Profesor (2026-11-28) | Fijado |
-| Giros y momentos nodales | Positivos en sentido antihorario (alrededor de +z) | Habitual en cálculo matricial y en CALFEM | Propuesta |
+| Giros y momentos nodales | Positivos en sentido antihorario en el plano del dibujo: alrededor de +z en el alzado (plano x–y) y alrededor de +x en el plano transversal y–z (ADR-012) | Habitual en cálculo matricial y en CALFEM | Propuesta |
 | Ejes locales de barra | x̄ de i a j; ȳ = x̄ girado 90° antihorario | Igual que CALFEM (`beam2e`, `beam2s`) | Propuesta |
 | Acciones y desplazamientos nodales | Positivos según x̄, ȳ y giro antihorario en **ambos** extremos | Cálculo matricial | Propuesta |
 | Axil N | Positivo a tracción | ERM-I (tracción positiva) | Propuesta, consistente |

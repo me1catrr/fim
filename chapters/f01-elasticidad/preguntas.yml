@@ -1,0 +1,237 @@
+# Banco de preguntas de F01 · Elasticidad y Mecánica del Medio Continuo.
+# Contrato: _extensions/fim/README.md (pregunta.lua). Microevaluación formativa:
+# intentos ilimitados (sin `intentos`), retroalimentación en cada opción,
+# solución explicada y cifras desde data/referencia/f01.json (`fuente`).
+# Los enunciados no contienen cifras: los datos se dan en el texto del capítulo
+# con el shortcode `num`, justo antes de cada pregunta.
+# Estado científico: borrador-ia.
+preguntas:
+
+  # ---------------------------------------------------------------------------
+  # Antes de clase · test diagnóstico (autónomo, dentro de los 30 min)
+  # ---------------------------------------------------------------------------
+  - id: f01-d01
+    tipo: numerico
+    nivel: 1
+    duracion: 3
+    enunciado: >-
+      Con los datos de la barra de acero a tracción uniaxial dados arriba,
+      calcula la deformación longitudinal $\varepsilon_x$ en
+      **microdeformaciones** ($\mu\varepsilon$, es decir, en unidades de
+      $10^{-6}$). Escribe solo el número.
+    fuente: "f01 barra.eps_x_me"
+    tolrel: 0.01
+    pistas:
+      - "Hooke en 1D: $\\varepsilon_x = \\sigma_x / E$. Pasa $\\sigma$ y $E$ a Pa antes de dividir."
+    diagnosticos:
+      - caso: unidades
+        texto: >-
+          El orden de magnitud no cuadra por un factor $10^{\pm 3}$ o
+          $10^{\pm 6}$: o has dejado la deformación adimensional (pide
+          $\mu\varepsilon$) o has mezclado MPa con GPa.
+      - caso: signo
+        texto: "Una barra **traccionada** se alarga: $\\varepsilon_x > 0$ con el convenio de tracción positiva."
+      - caso: otro
+        texto: "Comprueba que usas $E$ del acero de la especificación y no $\\nu$ ni $G$."
+    solucion: >-
+      $\varepsilon_x = \sigma_x/E$, con $\sigma_x$ y $E$ en Pa; el resultado,
+      multiplicado por $10^{6}$, da las microdeformaciones. El valor numérico
+      está en el bloque plegable «Resultados de la barra», debajo del test.
+
+  - id: f01-d02
+    tipo: numerico
+    nivel: 1
+    duracion: 3
+    enunciado: >-
+      En la misma barra, ¿cuánto vale la deformación **transversal**
+      $\varepsilon_y$, en $\mu\varepsilon$?
+    fuente: "f01 barra.eps_y_me"
+    tolrel: 0.01
+    pistas:
+      - "Efecto Poisson: $\\varepsilon_y = -\\nu\\,\\varepsilon_x$."
+    diagnosticos:
+      - caso: signo
+        texto: >-
+          Has olvidado el signo: al estirarse, la barra **se estrecha**, así
+          que $\varepsilon_y < 0$.
+      - caso: unidades
+        texto: "Revisa el factor $10^{6}$ entre la deformación adimensional y las microdeformaciones."
+      - caso: otro
+        texto: >-
+          ¿Has dividido entre $\nu$ en lugar de multiplicar, o has
+          intercambiado $E$ y $\nu$? El coeficiente de Poisson es
+          adimensional y menor que $1/2$.
+    solucion: >-
+      $\varepsilon_y = -\nu\,\varepsilon_x$: la contracción lateral es una
+      fracción $\nu$ del alargamiento y de signo contrario.
+
+  - id: f01-d03
+    tipo: opcion
+    nivel: 1
+    duracion: 2
+    enunciado: >-
+      En un punto, el vector tensión sobre el plano de normal unitaria
+      $\mathbf n$ es…
+    opciones:
+      - texto: "$\\mathbf t = \\boldsymbol\\sigma\\,\\mathbf n$ (fórmula de Cauchy)"
+        correcta: true
+        feedback: >-
+          Correcto. Con $\boldsymbol\sigma$ simétrico, $t_j = \sigma_{ij} n_i =
+          \sigma_{ji} n_i$. Es lo que estudiaste en ERM-I y en el Bloque II.
+      - texto: "$\\mathbf t = \\boldsymbol\\sigma : \\mathbf n$, un escalar"
+        feedback: >-
+          No: la doble contracción no tiene sentido entre un tensor de 2.º
+          orden y un vector, y $\mathbf t$ es un **vector** (tiene parte normal
+          y parte tangencial).
+      - texto: "$\\mathbf t = \\mathbf n / \\boldsymbol\\sigma$"
+        feedback: "No existe la división por un tensor; además, las unidades no serían de tensión."
+    solucion: >-
+      $\mathbf t = \boldsymbol\sigma\mathbf n$. Su componente normal es
+      $\sigma_n = \mathbf t\cdot\mathbf n$ y la tangencial,
+      $\boldsymbol\tau = \mathbf t - \sigma_n\mathbf n$. Si dudas, repasa el
+      material de recuperación de F00.
+
+  - id: f01-d04
+    tipo: reflexion
+    nivel: 2
+    duracion: 3
+    enunciado: >-
+      Hooke enunció su ley para muelles y alambres: una fuerza y un
+      alargamiento. ¿Qué **hipótesis** hacen falta para pasar de esa relación
+      unidimensional a una relación entre los tensores $\boldsymbol\sigma$ y
+      $\boldsymbol\varepsilon$ de un sólido? Escribe al menos tres antes de
+      abrir la solución.
+    solucion: >-
+      (1) **Pequeñas deformaciones**, para usar el tensor lineal
+      $\boldsymbol\varepsilon$; (2) **linealidad**: cada componente de
+      $\boldsymbol\sigma$ es combinación lineal de las de
+      $\boldsymbol\varepsilon$, sin deformaciones previas ni plasticidad;
+      (3) **isotropía**: la respuesta no depende de la dirección; las
+      simetrías y la existencia de energía reducen las 81 constantes a 21, y
+      la isotropía a dos ($E$ y $\nu$, o $\lambda$ y $\mu$);
+      (4) **homogeneidad**: las mismas constantes en todos los puntos;
+      (5) la deformación lateral (efecto Poisson), que el muelle de Hooke no
+      contempla, y el acoplamiento cortante–distorsión ($\tau = G\gamma$).
+      En clase se discute qué hipótesis cumple el acero del colector.
+
+  # ---------------------------------------------------------------------------
+  # 08 · Autoevaluación (final de la sesión, 9 min; tipo evaluacion-formativa)
+  # ---------------------------------------------------------------------------
+  - id: f01-a01
+    tipo: opcion
+    nivel: 2
+    clase: true
+    duracion: 2
+    enunciado: >-
+      Una chapa delgada, con sus dos caras libres, se carga en su plano. ¿Qué
+      hipótesis y qué matriz constitutiva corresponden?
+    opciones:
+      - texto: "Tensión plana: $\\sigma_z = 0$ y $\\varepsilon_z \\neq 0$; $D_{11} = E/(1-\\nu^2)$"
+        correcta: true
+        feedback: >-
+          Correcto: las caras libres imponen $\boldsymbol\sigma\mathbf e_z =
+          \mathbf 0$ (condición natural) y, por ser delgada, se admite en todo
+          el espesor. El espesor cambia: $\varepsilon_z = -\nu(\varepsilon_x +
+          \varepsilon_y)/(1-\nu)$.
+      - texto: "Deformación plana: $\\varepsilon_z = 0$ y $\\sigma_z \\neq 0$"
+        feedback: >-
+          Es el caso contrario: un sólido **largo** coartado según $z$ (un
+          muro, un túnel). En una chapa delgada nada impide que cambie el
+          espesor. Confundirlas sobrestima la rigidez.
+      - texto: "Ninguna: hay que usar la ley tridimensional completa sin simplificar"
+        feedback: >-
+          La ley 3D siempre es válida, pero la hipótesis de tensión plana es
+          exacta en las caras y muy buena en todo el espesor de una chapa
+          delgada: es la simplificación adecuada.
+    solucion: "Tensión plana, con la matriz $\\mathbf D$ de tensión plana. Repasa el apartado 3.7."
+
+  - id: f01-a02
+    tipo: vf
+    nivel: 1
+    clase: true
+    razonado: si
+    respuesta: f
+    duracion: 2
+    enunciado: >-
+      Si en un punto todas las componentes del tensor de deformaciones son
+      nulas, los desplazamientos de ese entorno también son nulos.
+    razonamiento: >-
+      $\boldsymbol\varepsilon = \mathbf 0$ solo dice que el entorno **no se
+      deforma**. Puede trasladarse y girar como un sólido rígido: esa parte
+      del gradiente es el giro $\boldsymbol\omega$, antisimétrico. Por eso hay
+      que impedir los movimientos de sólido rígido con condiciones esenciales
+      suficientes.
+    solucion: "Falso: queda el movimiento de sólido rígido (traslación y giro $\\boldsymbol\\omega$). Repasa el apartado 3.1."
+
+  - id: f01-a03
+    tipo: opcion
+    nivel: 2
+    clase: true
+    duracion: 2
+    enunciado: >-
+      Para el empotramiento del brazo del colector en la estructura de
+      torsión (especificación §7), ¿qué tipo de condición de contorno es?
+    opciones:
+      - texto: "Esencial (de desplazamientos): $\\mathbf u = \\mathbf 0$ en la unión"
+        correcta: true
+        feedback: >-
+          Correcto: se prescribe el desplazamiento (y, en el modelo de viga,
+          el giro). Elimina los movimientos de sólido rígido.
+      - texto: "Natural (de tensiones): $\\boldsymbol\\sigma\\mathbf n = \\mathbf 0$ en la unión"
+        feedback: >-
+          No: $\boldsymbol\sigma\mathbf n = \mathbf 0$ es una superficie
+          **libre**. En el empotramiento aparecen reacciones: la tensión no es
+          un dato, es una incógnita.
+      - texto: "Ambas a la vez, en todas las componentes"
+        feedback: >-
+          En cada punto del contorno y en cada dirección se prescribe **una**
+          de las dos, desplazamiento o tensión, nunca ambas: el problema
+          quedaría sobredeterminado.
+    solucion: "Esencial. Las caras libres del alma son naturales con $\\bar{\\mathbf t} = \\mathbf 0$ y el apoyo de un espejo, natural con la carga que transmite. Repasa el apartado 3.6."
+
+  - id: f01-a04
+    tipo: opcion
+    nivel: 3
+    clase: true
+    duracion: 2
+    enunciado: >-
+      En un punto en tensión plana, $\sigma_1 > \sigma_2 > 0$ en el plano y
+      $\sigma_z = 0$. ¿Dónde está la tensión tangencial máxima?
+    opciones:
+      - texto: "En el plano, con valor $(\\sigma_1 - \\sigma_2)/2$"
+        feedback: >-
+          Es el radio del círculo del plano, pero no es el mayor: con las dos
+          principales del mismo signo, el círculo que contiene $\sigma_z = 0$
+          es más grande.
+      - texto: "En planos que contienen la dirección 2 y forman 45° con 1 y con $z$; vale $\\sigma_1/2$"
+        correcta: true
+        feedback: >-
+          Correcto: los principales 3D son $\sigma_1 \geq \sigma_2 \geq 0$ y
+          $\tau_{\max} = (\sigma_1 - 0)/2$. Es el error clásico de quedarse en
+          el círculo 2D; lo comprobaste en el interactivo P01.
+      - texto: "Es nula, porque $\\sigma_z = 0$"
+        feedback: "$\\sigma_z = 0$ hace que $z$ sea dirección principal, no que se anulen las tangenciales de otros planos."
+    solucion: "$\\tau_{\\max} = \\sigma_1/2$, fuera del plano de la chapa. Repasa el interactivo P01 (apartado 04)."
+
+  - id: f01-a05
+    tipo: opcion
+    nivel: 2
+    clase: true
+    duracion: 1
+    enunciado: >-
+      Un compañero programa `matriz_constitutiva(:tension_plana, 0.3, 210e9)`.
+      ¿Qué ocurre con la implementación de FIM?
+    opciones:
+      - texto: "Lanza un error que sugiere que se han intercambiado $E$ y $\\nu$"
+        correcta: true
+        feedback: >-
+          Correcto: el orden es `(tipo, E, nu)`. La función detecta un
+          $E < 1$ Pa junto a un $\nu > 1$ y lo explica, en lugar de devolver
+          una matriz absurda.
+      - texto: "Devuelve una matriz con valores negativos"
+        feedback: "Sin la comprobación previa devolvería números sin sentido físico; por eso se valida la entrada."
+      - texto: "Funciona igual, porque el orden de los argumentos no importa"
+        feedback: "En Julia los argumentos posicionales se asignan por orden: `E = 0.3` y `nu = 210e9`."
+    solucion: >-
+      Error razonado. Los tests independientes y la validación de entradas
+      son parte de la verificación. Repasa los apartados 6.3 y 3.5.
