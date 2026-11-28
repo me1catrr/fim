@@ -1,0 +1,929 @@
+---
+title: "F01 · Elasticidad y Mecánica del Medio Continuo"
+subtitle: "¿Cómo describir la deformación de un sólido y relacionarla con su estado tensional?"
+capitulo-id: F01
+preguntas: preguntas.yml
+resources:
+  - ../../data/referencia/f01.json
+---
+
+*F01 · Elasticidad y Mecánica del Medio Continuo — 4 h presenciales · 3 h 30 min de trabajo posterior* (cifras de `temario.toml`).
+
+**Entregable:** E01 · Materiales y comportamiento elástico del colector.
+
+## 01 · Objetivos de aprendizaje
+
+Al terminar la sesión y el trabajo posterior serás capaz de:
+
+1. **Calcular** el tensor de deformaciones infinitesimales y el giro local a partir de un campo de desplazamientos, e **interpretar** cada componente (alargamientos y distorsiones).
+2. **Formular** la ley de Hooke generalizada de un material isótropo en forma de Lamé y de flexibilidad, y **relacionar** $E$, $\nu$, $G$, $\lambda$ y $K$.
+3. **Plantear** el problema de contorno de la elasticidad lineal: equilibrio, compatibilidad, constitutivas y condiciones **esenciales** y **naturales**.
+4. **Elegir y justificar** la hipótesis de tensión plana o de deformación plana, y **construir** la matriz constitutiva $\mathbf D$ correspondiente.
+5. **Programar y verificar** en Julia el paso deformación → tensión → valores principales, contrastándolo con soluciones manuales y casos límite.
+6. **Aplicar** todo lo anterior al material del colector (E01) y **comprobar** la coherencia de la hipótesis elástica lineal.
+
+Competencias de la guía de FIM a las que contribuye: conocimientos científicos de la ingeniería (mecánica de medios continuos), cálculo de estructuras y uso de las TIC. Corresponde a los temas T3 (análisis de la deformación) y T4 (relación tensión–deformación) de ERM-II; los temas T1–T2 (tensión en el espacio y estado plano) son previos y aquí solo se usan como verificación.
+
+## 02 · Antes de venir a clase
+
+::: antes
+**30 minutos de trabajo autónomo.** Lee este apartado, la ficha histórica sobre Hooke y haz el test diagnóstico. Si fallas alguna pregunta, repasa el material de recuperación de F00 (tensor de tensiones, Hooke en 1D, Mohr en 2D) antes de la sesión.
+:::
+
+**Lo que ya sabes.** En ERM-I y en el Bloque II de FIM has trabajado con el **tensor de tensiones** $\boldsymbol\sigma$ en un punto, la fórmula de Cauchy $\mathbf t = \boldsymbol\sigma\mathbf n$, las tensiones principales y los círculos de Mohr, y con la ley de Hooke en una dimensión, $\sigma = E\varepsilon$, con el efecto Poisson. Hoy no repetimos eso: lo **completamos** con la otra mitad del problema, cómo se **deforma** el sólido, y con la ley que une ambas mitades en tres dimensiones.
+
+**Por qué importa en el proyecto.** El brazo del colector es una pieza de chapa de acero. Para saber si trabaja en régimen elástico y cuánto se deforma, necesitamos el material (E01), la relación entre lo que se puede medir (deformaciones, con galgas extensométricas) y lo que se compara con el límite del material (tensiones), y la hipótesis plana adecuada. Todo eso se usará después en las vigas de F02, en la hiperestática de F03 y en la matriz $\mathbf D$ de los elementos finitos de F05.
+
+::: {.historia titulo="Ut tensio, sic vis: Robert Hooke y los muelles"}
+Robert Hooke era desde 1662 el *Curator of Experiments* de la Royal Society de Londres, encargado de preparar las demostraciones experimentales de sus sesiones. En 1678 publicó *Lectures de potentia restitutiva, or of spring*, impresa para John Martyn, impresor de la Royal Society. Allí afirma que la fuerza de cualquier muelle está en la misma proporción que su extensión, y lo resume en latín: *ut tensio, sic vis* («como la extensión, así la fuerza»). Él mismo explica que había adelantado la idea en forma de anagrama, una práctica de la época para asegurarse la prioridad sin revelar el descubrimiento.
+
+**El problema de origen** era práctico: los muelles y, en particular, el muelle del volante de los relojes de bolsillo, cuya regularidad dependía de que la fuerza recuperadora fuese proporcional al desplazamiento.
+
+**Conexión con este capítulo.** La ley de Hooke original relaciona una **fuerza** con un **alargamiento** de un cuerpo concreto: es una *rigidez*, $F = k\,\delta$, que depende de la geometría. Pasar a una ley del **material**, entre tensiones y deformaciones, y después a tres dimensiones exigió más de un siglo de trabajo (Navier, Cauchy, Lamé y Clapeyron; véase el apartado 09) y varias hipótesis que hoy damos por supuestas.
+
+::: reflexion
+¿Qué hipótesis hacen falta para pasar de $F = k\,\delta$ a una relación entre los tensores $\boldsymbol\sigma$ y $\boldsymbol\varepsilon$? Lo trabajas en la última pregunta del test diagnóstico.
+:::
+
+::: fuentes
+- R. Hooke, *Lectures de potentia restitutiva, or of spring*, Londres, John Martyn, 1678. Facsímil y OCR: <https://archive.org/details/bim_early-english-books-1641-1700_lectures-de-potentia-res_hooke-robert_1678> (consultado el 28/11/2026; la frase y el anagrama aparecen en el OCR del facsímil, con errores de reconocimiento). Registro H-02.
+- The Royal Society, «History of the Royal Society»: <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026): nombramiento de Hooke como *Curator of Experiments* hacia 1662.
+- La primera publicación del anagrama, que Hooke sitúa al final de su descripción de los helioscopios (1676), **no se ha localizado todavía en el facsímil** y queda pendiente de comprobar.
+:::
+:::
+
+**Test diagnóstico** (≈ 11 min, sin nota). Una barra de acero de la especificación del colector ($E =$ {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, $\nu =$ {{< num f01 material.nu dec=1 >}}) trabaja a tracción uniaxial con $\sigma_x =$ {{< num f01 barra.sigma_MPa dec=0 unidad=MPa >}} (tensión sintética, elegida para el ejemplo).
+
+{{< pregunta f01-d01 >}}
+
+{{< pregunta f01-d02 >}}
+
+{{< pregunta f01-d03 >}}
+
+{{< pregunta f01-d04 >}}
+
+| Barra a tracción (SIN) | Valor |
+|:--|--:|
+| $\varepsilon_x$ | {{< num f01 barra.eps_x_me dec=1 >}}&nbsp;με |
+| $\varepsilon_y = \varepsilon_z$ | {{< num f01 barra.eps_y_me dec=1 >}}&nbsp;με |
+| Variación de volumen $\operatorname{tr}\boldsymbol\varepsilon$ | {{< num f01 barra.deformacion_volumetrica_me dec=1 >}}&nbsp;με |
+
+: Resultados de la barra del test (calculados en Julia; `data/referencia/f01.json`). {.striped}
+
+## 03 · Fundamentos y formulación
+
+::: durante
+**Sesión presencial.** Teoría y formulación en pizarra (75 min) con actividades breves intercaladas. Secuencia: principios físicos → formulación matemática → resolución manual. El guion de minutos está al final del capítulo.
+:::
+
+::: hipotesis
+En todo el capítulo:
+
+- **pequeños desplazamientos y pequeñas deformaciones**: $|\partial u_i/\partial x_j| \ll 1$, de modo que se confunden la configuración inicial y la deformada;
+- material **homogéneo, isótropo y elástico lineal**, sin tensiones ni deformaciones iniciales y sin efectos térmicos (los térmicos son ampliación);
+- análisis **estático**: las fuerzas de inercia se desprecian.
+
+Ámbito de validez: metales en régimen elástico, lejos del límite elástico y sin inestabilidades. Para el acero del colector se comprueba en E01.
+:::
+
+::: convenio
+**Signos (ADR-010):** tracción positiva. $\sigma_{ij}$ es la componente según $j$ de la tensión sobre el plano de normal $i$, positiva si apunta en el sentido positivo del eje en la cara de normal exterior positiva. Las distorsiones **ingenieriles** son $\gamma_{ij} = 2\varepsilon_{ij}$ ($i\neq j$), positivas si el ángulo recto entre las fibras $i$ y $j$ **disminuye**.
+
+**Ejes (ADR-012):** en este capítulo, $(x, y, z)$ son ejes cartesianos **del punto material**, declarados en cada problema. No son los ejes globales del colector (x según el eje de seguimiento, y vertical, z hacia la izquierda en la sección) ni el sistema computacional 2D; cuando se usan en el colector (E01), se dice explícitamente cómo se orientan.
+:::
+
+### 3.0 · Punto de partida
+
+Antes de empezar, cinco minutos para activar lo que ya sabes y detectar dudas del test diagnóstico. El profesor recoge en la pizarra las respuestas más frecuentes.
+
+::: {#f01-partida .ejercicio tipo="oral" nivel="1" clase="si" duracion="3"}
+En parejas: explica a tu compañero qué representan $\sigma_{xy}$ y $\sigma_{yx}$ en un cubo elemental, por qué son iguales y en qué se diferencia un **esfuerzo** ($N$, $V$, $M$) de una **tensión**.
+
+::: solucion
+$\sigma_{xy}$ es la componente según $y$ sobre la cara de normal $x$; $\sigma_{yx}$, la componente según $x$ sobre la cara de normal $y$. Son iguales por el **equilibrio de momentos** del elemento (sin pares distribuidos). Un esfuerzo es la **resultante** de las tensiones sobre toda una sección (fuerza o momento); una tensión es una fuerza por unidad de superficie en un punto y un plano.
+:::
+:::
+
+::: {#f01-partida-mohr .ejercicio tipo="opcion" nivel="1" clase="si" duracion="3" respuesta="2"}
+¿Para qué usaremos los círculos de Mohr en este capítulo?
+
+::: opciones
+1. Para calcular las tensiones principales en todos los problemas
+   - No es necesario: las calcularemos como valores propios del tensor (en Julia, con `principales`). Mohr es una representación, no el método de cálculo.
+2. Para **verificar** gráficamente los valores principales y localizar la tangencial máxima
+   - Correcto. Mohr y la tensión 3D son previos del Bloque II; aquí sirven para comprobar resultados y detectar errores (por ejemplo, olvidar el tercer círculo).
+3. Para obtener las deformaciones a partir de las tensiones
+   - Eso lo hace la ley constitutiva (3.5); Mohr no introduce información del material.
+:::
+
+::: solucion
+Como verificación. El método de cálculo es el problema de valores propios $\boldsymbol\sigma\mathbf v = \lambda\mathbf v$.
+:::
+:::
+
+### 3.1 · Del sólido rígido al sólido deformable
+
+Cada punto material, de posición inicial $\mathbf x$, pasa a $\mathbf x + \mathbf u(\mathbf x)$. El campo de **desplazamientos** $\mathbf u = (u_x, u_y, u_z)$ describe el movimiento, pero no todo movimiento deforma: una traslación o un giro de sólido rígido mueven los puntos sin cambiar distancias ni ángulos.
+
+Para separar ambas cosas se estudia cómo cambia $\mathbf u$ en el entorno de un punto. Con un desarrollo de Taylor de primer orden,
+
+$$
+\mathbf u(\mathbf x + \mathrm d\mathbf x) \approx \mathbf u(\mathbf x) + \mathbf H\,\mathrm d\mathbf x,
+$$ {#eq-gradiente}
+
+donde $\mathbf H$, con $H_{ij} = \partial u_i/\partial x_j$, es el **gradiente de desplazamientos**. Todo tensor de segundo orden se descompone en una parte simétrica y otra antisimétrica:
+
+$$
+\mathbf H = \boldsymbol\varepsilon + \boldsymbol\omega,\qquad
+\begin{aligned}
+\boldsymbol\varepsilon &= \tfrac12\left(\mathbf H + \mathbf H^{\mathsf T}\right),\\
+\boldsymbol\omega &= \tfrac12\left(\mathbf H - \mathbf H^{\mathsf T}\right).
+\end{aligned}
+$$ {#eq-descomposicion}
+
+La parte antisimétrica $\boldsymbol\omega$ es un **giro infinitesimal** del entorno, que no deforma; la simétrica $\boldsymbol\varepsilon$ es el **tensor de deformaciones**. La descomposición solo es válida si $|H_{ij}|\ll 1$: con giros grandes, un giro rígido produciría $\boldsymbol\varepsilon \neq \mathbf 0$ y habría que usar medidas no lineales (apartado 09).
+
+::: {#f01-giro-rigido .ejercicio tipo="opcion" nivel="1" clase="si" duracion="2" respuesta="3"}
+Un sólido gira como rígido un ángulo pequeño $\theta$ alrededor del eje $z$: $u_x = -\theta y$, $u_y = \theta x$, $u_z = 0$. ¿Qué afirmación es correcta?
+
+::: opciones
+1. $\boldsymbol\varepsilon \neq \mathbf 0$, porque los puntos se mueven
+   - Moverse no es deformarse: hay que mirar si cambian las distancias, y en un giro rígido no cambian.
+2. $\mathbf H = \mathbf 0$, porque no hay deformación
+   - No: $H_{xy} = -\theta$ y $H_{yx} = \theta$. El gradiente no es nulo; lo que se anula es su parte simétrica.
+3. $\mathbf H$ es antisimétrico, $\boldsymbol\varepsilon = \mathbf 0$ y $\omega_{yx} = \theta$
+   - Correcto: todo el gradiente es giro. Por eso un sólido sin apoyos suficientes tiene movimientos sin deformación (y en F04, una matriz de rigidez singular).
+:::
+
+::: solucion
+$\mathbf H = \begin{pmatrix} 0 & -\theta & 0\\ \theta & 0 & 0\\ 0&0&0\end{pmatrix}$ es antisimétrico, así que $\boldsymbol\varepsilon = \mathbf 0$ y $\boldsymbol\omega = \mathbf H$. Válido solo para $\theta$ pequeño.
+:::
+:::
+
+### 3.2 · Tensor de deformaciones
+
+En componentes,
+
+$$
+\varepsilon_{ij} = \frac12\left(\frac{\partial u_i}{\partial x_j} + \frac{\partial u_j}{\partial x_i}\right)
+$$ {#eq-deformaciones}
+
+y, con las distorsiones ingenieriles,
+
+$$
+\boldsymbol\varepsilon =
+\begin{pmatrix}
+\varepsilon_x & \tfrac12\gamma_{xy} & \tfrac12\gamma_{xz}\\
+\tfrac12\gamma_{xy} & \varepsilon_y & \tfrac12\gamma_{yz}\\
+\tfrac12\gamma_{xz} & \tfrac12\gamma_{yz} & \varepsilon_z
+\end{pmatrix}.
+$$
+
+**Significado físico.** Con $\mathbf n$ y $\mathbf m$ unitarios y ortogonales:
+
+- **alargamiento unitario** de la fibra de dirección $\mathbf n$: $\varepsilon_n = \mathbf n^{\mathsf T}\boldsymbol\varepsilon\,\mathbf n$; las componentes diagonales son los alargamientos de las fibras según los ejes;
+- **distorsión angular** entre las fibras $\mathbf n$ y $\mathbf m$: $\gamma_{nm} = 2\,\mathbf n^{\mathsf T}\boldsymbol\varepsilon\,\mathbf m$, la disminución del ángulo recto que forman;
+- **variación unitaria de volumen**: $e = \operatorname{tr}\boldsymbol\varepsilon = \varepsilon_x + \varepsilon_y + \varepsilon_z$.
+
+$\boldsymbol\varepsilon$ es un tensor simétrico como $\boldsymbol\sigma$: tiene **deformaciones principales** (valores propios) y direcciones principales en las que no hay distorsión, y cambia de ejes con $\boldsymbol\varepsilon' = \mathbf Q\boldsymbol\varepsilon\mathbf Q^{\mathsf T}$. Todo lo que sabes de $\boldsymbol\sigma$ se traslada, con un cuidado: **la componente de fuera de la diagonal es $\gamma/2$, no $\gamma$**.
+
+Ejemplo (el del problema resuelto 1, datos sintéticos): $u_x = a x + b y$, $u_y = c x + d y$, con $a =$ {{< num f01 pr1.a_me dec=0 >}}&nbsp;με, $b =$ {{< num f01 pr1.b_me dec=0 >}}&nbsp;με, $c =$ {{< num f01 pr1.c_me dec=0 >}}&nbsp;με y $d =$ {{< num f01 pr1.d_me dec=0 >}}&nbsp;με (en unidades de $10^{-6}$, adimensionales).
+
+::: {#f01-gamma .ejercicio tipo="numerico" nivel="1" clase="si" duracion="3" fuente="f01 pr1.gamma_xy_me" tolrel="0.01"}
+Con el campo anterior, calcula la distorsión **ingenieril** $\gamma_{xy}$ en microdeformaciones (escribe solo el número).
+
+::: {.diagnostico caso="factor" factor="0.5"}
+Has dado $\varepsilon_{xy} = \gamma_{xy}/2$, la componente del tensor. La distorsión ingenieril es el doble: $\gamma_{xy} = \partial u_x/\partial y + \partial u_y/\partial x$.
+:::
+
+::: {.diagnostico caso="unidades"}
+Pide microdeformaciones: si has dejado el resultado adimensional, multiplícalo por $10^{6}$.
+:::
+
+::: {.diagnostico caso="otro"}
+¿Has restado en lugar de sumar? $b - c$ (con signo) es el doble del **giro** $\omega_{xy}$, no la distorsión.
+:::
+
+::: solucion
+$\gamma_{xy} = \dfrac{\partial u_x}{\partial y} + \dfrac{\partial u_y}{\partial x} = b + c =$ {{< num f01 pr1.gamma_xy_me dec=0 >}}&nbsp;με. El giro es $\omega_{yx} = (c - b)/2 =$ {{< num f01 pr1.omega_z_urad dec=0 >}}&nbsp;μrad: horario, es decir, negativo alrededor de $z$.
+:::
+:::
+
+### 3.3 · Compatibilidad de las deformaciones
+
+Dado $\mathbf u$, las seis componentes de $\boldsymbol\varepsilon$ salen derivando. El problema inverso no siempre tiene solución: seis funciones $\varepsilon_{ij}$ arbitrarias no proceden, en general, de tres funciones $u_i$. Tienen que cumplir las **ecuaciones de compatibilidad** (Saint-Venant), que en el plano se reducen a una:
+
+$$
+\frac{\partial^2 \varepsilon_x}{\partial y^2} + \frac{\partial^2 \varepsilon_y}{\partial x^2} = \frac{\partial^2 \gamma_{xy}}{\partial x\,\partial y}.
+$$ {#eq-compatibilidad}
+
+Físicamente: el sólido, después de deformarse, sigue siendo continuo, sin huecos ni solapes. En F03 aparecerá la misma idea a escala de estructura: cuando el equilibrio no basta, la **compatibilidad** de desplazamientos da las ecuaciones que faltan.
+
+::: {#f01-compatibilidad .ejercicio tipo="opcion" nivel="2" clase="si" duracion="2" respuesta="2"}
+Un campo plano tiene $\varepsilon_x = k y^2$, $\varepsilon_y = 0$ y $\gamma_{xy} = 0$, con $k \neq 0$. ¿Es compatible?
+
+::: opciones
+1. Sí: cualquier campo de deformaciones es compatible
+   - No: seis funciones $\varepsilon_{ij}$ cualesquiera no salen, en general, de un campo $\mathbf u$ continuo.
+2. No: el primer miembro de la ecuación de compatibilidad vale $2k$ y el segundo, $0$
+   - Correcto. No existe un campo $\mathbf u$ continuo que produzca esas deformaciones: las fibras no «encajarían».
+3. Sí, porque $\gamma_{xy} = 0$ y entonces no hay nada que comprobar
+   - La ecuación también relaciona $\varepsilon_x$ y $\varepsilon_y$: con $\gamma_{xy} = 0$ exige $\partial^2\varepsilon_x/\partial y^2 + \partial^2\varepsilon_y/\partial x^2 = 0$.
+:::
+
+::: solucion
+$\partial^2\varepsilon_x/\partial y^2 = 2k \neq 0 = \partial^2\gamma_{xy}/\partial x\partial y$. Incompatible. Un campo lineal en $x$ e $y$, como el del ejemplo de 3.2, siempre es compatible, porque todas las segundas derivadas se anulan.
+:::
+:::
+
+### 3.4 · Tensión en un punto y equilibrio interno
+
+Del estado de tensiones solo necesitamos recordar, como **verificación**, lo que ya conoces del Bloque II: la fórmula de Cauchy $\mathbf t = \boldsymbol\sigma\mathbf n$, la simetría $\sigma_{ij} = \sigma_{ji}$, los valores principales $\sigma_1 \ge \sigma_2 \ge \sigma_3$ y la tangencial máxima $\tau_{\max} = (\sigma_1 - \sigma_3)/2$, radio del mayor círculo de Mohr.
+
+Lo nuevo es que $\boldsymbol\sigma$ varía de un punto a otro. El equilibrio de un elemento diferencial con fuerzas por unidad de volumen $\mathbf b$ da las **ecuaciones de equilibrio interno** (Navier–Cauchy):
+
+$$
+\frac{\partial \sigma_{ij}}{\partial x_j} + b_i = 0 \quad (i = x, y, z),
+$$ {#eq-equilibrio}
+
+con suma en $j$; por ejemplo, según $x$:
+
+$$
+\frac{\partial \sigma_x}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z} + b_x = 0 .
+$$
+
+Son tres ecuaciones para seis componentes de tensión: el equilibrio **no basta** para conocer $\boldsymbol\sigma$ en un sólido. Hace falta la cinemática y el material.
+
+::: {#f01-simetria .ejercicio tipo="vf" nivel="1" clase="si" razonado="si" respuesta="f" duracion="2"}
+La simetría $\sigma_{xy} = \sigma_{yx}$ se deduce del equilibrio de **fuerzas** del elemento diferencial.
+
+::: razonamiento
+Se deduce del equilibrio de **momentos**: las tangenciales de caras opuestas forman pares que deben equilibrarse. El equilibrio de fuerzas da las tres ecuaciones de @eq-equilibrio.
+:::
+
+::: solucion
+Falso. Equilibrio de momentos (en ausencia de pares distribuidos).
+:::
+:::
+
+### 3.5 · Ley de Hooke generalizada: material isótropo
+
+La relación lineal más general entre dos tensores simétricos de segundo orden tiene, en principio, 81 coeficientes, que se reducen a 21 por simetrías y existencia de energía. Si el material es **isótropo** (la respuesta no depende de la dirección), quedan **dos** constantes. En forma de **Lamé**:
+
+$$
+\boldsymbol\sigma = \lambda\,(\operatorname{tr}\boldsymbol\varepsilon)\,\mathbf I + 2\mu\,\boldsymbol\varepsilon,
+$$ {#eq-lame}
+
+con las constantes de Lamé
+
+$$
+\lambda = \frac{E\nu}{(1+\nu)(1-2\nu)},\qquad
+\mu = G = \frac{E}{2(1+\nu)} .
+$$
+
+Y en forma de **flexibilidad**, que generaliza lo que conoces en 1D:
+
+$$
+\boldsymbol\varepsilon = \frac{1+\nu}{E}\,\boldsymbol\sigma - \frac{\nu}{E}\,(\operatorname{tr}\boldsymbol\sigma)\,\mathbf I ,
+$$ {#eq-flexibilidad}
+
+que en componentes da, por ejemplo,
+
+$$
+\varepsilon_x = \frac{\sigma_x - \nu(\sigma_y + \sigma_z)}{E},\qquad
+\gamma_{xy} = \frac{\tau_{xy}}{G}.
+$$
+
+Consecuencias que conviene ver en las ecuaciones:
+
+- las **tensiones normales** solo producen alargamientos y las **tangenciales** solo distorsiones: en un material isótropo, las direcciones principales de $\boldsymbol\sigma$ y de $\boldsymbol\varepsilon$ coinciden;
+- la parte esférica obedece a $p = -K\operatorname{tr}\boldsymbol\varepsilon$, con el **módulo de compresibilidad** $K = E/[3(1-2\nu)] = \lambda + \tfrac23\mu$;
+- para que la energía de deformación sea positiva (3.8) hace falta $E > 0$ y $-1 < \nu < \tfrac12$. Con $\nu \to \tfrac12$, $\lambda$ y $K$ tienden a infinito: material **incompresible**.
+
+::: {.clase-dato clase="NOR"}
+**Acero estructural de la especificación del colector (§5):** $E =$ {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, $\nu =$ {{< num f01 material.nu dec=1 >}}, $G =$ {{< num f01 material.G_cte_GPa dec=0 unidad=GPa >}} (tabulado) y $f_y =$ {{< num f01 material.fy_MPa dec=0 unidad=MPa >}} para S275 con espesor de hasta 16 mm. Fuente: CTE DB SE-A, tabla 4.1 (registro D-07); la vigencia frente al Código Estructural está pendiente de confirmar.
+:::
+
+| Constante del acero (resultado numérico) | Valor |
+|:--|--:|
+| $\lambda$ (Lamé) | {{< num f01 material.lambda_GPa dec=1 unidad=GPa >}} |
+| $\mu = G = E/[2(1+\nu)]$ | {{< num f01 material.mu_GPa dec=2 unidad=GPa >}} |
+| $K = E/[3(1-2\nu)]$ | {{< num f01 material.K_GPa dec=0 unidad=GPa >}} |
+
+: Constantes elásticas derivadas del acero de la especificación (Julia, `f01.json`). {.striped}
+
+::: {#f01-modulo-g .ejercicio tipo="numerico" nivel="1" clase="si" duracion="3" fuente="f01 material.G_GPa" tolrel="0.001" unidad="GPa"}
+Calcula el módulo de cortante $G$ del acero a partir de $E$ y $\nu$ de la tabla anterior (cuatro cifras significativas).
+
+::: {.diagnostico caso="factor" factor="2"}
+Te falta el 2 del denominador: $G = E/[2(1+\nu)]$, no $E/(1+\nu)$.
+:::
+
+::: {.diagnostico caso="unidades"}
+Revisa las unidades: se pide en GPa (o escribe la unidad que uses, por ejemplo `80 769 MPa`).
+:::
+
+::: {.diagnostico caso="otro"}
+Si has escrito el valor tabulado del CTE, es correcto como dato, pero está **redondeado**: aquí se pide el que se obtiene de $E$ y $\nu$. Si no, comprueba que no has usado $E/[2(1-\nu)]$.
+:::
+
+::: solucion
+$G = \dfrac{E}{2(1+\nu)} =$ {{< num f01 material.G_GPa dec=2 unidad=GPa >}}. El CTE tabula {{< num f01 material.G_cte_GPa dec=0 unidad=GPa >}}: la diferencia, {{< num f01 material.G_dif_pct dec=2 >}}&nbsp;%, es un redondeo de la norma. Al programar, conviene **calcular** $G$ a partir de $E$ y $\nu$ para que las tres constantes sean coherentes, y comprobar la diferencia con el valor tabulado.
+:::
+:::
+
+::: {#f01-incompresible .ejercicio tipo="opcion" nivel="2" clase="si" duracion="2" respuesta="1"}
+Un caucho tiene $\nu$ muy próximo a $1/2$. ¿Qué ocurre con las constantes elásticas?
+
+::: opciones
+1. $\lambda$ y $K$ crecen sin límite, mientras que $G$ sigue siendo finito
+   - Correcto: el material apenas cambia de volumen ($\operatorname{tr}\boldsymbol\varepsilon \to 0$), pero se distorsiona con facilidad. Por eso los programas de elementos finitos necesitan formulaciones especiales para materiales casi incompresibles.
+2. $G$ se anula, porque el material es blando
+   - $G = E/[2(1+\nu)]$ no se anula si $\nu \to 1/2$; un caucho es blando porque su $E$ es pequeño, no por su $\nu$.
+3. Todas las constantes siguen finitas: $\nu = 1/2$ es un valor normal
+   - En $\nu = 1/2$ los denominadores $(1-2\nu)$ de $\lambda$ y $K$ se anulan: la implementación de FIM rechaza ese valor con un mensaje razonado.
+:::
+
+::: solucion
+$\lambda, K \to \infty$ y $G$ finito: incompresibilidad.
+:::
+:::
+
+### 3.6 · Problema de contorno: equilibrio y condiciones esenciales y naturales
+
+Con las ecuaciones anteriores, el problema de la elasticidad lineal queda completo. En cada punto del sólido hay **15 incógnitas** (3 desplazamientos, 6 deformaciones, 6 tensiones) y **15 ecuaciones**:
+
+| Ecuaciones | Número | Naturaleza |
+|:--|--:|:--|
+| Equilibrio interno, @eq-equilibrio | 3 | Estática |
+| Cinemática, @eq-deformaciones | 6 | Geometría |
+| Constitutivas, @eq-lame | 6 | Material |
+
+: Las 15 ecuaciones de campo de la elasticidad lineal. {.striped}
+
+Para que la solución sea única hacen falta **condiciones de contorno**. En cada punto del contorno $\Gamma$ y en cada dirección se prescribe **una** de dos cosas:
+
+- **condición esencial** (de desplazamientos), en $\Gamma_u$: $\mathbf u = \bar{\mathbf u}$. Ejemplo: un empotramiento, $\bar{\mathbf u} = \mathbf 0$;
+- **condición natural** (de tensiones), en $\Gamma_t$: $\boldsymbol\sigma\mathbf n = \bar{\mathbf t}$. Ejemplo: una superficie libre, $\bar{\mathbf t} = \mathbf 0$, o una carga distribuida conocida.
+
+Los nombres proceden de la formulación débil que verás en F05: las condiciones esenciales se imponen sobre el espacio de soluciones; las naturales aparecen «solas» en las ecuaciones integrales. En F04 se traducirán en grados de libertad **prescritos** (esenciales) y **cargas nodales** (naturales).
+
+Sustituyendo cinemática y constitutivas en el equilibrio se obtienen las **ecuaciones de Navier** en desplazamientos, $\mu\nabla^2\mathbf u + (\lambda+\mu)\nabla(\nabla\cdot\mathbf u) + \mathbf b = \mathbf 0$: tres ecuaciones en derivadas parciales que solo tienen solución analítica en casos sencillos. De ahí la necesidad de modelos simplificados (barras y vigas, F02) y de métodos numéricos (F04–F05).
+
+::: {#f01-contorno .ejercicio tipo="opcion" nivel="2" clase="si" duracion="3" respuesta="1,3"}
+Piensa en el brazo del colector como un sólido de chapa (especificación §3.4 y §7). Marca **todas** las afirmaciones correctas.
+
+::: opciones
+1. La unión con la estructura de torsión, modelada como empotramiento, es una condición **esencial**
+   - Correcto: se prescriben los desplazamientos ($\bar{\mathbf u} = \mathbf 0$). Sin ella, el brazo tendría movimientos de sólido rígido.
+2. En las caras libres del alma se prescribe $\mathbf u = \mathbf 0$
+   - No: en una cara libre lo conocido es la **tensión**, $\boldsymbol\sigma\mathbf n = \mathbf 0$; el desplazamiento es incógnita.
+3. El apoyo de un espejo sobre el brazo transmite una carga conocida: es una condición **natural** con $\bar{\mathbf t} \neq \mathbf 0$
+   - Correcto: el peso del espejo (especificación §8) es un dato de tensión o fuerza en el contorno.
+4. En el empotramiento se pueden prescribir a la vez $\mathbf u$ y $\boldsymbol\sigma\mathbf n$
+   - No: en cada dirección se prescribe una de las dos. La tensión en el empotramiento (la reacción) es un **resultado**.
+:::
+
+::: solucion
+1 y 3. La superficie libre del alma ($\boldsymbol\sigma\mathbf n = \mathbf 0$) es, además, la que justifica la hipótesis de **tensión plana** en E01.
+:::
+:::
+
+### 3.7 · Tensión plana y deformación plana
+
+Muchos problemas tienen una dirección, $z$, en la que algo se anula. Hay dos casos extremos, que **no son intercambiables**:
+
+::: {.table-responsive}
+| | Tensión plana | Deformación plana |
+|:--|:--|:--|
+| Geometría típica | Chapa o lámina **delgada** con caras libres | Sólido **largo** coartado según $z$ (muro, presa, túnel) |
+| Hipótesis | $\sigma_z = \tau_{xz} = \tau_{yz} = 0$ | $\varepsilon_z = \gamma_{xz} = \gamma_{yz} = 0$ |
+| Fuera del plano | $\varepsilon_z = -\dfrac{\nu}{1-\nu}(\varepsilon_x + \varepsilon_y) \neq 0$ | $\sigma_z = \nu(\sigma_x + \sigma_y) \neq 0$ |
+| $\mathbf D$ (con $\boldsymbol\varepsilon = [\varepsilon_x, \varepsilon_y, \gamma_{xy}]^{\mathsf T}$) | $\dfrac{E}{1-\nu^2}\begin{pmatrix}1&\nu&0\\ \nu&1&0\\ 0&0&\frac{1-\nu}{2}\end{pmatrix}$ | $\dfrac{E}{(1+\nu)(1-2\nu)}\begin{pmatrix}1-\nu&\nu&0\\ \nu&1-\nu&0\\ 0&0&\frac{1-2\nu}{2}\end{pmatrix}$ |
+
+: Estados planos: hipótesis y matriz constitutiva, $\boldsymbol\sigma = \mathbf D\boldsymbol\varepsilon$ en notación de Voigt (orden de `hooke` de CALFEM y de `matriz_constitutiva`). {.striped}
+:::
+
+Las dos se obtienen de la ley 3D: la deformación plana tomando las filas y columnas de $(x, y, xy)$ de la matriz 3D, y la tensión plana **eliminando** $\varepsilon_z$ con la condición $\sigma_z = 0$ (condensación estática; es lo que comprueban los tests de Julia). Para el acero:
+
+| Término de $\mathbf D$ (GPa) | Tensión plana | Deformación plana |
+|:--|--:|--:|
+| $D_{11} = D_{22}$ | {{< num f01 material.D_tp_11_GPa dec=1 >}} | {{< num f01 material.D_dp_11_GPa dec=1 >}} |
+| $D_{12}$ | {{< num f01 material.D_tp_12_GPa dec=1 >}} | {{< num f01 material.D_dp_12_GPa dec=1 >}} |
+| $D_{33} = G$ | {{< num f01 material.D_tp_33_GPa dec=1 >}} | {{< num f01 material.D_dp_33_GPa dec=1 >}} |
+
+: Matrices constitutivas del acero (Julia, `matriz_constitutiva`). {.striped}
+
+Con $\nu =$ {{< num f01 material.nu dec=1 >}}, la deformación plana es un {{< num f01 material.cociente_dp_tp_11 dec=3 >}} veces más rígida en $D_{11}$: confundir las hipótesis no es un matiz.
+
+::: {#f01-epsz .ejercicio tipo="numerico" nivel="2" clase="si" duracion="3" fuente="f01 pr1.eps_z_me" tolrel="0.01" tol="0.5"}
+Una chapa delgada con las caras libres sufre las deformaciones en su plano del ejemplo de 3.2 ($\varepsilon_x =$ {{< num f01 pr1.eps_x_me dec=0 >}}&nbsp;με, $\varepsilon_y =$ {{< num f01 pr1.eps_y_me dec=0 >}}&nbsp;με). ¿Cuánto vale $\varepsilon_z$, en με?
+
+::: {.diagnostico caso="signo"}
+Revisa el signo: si la chapa se estira en su plano, adelgaza ($\varepsilon_z < 0$ cuando $\varepsilon_x + \varepsilon_y > 0$).
+:::
+
+::: {.diagnostico caso="unidades"}
+Pide microdeformaciones, no la deformación adimensional.
+:::
+
+::: {.diagnostico caso="otro"}
+Si has puesto $\varepsilon_z = 0$, has supuesto **deformación plana**: en una chapa delgada nada impide que cambie el espesor. Si has usado $-\nu(\varepsilon_x + \varepsilon_y)$, te falta dividir entre $(1-\nu)$: esa fórmula valdría con $\sigma_x$ y $\sigma_y$ en lugar de las deformaciones.
+:::
+
+::: solucion
+Tensión plana: $\varepsilon_z = -\dfrac{\nu}{1-\nu}(\varepsilon_x + \varepsilon_y) =$ {{< num f01 pr1.eps_z_me dec=1 >}}&nbsp;με.
+:::
+:::
+
+### 3.8 · Energía de deformación
+
+Al deformarse, el sólido elástico almacena energía. Por unidad de volumen,
+
+$$
+W = \tfrac12\,\boldsymbol\sigma : \boldsymbol\varepsilon = \tfrac12\sum_{i,j}\sigma_{ij}\varepsilon_{ij},
+$$ {#eq-energia}
+
+es decir,
+
+$$
+\begin{aligned}
+W = \tfrac12\big(&\sigma_x\varepsilon_x + \sigma_y\varepsilon_y + \sigma_z\varepsilon_z\\
+&+ \tau_{xy}\gamma_{xy} + \tau_{xz}\gamma_{xz} + \tau_{yz}\gamma_{yz}\big),
+\end{aligned}
+$$
+
+en J/m³, que es lo mismo que Pa. Con la ley de Hooke, $W = \tfrac12\boldsymbol\varepsilon^{\mathsf T}\mathbf D\boldsymbol\varepsilon$ en notación de Voigt: $W > 0$ para toda deformación no nula si y solo si $\mathbf D$ es **definida positiva**, lo que exige $E > 0$ y $-1 < \nu < \tfrac12$. Esta energía es el punto de partida de los métodos energéticos de F02 (trabajos virtuales, Castigliano) y de la formulación débil de F05.
+
+::: {#f01-energia .ejercicio tipo="vf" nivel="2" clase="si" razonado="si" respuesta="f" duracion="2"}
+En un punto comprimido ($\sigma_x < 0$, resto nulo), la densidad de energía de deformación es negativa.
+
+::: razonamiento
+Con $\sigma_x < 0$ también $\varepsilon_x = \sigma_x/E < 0$, y el producto $\sigma_x\varepsilon_x$ es positivo. La energía elástica es una forma cuadrática definida positiva: no depende del signo de la carga.
+:::
+
+::: solucion
+Falso: $W = \sigma_x^2/(2E) > 0$.
+:::
+:::
+
+## 04 · Experimentación interactiva
+
+### P01 · Del estado de deformación a los círculos de Mohr
+
+Este interactivo calcula, en el navegador y con las mismas fórmulas que la biblioteca Julia, el estado tensional completo (tres dimensiones) de un punto a partir de sus deformaciones en el plano y de la hipótesis plana elegida, y dibuja los **tres** círculos de Mohr. Sirve para descubrir una relación que se olvida a menudo: **la tangencial máxima no siempre está en el plano de la chapa**. Sus valores se contrastan automáticamente con `data/referencia/f01.json` (`assets/js/tensiones.test.js`).
+
+::: {#f01-p01-prediccion .ejercicio tipo="prediccion" nivel="2" clase="si" duracion="2" desbloquea="p01-interactivo" respuesta="2"}
+**Predice antes de experimentar.** En una chapa en tensión plana, $\varepsilon_{\bar x} = \varepsilon_{\bar y} =$ {{< num f01 p01.eps0_me dec=0 >}}&nbsp;με y $\gamma_{\bar x\bar y} = 0$. ¿Dónde estará la tensión tangencial máxima?
+
+::: opciones
+1. No hay tangenciales: el estado es biaxial igual y en el plano todo es principal
+   - En el plano, sí: su círculo de Mohr se reduce a un punto. Pero hay planos inclinados respecto a la chapa…
+2. En planos a 45° que contienen una dirección del plano y forman 45° con la normal a la chapa; $\tau_{\max} = \sigma_x/2$
+   - Es tu predicción: compruébala con el interactivo y fíjate en qué círculo es el mayor.
+3. En el plano de la chapa, a 45° de $\bar x$, con $\tau_{\max} = \sigma_x$
+   - Es tu predicción: compruébala con el interactivo. Pista: en el plano, ¿cuánto vale el radio del círculo de Mohr si $\sigma_x = \sigma_y$ y $\tau = 0$?
+:::
+
+::: solucion
+Con $\sigma_{\bar x} = \sigma_{\bar y} > 0$ y $\sigma_z = 0$, los principales 3D son $\sigma_1 = \sigma_2 =$ {{< num f01 p01.tp_sigma_x_MPa dec=1 unidad=MPa >}} y $\sigma_3 = 0$, y $\tau_{\max} = (\sigma_1 - \sigma_3)/2 =$ {{< num f01 p01.tp_tau_max_MPa dec=1 unidad=MPa >}}, en planos que contienen una dirección del plano y forman 45° con la normal a la chapa. El círculo del plano es un punto.
+:::
+:::
+
+::: {#p01-interactivo}
+**Instrucciones.** El interactivo arranca con las deformaciones de la roseta de E01 (problema resuelto 2). Después:
+
+1. pon $\varepsilon_{\bar x} = \varepsilon_{\bar y} =$ {{< num f01 p01.eps0_me dec=0 >}}&nbsp;με y $\gamma = 0$ y comprueba tu predicción;
+2. cambia a **deformación plana** con las mismas deformaciones: ¿qué ocurre con $\sigma_z$ y con $\tau_{\max}$?;
+3. busca un estado en el que $\tau_{\max}$ salga del círculo del plano y otro en el que no, y formula la regla.
+
+```{ojs}
+//| echo: false
+import {estadoPunto, trazasMohr, fmt} from "../../assets/js/tensiones-p01.js"
+p01_ref = FileAttachment("../../data/referencia/f01.json").json()
+```
+
+```{ojs}
+//| echo: false
+viewof p01_ex = Inputs.range([-1000, 1000], {value: p01_ref.e01.eps_x_me, step: 10, label: "εx̄ (με)"})
+viewof p01_ey = Inputs.range([-1000, 1000], {value: p01_ref.e01.eps_y_me, step: 10, label: "εȳ (με)"})
+viewof p01_g = Inputs.range([-1000, 1000], {value: p01_ref.e01.gamma_xy_me, step: 10, label: "γx̄ȳ (με)"})
+viewof p01_tipo = Inputs.radio(new Map([["Tensión plana (σz = 0)", "tension_plana"], ["Deformación plana (εz = 0)", "deformacion_plana"]]), {value: "tension_plana", label: "Hipótesis"})
+```
+
+```{ojs}
+//| echo: false
+p01 = estadoPunto({ex: p01_ex, ey: p01_ey, gxy: p01_g}, p01_tipo, p01_ref.material.E, p01_ref.material.nu)
+p01_grafico = {
+  const l = p01.principalesMPa, m = p01.mohr, tr = trazasMohr(m);
+  const span = Math.max(l[0] - l[2], 10);
+  const xmin = Math.min(l[2], 0) - 0.12 * span, xmax = Math.max(l[0], 0) + 0.12 * span;
+  const ymax = Math.max(m.r13, 5) * 1.25;
+  const iz = [0, 1, 2].reduce((a, i) => Math.abs(l[i] - p01.sigmaMPa.z) < Math.abs(l[a] - p01.sigmaMPa.z) ? i : a, 0);
+  const nombres = ["σ₁", "σ₂", "σ₃"].map((s, i) => i === iz ? `${s} (z)` : s);
+  const svg = Plot.plot({
+    width: 620, aspectRatio: 1, marginLeft: 50, marginBottom: 42,
+    style: {fontSize: "14px", background: "transparent"},
+    x: {label: "σn (MPa)", labelAnchor: "center", domain: [xmin, xmax], grid: true},
+    y: {label: "τ (MPa)", domain: [0, ymax], grid: true},
+    marks: [
+      Plot.ruleY([0], {stroke: "currentColor"}),
+      Plot.ruleX([0], {stroke: "currentColor", strokeOpacity: 0.4}),
+      Plot.line(tr.c13, {x: "sn", y: "tau", stroke: "var(--fim-accent)", strokeWidth: 3}),
+      Plot.line(tr.c12, {x: "sn", y: "tau", stroke: "var(--fim-violeta)", strokeWidth: 2, strokeDasharray: "7 4"}),
+      Plot.line(tr.c23, {x: "sn", y: "tau", stroke: "var(--fim-sun)", strokeWidth: 2, strokeDasharray: "2 3"}),
+      Plot.dot(l.map((v, i) => ({x: v, y: 0, n: nombres[i]})), {x: "x", y: "y", r: 5, fill: "currentColor"}),
+      ...l.map((v, i) => Plot.text([{x: v, y: 0, n: nombres[i]}], {x: "x", y: "y", text: "n", dy: -12 - 16 * i, fill: "currentColor", fontWeight: 600})),
+      Plot.dot([{x: (l[0] + l[2]) / 2, y: m.r13}], {x: "x", y: "y", r: 6, symbol: "diamond", fill: "var(--fim-accent)"}),
+    ],
+  });
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `Tres círculos de Mohr. Principales ${fmt(l[0])}, ${fmt(l[1])} y ${fmt(l[2])} MPa; tangencial máxima ${fmt(p01.tauMaxMPa)} MPa.`);
+  return svg;
+}
+html`<div style="overflow-x:auto">${p01_grafico}</div>
+<p class="small">Leyenda (también por trazo): círculo grande σ₁–σ₃, línea continua gruesa; σ₁–σ₂, discontinua; σ₂–σ₃, punteada. El rombo marca τ<sub>máx</sub>. La etiqueta «(z)» señala el principal fuera del plano.</p>`
+```
+
+```{ojs}
+//| echo: false
+html`<div class="sim-lectura" aria-live="polite">
+<p><strong>${p01_tipo === "tension_plana" ? "Tensión plana" : "Deformación plana"}.</strong>
+σx̄ = ${fmt(p01.sigmaMPa.x)} MPa · σȳ = ${fmt(p01.sigmaMPa.y)} MPa · τx̄ȳ = ${fmt(p01.sigmaMPa.xy)} MPa ·
+σz = ${fmt(p01.sigmaMPa.z)} MPa · εz = ${fmt(p01.epsZMicro)} με.</p>
+<p>Principales: ${fmt(p01.principalesMPa[0])}; ${fmt(p01.principalesMPa[1])}; ${fmt(p01.principalesMPa[2])} MPa.
+τ<sub>máx</sub> = ${fmt(p01.tauMaxMPa)} MPa; radio del círculo del plano x̄ȳ = ${fmt(p01.tauPlanoMPa)} MPa.</p>
+<p><strong>${p01.tauMaxFueraDelPlano ? "La tangencial máxima está FUERA del plano de la chapa: el círculo grande contiene la dirección z." : "La tangencial máxima está en el plano x̄ȳ: el círculo del plano es el mayor."}</strong>
+Densidad de energía W = ${fmt(p01.W / 1000, 2)} kJ/m³.</p></div>`
+```
+:::
+
+**Sin JavaScript**, la misma información para los casos del guion (Julia, `f01.json`):
+
+::: {.table-responsive}
+| Caso | $\sigma_1$ | $\sigma_2$ | $\sigma_3$ | $\tau_{\max}$ | $\tau_{\max}$ fuera del plano |
+|:--|--:|--:|--:|--:|:--|
+| Roseta E01, tensión plana | {{< num f01 e01.s1_MPa dec=1 >}} | {{< num f01 e01.s2_MPa dec=1 >}} | {{< num f01 e01.s3_MPa dec=1 >}} | {{< num f01 e01.tau_max_MPa dec=1 >}} | No |
+| Biaxial igual, tensión plana | {{< num f01 p01.tp_principales_MPa.1 dec=1 >}} | {{< num f01 p01.tp_principales_MPa.2 dec=1 >}} | {{< num f01 p01.tp_principales_MPa.3 dec=1 >}} | {{< num f01 p01.tp_tau_max_MPa dec=1 >}} | Sí |
+| Biaxial igual, deformación plana | {{< num f01 p01.dp_principales_MPa.1 dec=1 >}} | {{< num f01 p01.dp_principales_MPa.2 dec=1 >}} | {{< num f01 p01.dp_principales_MPa.3 dec=1 >}} | {{< num f01 p01.dp_tau_max_MPa dec=1 >}} | Sí |
+
+: Tensiones principales y tangencial máxima (MPa) en los tres casos del interactivo. {.striped}
+:::
+
+::: {#f01-p01-interpreta .ejercicio tipo="opcion" nivel="3" clase="si" duracion="3" respuesta="2"}
+**Interpreta.** A la vista de lo que has experimentado, ¿cuándo está la tangencial máxima de un punto en **tensión plana** fuera del plano de la chapa?
+
+::: opciones
+1. Siempre: $\sigma_z = 0$ es siempre el principal intermedio
+   - No: en la roseta de E01, $\sigma_z = 0$ queda entre los dos principales del plano y $\tau_{\max}$ es el radio del círculo del plano.
+2. Cuando los dos principales del plano tienen el **mismo signo**: entonces $\sigma_z = 0$ es un extremo y el círculo grande la incluye
+   - Correcto. Si son de signo contrario, $0$ queda en medio y el círculo del plano es el mayor. Quien se queda en Mohr 2D con un estado biaxial de tracción **infravalora** $\tau_{\max}$, que es la que gobierna la plastificación según Tresca (Bloque II).
+3. Nunca: en tensión plana todo ocurre en el plano
+   - El caso biaxial igual lo desmiente: la única tangencial no nula está en planos inclinados respecto a la chapa.
+:::
+
+::: solucion
+Cuando $\sigma_1^{\text{plano}}$ y $\sigma_2^{\text{plano}}$ tienen el mismo signo. En deformación plana, además, $\sigma_z = \nu(\sigma_x + \sigma_y) \neq 0$ desplaza ese tercer principal y reduce la tangencial máxima en el caso biaxial.
+:::
+:::
+
+## 05 · Problemas resueltos
+
+### Problema resuelto 1 · Del campo de desplazamientos a las tensiones
+
+**Enunciado.** Una chapa delgada de acero, con las caras libres, sufre el campo de desplazamientos homogéneo de 3.2: $u_x = a x + b y$, $u_y = c x + d y$ (datos sintéticos). Calcula las deformaciones, el giro, las tensiones y la densidad de energía.
+
+::: {.clase-dato clase="SIN"}
+Coeficientes del campo: $a =$ {{< num f01 pr1.a_me dec=0 >}}&nbsp;με, $b =$ {{< num f01 pr1.b_me dec=0 >}}&nbsp;με, $c =$ {{< num f01 pr1.c_me dec=0 >}}&nbsp;με, $d =$ {{< num f01 pr1.d_me dec=0 >}}&nbsp;με. Elegidos para que las tensiones sean del orden de las de servicio del acero.
+:::
+
+::: {.resolucion titulo="Resolución"}
+**1. Gradiente y descomposición.** $\mathbf H = \begin{pmatrix} a & b\\ c & d\end{pmatrix}$ en el plano. Entonces $\varepsilon_x = a =$ {{< num f01 pr1.eps_x_me dec=0 >}}&nbsp;με, $\varepsilon_y = d =$ {{< num f01 pr1.eps_y_me dec=0 >}}&nbsp;με, $\gamma_{xy} = b + c =$ {{< num f01 pr1.gamma_xy_me dec=0 >}}&nbsp;με y $\omega_{yx} = (c-b)/2 =$ {{< num f01 pr1.omega_z_urad dec=0 >}}&nbsp;μrad. El campo es lineal, así que la compatibilidad se cumple sin más.
+
+**2. Hipótesis.** Chapa delgada con caras libres: **tensión plana** (HIP), con la condición natural $\boldsymbol\sigma\mathbf e_z = \mathbf 0$ en las caras.
+
+**3. Tensiones.** Con $\mathbf D$ de tensión plana:
+
+$$
+\sigma_x = \frac{E}{1-\nu^2}(\varepsilon_x + \nu\varepsilon_y),\qquad
+\sigma_y = \frac{E}{1-\nu^2}(\varepsilon_y + \nu\varepsilon_x),\qquad
+\tau_{xy} = G\,\gamma_{xy},
+$$
+
+que dan $\sigma_x =$ {{< num f01 pr1.sigma_x_MPa dec=2 unidad=MPa >}}, $\sigma_y =$ {{< num f01 pr1.sigma_y_MPa dec=2 unidad=MPa >}} y $\tau_{xy} =$ {{< num f01 pr1.tau_xy_MPa dec=2 unidad=MPa >}}. Fuera del plano, $\varepsilon_z =$ {{< num f01 pr1.eps_z_me dec=1 >}}&nbsp;με.
+
+**4. Energía.** $W = \tfrac12(\sigma_x\varepsilon_x + \sigma_y\varepsilon_y + \tau_{xy}\gamma_{xy}) =$ {{< num f01 pr1.W dec=0 >}}&nbsp;J/m³.
+
+**5. Comprobaciones.** (a) Unidades: Pa × adimensional = Pa = J/m³. (b) $W > 0$. (c) Caso límite $\nu \to 0$: $\sigma_x \to E\varepsilon_x$, la ley 1D. (d) El giro $\omega$ no interviene en las tensiones, como debe ser. (e) Las mismas cifras salen del código Julia del apartado 06 y del interactivo P01.
+:::
+
+::: {#f01-pr1-tau .ejercicio tipo="numerico" nivel="2" clase="si" duracion="3" fuente="f01 pr1.tau_xy_MPa" tolrel="0.01" unidad="MPa"}
+Antes de abrir la resolución, calcula $\tau_{xy}$ en MPa.
+
+::: {.diagnostico caso="factor" factor="0.5"}
+Has usado $\tau_{xy} = G\,\varepsilon_{xy}$. La ley es $\tau_{xy} = G\,\gamma_{xy} = 2G\,\varepsilon_{xy}$: el factor 2 de la distorsión ingenieril es el error más frecuente al programar $\mathbf D$.
+:::
+
+::: {.diagnostico caso="unidades"}
+Revisa la conversión: $G$ en Pa por una deformación adimensional da Pa.
+:::
+
+::: {.diagnostico caso="signo"}
+$\gamma_{xy} > 0$ y $G > 0$: $\tau_{xy}$ debe ser positiva con el convenio de ADR-010.
+:::
+
+::: solucion
+$\tau_{xy} = G\gamma_{xy} =$ {{< num f01 pr1.tau_xy_MPa dec=2 unidad=MPa >}}.
+:::
+:::
+
+### Problema resuelto 2 · E01: roseta extensométrica en el alma del brazo
+
+::: {.advertencia}
+**Aviso fijo del ejercicio vertebrador.** Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles.
+:::
+
+**Enunciado.** El brazo del colector es una pieza de chapa de acero en voladizo desde el tubo de torsión (tipología SENERtrough; especificación §3.4). En un punto del alma, cerca del empotramiento, se pega una roseta rectangular de tres galgas, orientadas a 0°, 45° y 90° del eje del brazo, que mide bajo peso propio y espejos las deformaciones de la tabla. Determina el estado tensional del punto, sus tensiones principales y la tangencial máxima, y comprueba la hipótesis elástica.
+
+::: {.clase-dato clase="SIN"}
+Lecturas de las galgas, **ficticias**: $\varepsilon_a(0°) =$ {{< num f01 e01.eps_a_me dec=0 >}}&nbsp;με, $\varepsilon_b(45°) =$ {{< num f01 e01.eps_b_me dec=0 >}}&nbsp;με y $\varepsilon_c(90°) =$ {{< num f01 e01.eps_c_me dec=0 >}}&nbsp;με. No proceden de ninguna medida en La Africana ni en otra planta.
+:::
+
+::: {.clase-dato clase="HIP"}
+**Ejes y modelo.** Ejes de la galga: $\bar x$ a lo largo del brazo, alejándose del eje de seguimiento, e $\bar y$ = $\bar x$ girado +90° en el plano transversal (son los ejes locales de barra de ADR-012). La normal a la cara del alma es el eje de seguimiento $x$ global, que aquí hace el papel de «$z$» del punto material. La cara está libre: **tensión plana** en el plano $\bar x\bar y$. Material: acero de la especificación (NOR).
+:::
+
+::: {.resolucion titulo="Resolución"}
+**1. De las galgas al tensor.** Cada galga mide $\varepsilon(\theta) = \varepsilon_{\bar x}\cos^2\theta + \varepsilon_{\bar y}\sin^2\theta + \gamma\sin\theta\cos\theta$. Con 0°, 45° y 90°: $\varepsilon_{\bar x} = \varepsilon_a =$ {{< num f01 e01.eps_x_me dec=0 >}}&nbsp;με, $\varepsilon_{\bar y} = \varepsilon_c =$ {{< num f01 e01.eps_y_me dec=0 >}}&nbsp;με y $\gamma_{\bar x\bar y} = 2\varepsilon_b - \varepsilon_a - \varepsilon_c =$ {{< num f01 e01.gamma_xy_me dec=0 >}}&nbsp;με.
+
+**2. Tensiones (tensión plana).** $\sigma_{\bar x} =$ {{< num f01 e01.sigma_x_MPa dec=2 unidad=MPa >}}, $\sigma_{\bar y} =$ {{< num f01 e01.sigma_y_MPa dec=2 unidad=MPa >}}, $\tau_{\bar x\bar y} =$ {{< num f01 e01.tau_xy_MPa dec=2 unidad=MPa >}} y $\sigma_z = 0$; la chapa cambia de espesor con $\varepsilon_z =$ {{< num f01 e01.eps_z_me dec=1 >}}&nbsp;με.
+
+**3. Principales (valores propios del tensor 3×3).** $\sigma_1 =$ {{< num f01 e01.s1_MPa dec=1 unidad=MPa >}}, $\sigma_2 =$ {{< num f01 e01.s2_MPa dec=1 unidad=MPa >}} (la dirección normal a la chapa) y $\sigma_3 =$ {{< num f01 e01.s3_MPa dec=1 unidad=MPa >}}. La dirección de $\sigma_1$ forma $\theta_p =$ {{< num f01 e01.theta_p_deg dec=1 unidad=° >}} con $\bar x$, medido hacia $\bar y$.
+
+**4. Verificación con Mohr.** El círculo del plano tiene centro {{< num f01 e01.centro_plano_MPa dec=1 unidad=MPa >}} y radio {{< num f01 e01.radio_plano_MPa dec=1 unidad=MPa >}}: coincide con $\tfrac12(\sigma_{\bar x}+\sigma_{\bar y})$ y con $\sqrt{(\tfrac12(\sigma_{\bar x}-\sigma_{\bar y}))^2 + \tau^2}$, y $\sigma_{1,3} = c \pm R$. Como $\sigma_1 > 0 > \sigma_3$, el cero queda dentro y la tangencial máxima es la del plano: $\tau_{\max} =$ {{< num f01 e01.tau_max_MPa dec=1 unidad=MPa >}}.
+
+**5. Coherencia de la hipótesis elástica.** $\sigma_1$ es el {{< num f01 e01.s1_sobre_fy_pct dec=0 >}}&nbsp;% de $f_y$: el punto está lejos del límite elástico, como exige el modelo lineal. (La comprobación de resistencia con un criterio de fallo es materia del Bloque II y se citará en E05 si procede.)
+
+**6. Energía.** $W =$ {{< num f01 e01.W dec=0 >}}&nbsp;J/m³ > 0.
+:::
+
+::: {#f01-e01-sigma .ejercicio tipo="numerico" nivel="2" clase="si" duracion="4" fuente="f01 e01.sigma_x_MPa" tolrel="0.005" unidad="MPa"}
+Calcula $\sigma_{\bar x}$ en el punto de la roseta, en MPa.
+
+::: pista
+Primero, $\varepsilon_{\bar x}$, $\varepsilon_{\bar y}$ y $\gamma$ a partir de las galgas; después, la primera fila de $\mathbf D$ de **tensión plana**.
+:::
+
+::: {.diagnostico caso="unidades"}
+Revisa unidades: με son $10^{-6}$ y $E$ va en Pa (o en MPa si quieres el resultado en MPa).
+:::
+
+::: {.diagnostico caso="signo"}
+La galga a 0° está estirada y domina: $\sigma_{\bar x}$ es de tracción.
+:::
+
+::: {.diagnostico caso="otro"}
+¿Has usado $\sigma = E\varepsilon_{\bar x}$, sin el efecto Poisson de $\varepsilon_{\bar y}$? ¿O la matriz de **deformación plana**? En la cara libre del alma es tensión plana.
+:::
+
+::: solucion
+$\sigma_{\bar x} = \dfrac{E}{1-\nu^2}(\varepsilon_{\bar x} + \nu\varepsilon_{\bar y}) =$ {{< num f01 e01.sigma_x_MPa dec=2 unidad=MPa >}}.
+:::
+:::
+
+::: {#f01-e01-s1 .ejercicio tipo="numerico" nivel="2" clase="si" duracion="4" fuente="f01 e01.s1_MPa" tolrel="0.005" unidad="MPa"}
+Calcula la tensión principal máxima $\sigma_1$ del punto, en MPa.
+
+::: pista
+Centro $c = (\sigma_{\bar x}+\sigma_{\bar y})/2$, radio $R = \sqrt{((\sigma_{\bar x}-\sigma_{\bar y})/2)^2 + \tau^2}$ y $\sigma_1 = c + R$ (compruébalo en Julia con `principales`).
+:::
+
+::: {.diagnostico caso="unidades"}
+Revisa unidades: se pide en MPa.
+:::
+
+::: {.diagnostico caso="otro"}
+Si has obtenido el radio, te falta sumar el centro. Si has usado $\tau = G\varepsilon_{\bar x\bar y}$ en lugar de $G\gamma$, el radio sale menor.
+:::
+
+::: solucion
+$\sigma_1 = c + R =$ {{< num f01 e01.s1_MPa dec=1 unidad=MPa >}}.
+:::
+:::
+
+::: {#f01-e01-tau .ejercicio tipo="opcion" nivel="2" clase="si" duracion="2" respuesta="1"}
+¿Cuál es la tangencial máxima del punto de la roseta?
+
+::: opciones
+1. El radio del círculo del plano, porque $\sigma_1 > 0 > \sigma_3$
+   - Correcto: $\sigma_z = 0$ es el principal intermedio y el círculo grande es el del plano.
+2. $\sigma_1/2$, en un plano inclinado respecto a la chapa
+   - Eso ocurre cuando los dos principales del plano tienen el mismo signo (caso de la predicción de P01), no aquí.
+3. $\tau_{\bar x\bar y}$, la que se calcula con la galga a 45°
+   - $\tau_{\bar x\bar y}$ es la tangencial en las caras de normales $\bar x$ e $\bar y$; en otros planos es mayor.
+:::
+
+::: solucion
+$\tau_{\max} = R =$ {{< num f01 e01.tau_max_MPa dec=1 unidad=MPa >}}.
+:::
+:::
+
+## 06 · Programación científica
+
+### 6.1 · Especificación y predicción
+
+En la práctica guiada programarás y verificarás el paso galgas → deformaciones → tensiones → principales para el punto de E01. Se trabaja en VS Code con la extensión de Julia; Claude Code u otro asistente es opcional y siempre hay una vía equivalente sin servicios de pago (la plantilla y los tests bastan).
+
+**Especificación.** Entradas en SI: $E$ (Pa), $\nu$, las tres lecturas de la roseta (adimensionales). Salidas: $\boldsymbol\sigma$ 3×3 (Pa), principales ordenados, $\tau_{\max}$ y $W$. Hipótesis: tensión plana. Convenio: tracción positiva, $\gamma$ ingenieril, Voigt $[\varepsilon_x, \varepsilon_y, \gamma_{xy}]$.
+
+::: {#f01-jl-prediccion .ejercicio tipo="opcion" nivel="1" clase="si" duracion="2" respuesta="3"}
+**Predice antes de ejecutar.** ¿Qué vale el término $D_{33}$ de `matriz_constitutiva(:tension_plana, E, nu)`?
+
+::: opciones
+1. $E/(1-\nu^2)$
+   - Ese es $D_{11}$. $D_{33}$ relaciona $\tau_{xy}$ con $\gamma_{xy}$.
+2. $G/2$
+   - Saldría si el vector de deformaciones usara $\varepsilon_{xy}$ en lugar de $\gamma_{xy}$… y aun así sería $2G$, no $G/2$.
+3. $G = E/[2(1+\nu)]$
+   - Correcto: $\frac{E}{1-\nu^2}\cdot\frac{1-\nu}{2} = \frac{E}{2(1+\nu)}$. Con $\gamma$ ingenieril, $\tau = G\gamma$.
+:::
+
+::: solucion
+$D_{33} = G$. Es un buen test: compruébalo numéricamente después de programar.
+:::
+:::
+
+### 6.2 · Implementación con la biblioteca del curso
+
+La función `matriz_constitutiva` de la biblioteca docente (hoy en la propuesta `TensionesF01`, que se integrará en `FIM.jl`) equivale a `hooke` de CALFEM (correspondencia en ADR-011):
+
+{{< codigo archivo="code/julia/propuestas/f01/src/TensionesF01.jl" region="matriz_constitutiva" lang="julia" >}}
+
+Las deformaciones salen del gradiente de desplazamientos como en @eq-descomposicion:
+
+{{< codigo archivo="code/julia/propuestas/f01/src/TensionesF01.jl" region="deformaciones" lang="julia" >}}
+
+Y este es el cálculo de E01 que genera las cifras de este capítulo (`code/julia/referencia/generar_f01.jl`):
+
+{{< codigo archivo="code/julia/referencia/generar_f01.jl" region="e01_material" lang="julia" >}}
+
+{{< codigo archivo="code/julia/referencia/generar_f01.jl" region="e01_roseta" lang="julia" >}}
+
+::: {#f01-jl-d11 .ejercicio tipo="numerico" nivel="1" clase="si" duracion="3" fuente="f01 material.D_tp_11_GPa" tolrel="0.001" unidad="GPa"}
+Ejecuta `matriz_constitutiva(:tension_plana, 210e9, 0.3)` y escribe $D_{11}$ en GPa.
+
+::: {.diagnostico caso="unidades"}
+La matriz sale en Pa: divide entre $10^{9}$ o escribe la unidad (`230.8e9 Pa`).
+:::
+
+::: {.diagnostico caso="otro"}
+Si te sale un valor mayor, puede que hayas llamado a `:deformacion_plana`: compara las dos matrices.
+:::
+
+::: solucion
+$D_{11} = E/(1-\nu^2) =$ {{< num f01 material.D_tp_11_GPa dec=2 unidad=GPa >}}.
+:::
+:::
+
+### 6.3 · Tests independientes y detección de errores
+
+Un código que «da números» no está verificado. Los tests de `code/julia/propuestas/f01/test/runtests.jl` contrastan cada función con una referencia **independiente** de la implementación:
+
+::: verificacion
+- **Formas cerradas a mano**: $\lambda$, $G$ y $K$ del acero; $D_{11} = E/(1-\nu^2)$.
+- **Otra vía de cálculo**: la $\mathbf D$ de tensión plana coincide con la condensación estática de la flexibilidad 3D, y la de deformación plana con la submatriz de la rigidez 3D; los principales, con la solución trigonométrica de la cúbica característica.
+- **Casos físicos**: tracción uniaxial (Poisson), presión hidrostática ($\operatorname{tr}\boldsymbol\varepsilon = -p/K$), cortante puro ($\tau = G\gamma$), giro rígido sin deformación.
+- **Casos límite**: $\nu = 0$ (sin acoplamiento), $\nu = \tfrac12$ (rechazado con mensaje), $E$ y $\nu$ intercambiados (mensaje razonado).
+- **Energía**: $W > 0$ en 20 estados aleatorios con semilla fija.
+- **Reproducibilidad**: regenerar `f01.json` no produce diferencias, y el interactivo P01 reproduce el JSON (`node:test`).
+
+Tolerancias justificadas en la cabecera de cada fichero de pruebas (relativas de $10^{-12}$ para fórmulas directas, de $10^{-8}$ para la cúbica cerca de raíces dobles).
+:::
+
+::: {#f01-jl-error .ejercicio tipo="error" nivel="3" clase="si" duracion="4" respuesta="3"}
+**Detecta el error del ingeniero.** Un compañero programa la tensión plana así y sus tensiones tangenciales salen la mitad de lo esperado. ¿En qué paso está el error?
+
+::: pasos
+1. `c = E / (1 - nu^2)`
+   - Correcto: es el factor común de la tensión plana.
+2. `D = c * [1 nu 0; nu 1 0; 0 0 (1 - nu)/2]`
+   - Correcto: con $\gamma$ ingenieril, $D_{33} = c(1-\nu)/2 = G$.
+3. `eps = [ex, ey, exy]` con `exy = (dux_dy + duy_dx) / 2`
+   - **Aquí está el error**: el vector de Voigt usa $\gamma_{xy} = 2\varepsilon_{xy}$, no $\varepsilon_{xy}$. Con esta matriz, pasar $\varepsilon_{xy}$ divide $\tau$ entre 2. Un test de cortante puro ($\tau = G\gamma$) lo detecta.
+4. `sigma = D * eps`
+   - Correcto: $\boldsymbol\sigma = \mathbf D\boldsymbol\varepsilon$ en notación de Voigt.
+:::
+
+::: solucion
+Paso 3: incoherencia entre la matriz (diseñada para $\gamma$) y el vector (con $\varepsilon_{xy}$). Es el mismo error que diagnostica la pregunta de 3.2 y la del problema resuelto 1.
+:::
+:::
+
+### 6.4 · Registro del uso de IA
+
+Si usas un asistente de IA, registra en la sección E01 del informe: el **prompt razonado** (con la especificación y el convenio), qué parte del código propuso, qué **tests** escribiste tú para verificarlo y qué errores detectaste. La IA no sustituye la verificación: un código generado que no pasa los tests independientes no se entrega.
+
+::: {#f01-ia .ejercicio tipo="reflexion" nivel="2" clase="si" duracion="2"}
+Escribe el prompt que darías a un asistente para obtener `matriz_constitutiva`. ¿Qué tres datos del convenio tienes que incluir para que el resultado sea comprobable?
+
+::: solucion
+Como mínimo: (1) el **orden de Voigt** y que la distorsión es **ingenieril** ($\gamma = 2\varepsilon_{xy}$); (2) las **unidades** (SI, Pa) y el orden de los argumentos `(tipo, E, nu)`; (3) las **hipótesis** de cada tipo ($\sigma_z = 0$ o $\varepsilon_z = 0$) y el comportamiento ante datos no válidos ($\nu \geq 1/2$). Y pedir tests con referencias independientes, no solo el código.
+:::
+:::
+
+## 07 · Trabajo posterior
+
+::: despues
+**3 h 30 min de trabajo autónomo obligatorio.** Es la sección **E01** del informe Quarto reproducible (medios de ejecución práctica, 16 %), que defenderás en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). E01 es **individual**.
+:::
+
+| Tarea | Contenido | min |
+|:--|:--|--:|
+| 1. Problema de elasticidad | Para el campo $u_x = k\,xy$, $u_y = -\tfrac{k}{2}x^2$ (con $k$ de tu elección, del orden de $10^{-4}\ \mathrm{m^{-1}}$): deformaciones, giro, compatibilidad y tensiones en tensión plana; ¿qué estado de una viga reconoces? | 40 |
+| 2. Principales en Julia | Función que, dado un estado plano y la hipótesis, devuelva el tensor 3×3, los principales y $\tau_{\max}$, indicando si está fuera del plano. Contrasta con P01 en tres casos | 40 |
+| 3. Comprobación constitutiva | Verifica numéricamente que la $\mathbf D$ de tensión plana es la condensación de la 3D y que $D_{33} = G$; discute la diferencia entre $G$ calculado y tabulado | 40 |
+| 4. Tests | Al menos cuatro tests independientes (forma cerrada, caso físico, caso límite, dato no válido) con tolerancias justificadas | 30 |
+| 5. Sección E01 del informe | Tabla de propiedades del acero con su **clase de dato** y fuente; matrices $\mathbf D$; análisis del punto de la roseta con verificación; registro del uso de IA | 60 |
+| **Total** | | **210** |
+
+: Trabajo posterior de F01 (minutos orientativos; total de `temario.toml`). {.striped}
+
+Criterio de calidad del informe: cada número sale de código ejecutado (no tecleado), cada valor lleva su clase de dato, cada resultado tiene al menos una verificación independiente y las hipótesis están declaradas.
+
+## 08 · Autoevaluación
+
+Al final de la sesión (≈ 9 min, sin nota, intentos ilimitados). Si fallas alguna, la retroalimentación te remite al apartado correspondiente.
+
+{{< pregunta f01-a01 >}}
+
+{{< pregunta f01-a02 >}}
+
+{{< pregunta f01-a03 >}}
+
+{{< pregunta f01-a04 >}}
+
+{{< pregunta f01-a05 >}}
+
+## 09 · Para profundizar
+
+::: {.profundizar titulo="De Hooke a Navier, Cauchy y Lamé: nacimiento de la elasticidad"}
+Contenido voluntario; no computa en la carga.
+
+- **Navier** leyó el 14 de mayo de 1821 en la Academia de Ciencias de París su memoria sobre las leyes del equilibrio y del movimiento de los sólidos elásticos, publicada en 1827 en las *Mémoires de l'Académie des sciences* (t. 7). Partía de un modelo molecular con una sola constante elástica. Facsímil en Gallica: <https://gallica.bnf.fr/ark:/12148/bpt6k32227> (registro H-06, verificado).
+- **Cauchy** introdujo en 1823 el concepto de tensión sobre un plano, que es la base del tensor $\boldsymbol\sigma$ y de la fórmula $\mathbf t = \boldsymbol\sigma\mathbf n$ (registro H-08; verificado en fuente secundaria, el título y el año exactos de la versión desarrollada están pendientes).
+- **Lamé y Clapeyron** publicaron en 1831 su memoria sobre el equilibrio interior de los sólidos homogéneos, *J. reine angew. Math.* 7, pp. 145–169 y 381–413: <https://eudml.org/doc/146738> y <https://eudml.org/doc/146751> (registro H-09, verificado). De ahí el nombre de las constantes $\lambda$ y $\mu$.
+
+La disputa entre la teoría de una constante (molecular) y la de dos (isótropa) duró décadas; los ensayos acabaron dando la razón a la segunda.
+:::
+
+::: {.profundizar titulo="Positividad de la energía elástica (Lean 4)"}
+La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea definida positiva. Un enunciado formal en Lean 4 es una profundización prevista en `planificacion/lean-formalizaciones.md`; todavía no está implementado.
+:::
+
+::: {.profundizar titulo="Más allá de la elasticidad lineal e isótropa"}
+- **Anisotropía**: con la existencia de energía quedan 21 constantes independientes; un material ortótropo (madera, laminados) tiene 9.
+- **Grandes deformaciones**: con giros grandes, $\boldsymbol\varepsilon$ ya no es nulo en un giro rígido y se usa el tensor de Green–Lagrange.
+- **Efectos térmicos**: $\boldsymbol\varepsilon = \boldsymbol\varepsilon^{\text{el}} + \alpha\,\Delta T\,\mathbf I$; itinerario C del curso.
+:::
+
+## 10 · Referencias
+
+**Fuentes históricas** (registros de `planificacion/fuentes-historia-datos.md`):
+
+- Hooke, R. (1678). *Lectures de potentia restitutiva, or of spring*. Londres: John Martyn. <https://archive.org/details/bim_early-english-books-1641-1700_lectures-de-potentia-res_hooke-robert_1678> (H-02).
+- The Royal Society. *History of the Royal Society*. <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026).
+- Navier, C.-L. (1827). Mémoire sur les lois de l'équilibre et du mouvement des corps solides élastiques. *Mémoires de l'Académie des sciences*, 7, 375 (H-06).
+- Lamé, G. y Clapeyron, B. (1831). Mémoire sur l'équilibre intérieur des corps solides homogènes. *Journal für die reine und angewandte Mathematik*, 7, 145–169 y 381–413 (H-09).
+
+**Bibliografía científica:**
+
+- Timoshenko, S. P. y Goodier, J. N. (1970). *Theory of Elasticity* (3.ª ed.). McGraw-Hill. Referencia general para los apartados 03 (deformación, compatibilidad, Hooke generalizada y estados planos).
+
+**Datos** (clase de dato entre paréntesis):
+
+- Ministerio de Fomento. *Código Técnico de la Edificación, DB SE-A: Seguridad estructural. Acero*, tabla 4.1. <https://www.codigotecnico.org/pdf/Documentos/SE/DBSE-A.pdf> (NOR; registro D-07). Vigencia frente al Código Estructural pendiente.
+- Lecturas de la roseta y campo de desplazamientos del problema resuelto 1 (SIN): elegidos para este capítulo.
+
+**Software:**
+
+- Julia 1.12.3, biblioteca estándar (`LinearAlgebra`). Propuesta `TensionesF01` 0.1.0 (`code/julia/propuestas/f01/`), que se integrará en `FIM.jl`.
+- Quarto 1.10.19 con Observable JS e Inputs/Plot incluidos en Quarto (interactivo P01).
+- CALFEM (función `hooke`), como documentación de la metodología: <https://github.com/CALFEM/calfem-matlab> (licencia MIT).
+- Adaptación de `resistencia` (`Resistencia.jl/src/Tensiones.jl` y `recursos/js/tensiones.js`, commit `3b2d487`, MIT): <https://github.com/me1catrr/resistencia>.
+
+## Guion de la sesión (240 min)
+
+| Actividad | Tipo (`temario.toml`) | min |
+|:--|:--|--:|
+| Activación: punto de partida (3.0) y dudas del test diagnóstico | evaluacion-formativa | 6 |
+| Teoría I: desplazamiento, gradiente, deformaciones y compatibilidad (3.1–3.3), con 3 actividades | docencia | 25 |
+| Teoría II: tensión y equilibrio, Hooke generalizada y Lamé (3.4–3.5), con 3 actividades | docencia | 25 |
+| Problema resuelto 1: del campo de desplazamientos a las tensiones | problemas | 15 |
+| Descanso | descanso | 20 |
+| Teoría III: problema de contorno, estados planos y energía (3.6–3.8), con 3 actividades | docencia | 25 |
+| Interactivo P01: predecir, experimentar, interpretar | problemas | 13 |
+| Problema resuelto 2 (E01): roseta en el alma del brazo | problemas | 22 |
+| Programación Julia guiada (6.1–6.4) | practica-julia | 60 |
+| Verificación, interpretación y defensa del trabajo posterior de F00 (E00) | defensa | 20 |
+| Autoevaluación final (08) | evaluacion-formativa | 9 |
+| **Total** | | **240** |
