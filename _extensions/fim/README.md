@@ -106,7 +106,7 @@ muestra el primero que coincide, con la misma tolerancia):
 | `signo` | es −(esperado): convenio u orientación |
 | `unidades` | es esperado·10^(±3k): mm/m, kN/N, MPa/Pa… |
 | `factor` con `factor="2"` | es esperado·factor |
-| `valor` con `valor="…"` | coincide con un resultado erróneo concreto (ejes local y global intercambiados…) |
+| `valor` con `fuente="archivo ruta"` o `valor="…"` | coincide con un resultado erróneo concreto (ejes local y global intercambiados…). **En `chapters/` es obligatorio `fuente=`**: el valor erróneo esperado también sale del JSON de Julia (ADR-002); `valor=` solo se admite fuera de los capítulos |
 | `otro` | no coincide con ninguno de los anteriores |
 
 **Reglas de microevaluación en `chapters/`**, comprobadas en el render
@@ -139,7 +139,7 @@ La página declara `preguntas: archivo.yml`.
   referencia;
 - `tol`, `tolrel`, `unidad`, `razonado`, `multiple`;
 - `pistas`, `solucion`, `razonamiento`;
-- `diagnosticos: [{caso, factor, valor, texto}]`;
+- `diagnosticos: [{caso, factor, valor | fuente, texto}]`;
 - `duracion`, `desbloquea`.
 
 ## Estado del capítulo (`estado_capitulo.lua`)
@@ -161,6 +161,44 @@ versiones:
    navegador. Sale de `_estado-informatico.json`, que genera CI con
    `scripts/estado_informatico.py`. La etiqueta visible nunca dice
    «validado».
+
+## Estado de un capítulo en la portada (`estado.lua`)
+
+**Uso:** `{{< estado F01 >}}`.
+
+- **Etiqueta:** muestra el estado científico y editorial y la versión,
+  leídos de `_versiones.yml`, que asigna el profesor; nunca se teclean.
+- **Enlace:** añade «Abrir F01 →» solo si existe `chapters/f01-*/index.qmd`
+  **y** está en `book.chapters`, de modo que el enlace funcione en el libro
+  publicado.
+- **Sin entrada en `_versiones.yml`:** muestra «En preparación», con borde
+  discontinuo.
+- **Errores:** un estado desconocido o un identificador fuera de F00–F05
+  hacen fallar el render. Los estados válidos son los de
+  `estado_capitulo.lua`; lo comprueba `tests/test_portada.py`.
+
+## Dedicaciones desde el temario (`temario.lua`)
+
+**Uso:** las horas se leen de `temario.toml`, la fuente única que valida
+`scripts/comprobar_temario.py`, y nunca se teclean.
+
+- `{{< temario F01 antes >}}` y `{{< temario F01 despues >}}`: «30 min» y
+  «3 h 30 min».
+- `{{< temario F01 sesion >}}`: «4 h», con el descanso incluido.
+- `{{< temario F00 autonomo >}}`: la preparación autónoma de F00.
+- `{{< temario F01 dedicacion >}}`: «30 min antes · 4 h presenciales ·
+  3 h 30 min después». En F00 da «3 h de preparación autónoma».
+- `{{< temario total antes|despues|presencial|autonomo|sesiones >}}`: los
+  totales del bloque.
+- `{{< temario grafico >}}`: figura SVG accesible con el reparto de las
+  horas (presencial, F00, antes y después).
+  - Cada parte lleva un número, que enlaza la barra con la leyenda sin
+    depender del color.
+  - Va dentro de `::: {#fig-…}` con su pie.
+
+**Errores:** una unidad o un campo desconocidos hacen fallar el render, y
+también un total autónomo distinto de `horas_autonomas`.
+`tests/test_portada.py` contrasta las cifras con `tomllib`.
 
 ## Fotografías locales (`foto.lua`)
 

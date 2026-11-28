@@ -1,0 +1,43 @@
+% F01 · Tetraedro de Cauchy: vector tensión t = σ n sobre el plano inclinado.
+% Adaptado de resistencia@3b2d487, recursos/tikz/tetraedro-cauchy.tex (código MIT; figura CC BY-SA 4.0,
+% © 2026 Rafael Castro Triguero). Cambios en FIM: los mismos ejes del punto
+% material que f01-cubo-tensiones (x →, y ↑, z hacia el lector); caras
+% ocultas de normales −x, −y, −z rotuladas con su área; paleta de fim.sty;
+% ecuación de equilibrio en la figura; tamaño ≤ 277 pt (ADR-014).
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0cm,1cm)},z={(-0.55cm,-0.42cm)},
+  et/.style={fill=fimfondo, fill opacity=0.85, text opacity=1, inner sep=1pt}]
+\def\a{3.2}\def\b{3.0}\def\c{3.4}
+\coordinate (O) at (0,0,0);
+\coordinate (A) at (\a,0,0);
+\coordinate (B) at (0,\b,0);
+\coordinate (C) at (0,0,\c);
+% caras de los planos coordenados (ocultas tras ABC): aristas discontinuas
+\draw[guia] (O) -- (A);
+\draw[guia] (O) -- (B);
+\draw[guia] (O) -- (C);
+\fill[fimtenue] (O) circle (1.4pt);
+% cara inclinada ABC, de normal n y área dA
+\filldraw[cuerpo, fill opacity=0.85] (A) -- (B) -- (C) -- cycle;
+\node[et] at (barycentric cs:A=0.5,B=0.15,C=0.35) {$\mathrm{d}A$};
+% vértices
+\node[below] at (A) {$A$};
+\node[above left] at (B) {$B$};
+\node[above left] at (C) {$C$};
+\node[below right=1pt, text=fimtenue] at (O) {$O$};
+% normal exterior y vector tensión desde el baricentro
+\coordinate (G) at (barycentric cs:A=0.34,B=0.33,C=0.33);
+\draw[trazo, -{Stealth[length=3mm,width=2.4mm]}] (G) -- ++(0.95,1.03,0.9) node[above]{$\mathbf n$};
+\draw[esfuerzo, line width=1.6pt] (G) -- ++(1.7,0.2,-0.3) node[right]{$\mathbf t$};
+% ejes
+\draw[eje] (A) -- ++(0.9,0,0) node[right]{$x$};
+\draw[eje] (B) -- ++(0,0.8,0) node[left]{$y$};
+\draw[eje] (C) -- ++(0,0,0.9) node[below]{$z$};
+% equilibrio del tetraedro al reducirlo a un punto
+\node[anchor=north west, align=left] at (-2.9,-2.45) {$\mathbf t\,\mathrm{d}A = \boldsymbol\sigma^{\mathsf T}\mathbf n\,\mathrm{d}A
+  \;\Rightarrow\; \mathbf t = \boldsymbol\sigma^{\mathsf T}\mathbf n = \boldsymbol\sigma\,\mathbf n$};
+\node[anchor=north west, align=left, nota] at (-2.9,-3.15) {caras $OBC$, $OCA$, $OAB$ (normales $-x$, $-y$, $-z$):\\áreas $n_x\,\mathrm dA$, $n_y\,\mathrm dA$, $n_z\,\mathrm dA$};
+\end{tikzpicture}
+\end{document}
