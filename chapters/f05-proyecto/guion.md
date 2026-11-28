@@ -44,7 +44,7 @@ Resultados de aprendizaje (observables; cada uno con su evidencia):
 
 | Actividad | min |
 |:--|--:|
-| Lectura breve: de los trabajos virtuales (F02) a la «mejor aproximación»; la pregunta de la sesión | 12 |
+| Lectura breve: del PTV en fuerzas virtuales (F02) al PTV en desplazamientos virtuales y a la «mejor aproximación»; la pregunta de la sesión | 12 |
 | Ficha histórica (Courant y el elemento finito; §6) | 8 |
 | Test diagnóstico (5 preguntas: PTV, energía, **K** de barra de F04, integral de un polinomio, error relativo) | 10 |
 | **Total** | **30** |
@@ -119,26 +119,48 @@ partición de la unidad, L-11 Hermite, L-12 **K** de barra como integral,
 L-13 ensamblaje); pandeo como problema de autovalores (H-05; decisión del
 2026-11-28: solo profundización).
 
-## 3. Mapa de dependencias (estado comprobado el 2026-11-28)
+## 3. Mapa de dependencias (estado comprobado el 2026-11-28, segunda revisión)
 
-Comprobado con `git fetch`, `git worktree list`, `gh pr list` y búsqueda en
-`code/julia/FIM.jl/src` sobre `main` (837c31b).
+Comprobado con `git fetch`, `gh pr list`, `git worktree list` y búsqueda en
+`origin/main` (e2a962f, tras fusionar #7, #18, #24, #25, #26, #28 y #29).
 
 | Necesita F05 | De | Estado comprobado |
 |:--|:--|:--|
-| Trabajos virtuales y energía potencial (base de 5.2); Rayleigh–Ritz como puente | F02 | Worktree `claude/f02-energia-9f640d` sin commits sobre `main`; sin rama remota; `chapters/f02-resistencia-energia/` solo tiene `.gitkeep` |
-| Números de E02 (brazo aislado) para comparar modelos | F02 + N3 | No existen (bloqueado por N3 según oleada-2 §2, PR #29) |
-| Dualidad flexibilidad–rigidez; E03; B-13 | F03 | B-13 en `main` (`data/referencia/b13.json`). Capítulo: worktree sin commits |
-| Método directo, ensamblaje, contorno, E04, figuras de malla y deformada | F04 | Worktree `claude/f04-rigidez-7aac4e` sin commits; capítulo vacío |
-| `rigidez_local_barra2d`, `rigidez_local_viga2d`, `cargas_nodales_equivalentes_*` (carga **uniforme** solo), `resolver` con diagnóstico de mecanismo, `rigidez_muelle` (k_φ), esfuerzos, `escribir_referencia`, `concuerda` | Núcleo | En `main` |
-| B-14, B-21–B-23 | Núcleo N2c | PR #18 abierto |
-| B-07, B-24 (CALFEM) | Núcleo N2d | Datos en PR #26 (borrador) |
-| N3: `geometria_colector`, propiedades de secciones, masas y centro de gravedad; `data/colector/parametros.toml` | Núcleo | **No existe** (sin coincidencias en `src/`; no hay `data/colector/`) |
+| Trabajos virtuales y energía potencial (base de 5.2); Rayleigh–Ritz como puente | F02 | PR #32 (borrador). PTV solo en **fuerzas virtuales** (3.5, fuerza unidad); energía potencial total y Rayleigh–Ritz solo en «Para profundizar». Ver §3.1 |
+| Números de E02 (brazo aislado) para comparar modelos | F02 + N3 | PR #32: E02 en forma simbólica e interactivo con datos sintéticos, a la espera de N3 |
+| Dualidad flexibilidad–rigidez; E03; B-13 | F03 | PR #31 (borrador): 3.6 «del método de flexibilidad al de equilibrio» y contraste con el motor de rigidez (6.3). B-13 en `main` |
+| Método directo, ensamblaje, contorno, E04, figuras de malla y deformada; contraste B-07 con CALFEM | F04 | Commits en su worktree (`claude/f04-rigidez-7aac4e`, contraste B-07 incluido); **sin rama remota ni PR** |
+| `rigidez_local_barra2d`, `rigidez_local_viga2d`, `cargas_nodales_equivalentes_*` (carga **uniforme** solo), `resolver` con diagnóstico de mecanismo, `rigidez_muelle` (k_φ), esfuerzos, transformaciones de ADR-012 (`sistemas.jl`), `escribir_referencia`, `concuerda` | Núcleo | En `main` |
+| B-14, B-21–B-23 | Núcleo N2c | **Fusionado** (#18); `b14.json` y `b22.json` en `main` |
+| B-07, B-24 (CALFEM) | Núcleo N2d / F04 | Datos de CALFEM fusionados (#26: `data/externos/calfem/b07.json`, `b24.json`); comparación de FIM aún sin `data/referencia/b07.json` ni `b24.json` en `main` |
+| B-25: voladizo inclinado con peso propio y pesos verticales, con U − U_h exacta | Núcleo N3 | Especificado en `benchmarks.md` (`main`); sin `b25.json`. Útil para E05: primer caso con peso propio del brazo |
+| N3: `geometria_colector`, propiedades de secciones, masas y centro de gravedad; `data/colector/parametros.toml` | Núcleo | **No existe** en `main` |
 | N4: funciones de forma (lineal y Hermite), Gauss–Legendre, matrices por integración, error de energía | Núcleo | **No existe** |
-| B-15, B-16, B-17, B-19, B-20 | Núcleo | Especificados, sin implementar. B-18 queda cubierto en la práctica por B-09–B-12 (`benchmarks.md`) |
+| B-15, B-16, B-17, B-19, B-20 | Núcleo | Especificados, sin implementar. La tabla de estado de `benchmarks.md` está desactualizada (sigue citando el #15 como pendiente y B-14/B-21–B-24 como sin implementar) |
 | Plantilla del informe con sección E05 | Coordinadora | PR #27 abierto |
-| Símbolos comunes; `comprobar_figuras.py` | Visual | Símbolos en `main` (`_extensions/fim/figuras/simbolos.svg`); `comprobar_figuras.py` en PR #23 (borrador), no en `main` |
+| Símbolos comunes; `comprobar_figuras.py` | Visual | Símbolos en `main`; `comprobar_figuras.py` en PR #23 (borrador), no en `main` |
 | Datos: m_e, coeficientes D-04, rango de θ, k_φ, perfiles | Coordinadora / profesor | Pendientes (`especificacion-colector.md` §11) |
+
+### 3.1 Compromisos que F02 y F03 dejan a F05
+
+Los borradores #31 y #32 remiten a F05 de forma explícita. El capítulo debe
+cumplirlo o pedir que se reformule:
+
+1. **F02, 6.1:** «entre nodos, la deformada aproximada no es exacta: lo
+   verás en F05». Lo cubre I1 (error nodal frente a interior).
+2. **F02, 6.1:** la exactitud nodal del elemento de Hermite «se demuestra en
+   F05». En este guion la deducción de Hermite está en «Profundizar». Se
+   propone demostrar en «Durante» la exactitud nodal **de la barra** (la
+   función de Green de un nudo es lineal a trozos y pertenece al espacio de
+   elementos lineales) y **enunciar** el resultado análogo para Hermite,
+   con la deducción en «Profundizar». Alternativa: que F02 diga «se
+   justifica en F05». Decisión D11.
+3. **F02, 3.5:** el PTV aparece solo en fuerzas virtuales. La forma débil
+   necesita la forma en **desplazamientos virtuales** (o la estacionariedad
+   de Π, que F02 deja en «Profundizar»). F05 debe introducirla en «Antes de
+   clase» (lectura breve) y en 5.2, sin suponerla conocida. Decisión D12.
+4. **F02, 3.6, y F03, «Para profundizar»:** la energía como punto de
+   partida del MEF. Encaja con 5.2–5.4 sin cambios.
 
 **Propuestas a Núcleo para N4** (nombres orientativos según ADR-011; Núcleo
 decide): `funciones_forma_barra`, `funciones_forma_hermite`,
@@ -272,12 +294,18 @@ Decisiones:
   de pendiente relativo (≈ 2δ) del giro rígido del conjunto por k_φ finito
   (error de seguimiento, ≈ φ). Propuesta a la coordinadora para precisar la
   §9, con fuente para ambos factores.
+- **D11 · Exactitud nodal de Hermite (§3.1, punto 2).** Demostrarla en
+  F05 para la barra y enunciarla para la viga, o pedir a F02 que cambie
+  «se demuestra» por «se justifica».
+- **D12 · PTV en desplazamientos virtuales (§3.1, punto 3).** Introducirlo
+  en F05 (Antes y 5.2), o pedir a F02 una frase puente en 3.5.
 
 Riesgos:
 
 - N4 llega tarde (es el hito 5 de 6): F05 no puede cerrarse.
-- F02–F04 sin commits a fecha de hoy: las figuras y números heredados
-  pueden cambiar.
+- F02 y F03 están en borrador (#32, #31) y F04 aún no tiene PR: las
+  figuras, números y frases heredados pueden cambiar; revisar §3.1 cuando
+  se aprueben.
 - Confusión por la exactitud nodal (§3): medir en energía.
 - 6 h en grupo con informes individuales heterogéneos: fijar qué E04 parte
   el grupo (el de un miembro o el de referencia de `FIM.jl`).
