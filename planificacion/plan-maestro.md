@@ -356,7 +356,7 @@ fim/
     amplía de forma incremental.
 - **Trazabilidad:** el orden anterior (F04 → F03 → F02 → F01 → F05 → F00)
   queda en la fila P4. La coordinación de la oleada 1 está en
-  [oleada-1.md](oleada-1.md).
+  [oleada-1.md](oleada-1.md). La de la oleada 2 (F04, F03 y F02 en paralelo; F05 en preparación; aprobada el 2026-11-28), en [oleada-2.md](oleada-2.md).
 
 ---
 
