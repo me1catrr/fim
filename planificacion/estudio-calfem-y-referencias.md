@@ -119,7 +119,7 @@ Datos de licencia y versión obtenidos de la API de GitHub el 2026-11-27.
 
 ## 4. Mapeo de nombres CALFEM → `FIM.jl`
 
-> **Decisión del profesor (2026-11-27, ADR-011):** nomenclatura descriptiva en español con correspondencia explícita con CALFEM; una sola implementación. La tabla siguiente incorpora los nombres acordados (`rigidez_viga2d`, `esfuerzos_viga2d`, `extraer_desplazamientos`, `matriz_constitutiva`). Los esfuerzos de `FIM.jl` siguen el [convenio de signos](convenio-signos.md) (V_FIM = −V_CALFEM).
+> **Decisión del profesor (2026-11-27, ADR-011):** nomenclatura descriptiva en español con correspondencia explícita con CALFEM; una sola implementación. La tabla siguiente incorpora los nombres acordados (`rigidez_viga2d`, `esfuerzos_viga2d`, `extraer_desplazamientos`, `matriz_constitutiva`). Los esfuerzos de `FIM.jl` siguen el [convenio de signos](convenio-signos.md): coinciden con CALFEM en N, V y M, sin conversión (ADR-010, 2026-11-28).
 
 **Opción propuesta: identificadores en español sin tildes, `snake_case`, patrón `<magnitud>_<elemento><dim>`, con `!` para funciones que mutan.**
 

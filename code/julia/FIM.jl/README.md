@@ -1,0 +1,76 @@
+# FIM.jl
+
+Biblioteca docente en Julia del Bloque III de FIM (*Del sólido deformable
+al Método de los Elementos Finitos*). Núcleo mínimo de ADR-009, que crece
+por hitos (`planificacion/oleada-1.md` §3).
+
+- **Estado:** `borrador-ia`, pendiente de revisión del profesorado.
+- **Requisitos:** Julia ≥ 1.10; solo biblioteca estándar.
+- **Unidades:** SI coherente (N, m, Pa, rad). Ninguna función convierte
+  unidades.
+- **Convenios:** signos de ADR-010 y sistemas de referencia de ADR-012.
+- **Nombres:** español, sin tildes, `snake_case`, `!` si mutan (ADR-011).
+
+## Uso
+
+Desde la raíz del repositorio:
+
+```sh
+julia --project=code/julia/FIM.jl -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
+julia --project=code/julia/FIM.jl code/julia/FIM.jl/scripts/comprobar_referencias.jl
+```
+
+El segundo comando regenera `data/referencia/*.json` con los scripts de
+`code/julia/referencia/generar_*.jl` y comprueba que no cambian respecto
+de `HEAD` (ADR-002).
+
+## Contenido
+
+| Fichero | Contenido |
+|:--|:--|
+| `src/referencia.jl` | `escribir_referencia`, `leer_referencia`, `diferencias_referencia` y `CONVENCIONES` (ADR-002) |
+| `src/tensiones.jl` | Tensor de tensiones, deformaciones, constantes elásticas, Hooke generalizada y `matriz_constitutiva` (≈ `hooke` de CALFEM: Voigt con γ ingenieril; deformación plana 3×3); integrado de la propuesta de F01 (N1b) |
+| `src/elementos.jl` | Barra articulada y viga-pórtico 2D: geometría, transformación y rigidez local y global |
+| `src/topologia.jl` | `numerar_gdl`, `gdl_elemento`, `coordenadas_elemento`, `ensamblar!`, `extraer_desplazamientos` |
+| `src/resolucion.jl` | `resolver` (partición, Cholesky, sin inversas), `diagnosticar_rigidez`, `MecanismoError` |
+| `src/esfuerzos.jl` | `esfuerzos_barra2d`, `esfuerzos_viga2d` (ADR-010) |
+| `src/verificacion.jl` | `concuerda` y `cota_residuo` (tolerancias justificadas) |
+| `analiticas/` | Soluciones analíticas **independientes del motor** (no cargan `FIM`) |
+| `ejemplos/` | Casos resueltos con la API, probados y aptos para el shortcode `codigo` |
+| `scripts/comprobar_referencias.jl` | Reproducibilidad de los JSON (lo ejecuta la CI) |
+| `test/` | Infraestructura, tensiones (propuesta F01, signos y unidades), elementos, resolución, esfuerzos y B-13 |
+
+## Correspondencia con CALFEM (ADR-011)
+
+Una sola implementación, sin alias. CALFEM se lee como documentación.
+
+| `FIM.jl` | CALFEM | Diferencias |
+|:--|:--|:--|
+| `rigidez_barra2d(ex, ey; E, A)` | `bar2e(ex, ey, ep)` | E y A con nombre; sin carga distribuida (N2) |
+| `esfuerzos_barra2d(ex, ey, ue; E, A)` | `bar2s(ex, ey, ep, ed)` | Devuelve N (constante) |
+| `rigidez_viga2d(ex, ey; E, A, I)` | `beam2e(ex, ey, ep)` | Sin carga distribuida (N2) |
+| `esfuerzos_viga2d(ex, ey, ue; E, A, I, n)` | `beam2s(ex, ey, ep, ed, eq, n)` | Mismo convenio en N, V y M (ADR-010) |
+| `transformacion_barra2d`, `transformacion_viga2d` | matriz `G` interna | Pública, por su valor docente |
+| `numerar_gdl(nnodos, gdl_por_nodo)` | `create_dofs` (Python) | Base 1, nodo a nodo |
+| `gdl_elemento(gdl, nodos; componentes)` | fila de `edof` | Sin número de elemento |
+| `coordenadas_elemento(coord, nodos)` | `coordxtr` | Un elemento |
+| `ensamblar!(K, gdl_e, Ke)`, `ensamblar!(K, f, gdl_e, Ke, fe)` | `assem` | Modifica K y f (como Python) |
+| `resolver(K, f, gdl_prescritos, valores)` | `solveq(K, f, bc)` | Comprueba simetría, rigidez nula y rango; explica el mecanismo |
+| `extraer_desplazamientos(gdl_e, u)` | `extract_ed` | — |
+
+**Convenio de ejes:** coordenadas en el sistema computacional 2D
+(X₂D = −z, Y₂D = y; ADR-012), eje local x̄ de i a j, ȳ = x̄ girado +90°,
+giro antihorario positivo.
+
+## Procedencia
+
+- `src/referencia.jl`: escritor JSON adaptado de
+  `resistencia/scripts/generar_referencia_e01.jl` (me1catrr/resistencia,
+  commit `3b2d487a5d065c80adf300a224f02261cb1ee3df`, MIT, © 2026 Rafael
+  Castro Triguero). Cambios descritos en la cabecera del fichero.
+- `src/tensiones.jl`: propuesta `TensionesF01` de la línea F01 (me1catrr/fim,
+  PR #3, commit `50cbdfe5e83e321bdaf2f5d847511f514047188c`), que a su vez
+  adapta `Resistencia.jl/src/Tensiones.jl` de me1catrr/resistencia (commit
+  `3b2d487a5d065c80adf300a224f02261cb1ee3df`, MIT).
+- Metodología inspirada en CALFEM (Lund University, MIT), leído como
+  documentación (ADR-001); no se copia código.

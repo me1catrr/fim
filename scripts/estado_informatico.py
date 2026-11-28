@@ -26,6 +26,8 @@ def capitulos(incluir_pruebas=False):
         rel = qmd.relative_to(RAIZ)
         if rel.parts[0] in {"privado", "planificacion", "_book", "_book-pruebas", "plantillas"}:
             continue
+        if any(parte.startswith(".") for parte in rel.parts):
+            continue  # p. ej. .claude/worktrees/ (worktrees de las sesiones paralelas)
         if rel.parts[0] == "pruebas" and not incluir_pruebas:
             continue
         m = re.search(r"^capitulo-id:\s*(\S+)", qmd.read_text(encoding="utf-8"), re.M)
