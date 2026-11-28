@@ -45,7 +45,11 @@ class PlantillaInformeTests(unittest.TestCase):
         quarto = (RAIZ / "_quarto.yml").read_text(encoding="utf-8")
         self.assertIn('"!proyecto/"', quarto)
 
-    @unittest.skipUnless(shutil.which("quarto"), "Quarto no está instalado")
+    # Los bloques {julia} hacen que Quarto use el motor de Julia aunque estén
+    # desactivados (eval: false); el alumnado lo tiene instalado desde F00. En la
+    # CI, el trabajo «pruebas» no tiene Julia: allí se omite.
+    @unittest.skipUnless(shutil.which("quarto") and shutil.which("julia"),
+                         "Quarto o Julia no están instalados")
     def test_renderiza_por_si_sola_en_html(self):
         with tempfile.TemporaryDirectory() as d:
             destino = Path(d) / "informe.qmd"
