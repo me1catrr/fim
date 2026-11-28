@@ -62,6 +62,14 @@ def comprobar(datos):
                 errores.append(f"{uid}: falta la actividad «{tipo}»")
         presencial += total
         autonomo += u.get("antes_minutos", 0) + u.get("despues_minutos", 0)
+        reparto = u.get("despues")
+        if reparto is not None:
+            if any(not isinstance(a.get("minutos"), int) or a["minutos"] <= 0 or not a.get("actividad")
+                   for a in reparto):
+                errores.append(f"{uid}: «despues» necesita actividad y minutos positivos en cada tarea")
+            elif sum(a["minutos"] for a in reparto) != u.get("despues_minutos", 0):
+                errores.append(f"{uid}: el reparto de «despues» suma "
+                               f"{sum(a['minutos'] for a in reparto)} min y no {u.get('despues_minutos', 0)}")
 
     if presencial != 5 * 240:
         errores.append(f"el total presencial es {presencial} min (deben ser 1200)")

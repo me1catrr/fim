@@ -208,7 +208,9 @@ resuelve ese conflicto al integrar.
   - entorno con Julia, VS Code y Claude Code, con una vía sin IA de pago;
   - primer ejercicio Julia probado;
   - colector y enunciado de E00 **sin cifras tecleadas a mano**:
-    `geometria_colector` llegará del núcleo o queda como pendiente.
+    `geometria_colector` llegará del núcleo o queda como pendiente;
+  - E00 en F00 solo en forma simbólica; las tareas 3 y 4 pasan a F02
+    (Plan Maestro §3, ajuste del 2026-11-28).
 - **Se acepta si:**
   - cumple los criterios aplicables del Plan Maestro §2;
   - las 3 h están justificadas;
