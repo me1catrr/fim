@@ -1619,8 +1619,11 @@ comprobaciones de E00: tu tabla de geometría debe cumplirla.
 **E00 es individual** y forma parte de los medios de ejecución práctica del
 bloque. Es la primera sección del informe técnico reproducible (Quarto) que
 completarás de E00 a E05. Se presenta y defiende en clase con las secciones
-siguientes. **La plantilla del informe E00–E05 se publicará más adelante;**
-de momento, trabaja en un documento propio.
+siguientes. **Copia la plantilla del informe,
+[`proyecto/plantilla-informe.qmd`](https://github.com/me1catrr/fim/blob/main/proyecto/plantilla-informe.qmd),
+en tu carpeta y completa su apartado E00 y la sección de convenios.** La
+plantilla trae ya la tabla de parámetros de E00 en blanco, la sección de
+convenios (ADR-007, ADR-010 y ADR-012) y el cuaderno de seguimiento.
 :::
 
 ::: {#fig-f00-recorrido}
@@ -1677,9 +1680,11 @@ que suponer masas, áreas ni secciones.
 
 **Tareas en F00 (unos 10 minutos con la cuestión final):**
 
-1. **Clase de dato** (3 min). Copia la tabla siguiente y completa la columna
-   «Clase» con las clases de ADR-007 (las magnitudes derivadas heredan la
-   clase de sus datos).
+1. **Clase de dato** (3 min). Completa la columna de clase de la tabla de
+   parámetros de la plantilla con las clases de ADR-007 (las magnitudes
+   derivadas heredan la clase de sus datos). La tabla siguiente reproduce esa
+   tabla con la definición y la fuente de cada parámetro; añade a la tuya la
+   separación entre costillas $s_c$.
 
    | Parámetro | Símbolo | Definición | Fuente | Clase |
    |:--|:--|:--|:--|:--|
