@@ -45,7 +45,7 @@ Cada fichero tiene un único escritor.
 | Coordinadora | `_quarto.yml`, `_versiones.yml`, `temario.toml`, `_extensions/fim/`, `assets/css/`, `AGENTS.md`, `README.md`, `planificacion/` (salvo `fichas/b13.md`), `.github/workflows/publish.yml`, `.claude/agents/` |
 | Núcleo (**único escritor de `FIM.jl` y de su API**) | `code/julia/FIM.jl/**`, `code/julia/referencia/generar_b*.jl`, `data/referencia/b*.json`, el trabajo Julia de `.github/workflows/pruebas.yml`, `planificacion/fichas/b13.md` |
 | F01 | `chapters/f01-elasticidad/**`; propuesta en `code/julia/propuestas/f01/` (no toca `FIM.jl`); `code/julia/referencia/generar_f01.jl`; `data/referencia/f01.json`; `assets/js/tensiones*.js` y sus tests |
-| F00 | `chapters/f00-preparacion/**`, `code/julia/f00/**` (con `test/runtests.jl`) |
+| F00 | `chapters/f00-preparacion/**`, `code/julia/f00/**` (con `test/runtests.jl`), `code/julia/referencia/generar_f00.jl`, `data/referencia/f00.json` |
 
 **Excepción controlada:** cada línea de capítulo puede añadir **una sola
 línea** con su capítulo en `book.chapters` (`_quarto.yml`). La coordinadora
