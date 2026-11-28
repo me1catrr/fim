@@ -234,10 +234,11 @@ Nunca hay más de un capítulo esperando la revisión científica del profesor.
 
 | Línea | Rama | Estado | Pruebas | Estado científico | Bloqueos | Siguiente acción |
 |:--|:--|:--|:--|:--|:--|:--|
-| Coordinación | `coord/integracion-n0-n1` | C0 fusionado (PR #1, `158cee2`); ajustes derivados de las revisiones de N0 y N1 en PR propio | CI | — | — | Aprobación del profesor |
-| Núcleo · N0 | PR #2 | **Fusionado** en `main` (`85afbf9`), con aprobación del profesor | CI verde (Julia 1.10/1.12) | — | — | — |
-| Núcleo · N1b | Apilada sobre N0 | En curso (fuente: PR #3) | — | `borrador-ia` | N0 | PR de N1b |
-| Núcleo · N1 | `feat/nucleo-fimjl-n1` (PR #4, apilado sobre N0) | Revisado: sin críticos, 2 importantes; B-13 recalculado a mano | CI | `borrador-ia` | Correcciones H1, H2; fusión de N0 | Corregir y pedir revisión científica docente |
-| F01 · propuesta | `feat/f01-propuesta-tensiones` (PR #3) | Entregada para N1b | CI | `borrador-ia` | — | Integración en N1b |
-| F01 | `feat/f01-elasticidad` | En curso | — | `borrador-ia` | N1b para el JSON | Capítulo patrón |
-| F00 | `feat/f00-preparacion` | En curso (entrega tras F01) | — | `borrador-ia` | Revisión de F01 | Borrador |
+| Coordinación | `coord/oleada-1-integracion-n1` | C0 (#1) y ajustes de N0/N1 (#5, `a243905`) fusionados. ADR-013 (CDN) y tablero en PR propio | CI | — | — | Aprobación del profesor |
+| Núcleo · N0 | PR #2 | **Fusionado** (`85afbf9`) con aprobación del profesor | CI verde | — | — | — |
+| Núcleo · N1 + B-13 | PR #4 | **Fusionado** (`262834e`) con aprobación del profesor. Dos revisiones científicas sin críticos; H1–H20 cerrados | CI verde; 354 tests | Revisado por el profesor antes de fusionar | — | — |
+| Núcleo · N1b | PR #6 | **Fusionado** (`d174a3f`) con aprobación del profesor. H-01–H-12 cerrados (H-10: R-16) | CI verde; 607 tests | Revisión ligera | — | — |
+| Núcleo · N2 | Rama nueva desde `main` | Sin empezar | — | — | — | B-01 (test de F01) y cobertura B-02…B-24 |
+| F01 · propuesta | PR #3 | Integrada en N1b; obsoleta | — | — | — | Cerrar sin fusionar |
+| F01 | `claude/f01-elasticidad-ac27e8` (sin publicar) | Capítulo escrito. Revisión científica de la coordinadora: sin críticos, 5 importantes, corregidos salvo H-01 | Batería local en verde | `borrador-ia` | — | H-01 (`using FIM`), PR en borrador, revisión docente |
+| F00 | `feat/f00-preparacion` (PR #7, borrador) | Entregado | CI | `borrador-ia` | Revisión de F01 | Revisor científico tras cerrar F01 |
