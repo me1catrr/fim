@@ -31,11 +31,20 @@ book:
   author: "Rafael Castro Triguero"
   description: "Máster Universitario en Ingeniería Industrial · Universidad de Córdoba"
   favicon: assets/figures/favicon.svg
+  # Navegación en tres partes (decisión del profesor, 2026-11-28):
+  #   «Preparación» (F00) · «Del sólido deformable a la estructura» (F01–F03) ·
+  #   «Del cálculo matricial al MEF» (F04–F05).
+  # Solo se listan capítulos que existen y una parte aparece cuando tiene al
+  # menos uno (lo comprueba tests/test_portada.py).
   chapters:
     - index.qmd
-    - chapters/f00-preparacion/index.qmd
-    - chapters/f01-elasticidad/index.qmd
-    - chapters/f02-resistencia-energia/index.qmd
+    - part: "Preparación"
+      chapters:
+        - chapters/f00-preparacion/index.qmd
+    - part: "Del sólido deformable a la estructura"
+      chapters:
+        - chapters/f01-elasticidad/index.qmd
+        - chapters/f02-resistencia-energia/index.qmd
   search: true
   sidebar:
     title: "FIM · Bloque III"
