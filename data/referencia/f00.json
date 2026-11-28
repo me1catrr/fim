@@ -1,0 +1,141 @@
+{
+  "metadatos": {
+    "esquema": 2,
+    "generador": "code/julia/referencia/generar_f00.jl",
+    "fecha": "2026-11-28",
+    "estado": "borrador-ia",
+    "fim_jl": "0.1.0",
+    "julia": "1.12.3",
+    "condicion": 6.0,
+    "huellas": {
+      "code/julia/referencia/generar_f00.jl": "sha256:af08254fbb559906b04bba091ae98aabf4f275ce39506604f2c97e83fcdc3bfe",
+      "code/julia/f00/primer_ejercicio.jl": "sha256:f6d22ed6b8d7a65125cab234d0a057539474e95615a578ca72bb75b2e8deca8f",
+      "code/julia/f00/diagnostico.jl": "sha256:28313ca59551b60912b065d2a4f150bb5d53e591da3066ac83a04e32518248d7",
+      "code/julia/FIM.jl/src/FIM.jl": "sha256:e0ce7e917404a2820abc796c5b276087a62ab33c24218ad9b18027894105f68d",
+      "code/julia/FIM.jl/src/elementos.jl": "sha256:9714868d0f7ff800fa5aaae83302c27df3768a65f577e8752fd606d9be66e036",
+      "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:dfa01b2f194c8487c5f421fff6a8cbd5e97114b8b273ab9bf7425a983f079c32",
+      "code/julia/FIM.jl/src/referencia.jl": "sha256:85f5ed1c0ca7c635adb02abc5cbaaf0e96665045c7f194f6ca6157290037a9f5",
+      "code/julia/FIM.jl/src/resolucion.jl": "sha256:38ca105e6b766eb5a52ab5143cd23452aa7865e669d4703e9ca30b60ce6c305a",
+      "code/julia/FIM.jl/src/tensiones.jl": "sha256:79ebfcbaed27eaa568914201da75c46c9b83dc45b40652a9d321e903b2559433",
+      "code/julia/FIM.jl/src/topologia.jl": "sha256:fe3c3c14163c13782f172e02139e32525cbc6cf0a4ecee1b12098661909bec32",
+      "code/julia/FIM.jl/src/verificacion.jl": "sha256:95bb4b539c246f4f8017dce2a5a1ecb78e70ccc3082ddec430a3b78541f61642",
+      "code/julia/FIM.jl/Manifest.toml": "sha256:127c7ca04c3bc4372ba3630a6e974ec95f1c1c930e28a902698e5f7db950af61"
+    },
+    "convenciones": {
+      "unidades": {
+        "documento": "especificación del colector §2: SI coherente (N, m, Pa, kg, s, rad)",
+        "longitud": "m",
+        "masa": "kg",
+        "tiempo": "s",
+        "fuerza": "N",
+        "momento": "N·m",
+        "carga_distribuida": "N/m",
+        "tension": "Pa",
+        "modulo_elastico": "Pa",
+        "deformacion": "adimensional (m/m)",
+        "area": "m²",
+        "inercia": "m⁴",
+        "densidad": "kg/m³",
+        "aceleracion": "m/s²",
+        "angulo": "rad (en el texto y en los interactivos, grados)",
+        "giro": "rad",
+        "energia": "J",
+        "densidad_energia": "J/m³",
+        "rigidez_traslacion": "N/m",
+        "rigidez_giro": "N·m/rad"
+      },
+      "tensiones": {
+        "documento": "planificacion/convenio-signos.md §1",
+        "signo": "tracción positiva",
+        "indices": "σ_ij: componente en la dirección j sobre el plano de normal i; positiva si apunta en el sentido positivo del eje j en la cara de normal exterior positiva",
+        "deformaciones": "ε_ij = (∂u_i/∂x_j + ∂u_j/∂x_i)/2, alargamiento positivo; distorsión ingenieril γ_ij = 2ε_ij (i ≠ j), positiva si el ángulo recto entre las fibras disminuye",
+        "voigt": "[εx, εy, εz, γxy, γxz, γyz] y [σx, σy, σz, τxy, τxz, τyz] (orden de hooke de CALFEM); estados planos [εx, εy, γxy] y [σx, σy, τxy]",
+        "principales": "λ₁ ≥ λ₂ ≥ λ₃; v₃ = v₁ × v₂ (base dextrógira)",
+        "cambio_de_base": "Q con los vectores de la nueva base por filas; A' = Q A Qᵀ",
+        "ejes": "(x, y, z) del punto material, declarados en cada problema; no se mezclan con los sistemas de ADR-012 sin declarar la transformación"
+      },
+      "signos": {
+        "documento": "ADR-010 (planificacion/convenio-signos.md)",
+        "axil": "N > 0 a tracción",
+        "flector": "M > 0 si tracciona la fibra inferior (ȳ < 0)",
+        "cortante": "V > 0 según +ȳ en la cara de normal +x̄",
+        "equilibrio": "dN/dx̄ = −q_x̄; dV/dx̄ = −q_ȳ; dM/dx̄ = −V",
+        "sentido_del_elemento": "el signo de M depende del sentido i→j: al invertirlo, M cambia de signo y N y V se conservan; los diagramas de M se dibujan del lado traccionado y los brazos se orientan alejándose del eje de seguimiento (ADR-012 §4)",
+        "acciones_nodales": "fuerzas y desplazamientos positivos según los ejes del sistema en que se expresan (X₂D, Y₂D en globales; x̄, ȳ en locales), en ambos extremos; giros y momentos antihorarios positivos (alrededor de +x físico)",
+        "calfem": "coincide con CALFEM en N, V y M (sin conversión)"
+      },
+      "sistemas": {
+        "documento": "ADR-012",
+        "global_fisico": "triedro dextrógiro; x: eje de seguimiento; y: vertical hacia arriba; z: hacia la izquierda en la sección; gravedad (0, −g, 0)",
+        "computacional_2d": "X₂D = −z, Y₂D = y; φ = θ_x, antihorario positivo; u_X = −u_z, u_Y = u_y; gravedad (0, −g)",
+        "local_barra": "x̄ de i a j; ȳ = x̄ girado +90° en el plano X₂D–Y₂D",
+        "gdl": "barra articulada: (u_X, u_Y) por nodo; viga-pórtico: (u_X, u_Y, φ) por nodo; numeración nodo a nodo, base 1"
+      }
+    }
+  },
+  "descripcion": {
+    "capitulo": "F00",
+    "unidades": "Cálculo en SI (N, m, Pa). El sufijo de cada clave indica la unidad de presentación (kN, m, mm, mm2, MPa, GPa, kNm, kN_mm, grados).",
+    "convenio": "ADR-010: N > 0 a tracción; M > 0 si tracciona la fibra inferior; dM/dx = -V. Plano computacional 2D de ADR-012 (X hacia la derecha, Y hacia arriba).",
+    "clase_dato": "SIN: todos los datos de entrada son parámetros sintéticos docentes (incluido E = 200 GPa); los resultados son NUM."
+  },
+  "diagnostico": {
+    "mensula": {
+      "L_m": 1.5,
+      "P_kN": 4.0,
+      "R_kN": 4.0,
+      "M_empotramiento_kNm": -6.0
+    },
+    "barra": {
+      "N_kN": 20.0,
+      "A_mm2": 400.0,
+      "L_m": 2.0,
+      "E_GPa": 200.0,
+      "sigma_MPa": 50.0,
+      "alargamiento_mm": 0.5
+    },
+    "flexion": {
+      "b_mm": 50.0,
+      "h_mm": 100.0,
+      "M_kNm": 2.0,
+      "sigma_max_MPa": 23.999999999999993
+    },
+    "muelles": {
+      "k1_kN_mm": 2.0,
+      "k2_kN_mm": 1.0,
+      "F_kN": 3.0,
+      "u1_mm": 1.5000000000000002,
+      "u2_mm": 4.5,
+      "F_sobre_k1_mm": 1.5,
+      "F_sobre_k2_mm": 3.0
+    }
+  },
+  "recuperacion": {
+    "biapoyada": {
+      "L_m": 3.0,
+      "P_kN": 8.0,
+      "M_max_kNm": 6.0,
+      "M_PL8_kNm": 3.0
+    },
+    "mohr": {
+      "sigma_x_MPa": 80.0,
+      "sigma_y_MPa": 20.0,
+      "tau_xy_MPa": 40.0,
+      "centro_MPa": 50.0,
+      "radio_MPa": 50.0,
+      "sigma_1_MPa": 100.0,
+      "sigma_2_MPa": 0.0
+    }
+  },
+  "primer_ejercicio": {
+    "L_m": 2.0,
+    "h_m": 1.5,
+    "P_kN": 10.0,
+    "A2_mm2": 200.0,
+    "alfa_grados": 36.86989764584402,
+    "N1_kN": -13.333333333333336,
+    "N2_kN": 16.666666666666668,
+    "N2_con_cos_kN": 12.5,
+    "sigma2_MPa": 83.33333333333333
+  }
+}
