@@ -43,8 +43,8 @@ Profesor: Rafael Castro Triguero.
 ```
 
 ::: {.fim-cifras}
-[[5]{.fim-cifra-valor} [sesiones presenciales de 4 h]{.fim-cifra-etiqueta}]{.fim-cifra}
-[[20 h]{.fim-cifra-valor} [de clase, descansos incluidos]{.fim-cifra-etiqueta}]{.fim-cifra}
+[[{{< temario total sesiones >}}]{.fim-cifra-valor} [sesiones presenciales de {{< temario F01 sesion >}}]{.fim-cifra-etiqueta}]{.fim-cifra}
+[[{{< temario total presencial >}}]{.fim-cifra-valor} [de clase, descansos incluidos]{.fim-cifra-etiqueta}]{.fim-cifra}
 [[1]{.fim-cifra-valor} [ejercicio estructural acumulativo]{.fim-cifra-etiqueta}]{.fim-cifra}
 [[Julia]{.fim-cifra-valor} [lenguaje de programación del curso]{.fim-cifra-etiqueta}]{.fim-cifra}
 :::
@@ -216,7 +216,7 @@ estructura completa.
 
 [Diagnóstico, entorno Julia y primer contacto con el colector.]{.fim-pregunta}
 
-[[Sin sesión presencial]{.fim-chip} [≈ 3 h autónomas]{.fim-chip} [E00 · Geometría y datos]{.fim-chip .fim-chip-entregable} {{< estado F00 >}}]{.fim-meta}
+[[Sin sesión presencial]{.fim-chip} [{{< temario F00 autonomo >}} autónomas]{.fim-chip} [E00 · Geometría y datos]{.fim-chip .fim-chip-entregable} {{< estado F00 >}}]{.fim-meta}
 :::
 :::
 
@@ -228,7 +228,7 @@ estructura completa.
 
 [¿Cómo describir la deformación de un sólido y relacionarla con su estado tensional?]{.fim-pregunta}
 
-[[4 h presenciales]{.fim-chip} [≈ 3 h 30 min después]{.fim-chip} [E01 · Material y comportamiento elástico]{.fim-chip .fim-chip-entregable} {{< estado F01 >}}]{.fim-meta}
+[[{{< temario F01 sesion >}} presenciales]{.fim-chip} [{{< temario F01 antes >}} antes · {{< temario F01 despues >}} después]{.fim-chip} [E01 · Material y comportamiento elástico]{.fim-chip .fim-chip-entregable} {{< estado F01 >}}]{.fim-meta}
 :::
 :::
 
@@ -240,7 +240,7 @@ estructura completa.
 
 [¿Cómo calcular desplazamientos sin resolver todas las ecuaciones diferenciales?]{.fim-pregunta}
 
-[[4 h presenciales]{.fim-chip} [≈ 4 h 30 min después]{.fim-chip} [E02 · Brazo resistente aislado]{.fim-chip .fim-chip-entregable} {{< estado F02 >}}]{.fim-meta}
+[[{{< temario F02 sesion >}} presenciales]{.fim-chip} [{{< temario F02 antes >}} antes · {{< temario F02 despues >}} después]{.fim-chip} [E02 · Brazo resistente aislado]{.fim-chip .fim-chip-entregable} {{< estado F02 >}}]{.fim-meta}
 :::
 :::
 
@@ -252,7 +252,7 @@ estructura completa.
 
 [¿Qué ocurre cuando el equilibrio no basta?]{.fim-pregunta}
 
-[[4 h presenciales]{.fim-chip} [≈ 4 h 30 min después]{.fim-chip} [E03 · Brazo reforzado con un tirante]{.fim-chip .fim-chip-entregable} {{< estado F03 >}}]{.fim-meta}
+[[{{< temario F03 sesion >}} presenciales]{.fim-chip} [{{< temario F03 antes >}} antes · {{< temario F03 despues >}} después]{.fim-chip} [E03 · Brazo reforzado con un tirante]{.fim-chip .fim-chip-entregable} {{< estado F03 >}}]{.fim-meta}
 :::
 :::
 
@@ -264,7 +264,7 @@ estructura completa.
 
 [¿Cómo programar un ordenador para resolver una estructura de muchas barras?]{.fim-pregunta}
 
-[[4 h presenciales]{.fim-chip} [≈ 6 h después]{.fim-chip} [E04 · Estructura transversal por el método de rigidez]{.fim-chip .fim-chip-entregable} {{< estado F04 >}}]{.fim-meta}
+[[{{< temario F04 sesion >}} presenciales]{.fim-chip} [{{< temario F04 antes >}} antes · {{< temario F04 despues >}} después]{.fim-chip} [E04 · Estructura transversal por el método de rigidez]{.fim-chip .fim-chip-entregable} {{< estado F04 >}}]{.fim-meta}
 :::
 :::
 
@@ -276,15 +276,26 @@ estructura completa.
 
 [¿Cómo obtener una matriz de rigidez sin una expresión analítica previa?]{.fim-pregunta}
 
-[[4 h presenciales]{.fim-chip} [≈ 6 h después]{.fim-chip} [E05 · Análisis paramétrico, verificación e informe final (en grupo)]{.fim-chip .fim-chip-entregable} {{< estado F05 >}}]{.fim-meta}
+[[{{< temario F05 sesion >}} presenciales]{.fim-chip} [{{< temario F05 antes >}} antes · {{< temario F05 despues >}} después]{.fim-chip} [E05 · Análisis paramétrico, verificación e informe final (en grupo)]{.fim-chip .fim-chip-entregable} {{< estado F05 >}}]{.fim-meta}
 :::
 :::
 :::
 
-Las **20 horas presenciales incluyen los descansos**. El trabajo autónomo
-suma **30 horas**: la preparación F00, unos 30 minutos antes de cada sesión y
-el trabajo posterior de cada capítulo. Las dedicaciones por capítulo son
-orientativas, y la asociación de unidades y sesiones es provisional.
+Las **{{< temario total presencial >}} presenciales** ({{< temario total sesiones >}}
+sesiones de {{< temario F01 sesion >}}) incluyen los descansos. El trabajo
+autónomo suma **{{< temario total autonomo >}}**: {{< temario F00 autonomo >}}
+de preparación F00, {{< temario total antes >}} de preparación antes de las
+sesiones ({{< temario F01 antes >}} antes de cada una) y
+{{< temario total despues >}} de trabajo posterior. Las dedicaciones por
+capítulo son orientativas, y la asociación de unidades y sesiones es
+provisional.
+
+::: {#fig-portada-horas}
+{{< temario grafico >}}
+
+Reparto de las horas del bloque, leído de la planificación del curso
+(`temario.toml`): el número de cada parte enlaza la barra con la leyenda.
+:::
 
 ::: {.callout-warning title="Modelos docentes idealizados"}
 El colector del curso es una secuencia de modelos docentes **inspirados** en

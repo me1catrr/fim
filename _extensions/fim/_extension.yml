@@ -16,3 +16,4 @@ contributes:
     - foto.lua
     - tikz.lua
     - estado.lua
+    - temario.lua

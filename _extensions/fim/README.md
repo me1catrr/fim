@@ -175,6 +175,27 @@ versiones:
   hacen fallar el render. Los estados válidos son los de
   `estado_capitulo.lua`; lo comprueba `tests/test_portada.py`.
 
+## Dedicaciones desde el temario (`temario.lua`)
+
+**Uso:** las horas se leen de `temario.toml`, la fuente única que valida
+`scripts/comprobar_temario.py`, y nunca se teclean.
+
+- `{{< temario F01 antes >}}` y `{{< temario F01 despues >}}`: «30 min» y
+  «3 h 30 min».
+- `{{< temario F01 sesion >}}`: «4 h», con el descanso incluido.
+- `{{< temario F00 autonomo >}}`: la preparación autónoma de F00.
+- `{{< temario total antes|despues|presencial|autonomo|sesiones >}}`: los
+  totales del bloque.
+- `{{< temario grafico >}}`: figura SVG accesible con el reparto de las
+  horas (presencial, F00, antes y después).
+  - Cada parte lleva un número, que enlaza la barra con la leyenda sin
+    depender del color.
+  - Va dentro de `::: {#fig-…}` con su pie.
+
+**Errores:** una unidad o un campo desconocidos hacen fallar el render, y
+también un total autónomo distinto de `horas_autonomas`.
+`tests/test_portada.py` contrasta las cifras con `tomllib`.
+
 ## Fotografías locales (`foto.lua`)
 
 **Uso:** `{{< foto FOT-03 >}}`, con el catálogo público en `data/fotos.yml`.

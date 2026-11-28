@@ -306,6 +306,13 @@ a.fim-chip-enlace {
 }
 a.fim-chip-enlace:hover { background: var(--fim-accent-soft); }
 
+/* Reparto de horas (temario.lua, {{< temario grafico >}}): cada parte con su
+   número en la barra y en la leyenda; el color solo acompaña. */
+.fim-fig .fim-temario-presencial { fill: var(--fim-fig-relleno); stroke: var(--fim-fig-trazo); stroke-width: 1.5; }
+.fim-fig .fim-temario-f00 { fill: var(--fim-fig-esfuerzo); fill-opacity: 0.45; stroke: var(--fim-fig-esfuerzo); stroke-width: 1.5; }
+.fim-fig .fim-temario-antes { fill: var(--fim-fig-eje); fill-opacity: 0.55; stroke: var(--fim-fig-eje); stroke-width: 1.5; }
+.fim-fig .fim-temario-despues { fill: var(--fim-fig-desplazamiento); fill-opacity: 0.35; stroke: var(--fim-fig-desplazamiento); stroke-width: 1.5; }
+
 /* ---------- Tarjetas «Comprender · … · Aplicar» ---------- */
 
 .fim-cards {
