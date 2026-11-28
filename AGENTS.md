@@ -238,6 +238,43 @@ Siempre debe existir una vía equivalente sin servicios de IA de pago.
 - Historia integrada en «Antes de clase» y «Para profundizar»; algunos
   conceptos se introducen desde su problema original. Fuentes primarias o
   abiertas verificadas.
+- **Directriz permanente «Historia, ciencia e ingeniería»** (2026-11-28).
+  - **Formato:** una o dos fichas por capítulo, sin minutos añadidos, con
+    las cajas `historia`, `idea-calculo`, `mundo-real`, `sabias` y `fallo`.
+  - **Contenido de cada ficha:**
+    - título;
+    - explicación contrastada;
+    - conexión con el concepto mecánico;
+    - imagen solo si aporta valor;
+    - `::: fuentes` **obligatorio**;
+    - `::: reflexion` opcional.
+  - **Fuentes y derechos:**
+    - fuentes registradas en `fuentes-historia-datos.md`;
+    - imágenes originales, abiertas o enlazadas, con atribución y licencia
+      en `procedencia.md`;
+    - nunca presentar una recreación como documento original;
+    - quitar los parámetros `utm_*` de las URL.
+
+## Microevaluación formativa integrada
+
+Directriz permanente, decisión del profesor del 2026-11-28.
+
+- **Cobertura:** cada subsección conceptual de un capítulo lleva al menos
+  una actividad breve de autocomprobación (1–5 min). Las excepciones se
+  marcan en el título con `{.agrupada motivo="…"}`. Lo comprueba
+  `scripts/comprobar_microevaluacion.py`.
+- **Variedad:** conceptuales, cálculos con unidades, «detecta el error del
+  ingeniero», diagramas, predicción antes de simular y pequeñas tareas de
+  Julia con código probado.
+- **Tiempo:** dentro de los minutos de `temario.toml`; autoevaluación de
+  8–10 min al final de cada sesión.
+- **Respuestas y retroalimentación:**
+  - retroalimentación explicativa (pistas, diagnóstico, solución);
+  - valores esperados desde el JSON de Julia (`fuente`);
+  - ADR-010 y ADR-012 en signos.
+- **Interactivos:** predecir → experimentar → interpretar (`desbloquea`).
+- **Sin penalización:** intentos ilimitados, sin puntuaciones ni
+  porcentajes. No se usa `intentos` en `chapters/`.
 - Datos abiertos con ficha (unidades, procedencia, licencia, clase de dato).
   Inventario y estado de verificación: `planificacion/fuentes-historia-datos.md`.
 
@@ -334,13 +371,22 @@ pruebas numéricas de equilibrio, energía, contorno, casos límite y contraste
 independiente, con tolerancias justificadas. Tests de infraestructura y
 científicos separados.
 
-## Trabajo paralelo
+## Trabajo paralelo y oleadas
 
-Se puede delegar en especialistas (formulación, Julia, interactividad,
-validación). Antes de empezar, fijar alcance, archivos propietarios e
-interfaz de cada tarea; evitar escrituras simultáneas en los mismos archivos;
-usar ramas y *worktrees* independientes para escrituras en paralelo, con un
-integrador que revise y ejecute la validación global.
+- **Organización actual:** oleadas (Plan Maestro §8), coordinadas en
+  `planificacion/oleada-1.md` (contratos, propietarios, hitos y tablero).
+  - Una sesión coordinadora integra y no escribe capítulos.
+  - Cada línea de producción trabaja en su worktree y su rama.
+- **Propietario único por fichero.** Los compartidos (`_quarto.yml`,
+  `_versiones.yml`, `temario.toml`, `_extensions/fim/`, `assets/css/`,
+  `AGENTS.md`, `planificacion/`) solo los escribe la coordinadora; las
+  líneas **proponen, no escriben**. `FIM.jl` solo lo escribe la línea
+  Núcleo.
+- **Subagentes de revisión** (`.claude/agents/`):
+  - `revisor-cientifico`: solo lectura, informe de hallazgos;
+  - `verificador-tecnico`: ejecuta la batería, no edita.
+- **Lo que no implica revisión docente:** sus informes y la CI en verde.
+  Solo el profesor aprueba el contenido y las fusiones en `main`.
 
 ## Git, publicación y licencias
 

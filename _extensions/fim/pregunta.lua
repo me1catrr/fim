@@ -82,7 +82,7 @@ end
 local CLAVES = {
   id = 1, tipo = 1, nivel = 1, clase = 1, intentos = 1, enunciado = 1, opciones = 1, respuesta = 1,
   fuente = 1, tol = 1, tolrel = 1, unidad = 1, razonado = 1, multiple = 1, pistas = 1, solucion = 1,
-  razonamiento = 1, diagnosticos = 1,
+  razonamiento = 1, diagnosticos = 1, duracion = 1, desbloquea = 1,
 }
 local CLAVES_OPCION = { texto = 1, correcta = 1, feedback = 1 }
 local CLAVES_DIAG = { caso = 1, factor = 1, valor = 1, texto = 1 }
@@ -122,12 +122,14 @@ local function construir(q)
   if id == nil or tipo == nil then error("pregunta: toda pregunta necesita id y tipo") end
   comprobar_claves(q, CLAVES, "la pregunta «" .. id .. "»")
   local attrs = {}
-  for _, k in ipairs({ "nivel", "intentos", "respuesta", "tol", "tolrel", "unidad", "razonado", "multiple" }) do
+  for _, k in ipairs({ "nivel", "intentos", "respuesta", "tol", "tolrel", "unidad", "razonado", "multiple",
+                       "duracion", "desbloquea" }) do
     if q[k] ~= nil then attrs[k] = str(q[k]) end
   end
   attrs["tipo"] = tipo
   if q.fuente ~= nil then
     attrs["respuesta"] = string.format("%.15g", valor_referencia(str(q.fuente)))
+    attrs["fuente"] = str(q.fuente)  -- marca de trazabilidad (ADR-002)
   end
   if es_verdadero(q.clase) then attrs["clase"] = "si" end
 

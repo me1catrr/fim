@@ -123,6 +123,21 @@ Cabecera: *«F0x · Título — 4 h presenciales · N h de trabajo posterior»*.
 8. Referencias históricas y científicas pertinentes y verificadas.
 9. Contribución explícita al proyecto.
 10. Coherencia editorial con el resto del libro.
+11. **Microevaluación formativa integrada** (decisión del profesor,
+    2026-11-28):
+    - cada subsección conceptual con al menos una actividad breve (1–5 min)
+      de autocomprobación, dentro de los minutos de `temario.toml`;
+    - retroalimentación explicativa, intentos ilimitados y sin puntuaciones;
+    - respuestas numéricas desde el JSON de Julia;
+    - predecir → experimentar → interpretar en los interactivos;
+    - autoevaluación de 8–10 min al final de la sesión;
+    - lo comprueba `scripts/comprobar_microevaluacion.py`.
+12. **Historia, ciencia e ingeniería** (decisión del profesor, 2026-11-28):
+    - una o dos fichas culturales por capítulo, con fuentes verificables y
+      derechos registrados, sin minutos añadidos;
+    - cinco cajas: Historia de la ingeniería · La idea que cambió el
+      cálculo · Ingeniería en el mundo real · ¿Sabías que…? · Cuando la
+      ingeniería falla.
 
 ---
 
@@ -185,6 +200,16 @@ Progresión: F00 Geometría → F01 Elasticidad → F02 Resistencia y energía (
 
 ## 5. Historia, datos y narrativa visual (integradas en los capítulos)
 
+- **Directriz editorial permanente «Historia, ciencia e ingeniería»**
+  (2026-11-28):
+  - el libro incorpora, dosificadas, pequeñas historias contrastadas
+    (personas, construcciones, empresas, controversias, fallos y evolución
+    de los métodos de cálculo);
+  - formato: cinco cajas culturales con `::: fuentes` obligatorio y
+    `::: reflexion` opcional;
+  - primer caso: Hooke en F01;
+  - después: Castigliano, Clapeyron, Maxwell, Betti, Mohr, métodos
+    matriciales, MEF e industria termosolar.
 - **Historia.** Va en «Antes de clase» y en «Para profundizar». Algunos conceptos se introducen desde su problema original: el voladizo de Galileo (F02), la reciprocidad de Maxwell (F03), Turner–Clough–Martin–Topp (F04). Una cronología breve del MEF y de la tecnología termosolar (EuroTrough, SENERtrough, La Africana) acompaña a F00 y F05. Todo con fuente primaria o abierta verificada.
 - **Datos abiertos con ficha** (unidades, procedencia, licencia, clase):
   - Sener;
@@ -277,6 +302,31 @@ fim/
 | P4 | Capítulos. Orden de **desarrollo**: especificación común del colector (ya en la Fase 0) → F04 → F03 → F02 → F01 → F05 → F00. Orden de **aprendizaje**: F00 → F05 |
 | P5 | Proyecto y plantilla de informe integrados |
 | P6 | Ampliaciones; publicación con permiso (`ENABLE_PAGES`) |
+
+**Excepción documentada al orden de desarrollo** (decisión del profesor,
+2026-11-28). El **itinerario docente no cambia**: F00 → F05. Sí cambia el
+**orden de implementación técnica**, que se organiza por oleadas:
+
+| Oleada | Contenido | Condición de paso |
+|:--|:--|:--|
+| 1 | Núcleo mínimo de `FIM.jl` (Fase 3 adelantada parcialmente) + F01 (capítulo de referencia) + F00, en tres líneas paralelas | Puerta de calidad: API estable, benchmarks declarados en verde y F01 aceptado como referencia |
+| 2 | F04, sobre `FIM.jl` | Revisión docente de F04 |
+| 3 | F02 y F03, con el formato probado en F01 | Revisión docente |
+| 4 | F05 (proyecto integrador) | Revisión docente |
+
+- **Motivos:**
+  - el desarrollo depende sobre todo del núcleo Julia, de los datos de
+    referencia (ADR-002) y de la revisión docente, no de la velocidad de
+    escritura;
+  - un capítulo de referencia evita rehacer los demás.
+- **Las Fases 2 y 3 no desaparecen:**
+  - los prototipos P01–P05 se integran en sus capítulos cuando se
+    necesitan y tras verificarse (P01 en F01, P02 en F04);
+  - la Fase 3 se adelanta solo con el núcleo mínimo (ADR-009), que se
+    amplía de forma incremental.
+- **Trazabilidad:** el orden anterior (F04 → F03 → F02 → F01 → F05 → F00)
+  queda en la fila P4. La coordinación de la oleada 1 está en
+  [oleada-1.md](oleada-1.md).
 
 ---
 

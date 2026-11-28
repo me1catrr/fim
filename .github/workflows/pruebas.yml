@@ -36,9 +36,11 @@ jobs:
       - name: Pruebas JS (núcleo, DOM, contraste)
         id: tests_js
         run: npm test
-      - name: Temario (240 min por sesión y 30 h autónomas)
+      - name: Temario (240 min por sesión y 30 h autónomas) y microevaluación
         id: temario
-        run: python3 scripts/comprobar_temario.py
+        run: |
+          python3 scripts/comprobar_temario.py
+          python3 scripts/comprobar_microevaluacion.py
       - name: Renderizar el libro y validar el sitio
         id: libro
         run: |

@@ -681,3 +681,41 @@ details.bloque-profundizar > summary { color: var(--fim-violeta); }
 .ej-js .ej-razonamiento.visible, .ej-js .ej-diagnostico.visible { display: block; }
 .ej-solucion.visible, .ej-pista.visible { border-top: 1px dashed var(--fim-border); }
 .ej-etiqueta { display: block; font-weight: 650; }
+
+/* ---------- Cajas culturales: historia, ciencia e ingeniería ----------
+   Directriz editorial del 2026-11-28. Fondo cálido común para la familia;
+   cada tipo con su icono y estilo de borde (el color no es la única señal). */
+.bloque-cultural { border-left-width: 6px; background: var(--fim-surface); }
+.bloque-cultural > .bloque-titulo { background: var(--fim-card); }
+.bloque-historia { border-left-color: var(--fim-sun); }
+.bloque-historia > .bloque-titulo::before { content: "\231B\FE0E"; }
+.bloque-idea-calculo { border-left-color: var(--fim-accent); border-left-style: double; }
+.bloque-idea-calculo > .bloque-titulo::before { content: "\2211"; }
+.bloque-mundo-real { border-left-color: var(--fim-ink); }
+.bloque-mundo-real > .bloque-titulo::before { content: "\2692\FE0E"; }
+.bloque-sabias { border-left-color: var(--fim-violeta); border-left-style: dashed; }
+.bloque-sabias > .bloque-titulo::before { content: "?"; font-weight: 700; }
+.bloque-fallo { border-left-color: var(--fim-mal); border-left-style: dotted; }
+.bloque-fallo > .bloque-titulo::before { content: "\26A0\FE0E"; }
+.fim-fuentes, .fim-reflexion {
+  margin-top: 0.6rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--fim-border);
+  font-size: 0.9rem;
+}
+.fim-fuentes { color: var(--fim-muted); }
+.fim-reflexion { color: var(--fim-text); }
+.fim-subtitulo { color: var(--fim-ink); }
+.fim-fuentes > :last-child, .fim-reflexion > :last-child { margin-bottom: 0; }
+
+/* ---------- Microevaluación: duración e interactivo bloqueado ---------- */
+.ej-duracion { border-style: dashed; }
+.fim-bloqueado { position: relative; opacity: 0.45; filter: grayscale(0.6); pointer-events: none; }
+.fim-aviso-bloqueo {
+  margin: 0.5rem 0;
+  padding: 0.45rem 0.8rem;
+  border: 1px dashed var(--fim-accent);
+  border-radius: 0.5rem;
+  color: var(--fim-text);
+  font-size: 0.92rem;
+}

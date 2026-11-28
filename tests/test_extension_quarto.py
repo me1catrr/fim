@@ -24,7 +24,7 @@ def entorno_sin_fotos():
     return env
 
 
-def render_minimo(cuerpo, cabecera="", extra=None):
+def render_minimo(cuerpo, cabecera="", extra=None, ruta="doc.qmd"):
     """Renderiza un documento suelto con la extensión; devuelve (código, salida)."""
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -33,11 +33,13 @@ def render_minimo(cuerpo, cabecera="", extra=None):
         shutil.copy(RAIZ / "data" / "fotos.yml", tmp / "data" / "fotos.yml")
         (tmp / "_quarto.yml").write_text("project:\n  type: default\nfilters:\n  - fim\n", encoding="utf-8")
         for nombre, contenido in (extra or {}).items():
-            ruta = tmp / nombre
-            ruta.parent.mkdir(parents=True, exist_ok=True)
-            ruta.write_text(contenido, encoding="utf-8")
-        (tmp / "doc.qmd").write_text(f"---\ntitle: prueba\n{cabecera}---\n\n{cuerpo}\n", encoding="utf-8")
-        r = subprocess.run([QUARTO, "render", "doc.qmd"], cwd=tmp, capture_output=True,
+            auxiliar = tmp / nombre
+            auxiliar.parent.mkdir(parents=True, exist_ok=True)
+            auxiliar.write_text(contenido, encoding="utf-8")
+        doc = tmp / ruta
+        doc.parent.mkdir(parents=True, exist_ok=True)
+        doc.write_text(f"---\ntitle: prueba\n{cabecera}---\n\n{cuerpo}\n", encoding="utf-8")
+        r = subprocess.run([QUARTO, "render", ruta], cwd=tmp, capture_output=True,
                            text=True, env=entorno_sin_fotos(), timeout=180)
         return r.returncode, r.stdout + r.stderr
 
@@ -63,6 +65,9 @@ class ContratoEstrictoTests(unittest.TestCase):
         "clave desconocida en el banco": (
             "{{< pregunta q1 >}}", "preguntas: banco.yml\n",
             {"banco.yml": "preguntas:\n  - id: q1\n    tipo: vf\n    respuesta: v\n    enunciado: x\n    pistaz: [a]\n"}),
+        "caja cultural sin fuentes": ("::: {.historia}\nTexto sin referencias.\n:::", "", {}),
+        "desbloquea fuera de una predicción": ('::: {#e1 .ejercicio tipo="vf" respuesta="v" desbloquea="x"}\nx\n:::', "", {}),
+        "duración no válida": ('::: {#e1 .ejercicio tipo="vf" respuesta="v" duracion="30"}\nx\n:::', "", {}),
         "estado de capítulo no válido": (
             "x", "capitulo-id: F09\nversiones:\n  F09:\n    version: '0.1'\n    estado: validado\n", {}),
     }
@@ -72,6 +77,33 @@ class ContratoEstrictoTests(unittest.TestCase):
             with self.subTest(nombre):
                 codigo, salida = render_minimo(cuerpo, cabecera, extra)
                 self.assertNotEqual(codigo, 0, f"«{nombre}» debería fallar:\n{salida[-800:]}")
+
+    CAPITULO_REF = {"refs/f99.json": '{"a": {"b": 12.5}}'}
+    CASOS_CAPITULO = {
+        "numérico de capítulo sin fuente": (
+            '::: {#e1 .ejercicio tipo="numerico" respuesta="1"}\nx\n\n::: pista\np\n:::\n\n::: solucion\ns\n:::\n:::'),
+        "intentos en un capítulo": (
+            '::: {#e1 .ejercicio tipo="vf" respuesta="v" intentos="2"}\nx\n\n::: solucion\ns\n:::\n:::'),
+        "ejercicio de capítulo sin solución": ('::: {#e1 .ejercicio tipo="vf" respuesta="v"}\nx\n:::'),
+        "opción sin retroalimentación": (
+            '::: {#e1 .ejercicio tipo="opcion" respuesta="1"}\nx\n\n::: opciones\n1. A\n2. B\n   - porque no\n:::\n\n::: solucion\ns\n:::\n:::'),
+        "numérico sin pista ni diagnóstico": (
+            '::: {#e1 .ejercicio tipo="numerico" fuente="f99 a.b"}\nx\n\n::: solucion\ns\n:::\n:::'),
+    }
+
+    def test_reglas_pedagogicas_en_los_capitulos(self):
+        for nombre, cuerpo in self.CASOS_CAPITULO.items():
+            with self.subTest(nombre):
+                codigo, salida = render_minimo(cuerpo, "fim-referencia: refs\n", self.CAPITULO_REF,
+                                               ruta="chapters/f99/index.qmd")
+                self.assertNotEqual(codigo, 0, f"«{nombre}» debería fallar:\n{salida[-800:]}")
+
+    def test_ejercicio_de_capitulo_correcto_con_fuente(self):
+        cuerpo = ('::: {#e1 .ejercicio tipo="numerico" fuente="f99 a.b" unidad="kN" duracion="2"}\nx\n\n'
+                  '::: {.diagnostico caso="signo"}\nd\n:::\n\n::: solucion\ns\n:::\n:::')
+        codigo, salida = render_minimo(cuerpo, "fim-referencia: refs\n", self.CAPITULO_REF,
+                                       ruta="chapters/f99/index.qmd")
+        self.assertEqual(codigo, 0, salida[-800:])
 
     def test_un_documento_correcto_renderiza(self):
         codigo, salida = render_minimo(
@@ -95,6 +127,8 @@ class RenderProyectoTests(unittest.TestCase):
         for marca in ('data-fim-bloque="convenio"', 'data-clase-dato="HIP"', "bloque-profundizar",
                       "data-fim-codigo=", "data-fim-num=", 'class="ejercicio', 'class="ej-diagnostico',
                       'data-fim-estado="PRUEBA"', 'data-fim-foto-modo="alternativa"',
+                      "bloque-cultural", "fim-fuentes", "ej-duracion", 'data-desbloquea="prueba-interactivo"',
+                      'data-fuente="componentes voladizo.flecha_mm"',
                       "assets/js/ejercicios.js"):
             self.assertIn(marca, html, marca)
 

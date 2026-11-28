@@ -21,7 +21,7 @@
 | `rigidez_barra2d` | `bar2e` | Matriz de rigidez de barra plana |
 | `esfuerzos_barra2d` | `bar2s` | Esfuerzo axil de barra plana |
 | `rigidez_viga2d` | `beam2e` | Rigidez de elemento de viga-pórtico plano (axil + flexión, 6×6) |
-| `esfuerzos_viga2d` | `beam2s` | Recuperación de esfuerzos (con la conversión de V del ADR-010) |
+| `esfuerzos_viga2d` | `beam2s` | Recuperación de esfuerzos (mismo convenio que CALFEM en N, V y M: ADR-010, sin conversión) |
 | `rigidez_viga3d` | `beam3e` | Elemento espacial (ampliación) |
 | `ensamblar!` | `assem` | Ensamblaje (modifica K y f) |
 | `resolver` | `solveq` | Resolución por partición, sin inversa, con comprobación previa de mecanismos |

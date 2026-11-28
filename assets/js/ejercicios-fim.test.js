@@ -187,3 +187,34 @@ test("el campo numérico tiene etiqueta accesible y el resultado es región viva
   assert.equal(resultado(el).getAttribute("aria-live"), "polite");
   assert.equal(resultado(el).getAttribute("role"), "status");
 });
+
+// ---------------------------------------------------------------------------
+// Microevaluación (directriz del 2026-11-28)
+// ---------------------------------------------------------------------------
+
+test("predecir → experimentar: el interactivo queda bloqueado hasta fijar la predicción", () => {
+  const { doc, almacen } = entorno();
+  const el = construirEjercicio(doc, { id: "t-pred-d", tipo: "prediccion", attrs: { desbloquea: "inter" }, solucion: "x" });
+  const inter = doc.createElement("div"); inter.setAttribute("id", "inter"); doc.body.append(inter);
+  montar(el, doc, almacen);
+  assert.ok(inter.classList.contains("fim-bloqueado"));
+  assert.ok(inter.hasAttribute("inert"));
+  assert.ok(doc.querySelector(".fim-aviso-bloqueo"), "aviso textual, no solo atenuado");
+  const ta = el._descendientes().find((n) => n.tagName === "TEXTAREA");
+  ta.value = "Se duplica";
+  boton(el, "Fijar").click();
+  assert.ok(!inter.classList.contains("fim-bloqueado"));
+  assert.ok(!inter.hasAttribute("inert"));
+  assert.equal(doc.querySelector(".fim-aviso-bloqueo"), null);
+  boton(el, "Reiniciar").click();
+  assert.ok(inter.classList.contains("fim-bloqueado"), "reiniciar vuelve a pedir la predicción");
+});
+
+test("sin puntuaciones: el acierto no muestra el número de intentos", () => {
+  const { doc, almacen } = entorno();
+  const el = construirEjercicio(doc, { id: "t-sin", tipo: "numerico", attrs: { respuesta: "2", tol: "0.01" }, solucion: "2" });
+  montar(el, doc, almacen);
+  for (const v of ["5", "6", "7", "2"]) { campo(el).value = v; boton(el, "Comprobar").click(); }
+  assert.equal(resultado(el).textContent, "✔ Correcto.");
+  assert.equal(boton(el, "Comprobar").disabled, true, "resuelto");
+});

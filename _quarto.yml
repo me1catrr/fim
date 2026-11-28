@@ -21,6 +21,10 @@ project:
 
 lang: es
 
+# Estado científico y editorial de los capítulos (lo asigna el profesor).
+metadata-files:
+  - _versiones.yml
+
 book:
   title: "Fundamentos de Ingeniería Mecánica"
   subtitle: "Bloque III · Fundamentos de Ingeniería Estructural. Del sólido deformable al Método de los Elementos Finitos"

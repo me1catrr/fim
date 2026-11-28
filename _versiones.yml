@@ -1,0 +1,11 @@
+# Estado científico y editorial de cada capítulo (ADR-010 y estado_capitulo.lua).
+# Lo asigna SOLO una persona; ningún script lo modifica. Estados:
+# borrador-ia → revision-cientifica → revision-computacional →
+# revision-tecnologica → aprobado-docente (solo el profesor).
+versiones:
+  F00:
+    version: "0.1"
+    estado: borrador-ia
+  F01:
+    version: "0.1"
+    estado: borrador-ia

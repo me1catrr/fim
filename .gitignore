@@ -52,3 +52,6 @@ node_modules/
 # Fase 1: salidas del perfil de pruebas y estado informático generado por CI.
 /_book-pruebas/
 /_estado-informatico.json
+
+# Configuración local de la vista previa (no se versiona).
+/.claude/launch.json
