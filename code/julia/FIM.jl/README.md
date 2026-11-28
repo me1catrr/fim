@@ -29,8 +29,9 @@ de `HEAD` (ADR-002).
 | Fichero | Contenido |
 |:--|:--|
 | `src/referencia.jl` | `escribir_referencia`, `leer_referencia`, `diferencias_referencia` y `CONVENCIONES` |
+| `src/tensiones.jl` | Tensor de tensiones, deformaciones, constantes elásticas, Hooke generalizada y `matriz_constitutiva` (≈ `hooke` de CALFEM: Voigt con γ ingenieril; deformación plana 3×3); integrado de la propuesta de F01 (N1b) |
 | `scripts/comprobar_referencias.jl` | Reproducibilidad de los JSON (lo ejecuta la CI) |
-| `test/runtests.jl` | Tests (infraestructura en N0) |
+| `test/` | Infraestructura (N0), tensiones de la propuesta F01 y signos y unidades (N1b) |
 
 ## Procedencia
 
@@ -38,5 +39,9 @@ de `HEAD` (ADR-002).
   `resistencia/scripts/generar_referencia_e01.jl` (me1catrr/resistencia,
   commit `3b2d487a5d065c80adf300a224f02261cb1ee3df`, MIT, © 2026 Rafael
   Castro Triguero). Cambios descritos en la cabecera del fichero.
+- `src/tensiones.jl`: propuesta `TensionesF01` de la línea F01 (me1catrr/fim,
+  PR #3, commit `50cbdfe5e83e321bdaf2f5d847511f514047188c`), que a su vez
+  adapta `Resistencia.jl/src/Tensiones.jl` de me1catrr/resistencia (commit
+  `3b2d487a5d065c80adf300a224f02261cb1ee3df`, MIT).
 - Metodología inspirada en CALFEM (Lund University, MIT), leído como
   documentación (ADR-001); no se copia código.

@@ -58,7 +58,11 @@ const CONVENCIONES = (
         documento = "planificacion/convenio-signos.md §1",
         signo = "tracción positiva",
         indices = "σ_ij: componente en la dirección j sobre el plano de normal i; positiva si apunta en el sentido positivo del eje j en la cara de normal exterior positiva",
-        deformaciones = "ε_ij = (∂u_i/∂x_j + ∂u_j/∂x_i)/2, alargamiento positivo",
+        deformaciones = "ε_ij = (∂u_i/∂x_j + ∂u_j/∂x_i)/2, alargamiento positivo; distorsión ingenieril γ_ij = 2ε_ij (i ≠ j), positiva si el ángulo recto entre las fibras disminuye",
+        voigt = "[εx, εy, εz, γxy, γxz, γyz] y [σx, σy, σz, τxy, τxz, τyz] (orden de hooke de CALFEM); estados planos [εx, εy, γxy] y [σx, σy, τxy]",
+        principales = "λ₁ ≥ λ₂ ≥ λ₃; v₃ = v₁ × v₂ (base dextrógira)",
+        cambio_de_base = "Q con los vectores de la nueva base por filas; A' = Q A Qᵀ",
+        ejes = "(x, y, z) del punto material, declarados en cada problema; no se mezclan con los sistemas de ADR-012 sin declarar la transformación",
     ),
     signos = (
         documento = "ADR-010 (planificacion/convenio-signos.md)",

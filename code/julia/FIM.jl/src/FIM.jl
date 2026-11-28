@@ -21,8 +21,23 @@ Estado: `borrador-ia`, pendiente de revisión del profesorado.
 module FIM
 
 include("referencia.jl")
+include("tensiones.jl")
 
 export escribir_referencia, leer_referencia, diferencias_referencia,
        CONVENCIONES
+
+# Tensiones, deformaciones y constitutivas (F01, N1b; ADR-011)
+export es_simetrica, normalizar, vector_tension, componentes_plano,
+       matriz_rotacion_ejes, es_ortogonal, rotar_tensor,
+       principales, principales_cubica, invariantes, esferico_desviador,
+       circulos_mohr, tau_max,
+       tensor_deformaciones, tensor_giro, alargamiento_unitario,
+       distorsion_angular, deformacion_volumetrica, deformaciones_roseta_rectangular,
+       comprobar_elasticas, constantes_lame, modulo_cortante,
+       modulo_volumetrico, modulos_desde_lame,
+       tension_desde_deformacion, deformacion_desde_tension,
+       matriz_constitutiva, voigt_deformacion, voigt_tension,
+       deformacion_z_tension_plana, tension_z_deformacion_plana,
+       tensor_estado_plano, densidad_energia
 
 end # module FIM
