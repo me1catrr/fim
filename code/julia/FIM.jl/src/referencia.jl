@@ -25,38 +25,57 @@ using SHA: sha256
 """
     CONVENCIONES
 
-Convenios de unidades, signos y sistemas de referencia que
+Convenios de unidades, signos, tensiones y sistemas de referencia que
 [`escribir_referencia`](@ref) añade a los metadatos de todo JSON de
-referencia. Resumen de ADR-010 y ADR-012; la fuente de verdad son esos ADR.
+referencia. Es un resumen de la especificación del colector (§2 y §3),
+de `planificacion/convenio-signos.md`, de ADR-010 y de ADR-012; la fuente de
+verdad son esos documentos.
 """
 const CONVENCIONES = (
     unidades = (
+        documento = "especificación del colector §2: SI coherente (N, m, Pa, kg, s, rad)",
         longitud = "m",
+        masa = "kg",
+        tiempo = "s",
         fuerza = "N",
         momento = "N·m",
+        carga_distribuida = "N/m",
         tension = "Pa",
         modulo_elastico = "Pa",
+        deformacion = "adimensional (m/m)",
         area = "m²",
         inercia = "m⁴",
+        densidad = "kg/m³",
+        aceleracion = "m/s²",
+        angulo = "rad (en el texto y en los interactivos, grados)",
         giro = "rad",
         energia = "J",
+        densidad_energia = "J/m³",
         rigidez_traslacion = "N/m",
         rigidez_giro = "N·m/rad",
+    ),
+    tensiones = (
+        documento = "planificacion/convenio-signos.md §1",
+        signo = "tracción positiva",
+        indices = "σ_ij: componente en la dirección j sobre el plano de normal i; positiva si apunta en el sentido positivo del eje j en la cara de normal exterior positiva",
+        deformaciones = "ε_ij = (∂u_i/∂x_j + ∂u_j/∂x_i)/2, alargamiento positivo",
     ),
     signos = (
         documento = "ADR-010 (planificacion/convenio-signos.md)",
         axil = "N > 0 a tracción",
         flector = "M > 0 si tracciona la fibra inferior (ȳ < 0)",
-        cortante = "V > 0 según +ȳ en la cara de normal +x̄; dM/dx̄ = −V",
-        acciones_nodales = "positivas según los ejes; giros y momentos antihorarios positivos",
+        cortante = "V > 0 según +ȳ en la cara de normal +x̄",
+        equilibrio = "dN/dx̄ = −q_x̄; dV/dx̄ = −q_ȳ; dM/dx̄ = −V",
+        sentido_del_elemento = "el signo de M depende del sentido i→j: al invertirlo, M cambia de signo y N y V se conservan; los diagramas de M se dibujan del lado traccionado y los brazos se orientan alejándose del eje de seguimiento (ADR-012 §4)",
+        acciones_nodales = "fuerzas y desplazamientos positivos según los ejes del sistema en que se expresan (X₂D, Y₂D en globales; x̄, ȳ en locales), en ambos extremos; giros y momentos antihorarios positivos (alrededor de +x físico)",
         calfem = "coincide con CALFEM en N, V y M (sin conversión)",
     ),
     sistemas = (
         documento = "ADR-012",
-        global_fisico = "x: eje de seguimiento; y: vertical hacia arriba; z: hacia la izquierda en la sección",
-        computacional_2d = "X₂D = −z, Y₂D = y; φ = θ_x, antihorario positivo; gravedad (0, −g)",
-        local_barra = "x̄ de i a j; ȳ = x̄ girado +90°",
-        gdl = "por nodo (u_X, u_Y, φ) en el sistema 2D; numeración nodo a nodo, base 1",
+        global_fisico = "triedro dextrógiro; x: eje de seguimiento; y: vertical hacia arriba; z: hacia la izquierda en la sección; gravedad (0, −g, 0)",
+        computacional_2d = "X₂D = −z, Y₂D = y; φ = θ_x, antihorario positivo; u_X = −u_z, u_Y = u_y; gravedad (0, −g)",
+        local_barra = "x̄ de i a j; ȳ = x̄ girado +90° en el plano X₂D–Y₂D",
+        gdl = "barra articulada: (u_X, u_Y) por nodo; viga-pórtico: (u_X, u_Y, φ) por nodo; numeración nodo a nodo, base 1",
     ),
 )
 
@@ -194,7 +213,7 @@ end
 function _relativa_a(ruta::AbstractString, raiz::AbstractString)
     r = relpath(abspath(ruta), abspath(raiz))
     (startswith(r, "..") || isabspath(r)) &&
-        throw(ArgumentError("el generador $ruta no está dentro de la raíz $raiz"))
+        throw(ArgumentError("el fichero $ruta no está dentro de la raíz $raiz"))
     return join(splitpath(r), "/")      # separador «/» en cualquier sistema
 end
 
@@ -207,8 +226,18 @@ metadatos; nunca se guarda una ruta absoluta.
 """
 raiz_repositorio() = normpath(joinpath(@__DIR__, "..", "..", "..", ".."))
 
+_huella(ruta) = "sha256:" * bytes2hex(open(sha256, ruta))
+
+# Ficheros que determinan el comportamiento de FIM.jl: su código fuente y el
+# Manifest (versiones exactas de las dependencias).
+function _ficheros_fim()
+    dir = pkgdir(@__MODULE__)
+    src = sort!([joinpath(dir, "src", f) for f in readdir(joinpath(dir, "src")) if endswith(f, ".jl")])
+    return vcat(src, joinpath(dir, "Manifest.toml"))
+end
+
 """
-    escribir_referencia(destino, datos; generador, fecha,
+    escribir_referencia(destino, datos; generador, fecha, condicion, entradas = String[],
                         estado = "borrador-ia", raiz = raiz_repositorio()) -> String
 
 Escribe en `destino` un JSON de referencia (ADR-002) con un bloque
@@ -221,33 +250,49 @@ Escribe en `destino` un JSON de referencia (ADR-002) con un bloque
   de `Pair`). No puede contener la clave `metadatos`.
 - `generador`: ruta del script que llama a esta función (en los scripts,
   `@__FILE__`). Debe estar dentro de `raiz`.
-- `fecha`: fecha de generación declarada por el script, `"AAAA-MM-DD"`.
-  Es un dato del generador y no el reloj del sistema, para que regenerar
+- `fecha`: `"AAAA-MM-DD"`, fecha de la última modificación **intencionada**
+  del generador, de sus datos o de sus entradas; no es la fecha de
+  ejecución. La declara el script (no se lee el reloj) para que regenerar
   sin cambios produzca los mismos bytes.
+- `condicion`: número de condición κ ≥ 1 estimado del cálculo, normalmente
+  el de la rigidez reducida escalada (`diagnosticar_rigidez(K, gdl).condicion`);
+  1 si no se resuelve ningún sistema. Si alguna magnitud guardada se obtiene
+  por cancelación, κ debe multiplicarse por el factor de amplificación.
+  Fija la tolerancia de reproducibilidad (`scripts/comprobar_referencias.jl`).
+- `entradas`: otros ficheros de los que dependen los datos (soluciones
+  analíticas, modelos de ejemplo…), dentro de `raiz`.
 - `estado`: estado de validación (`borrador-ia` por defecto). Un script no
   puede declarar la aprobación docente.
 
 # Metadatos añadidos
 
-`esquema`, `generador` (ruta relativa a la raíz), `huella_generador`
-(SHA-256 del script), `fim_jl` (versión del paquete), `julia` (versión),
-`fecha`, `estado` y `convenciones` ([`CONVENCIONES`](@ref): unidades SI,
-signos de ADR-010 y sistemas de ADR-012).
+- `esquema`, `generador` (ruta relativa a la raíz), `fecha`, `estado`;
+- `fim_jl` (versión del paquete) y `julia` (versión);
+- `condicion` (κ declarado);
+- `huellas`: SHA-256 del generador, de las `entradas`, de cada
+  `code/julia/FIM.jl/src/*.jl` y de `Manifest.toml`. Identifican el código
+  que produjo los datos: cualquier cambio en ellos cambia el JSON, y la CI
+  exige entonces regenerarlo;
+- `convenciones` ([`CONVENCIONES`](@ref)).
 
 No se incluye el *commit*: el JSON se versiona en el mismo *commit* que lo
 genera, de modo que su identificador no puede conocerse antes y lo haría
-irreproducible. La huella del generador y la versión de `FIM.jl` identifican
-el código; `git log` del propio JSON identifica el *commit*.
+irreproducible. Las huellas identifican el código; `git log` del propio JSON
+identifica el *commit*.
 
 # Reproducibilidad
 
-La salida es determinista: con el mismo código, los mismos datos y la misma
-versión de Julia se obtienen los mismos bytes. La escritura es atómica
-(fichero temporal y renombrado).
+La salida es determinista: en la misma plataforma (sistema operativo,
+arquitectura, versión de Julia y bibliotecas numéricas que la acompañan:
+OpenBLAS, libm) y con el mismo código y los mismos datos se obtienen los
+mismos bytes. La escritura es atómica: fichero temporal y renombrado; si
+falla, el temporal se borra.
 """
 function escribir_referencia(destino::AbstractString, datos;
                              generador::AbstractString,
                              fecha::AbstractString,
+                             condicion::Real,
+                             entradas::AbstractVector{<:AbstractString} = String[],
                              estado::AbstractString = "borrador-ia",
                              raiz::AbstractString = raiz_repositorio())
     _es_objeto(datos) || throw(ArgumentError("`datos` debe ser un objeto (NamedTuple, diccionario o vector de pares)"))
@@ -258,26 +303,43 @@ function escribir_referencia(destino::AbstractString, datos;
         throw(ArgumentError("fecha «$fecha» no tiene el formato AAAA-MM-DD"))
     estado in ESTADOS_SCRIPT ||
         throw(ArgumentError("estado «$estado» no admitido en un script; admitidos: $(join(ESTADOS_SCRIPT, ", ")). La aprobación docente la asigna solo el profesor"))
-    isfile(generador) || throw(ArgumentError("no existe el generador $generador"))
+    (isfinite(condicion) && condicion >= 1) ||
+        throw(ArgumentError("condicion debe ser un número finito ≥ 1 (recibido: $condicion)"))
+    for f in vcat(generador, entradas)
+        isfile(f) || throw(ArgumentError("no existe el fichero $f"))
+    end
 
+    huellas = Pair{String,Any}[_relativa_a(generador, raiz) => _huella(generador)]
+    for f in entradas
+        push!(huellas, _relativa_a(f, raiz) => _huella(f))
+    end
+    for f in _ficheros_fim()
+        push!(huellas, _relativa_a(f, raiz_repositorio()) => _huella(f))
+    end
     metadatos = (
-        esquema = 1,
+        esquema = 2,
         generador = _relativa_a(generador, raiz),
-        huella_generador = "sha256:" * bytes2hex(open(sha256, generador)),
-        fim_jl = string(pkgversion(@__MODULE__)),
-        julia = string(VERSION),
         fecha = String(fecha),
         estado = String(estado),
+        fim_jl = string(pkgversion(@__MODULE__)),
+        julia = string(VERSION),
+        condicion = Float64(condicion),
+        huellas = huellas,
         convenciones = CONVENCIONES,
     )
     documento = vcat(Pair{String,Any}["metadatos" => metadatos], pares)
 
     mkpath(dirname(abspath(destino)))
     temporal = abspath(destino) * ".tmp"
-    open(temporal, "w") do io
-        escribir_json(io, documento)
+    try
+        open(temporal, "w") do io
+            escribir_json(io, documento)
+        end
+        mv(temporal, destino; force = true)
+    catch
+        rm(temporal; force = true)
+        rethrow()
     end
-    mv(temporal, destino; force = true)
     return String(destino)
 end
 
@@ -389,6 +451,7 @@ function _cadena!(l::_Lector)
             if e == 'u'
                 h = l.i + 4 <= ncodeunits(l.s) ? tryparse(UInt16, l.s[l.i+1:l.i+4]; base = 16) : nothing
                 h === nothing && _fallo(l, "escape \\u no válido")
+                0xd800 <= h <= 0xdfff && _fallo(l, "escape \\u de un par sustituto UTF-16 (no admitido)")
                 print(io, Char(h))
                 l.i += 5
                 continue
@@ -398,6 +461,8 @@ function _cadena!(l::_Lector)
             haskey(escapes, e) || _fallo(l, "escape desconocido \\$e")
             print(io, escapes[e])
             l.i += 1
+        elseif c < ' '
+            _fallo(l, "carácter de control sin escapar dentro de una cadena")
         else
             print(io, c)
             l.i = nextind(l.s, l.i)
@@ -411,8 +476,9 @@ end
 Lee un JSON (en particular, uno escrito por [`escribir_referencia`](@ref)).
 Lector mínimo para tests y comprobaciones de reproducibilidad: objetos →
 `Dict{String,Any}`, listas → `Vector{Any}`, números sin punto ni exponente →
-`Int`, el resto → `Float64`, `null` → `nothing`. No admite pares sustitutos
-UTF-16 en los escapes `\\u` (el escritor nunca los produce).
+`Int`, el resto → `Float64`, `null` → `nothing`. Rechaza claves repetidas,
+comas finales, ceros a la izquierda, caracteres de control sin escapar y
+escapes `\\u` de pares sustitutos UTF-16 (el escritor nunca los produce).
 """
 leer_referencia(ruta::AbstractString) = _leer_json(read(ruta, String))
 
@@ -431,32 +497,67 @@ end
 """
     diferencias_referencia(a, b; rtol) -> Vector{String}
 
-Compara dos referencias leídas con [`leer_referencia`](@ref) y devuelve la
-lista de diferencias (vacía si son equivalentes), cada una con su ruta
-(`raiz.clave[i]`).
+Compara la referencia regenerada `a` con la versionada `b` (ambas leídas con
+[`leer_referencia`](@ref)) y devuelve la lista de diferencias (vacía si son
+equivalentes), cada una con su ruta (`raiz.clave[i]`).
 
-- Claves, longitudes, cadenas, booleanos y `null`: igualdad exacta.
-- Números: |a − b| ≤ `rtol`·max(|a|, |b|). Sin tolerancia absoluta, a
-  propósito: un JSON de referencia no debe guardar ruido de redondeo (por
-  ejemplo, residuos del orden de 1e-13) como si fuera un resultado.
+- **Estructura:** claves (igualdad de conjuntos), longitudes y formas,
+  cadenas, booleanos y `null`: igualdad exacta.
+- **Números, por bloques:** un bloque es una lista numérica (vector o
+  matriz, a cualquier profundidad) o un número suelto. Cada bloque se
+  compara en norma infinito, ‖a − b‖∞ ≤ `rtol`·‖b‖∞. Así, las componentes
+  pequeñas de una lista no producen falsos fallos (su tolerancia es la de
+  la lista entera) y un cambio de signo de una componente significativa
+  siempre se detecta (su diferencia es mayor que su propio valor).
+- Un número suelto se compara con su propio valor: un JSON de referencia no
+  debe guardar como escalar una magnitud nula en teoría (un residuo de
+  10⁻¹³), que solo es ruido de redondeo.
 
 Se usa para comprobar que regenerar un JSON en otra plataforma solo cambia
 los últimos bits (BLAS y LAPACK distintos), no para verificar resultados
-científicos: eso lo hacen los tests con tolerancias justificadas.
+científicos: eso lo hacen los tests con sus tolerancias justificadas.
 """
 function diferencias_referencia(a, b; rtol::Real)
+    rtol >= 0 || throw(ArgumentError("rtol no puede ser negativo"))
     difs = String[]
     _comparar!(difs, a, b, "raiz", Float64(rtol))
     return difs
 end
 
+# Lista numérica (posiblemente anidada) → (valores aplanados, forma); o nothing.
+function _bloque(x)
+    x isa Real && !(x isa Bool) && return (Float64[x], ())
+    x isa AbstractVector || return nothing
+    isempty(x) && return nothing
+    if all(e -> e isa Real && !(e isa Bool), x)
+        return (Float64.(x), (length(x),))
+    end
+    partes = [_bloque(e) for e in x]
+    any(p -> p === nothing || isempty(p[2]), partes) && return nothing
+    allequal(p[2] for p in partes) || return nothing
+    return (reduce(vcat, first.(partes)), (length(x), partes[1][2]...))
+end
+
 function _comparar!(difs, a, b, ruta, rtol)
-    if a isa AbstractDict && b isa AbstractDict
+    ba, bb = _bloque(a), _bloque(b)
+    if ba !== nothing && bb !== nothing
+        if ba[2] != bb[2]
+            push!(difs, "$ruta: formas $(ba[2]) y $(bb[2])")
+        else
+            nb = maximum(abs, bb[1])
+            d = maximum(abs, ba[1] .- bb[1])
+            if d > rtol * nb
+                k = argmax(abs.(ba[1] .- bb[1]))
+                push!(difs, "$ruta: ‖a − b‖∞ = $d > rtol·‖b‖∞ = $(rtol * nb) " *
+                            "(mayor diferencia en la componente $k: $(ba[1][k]) frente a $(bb[1][k]))")
+            end
+        end
+    elseif a isa AbstractDict && b isa AbstractDict
         for k in sort!(collect(union(keys(a), keys(b))))
             if !haskey(a, k)
-                push!(difs, "$ruta.$k: solo en la segunda")
+                push!(difs, "$ruta.$k: solo en la versionada")
             elseif !haskey(b, k)
-                push!(difs, "$ruta.$k: solo en la primera")
+                push!(difs, "$ruta.$k: solo en la regenerada")
             else
                 _comparar!(difs, a[k], b[k], "$ruta.$k", rtol)
             end
@@ -469,14 +570,8 @@ function _comparar!(difs, a, b, ruta, rtol)
                 _comparar!(difs, a[i], b[i], "$ruta[$i]", rtol)
             end
         end
-    elseif a isa Bool || b isa Bool
-        a === b || push!(difs, "$ruta: $a ≠ $b")
-    elseif a isa Real && b isa Real
-        if !(a == b || abs(a - b) <= rtol * max(abs(a), abs(b)))
-            push!(difs, "$ruta: $a ≠ $b (diferencia relativa $(abs(a - b) / max(abs(a), abs(b))))")
-        end
     else
-        isequal(a, b) || push!(difs, "$ruta: $(repr(a)) ≠ $(repr(b))")
+        (typeof(a) == typeof(b) && isequal(a, b)) || push!(difs, "$ruta: $(repr(a)) ≠ $(repr(b))")
     end
     return difs
 end

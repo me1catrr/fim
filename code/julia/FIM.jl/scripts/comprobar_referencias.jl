@@ -8,30 +8,41 @@
 #      (con el entorno de FIM.jl), que reescribe su JSON en el sitio;
 #   2. compara cada `data/referencia/*.json` con su versión en HEAD:
 #      - bytes idénticos → «idéntico»;
-#      - si no, números con |a − b| ≤ RTOL_REPRO·max(|a|, |b|) e igualdad
-#        exacta en el resto → «equivalente»;
+#      - si no, estructura y cadenas idénticas y números equivalentes por
+#        bloques (`diferencias_referencia`: ‖a − b‖∞ ≤ rtol·‖b‖∞ en cada
+#        lista numérica o número suelto) → «equivalente»;
 #      - en otro caso → fallo, con la lista de diferencias;
-#   3. falla también si un JSON no está versionado, no tiene `metadatos`,
-#      su generador no se ha ejecutado o un JSON versionado ha desaparecido.
+#   3. falla también si un JSON no está versionado, no tiene `metadatos` o
+#      `metadatos.condicion`, su generador no se ha ejecutado o un JSON
+#      versionado ha desaparecido; avisa si un generador no escribe ningún
+#      JSON.
 #
 # Modifica el árbol de trabajo (regenera los JSON). Si todo es idéntico, no
 # queda ningún cambio; si falla, `git diff data/referencia` muestra qué ha
 # cambiado.
 #
-# RTOL_REPRO = 1e-10. En la misma plataforma la salida es idéntica byte a
-# byte. Entre plataformas (macOS arm64 frente a Linux x86_64) cambian los
-# núcleos de BLAS/LAPACK y el uso de FMA, y los resultados pueden diferir en
-# los últimos bits. Para un sistema resuelto con un algoritmo estable hacia
-# atrás, cada resultado tiene un error relativo ≲ κ·eps respecto del exacto,
-# así que dos plataformas difieren a lo sumo ≈ 2κ·eps. La cota 1e-10 admite
-# κ hasta ≈ 2·10⁵; los generadores registran κ (b13.json: κ = 2,7). Un
-# cambio real de modelo o de datos produce diferencias de muchos órdenes de
-# magnitud mayores. No hay tolerancia absoluta: los JSON no deben guardar
-# ruido de redondeo.
+# Tolerancia: rtol = C_REPRO·κ·eps, con κ = `metadatos.condicion` (el mayor
+# entre la versión regenerada y la versionada) y C_REPRO = 100.
+# - En la misma plataforma (sistema operativo, arquitectura, versión de
+#   Julia y sus bibliotecas numéricas) la salida es idéntica byte a byte.
+# - Entre plataformas (macOS arm64 frente a Linux x86_64) cambian los núcleos
+#   de BLAS/LAPACK y el uso de FMA. Un algoritmo estable hacia atrás da una
+#   solución con ‖x̂ − x‖∞ ≤ c·κ·eps·‖x‖∞, con c del orden de n (n ≤ 10 en los
+#   modelos del núcleo); dos plataformas difieren a lo sumo en 2c·κ·eps·‖x‖∞.
+#   Las magnitudes derivadas con unas pocas operaciones bien condicionadas
+#   añaden unas decenas de eps. C_REPRO = 100 cubre 2c ≤ 50 más ese
+#   redondeo.
+# - La cota es en norma, por eso la comparación es por bloques en norma
+#   infinito; un escalar que se obtenga por cancelación exige declarar κ
+#   multiplicado por su factor de amplificación (lo indica
+#   `escribir_referencia`).
+# - Un cambio real de modelo o de datos produce diferencias de muchos
+#   órdenes de magnitud mayores, y cambia además las huellas de los
+#   metadatos, que se comparan exactamente.
 
 using FIM
 
-const RTOL_REPRO = 1e-10
+const C_REPRO = 100
 
 relativa(ruta, raiz) = join(splitpath(relpath(ruta, raiz)), "/")
 
@@ -109,6 +120,12 @@ function comprobar_referencias(raiz; proyecto, ejecutar::Bool = true)
             ok = false
             continue
         end
+        κ = get(meta, "condicion", nothing)
+        if !(κ isa Real && !(κ isa Bool) && isfinite(κ) && κ >= 1)
+            push!(informe, "FALLO $rel: falta metadatos.condicion (κ ≥ 1): sin κ no hay tolerancia de reproducibilidad justificada")
+            ok = false
+            continue
+        end
         versionado = json_versionado(raiz, rel)
         if versionado === nothing
             push!(informe, "FALLO $rel: no está versionado en HEAD")
@@ -116,15 +133,34 @@ function comprobar_referencias(raiz; proyecto, ejecutar::Bool = true)
         elseif versionado == read(j, String)
             push!(informe, "idéntico: $rel")
         else
-            difs = diferencias_referencia(FIM._leer_json(versionado), doc; rtol = RTOL_REPRO)
+            ref = FIM._leer_json(versionado)
+            κs = [get(meta, "condicion", nothing),
+                  ref isa AbstractDict && get(ref, "metadatos", nothing) isa AbstractDict ?
+                      get(ref["metadatos"], "condicion", nothing) : nothing]
+            if !all(κ -> κ isa Real && !(κ isa Bool) && isfinite(κ) && κ >= 1, κs)
+                push!(informe, "FALLO $rel: falta metadatos.condicion (κ ≥ 1) en la versión regenerada o en la versionada; sin κ no hay tolerancia justificada")
+                ok = false
+                continue
+            end
+            rtol = C_REPRO * maximum(κs) * eps(Float64)
+            difs = diferencias_referencia(doc, ref; rtol = rtol)
             if isempty(difs)
-                push!(informe, "equivalente (solo redondeo, rtol = $RTOL_REPRO): $rel")
+                push!(informe, "equivalente (solo redondeo, rtol = $C_REPRO·κ·eps = $rtol): $rel")
             else
-                push!(informe, "FALLO $rel: $(length(difs)) diferencia(s) con HEAD")
+                push!(informe, "FALLO $rel: $(length(difs)) diferencia(s) con HEAD (rtol = $rtol)")
                 append!(informe, "    " .* first(difs, 20))
                 ok = false
             end
         end
+    end
+    escritos = Set(String[])
+    for j in actuales
+        d = try leer_referencia(j) catch; nothing end
+        d isa AbstractDict && get(d, "metadatos", nothing) isa AbstractDict &&
+            push!(escritos, string(get(d["metadatos"], "generador", "")))
+    end
+    for g in sort!(collect(rel_gens))
+        g in escritos || push!(informe, "AVISO $g: no ha escrito ningún JSON en data/referencia")
     end
     return ok, informe
 end
