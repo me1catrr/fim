@@ -15,3 +15,4 @@ contributes:
     - pregunta.lua
     - foto.lua
     - tikz.lua
+    - estado.lua

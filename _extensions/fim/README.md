@@ -162,6 +162,19 @@ versiones:
    `scripts/estado_informatico.py`. La etiqueta visible nunca dice
    «validado».
 
+## Estado de un capítulo en la portada (`estado.lua`)
+
+**Uso:** `{{< estado F01 >}}`.
+
+- **Etiqueta:** muestra el estado científico y editorial y la versión,
+  leídos de `_versiones.yml`, que asigna el profesor; nunca se teclean.
+- **Enlace:** si existe `chapters/f01-*/index.qmd`, añade «Abrir F01 →».
+- **Sin entrada en `_versiones.yml`:** muestra «En preparación», con borde
+  discontinuo.
+- **Errores:** un estado desconocido o un identificador fuera de F00–F05
+  hacen fallar el render. Los estados válidos son los de
+  `estado_capitulo.lua`; lo comprueba `tests/test_portada.py`.
+
 ## Fotografías locales (`foto.lua`)
 
 **Uso:** `{{< foto FOT-03 >}}`, con el catálogo público en `data/fotos.yml`.

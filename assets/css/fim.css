@@ -293,6 +293,19 @@ main:has(.fim-hero) #title-block-header {
   white-space: normal;
 }
 
+/* Estado de cada capítulo (estado.lua, leído de _versiones.yml). El texto dice
+   el estado; el borde discontinuo marca lo que aún no está disponible. */
+.fim-chip-estado { white-space: normal; border-radius: 0.6rem; }
+.fim-chip-estado[data-estado="preparacion"] { border-style: dashed; color: var(--fim-muted); }
+.fim-chip-estado[data-estado="aprobado-docente"] { border-color: var(--fim-ok); color: var(--fim-ok); }
+a.fim-chip-enlace {
+  border-color: var(--fim-accent);
+  color: var(--fim-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+a.fim-chip-enlace:hover { background: var(--fim-accent-soft); }
+
 /* ---------- Tarjetas «Comprender · … · Aplicar» ---------- */
 
 .fim-cards {
