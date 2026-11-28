@@ -25,22 +25,19 @@ function b03(; k1, k2, F)
 end
 
 """
-    b04(; L, E, A, P, beta = 0.0) -> NamedTuple
+    b04(; L, E, A, P) -> NamedTuple
 
-B-04 · Barra empotrada–libre de longitud L, inclinada un ángulo `beta` (rad)
-respecto de X₂D, con carga axial P en el extremo libre según su eje (P > 0
-la alarga). δ = PL/(EA) a lo largo del eje; N = P (tracción); componentes
-del desplazamiento del extremo: δ(cos β, sen β); reacción −P(cos β, sen β).
+B-04 · Barra horizontal empotrada–libre de longitud L con carga axial P en
+el extremo libre (P > 0 la alarga). δ = PL/(EA); N = P (tracción);
+reacción horizontal −P. (Las barras inclinadas se verifican en B-06.)
 """
-function b04(; L, E, A, P, beta = 0.0)
+function b04(; L, E, A, P)
     δ = P * L / (E * A)
-    c, s = cos(beta), sin(beta)
-    return (delta = δ, u_X = δ * c, u_Y = δ * s, N = P,
-            R = (X = -P * c, Y = -P * s), U = P * δ / 2)
+    return (delta = δ, N = P, R = (X = -P,), U = P * δ / 2)
 end
 
 """
-    b06(; L, E, A, P, theta) -> NamedTuple
+    b06(; L, E, A, P, theta, I_seccion = nothing) -> NamedTuple
 
 B-06 · Celosía simétrica de dos barras iguales (longitud L) que forman un
 ángulo `theta` (rad) con la horizontal y se unen en un vértice superior;
@@ -51,14 +48,21 @@ Reacciones (apoyos sobre la estructura): vertical P/2 hacia arriba en cada
 apoyo y horizontal hacia el centro, +P cos θ/(2 sen θ) en el izquierdo y
 −P cos θ/(2 sen θ) en el derecho (la barra comprimida empuja cada apoyo
 hacia fuera).
+
+Hipótesis «sin pandeo»: si se da la inercia `I_seccion` [m⁴], se devuelve la
+carga crítica de Euler de cada barra biarticulada, P_cr = π²EI/L², y la
+relación |N|/P_cr.
 """
-function b06(; L, E, A, P, theta)
+function b06(; L, E, A, P, theta, I_seccion = nothing)
     s, c = sin(theta), cos(theta)
     N = -P / (2s)
     δ = P * L / (2 * E * A * s^2)
-    return (N = N, delta = δ, v_vertice = -δ, u_vertice = 0.0,
+    base = (N = N, delta = δ, v_vertice = -δ, u_vertice = 0.0,
             R_izq = (X = -N * c, Y = P / 2), R_der = (X = N * c, Y = P / 2),
             U = P * δ / 2)
+    I_seccion === nothing && return base
+    Pcr = π^2 * E * I_seccion / L^2
+    return merge(base, (pandeo = (P_cr = Pcr, relacion = abs(N) / Pcr),))
 end
 
 """

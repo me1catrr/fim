@@ -16,9 +16,15 @@ s = resolver_b06(; d...)
 a = AnaliticaBasicos.b06(; d...)
 g = s.gdl
 destino = escribir_benchmark("b06", "Celosía simétrica de dos barras, carga vertical P en el vértice";
+    hipotesis = HIPOTESIS_B06,
+    modelo = (sistema = "computacional 2D (ADR-012)",
+              nodos = "apoyos (−L cos θ, 0) y (L cos θ, 0); vértice (0, L sen θ)",
+              elementos = ["barra articulada 1–3", "barra articulada 2–3"],
+              contorno = "apoyos 1 y 2 articulados fijos", carga = "P hacia abajo en el vértice 3"),
     datos = d,
-    unidades = (L = "m", E = "Pa", A = "m²", P = "N", theta = "rad", N = "N", delta = "m",
-                v_vertice = "m", u_vertice = "m", R_izq = "N", R_der = "N", U = "J"),
+    unidades = (L = "m", E = "Pa", A = "m²", I_seccion = "m⁴", P = "N", theta = "rad", N = "N", delta = "m",
+                v_vertice = "m", u_vertice = "m", R_izq = "N", R_der = "N", U = "J",
+                pandeo = (P_cr = "N", relacion = "1")),
     analitica = a,
     # El desplazamiento horizontal del vértice es nulo por simetría: no se
     # guarda (sería ruido de redondeo).
@@ -26,6 +32,7 @@ destino = escribir_benchmark("b06", "Celosía simétrica de dos barras, carga ve
                  R_izq = (X = s.r[g[1, 1]], Y = s.r[g[1, 2]]),
                  R_der = (X = s.r[g[2, 1]], Y = s.r[g[2, 2]])),
     comprobaciones = comprobar_b06(s, a; d...),
+    tolerancias = tolerancias_b06(s; d...),
     condicion = s.diagnostico.condicion,
     generador = @__FILE__, raiz = RAIZ, fecha = FECHA)
 println("escrito ", relpath(destino, RAIZ))

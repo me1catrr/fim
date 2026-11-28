@@ -27,15 +27,17 @@
 #   Julia y sus bibliotecas numéricas) la salida es idéntica byte a byte.
 # - Entre plataformas (macOS arm64 frente a Linux x86_64) cambian los núcleos
 #   de BLAS/LAPACK y el uso de FMA. Un algoritmo estable hacia atrás da una
-#   solución con ‖x̂ − x‖∞ ≤ c·κ·eps·‖x‖∞, con c del orden de n (n ≤ 10 en los
-#   modelos del núcleo); dos plataformas difieren a lo sumo en 2c·κ·eps·‖x‖∞.
+#   solución con ‖x̂ − x‖ ≤ c·κ·eps·‖x‖ (en norma y en variables escaladas),
+#   con c del orden de n; dos plataformas difieren a lo sumo en 2c·κ·eps.
 #   Las magnitudes derivadas con unas pocas operaciones bien condicionadas
-#   añaden unas decenas de eps. C_REPRO = 100 cubre 2c ≤ 50 más ese
-#   redondeo.
+#   añaden unas decenas de eps. C_REPRO = 100 cubre 2c ≤ 50, es decir,
+#   modelos de hasta ≈ 25 gdl (el mayor actual, B-08 con 4 elementos, tiene
+#   15 gdl, 12 libres); para modelos mayores, el generador debe declarar un
+#   κ multiplicado por n/25.
 # - La cota es en norma, por eso la comparación es por bloques en norma
-#   infinito; un escalar que se obtenga por cancelación exige declarar κ
-#   multiplicado por su factor de amplificación (lo indica
-#   `escribir_referencia`).
+#   infinito; una magnitud que se obtenga por cancelación (M y V de Hermite,
+#   F = P − X sen α…) exige declarar κ multiplicado por su factor de
+#   amplificación (lo indica `escribir_referencia`).
 # - Un cambio real de modelo o de datos produce diferencias de muchos
 #   órdenes de magnitud mayores, y cambia además las huellas de los
 #   metadatos, que se comparan exactamente.

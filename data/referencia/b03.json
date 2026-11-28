@@ -8,17 +8,17 @@
     "julia": "1.12.3",
     "condicion": 3.732050807568877,
     "huellas": {
-      "code/julia/referencia/generar_b03.jl": "sha256:6293e6dc7777f6505928b85af241240f1f2b9862e5c037dde27529e8f75e9dd6",
-      "code/julia/FIM.jl/analiticas/benchmarks_basicos.jl": "sha256:85a044e00a3eb296b02f35f247fb79a50da311897ee5d1ae5267769e7ab16180",
-      "code/julia/FIM.jl/ejemplos/benchmarks_basicos.jl": "sha256:d6c676dd15fa79f82c50575c3996696d6bbd45636aa04b0343bbcab05b698921",
+      "code/julia/referencia/generar_b03.jl": "sha256:543799277be1a935dd5ed59752559a992467ef5d536b4138fd13924cecd19e97",
+      "code/julia/FIM.jl/analiticas/benchmarks_basicos.jl": "sha256:ebf396dc1b5e264b8c543f92c5ee486ff3259b8e19085ffce8272fb8c3ee9fb8",
+      "code/julia/FIM.jl/ejemplos/benchmarks_basicos.jl": "sha256:ab5dfcb92619fd544f1c00552a1a368bd7354adf79126d755e9a4cb658b5cf4e",
       "code/julia/FIM.jl/src/FIM.jl": "sha256:6c4a05f368823924d772e5fb84fc0d1e2c863edbb4edf8a89b8c105b7547820d",
-      "code/julia/FIM.jl/src/elementos.jl": "sha256:6a0aba72ba818bcc952ec7caf33a478b32804ec9b104fcbc422314230ba1e0a7",
+      "code/julia/FIM.jl/src/elementos.jl": "sha256:e45187bb770fa11363ceaf2d8483c96b018cd964c3a733065390b72ffee4f483",
       "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:36ff971d801986b65f0176ad260fa14fa24a915e7a8d6fb2fc2a49f1a3a1c8ce",
       "code/julia/FIM.jl/src/referencia.jl": "sha256:85f5ed1c0ca7c635adb02abc5cbaaf0e96665045c7f194f6ca6157290037a9f5",
       "code/julia/FIM.jl/src/resolucion.jl": "sha256:38ca105e6b766eb5a52ab5143cd23452aa7865e669d4703e9ca30b60ce6c305a",
       "code/julia/FIM.jl/src/tensiones.jl": "sha256:79ebfcbaed27eaa568914201da75c46c9b83dc45b40652a9d321e903b2559433",
       "code/julia/FIM.jl/src/topologia.jl": "sha256:fe3c3c14163c13782f172e02139e32525cbc6cf0a4ecee1b12098661909bec32",
-      "code/julia/FIM.jl/src/verificacion.jl": "sha256:c5d1061ee12e7ac90c41709fbdbadb54123eca0f20f45c01f7c8e7c167c05d7b",
+      "code/julia/FIM.jl/src/verificacion.jl": "sha256:3edeb7ed80a52d806add31526471dcdd2a2c7925af7f26313876038b8676a943",
       "code/julia/FIM.jl/Manifest.toml": "sha256:127c7ca04c3bc4372ba3630a6e974ec95f1c1c930e28a902698e5f7db950af61"
     },
     "convenciones": {
@@ -82,6 +82,13 @@
     "analitica": "NUM",
     "matricial": "NUM"
   },
+  "hipotesis": ["muelles lineales sin masa", "gdl colineales según X", "pequeños desplazamientos"],
+  "modelo": {
+    "gdl": "u₁, u₂, u₃ según X",
+    "elementos": ["muelle k1: 1–2", "muelle k2: 2–3"],
+    "contorno": "u₁ = 0",
+    "carga": "F en el nudo 3 (+X)"
+  },
   "datos": {
     "k1": 300000.0,
     "k2": 150000.0,
@@ -117,9 +124,16 @@
   },
   "tolerancias": {
     "criterio": "|a − b| ≤ atol + rtol·|b| (b: referencia analítica)",
-    "condicion_K_reducida_escalada": 3.732050807568877,
+    "condicion": 3.732050807568877,
     "rtol": 1.9389047717519317e-14,
-    "justificacion": "rtol = 10·κ·eps + 50·eps (rtol_resolucion); atol = rtol × magnitud característica de cada resultado"
+    "atol_desplazamiento": 1.5511238174015454e-16,
+    "atol_fuerza": 2.326685726102318e-11,
+    "atol_energia": 1.8613485808818544e-13,
+    "justificacion": "rtol = 10·κ·eps + 50·eps (rtol_resolucion), con κ el número de condición de la rigidez reducida escalada; atol = rtol × magnitud característica"
+  },
+  "reproducibilidad": {
+    "condicion_declarada": 3.732050807568877,
+    "nota": "metadatos.condicion fija solo la tolerancia de reproducibilidad del JSON (rtol = 100·κ·eps en scripts/comprobar_referencias.jl)"
   },
   "comprobaciones": [
     {
@@ -133,23 +147,23 @@
       "cumple": true
     },
     {
-      "nombre": "esfuerzo del muelle 1 = F",
-      "categoria": "verificacion_independiente",
+      "nombre": "energía ½uᵀKu frente a F²(1/k1 + 1/k2)/2 (= contraste de u3)",
+      "categoria": "verificacion_redundante",
       "cumple": true
     },
     {
-      "nombre": "esfuerzo del muelle 2 = F",
-      "categoria": "verificacion_independiente",
+      "nombre": "esfuerzo del muelle 1 = F (estática)",
+      "categoria": "consistencia_interna",
       "cumple": true
     },
     {
-      "nombre": "reacción en 1 = −F",
-      "categoria": "verificacion_independiente",
+      "nombre": "esfuerzo del muelle 2 = F (estática)",
+      "categoria": "consistencia_interna",
       "cumple": true
     },
     {
-      "nombre": "energía ½uᵀKu frente a F²(1/k1 + 1/k2)/2",
-      "categoria": "verificacion_independiente",
+      "nombre": "reacción en 1 = −F (estática)",
+      "categoria": "consistencia_interna",
       "cumple": true
     },
     {
@@ -158,9 +172,37 @@
       "cumple": true
     },
     {
-      "nombre": "suma de fuerzas",
+      "nombre": "K simétrica bit a bit",
+      "categoria": "rigidez",
+      "cumple": true
+    },
+    {
+      "nombre": "K reducida de rango completo",
+      "categoria": "rigidez",
+      "cumple": true
+    },
+    {
+      "nombre": "desplazamientos prescritos exactamente nulos",
+      "categoria": "contorno",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de fuerzas X (= Σ(Ku)_X)",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "Clapeyron: ½uᵀKu = ½fᵀu",
       "categoria": "consistencia_interna",
       "cumple": true
     }
-  ]
+  ],
+  "resumen_comprobaciones": {
+    "verificacion_independiente": 2,
+    "verificacion_redundante": 1,
+    "consistencia_interna": 5,
+    "signos": 1,
+    "rigidez": 2,
+    "contorno": 1
+  }
 }

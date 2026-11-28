@@ -200,8 +200,15 @@ end
 """
     rigidez_muelle(k) -> Ke::Matrix{Float64}  (2×2)
 
-Rigidez de un muelle lineal de constante `k` entre dos grados de libertad
-de la misma naturaleza (traslaciones en N/m o giros en N·m/rad):
+Rigidez de un muelle lineal de constante `k > 0` entre dos grados de
+libertad (i, j) de la misma naturaleza: traslaciones colineales (k en N/m)
+o giros alrededor del mismo eje (k en N·m/rad).
+
+Hipótesis: muelle lineal, sin masa, de longitud irrelevante (solo cuenta el
+desplazamiento relativo u_j − u_i, según el sentido i → j).
+`k = 0` se rechaza (`ArgumentError`): un muelle nulo no aporta rigidez y
+dejaría el grado de libertad sin restringir sin avisar; para quitarlo, no se
+ensambla.
 
     Ke = k ⋅ [ 1 −1
               −1  1 ]
@@ -219,9 +226,15 @@ end
 """
     fuerza_muelle(k, ue) -> N::Float64
 
-Esfuerzo del muelle (N o N·m) a partir de los desplazamientos de sus
-extremos `ue = (u_i, u_j)`: N = k (u_j − u_i), positivo si el muelle se
-alarga (tracción, convenio de ADR-010).
+Esfuerzo del muelle a partir de los desplazamientos de sus extremos
+`ue = (u_i, u_j)`: N = k (u_j − u_i), según el sentido i → j.
+
+- Muelle de traslación: fuerza en N, positiva si el muelle se alarga
+  (tracción, convenio de ADR-010).
+- Muelle de giro: momento en N·m, positivo si el extremo j gira más que el i
+  en sentido antihorario («tracción» no tiene sentido en un giro).
+
+Exige k > 0, como [`rigidez_muelle`](@ref).
 
 Correspondencia con CALFEM: `spring1s(k, ed)` (ADR-011).
 """
