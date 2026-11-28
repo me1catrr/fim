@@ -1683,8 +1683,7 @@ que suponer masas, áreas ni secciones.
 1. **Clase de dato** (3 min). Completa la columna de clase de la tabla de
    parámetros de la plantilla con las clases de ADR-007 (las magnitudes
    derivadas heredan la clase de sus datos). La tabla siguiente reproduce esa
-   tabla con la definición y la fuente de cada parámetro; añade a la tuya la
-   separación entre costillas $s_c$.
+   tabla con la definición y la fuente de cada parámetro.
 
    | Parámetro | Símbolo | Definición | Fuente | Clase |
    |:--|:--|:--|:--|:--|
