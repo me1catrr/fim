@@ -242,8 +242,11 @@ Siempre debe existir una vía equivalente sin servicios de IA de pago.
     industriales y para la portada, siempre con revisión técnica. Nunca para
     figuras con cotas o signos, ni como referencia numérica. No se le envían
     fotografías privadas ni material de `privado/`;
-  - en todas las figuras: tokens `--fim-*`, accesibilidad, modo claro y
-    oscuro, fuente editable y procedencia registrada.
+  - en todas las figuras: tokens `--fim-*`, escala legible en móvil,
+    accesibilidad, modo claro y oscuro, fuente editable, procedencia
+    registrada y ADR-010 y ADR-012 en lo mecánico;
+  - reutilizar antes que duplicar: la cadena TikZ con sellos de
+    `resistencia` y su registro de FigureLabs.
   - Cada bloque conceptual importante lleva apoyo visual o interacción, sin
     figuras decorativas.
 - Las bibliotecas que gestiona el runtime de Quarto (OJS, Plot, Inputs, d3
