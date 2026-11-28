@@ -1,0 +1,47 @@
+::: {#fig-f01-movimientos}
+```{=html}
+<svg class="fim-fig" id="svg-f01-movimientos" viewBox="0 0 400 400" data-niveles="tecnica">
+  <title>Movimientos de un elemento: dos sin deformación y dos con deformación</title>
+  <desc>Cuatro paneles con un elemento cuadrado; en discontinuo, la posición inicial. Arriba a la izquierda, traslación: el cuadrado se desplaza sin cambiar de forma (ε = 0, ω = 0). Arriba a la derecha, giro rígido: el cuadrado gira un ángulo θ antihorario sin cambiar de forma (ε = 0, ω ≠ 0). Abajo a la izquierda, alargamiento: el cuadrado se alarga según x y se acorta según y (εx &gt; 0, εy &lt; 0). Abajo a la derecha, distorsión: el ángulo recto entre las fibras x e y disminuye y el cuadrado pasa a rombo (γxy &gt; 0).</desc>
+  <!-- traslación -->
+  <rect class="fim-fig-cuerpo" x="85" y="35" width="70" height="70"/>
+  <rect class="fim-fig-guia" x="45" y="50" width="70" height="70" fill="none"/>
+  <path class="fim-fig-desplazamiento" d="M80,85 L117,71" marker-end="url(#fim-m-desplazamiento)"/>
+  <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="60" y="96">u</text>
+  <text x="100" y="158" text-anchor="middle">traslación</text>
+  <!-- giro rígido -->
+  <rect class="fim-fig-cuerpo" x="265" y="50" width="70" height="70" transform="rotate(-15 300 85)"/>
+  <rect class="fim-fig-guia" x="265" y="50" width="70" height="70" fill="none"/>
+  <path class="fim-fig-guia" d="M300,85 H364 M300,85 L361.8,68.4"/>
+  <path class="fim-fig-trazo" d="M356,85 A56,56 0 0 0 354.1,70.5" fill="none"/>
+  <text class="fim-fig-mat fim-fig-halo" x="366" y="84">θ</text>
+  <text x="300" y="158" text-anchor="middle">giro rígido</text>
+  <!-- alargamiento -->
+  <rect class="fim-fig-cuerpo" x="50" y="254.5" width="100" height="61"/>
+  <rect class="fim-fig-guia" x="65" y="250" width="70" height="70" fill="none"/>
+  <text x="100" y="358" text-anchor="middle">alargamiento</text>
+  <!-- distorsión -->
+  <path class="fim-fig-cuerpo" d="M265,320 L335,307.7 L347.3,237.7 L277.3,250 Z"/>
+  <rect class="fim-fig-guia" x="265" y="250" width="70" height="70" fill="none"/>
+  <text x="300" y="358" text-anchor="middle">distorsión</text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-mat" x="100" y="188" text-anchor="middle">ε = 0, ω = 0</text>
+    <text class="fim-fig-mat" x="300" y="188" text-anchor="middle">ε = 0, ω ≠ 0</text>
+    <text class="fim-fig-mat" x="100" y="388" text-anchor="middle">ε<tspan class="fim-fig-sub" dy="5">x</tspan><tspan dy="-5"> &gt; 0, ε</tspan><tspan class="fim-fig-sub" dy="5">y</tspan><tspan dy="-5"> &lt; 0</tspan></text>
+    <text class="fim-fig-mat" x="300" y="388" text-anchor="middle">γ<tspan class="fim-fig-sub" dy="5">xy</tspan><tspan dy="-5"> &gt; 0</tspan></text>
+    <path class="fim-fig-eje" d="M175,230 H215" marker-end="url(#fim-m-eje)"/>
+    <path class="fim-fig-eje" d="M175,230 V190" marker-end="url(#fim-m-eje)"/>
+    <text class="fim-fig-eje fim-fig-mat" x="218" y="244">x</text>
+    <text class="fim-fig-eje fim-fig-mat" x="182" y="196">y</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="100" y="188" text-anchor="middle">no deforma</text>
+    <text class="fim-fig-tenue" x="300" y="188" text-anchor="middle">no deforma</text>
+    <text class="fim-fig-tenue" x="100" y="388" text-anchor="middle">cambia la longitud</text>
+    <text class="fim-fig-tenue" x="300" y="388" text-anchor="middle">cambia el ángulo</text>
+  </g>
+</svg>
+```
+
+Movimientos del entorno de un punto. Los dos de arriba son de sólido rígido ($\boldsymbol\varepsilon = \mathbf 0$); los dos de abajo deforman. Discontinua, la posición inicial. El giro está exagerado: $\boldsymbol\varepsilon = \mathbf 0$ en un giro rígido solo vale para giros pequeños.
+:::

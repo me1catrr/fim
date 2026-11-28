@@ -1,0 +1,966 @@
+{
+ "metadatos": {
+  "esquema": 1,
+  "benchmark": "B-24",
+  "clase_dato": "Resultado numérico (implementación externa)",
+  "estado": "borrador-ia",
+  "uso": "Contraste independiente de FIM.jl. CALFEM no es dependencia de FIM (ADR-001): estos datos se leen sin Python ni CALFEM.",
+  "generador": "scripts/referencias_externas/calfem_b07_b24.py",
+  "huella_generador": "sha256:fa21a2df39eab49ffc7b9a3e7a82b8731041153e3d0e98c0aa25d6b55867903a",
+  "fecha": "2026-11-28",
+  "implementacion_externa": {
+   "paquete": "calfem-python",
+   "version": "3.6.16",
+   "repositorio": "https://github.com/CALFEM/calfem-python",
+   "etiqueta": "v3.6.16",
+   "commit": "dc7d250bb7502a45f1b407b9cbc9c7bcc1a00b90",
+   "pypi": "https://pypi.org/project/calfem-python/3.6.16/",
+   "licencia": "MIT",
+   "copyright": "Copyright (c) 2018-2026 Division of Structural Mechanics",
+   "licencia_url": "https://github.com/CALFEM/calfem-python/blob/dc7d250bb7502a45f1b407b9cbc9c7bcc1a00b90/LICENSE"
+  },
+  "entorno": {
+   "python": "3.11.17",
+   "calfem_python": "3.6.16",
+   "numpy": "2.4.6",
+   "scipy": "1.17.1",
+   "plataforma": "Darwin arm64"
+  },
+  "unidades": {
+   "longitud": "m",
+   "fuerza": "N",
+   "momento": "N·m",
+   "carga_distribuida": "N/m",
+   "modulo_elastico": "Pa",
+   "area": "m²",
+   "inercia": "m⁴",
+   "desplazamiento": "m",
+   "giro": "rad",
+   "angulo": "rad (alpha_grados, en grados)"
+  },
+  "convenio": {
+   "documento": "planificacion/convenio-signos.md; ADR-010 y ADR-012",
+   "sistema_global": "Plano X–Y de CALFEM, dextrógiro, X a la derecha, Y hacia arriba, giro antihorario positivo. En B-07 es el plano del propio ejemplo; en B-24 es el sistema computacional 2D de ADR-012 (X₂D = −z, Y₂D = y, φ = θ_x).",
+   "ejes_locales": "x̄ de i a j (primer y segundo nudo de ex, ey); ȳ = x̄ girado +90° (beam2e/beam2s: nxY = −dy/L, nyY = dx/L)",
+   "gdl": "Numerados desde 1, por nudos y consecutivos: barra (u_X, u_Y); viga (u_X, u_Y, φ). edof SIN columna de número de elemento (calfem-python). Es el orden de numerar_gdl de FIM.jl.",
+   "orden_componentes": "es de bar2s: [N]; es de beam2s: [N, V, M] por punto; edi de beam2s: [ū, v̄] locales",
+   "N": "N = EA·ū′ (bar2s, beam2s): tracción positiva. Igual que ADR-010.",
+   "V": "V = −EI·v̄‴ (beam2s): según +ȳ en la cara de normal +x̄; dM/dx̄ = −V. Igual que ADR-010.",
+   "M": "M = EI·v̄″ (beam2s): positivo si tracciona la fibra ȳ < 0. Igual que ADR-010; cambia de signo al invertir i→j (ADR-012 §4).",
+   "reacciones": "r = K·a − f de solveq, en todos los gdl: en los libres es residuo numérico (≈ 0); en los prescritos, la reacción.",
+   "conversion": "Ninguna en N, V, M, desplazamientos ni reacciones. Única conversión aplicada por este script: en B-24, los desplazamientos físicos (u_y, u_z, θ_x) = (u_Y, −u_X, φ) de ADR-012, que se guardan aparte y marcados como derivados."
+  },
+  "comprobacion_convenios": [
+   {
+    "comprobacion": "ejes locales: elemento vertical, fuerza −X en la punta = +ȳ ⇒ V = +P (ȳ = x̄ girado +90°)",
+    "superada": true,
+    "detalle": "V = 1000 N (esperado +1000)"
+   },
+   {
+    "comprobacion": "V = −P y M_i = −PL, M_j = 0 en voladizo con P hacia −ȳ (ADR-010: M < 0 tracciona la fibra superior)",
+    "superada": true,
+    "detalle": "V = -1000 N, M_i = -2000 N·m, M_j = -4.34e-13 N·m"
+   },
+   {
+    "comprobacion": "flecha PL³/3EI y giro PL²/2EI (orden de gdl u_X, u_Y, φ por nudo; φ antihorario)",
+    "superada": true,
+    "detalle": "u_Y = -0.00133333 m, φ = -0.001 rad"
+   },
+   {
+    "comprobacion": "reacciones r = K·a − f: (R_X, R_Y, M) = (0, P, PL) en el empotramiento",
+    "superada": true,
+    "detalle": "R_Y = 1000 N, M = 2000 N·m"
+   },
+   {
+    "comprobacion": "conectividad invertida: V igual, M(x̄) = −M_directo(L − x̄)",
+    "superada": true,
+    "detalle": "V = -1000 N; M = (0, 2000) N·m"
+   },
+   {
+    "comprobacion": "N = +P con tracción en beam2s y bar2s",
+    "superada": true,
+    "detalle": "beam2s N = 1000 N; bar2s N = 1000 N"
+   },
+   {
+    "comprobacion": "biapoyada con q hacia −ȳ: M(L/2) = +qL²/8, V(0) = −qL/2, dV/dx̄ = −q_ȳ = q, dM/dx̄ = −V",
+    "superada": true,
+    "detalle": "M(L/2) = 250 N·m, V(0) = -500 N"
+   }
+  ],
+  "fuentes": {
+   "LICENSE": {
+    "url": "https://github.com/CALFEM/calfem-python/blob/dc7d250bb7502a45f1b407b9cbc9c7bcc1a00b90/LICENSE",
+    "sha256": "e3db2cbc969c0cbebbee143a983fb753532156086dd15fd8665984d06572a9f2"
+   }
+  }
+ },
+ "aviso": "Modelo de FIM (B-22, ADR-012 §4) resuelto con beam2e/beam2s de calfem-python v3.6.16, Copyright (c) 2018-2026 Division of Structural Mechanics, licencia MIT.",
+ "casos": {
+  "brazo_b22": {
+   "descripcion": "Brazo inclinado de B-22 con la conectividad de B-22 (de dentro afuera, alejándose del eje)",
+   "funciones_calfem": [
+    "beam2e",
+    "assem",
+    "solveq",
+    "extract_ed",
+    "beam2s"
+   ],
+   "modelo": {
+    "datos": {
+     "L": 2.8,
+     "alpha_grados": 25.0,
+     "E": 210000000000.0,
+     "A": 0.004,
+     "I": 2e-05,
+     "P": 1200.0,
+     "n": 4
+    },
+    "origen_datos": "ADR-012 §4 (planificacion/adr/012-plano-transversal-y-sistema-2d.md); parámetros sintéticos (ADR-007)",
+    "gdl_por_nudo": 3,
+    "componentes_gdl": [
+     "u_X",
+     "u_Y",
+     "φ"
+    ],
+    "s": [
+     0.0,
+     0.7,
+     1.4,
+     2.0999999999999996,
+     2.8
+    ],
+    "nudos_fisicos_yz": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.2958327832184896,
+      -0.6344154509256549
+     ],
+     [
+      0.5916655664369792,
+      -1.2688309018513098
+     ],
+     [
+      0.8874983496554687,
+      -1.9032463527769645
+     ],
+     [
+      1.1833311328739584,
+      -2.5376618037026195
+     ]
+    ],
+    "nudos_2d": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.6344154509256549,
+      0.2958327832184896
+     ],
+     [
+      1.2688309018513098,
+      0.5916655664369792
+     ],
+     [
+      1.9032463527769645,
+      0.8874983496554687
+     ],
+     [
+      2.5376618037026195,
+      1.1833311328739584
+     ]
+    ],
+    "elementos": [
+     {
+      "elemento": 1,
+      "nudos": [
+       1,
+       2
+      ],
+      "edof": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "ex": [
+       0.0,
+       0.6344154509256549
+      ],
+      "ey": [
+       0.0,
+       0.2958327832184896
+      ]
+     },
+     {
+      "elemento": 2,
+      "nudos": [
+       2,
+       3
+      ],
+      "edof": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "ex": [
+       0.6344154509256549,
+       1.2688309018513098
+      ],
+      "ey": [
+       0.2958327832184896,
+       0.5916655664369792
+      ]
+     },
+     {
+      "elemento": 3,
+      "nudos": [
+       3,
+       4
+      ],
+      "edof": [
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "ex": [
+       1.2688309018513098,
+       1.9032463527769645
+      ],
+      "ey": [
+       0.5916655664369792,
+       0.8874983496554687
+      ]
+     },
+     {
+      "elemento": 4,
+      "nudos": [
+       4,
+       5
+      ],
+      "edof": [
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "ex": [
+       1.9032463527769645,
+       2.5376618037026195
+      ],
+      "ey": [
+       0.8874983496554687,
+       1.1833311328739584
+      ]
+     }
+    ],
+    "nudos_cargados": [
+     3,
+     5
+    ],
+    "cargas_nodales": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -1200.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -1200.0,
+     0.0
+    ],
+    "gdl_prescritos": [
+     1,
+     2,
+     3
+    ],
+    "valores_prescritos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "resultados": {
+    "desplazamientos": [
+     0.0,
+     0.0,
+     0.0,
+     9.933042945775675e-05,
+     -0.00021501479338934614,
+     -0.0006344154509256302,
+     0.00034880556976682757,
+     -0.0007520159582772418,
+     -0.0010150647214810097,
+     0.0006799921173419202,
+     -0.0014632478015316965,
+     -0.0012053893567587047,
+     0.0010487148426298438,
+     -0.0022549762376607935,
+     -0.0012688309018512743
+    ],
+    "desplazamientos_nudo": [
+     {
+      "nudo": 1,
+      "u_X": 0.0,
+      "u_Y": 0.0,
+      "phi": 0.0
+     },
+     {
+      "nudo": 2,
+      "u_X": 9.933042945775675e-05,
+      "u_Y": -0.00021501479338934614,
+      "phi": -0.0006344154509256302
+     },
+     {
+      "nudo": 3,
+      "u_X": 0.00034880556976682757,
+      "u_Y": -0.0007520159582772418,
+      "phi": -0.0010150647214810097
+     },
+     {
+      "nudo": 4,
+      "u_X": 0.0006799921173419202,
+      "u_Y": -0.0014632478015316965,
+      "phi": -0.0012053893567587047
+     },
+     {
+      "nudo": 5,
+      "u_X": 0.0010487148426298438,
+      "u_Y": -0.0022549762376607935,
+      "phi": -0.0012688309018512743
+     }
+    ],
+    "reacciones": [
+     1.6007106751203537e-10,
+     2399.999999999971,
+     4567.791246664531,
+     -5.820766091346741e-11,
+     0.0,
+     -2.7284841053187847e-12,
+     2.3283064365386963e-10,
+     0.0,
+     1.8189894035458565e-12,
+     -4.656612873077393e-10,
+     2.3283064365386963e-10,
+     2.2737367544323206e-12,
+     0.0,
+     -1.1641532182693481e-10,
+     -3.637978807091713e-11
+    ],
+    "esfuerzos": [
+     {
+      "elemento": 1,
+      "nudos": [
+       1,
+       2
+      ],
+      "x": [
+       0.0,
+       0.7
+      ],
+      "N": [
+       -1014.2838281778179,
+       -1014.2838281778179
+      ],
+      "V": [
+       -2175.13868888785,
+       -2175.13868888785
+      ],
+      "M": [
+       -4567.791246664529,
+       -3045.1941644430353
+      ],
+      "u_local": [
+       0.0,
+       -8.452365234815148e-07
+      ],
+      "v_local": [
+       0.0,
+       -0.00023684843501223517
+      ]
+     },
+     {
+      "elemento": 2,
+      "nudos": [
+       2,
+       3
+      ],
+      "x": [
+       0.0,
+       0.7
+      ],
+      "N": [
+       -1014.2838281777529,
+       -1014.2838281777529
+      ],
+      "V": [
+       -2175.138688887872,
+       -2175.138688887872
+      ],
+      "M": [
+       -3045.194164443031,
+       -1522.5970822215208
+      ],
+      "u_local": [
+       -8.452365234815149e-07,
+       -1.6904730469629757e-06
+      ],
+      "v_local": [
+       -0.00023684843501223512,
+       -0.0008289695225428236
+      ]
+     },
+     {
+      "elemento": 3,
+      "nudos": [
+       3,
+       4
+      ],
+      "x": [
+       0.0,
+       0.6999999999999997
+      ],
+      "N": [
+       -507.1419140889253,
+       -507.1419140889253
+      ],
+      "V": [
+       -1087.5693444438266,
+       -1087.5693444438266
+      ],
+      "M": [
+       -1522.597082221519,
+       -761.2985411108407
+      ],
+      "u_local": [
+       -1.6904730469629757e-06,
+       -2.1130913087037467e-06
+      ],
+      "v_local": [
+       -0.0008289695225428237,
+       -0.0016135299635208556
+      ]
+     },
+     {
+      "elemento": 4,
+      "nudos": [
+       4,
+       5
+      ],
+      "x": [
+       0.0,
+       0.7000000000000001
+      ],
+      "N": [
+       -507.1419140889253,
+       -507.1419140889253
+      ],
+      "V": [
+       -1087.569344444045,
+       -1087.569344444045
+      ],
+      "M": [
+       -761.2985411108324,
+       -6.830473686658678e-13
+      ],
+      "u_local": [
+       -2.113091308704072e-06,
+       -2.535709570444843e-06
+      ],
+      "v_local": [
+       -0.001613529963520855,
+       -0.0024869085676284806
+      ]
+     }
+    ]
+   },
+   "derivados_adr012": {
+    "nota": "Conversión aplicada por este script, no por CALFEM: (u_y, u_z, θ_x) = (u_Y, −u_X, φ).",
+    "desplazamientos_fisicos": [
+     {
+      "nudo": 1,
+      "u_y": 0.0,
+      "u_z": -0.0,
+      "theta_x": 0.0
+     },
+     {
+      "nudo": 2,
+      "u_y": -0.00021501479338934614,
+      "u_z": -9.933042945775675e-05,
+      "theta_x": -0.0006344154509256302
+     },
+     {
+      "nudo": 3,
+      "u_y": -0.0007520159582772418,
+      "u_z": -0.00034880556976682757,
+      "theta_x": -0.0010150647214810097
+     },
+     {
+      "nudo": 4,
+      "u_y": -0.0014632478015316965,
+      "u_z": -0.0006799921173419202,
+      "theta_x": -0.0012053893567587047
+     },
+     {
+      "nudo": 5,
+      "u_y": -0.0022549762376607935,
+      "u_z": -0.0010487148426298438,
+      "theta_x": -0.0012688309018512743
+     }
+    ]
+   }
+  },
+  "brazo_b22_invertido": {
+   "descripcion": "Brazo inclinado de B-22 con la conectividad INVERTIDA (de fuera adentro, B-23)",
+   "funciones_calfem": [
+    "beam2e",
+    "assem",
+    "solveq",
+    "extract_ed",
+    "beam2s"
+   ],
+   "modelo": {
+    "datos": {
+     "L": 2.8,
+     "alpha_grados": 25.0,
+     "E": 210000000000.0,
+     "A": 0.004,
+     "I": 2e-05,
+     "P": 1200.0,
+     "n": 4
+    },
+    "origen_datos": "ADR-012 §4 (planificacion/adr/012-plano-transversal-y-sistema-2d.md); parámetros sintéticos (ADR-007)",
+    "gdl_por_nudo": 3,
+    "componentes_gdl": [
+     "u_X",
+     "u_Y",
+     "φ"
+    ],
+    "s": [
+     0.0,
+     0.7,
+     1.4,
+     2.0999999999999996,
+     2.8
+    ],
+    "nudos_fisicos_yz": [
+     [
+      0.0,
+      -0.0
+     ],
+     [
+      0.2958327832184896,
+      -0.6344154509256549
+     ],
+     [
+      0.5916655664369792,
+      -1.2688309018513098
+     ],
+     [
+      0.8874983496554687,
+      -1.9032463527769645
+     ],
+     [
+      1.1833311328739584,
+      -2.5376618037026195
+     ]
+    ],
+    "nudos_2d": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.6344154509256549,
+      0.2958327832184896
+     ],
+     [
+      1.2688309018513098,
+      0.5916655664369792
+     ],
+     [
+      1.9032463527769645,
+      0.8874983496554687
+     ],
+     [
+      2.5376618037026195,
+      1.1833311328739584
+     ]
+    ],
+    "elementos": [
+     {
+      "elemento": 1,
+      "nudos": [
+       2,
+       1
+      ],
+      "edof": [
+       4,
+       5,
+       6,
+       1,
+       2,
+       3
+      ],
+      "ex": [
+       0.6344154509256549,
+       0.0
+      ],
+      "ey": [
+       0.2958327832184896,
+       0.0
+      ]
+     },
+     {
+      "elemento": 2,
+      "nudos": [
+       3,
+       2
+      ],
+      "edof": [
+       7,
+       8,
+       9,
+       4,
+       5,
+       6
+      ],
+      "ex": [
+       1.2688309018513098,
+       0.6344154509256549
+      ],
+      "ey": [
+       0.5916655664369792,
+       0.2958327832184896
+      ]
+     },
+     {
+      "elemento": 3,
+      "nudos": [
+       4,
+       3
+      ],
+      "edof": [
+       10,
+       11,
+       12,
+       7,
+       8,
+       9
+      ],
+      "ex": [
+       1.9032463527769645,
+       1.2688309018513098
+      ],
+      "ey": [
+       0.8874983496554687,
+       0.5916655664369792
+      ]
+     },
+     {
+      "elemento": 4,
+      "nudos": [
+       5,
+       4
+      ],
+      "edof": [
+       13,
+       14,
+       15,
+       10,
+       11,
+       12
+      ],
+      "ex": [
+       2.5376618037026195,
+       1.9032463527769645
+      ],
+      "ey": [
+       1.1833311328739584,
+       0.8874983496554687
+      ]
+     }
+    ],
+    "nudos_cargados": [
+     3,
+     5
+    ],
+    "cargas_nodales": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -1200.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     -1200.0,
+     0.0
+    ],
+    "gdl_prescritos": [
+     1,
+     2,
+     3
+    ],
+    "valores_prescritos": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "resultados": {
+    "desplazamientos": [
+     0.0,
+     0.0,
+     0.0,
+     9.933042945775675e-05,
+     -0.00021501479338934614,
+     -0.0006344154509256302,
+     0.00034880556976682757,
+     -0.0007520159582772418,
+     -0.0010150647214810097,
+     0.0006799921173419202,
+     -0.0014632478015316965,
+     -0.0012053893567587047,
+     0.0010487148426298438,
+     -0.0022549762376607935,
+     -0.0012688309018512743
+    ],
+    "desplazamientos_nudo": [
+     {
+      "nudo": 1,
+      "u_X": 0.0,
+      "u_Y": 0.0,
+      "phi": 0.0
+     },
+     {
+      "nudo": 2,
+      "u_X": 9.933042945775675e-05,
+      "u_Y": -0.00021501479338934614,
+      "phi": -0.0006344154509256302
+     },
+     {
+      "nudo": 3,
+      "u_X": 0.00034880556976682757,
+      "u_Y": -0.0007520159582772418,
+      "phi": -0.0010150647214810097
+     },
+     {
+      "nudo": 4,
+      "u_X": 0.0006799921173419202,
+      "u_Y": -0.0014632478015316965,
+      "phi": -0.0012053893567587047
+     },
+     {
+      "nudo": 5,
+      "u_X": 0.0010487148426298438,
+      "u_Y": -0.0022549762376607935,
+      "phi": -0.0012688309018512743
+     }
+    ],
+    "reacciones": [
+     1.6007106751203537e-10,
+     2399.999999999971,
+     4567.791246664531,
+     -5.820766091346741e-11,
+     0.0,
+     -2.7284841053187847e-12,
+     2.3283064365386963e-10,
+     0.0,
+     1.8189894035458565e-12,
+     -4.656612873077393e-10,
+     2.3283064365386963e-10,
+     2.2737367544323206e-12,
+     0.0,
+     -1.1641532182693481e-10,
+     -3.637978807091713e-11
+    ],
+    "esfuerzos": [
+     {
+      "elemento": 1,
+      "nudos": [
+       2,
+       1
+      ],
+      "x": [
+       0.0,
+       0.7
+      ],
+      "N": [
+       -1014.2838281778179,
+       -1014.2838281778179
+      ],
+      "V": [
+       -2175.13868888785,
+       -2175.13868888785
+      ],
+      "M": [
+       3045.1941644430326,
+       4567.791246664527
+      ],
+      "u_local": [
+       8.452365234815149e-07,
+       1.0587911840678754e-22
+      ],
+      "v_local": [
+       0.00023684843501223512,
+       -5.421010862427522e-20
+      ]
+     },
+     {
+      "elemento": 2,
+      "nudos": [
+       3,
+       2
+      ],
+      "x": [
+       0.0,
+       0.7
+      ],
+      "N": [
+       -1014.2838281777529,
+       -1014.2838281777529
+      ],
+      "V": [
+       -2175.138688887872,
+       -2175.138688887872
+      ],
+      "M": [
+       1522.5970822215227,
+       3045.1941644430326
+      ],
+      "u_local": [
+       1.6904730469629757e-06,
+       8.45236523481515e-07
+      ],
+      "v_local": [
+       0.0008289695225428237,
+       0.00023684843501223512
+      ]
+     },
+     {
+      "elemento": 3,
+      "nudos": [
+       4,
+       3
+      ],
+      "x": [
+       0.0,
+       0.6999999999999997
+      ],
+      "N": [
+       -507.1419140889253,
+       -507.1419140889253
+      ],
+      "V": [
+       -1087.5693444438266,
+       -1087.5693444438266
+      ],
+      "M": [
+       761.2985411108178,
+       1522.5970822214963
+      ],
+      "u_local": [
+       2.1130913087037467e-06,
+       1.6904730469629757e-06
+      ],
+      "v_local": [
+       0.0016135299635208552,
+       0.0008289695225428232
+      ]
+     },
+     {
+      "elemento": 4,
+      "nudos": [
+       5,
+       4
+      ],
+      "x": [
+       0.0,
+       0.7000000000000001
+      ],
+      "N": [
+       -507.1419140889253,
+       -507.1419140889253
+      ],
+      "V": [
+       -1087.569344444045,
+       -1087.569344444045
+      ],
+      "M": [
+       7.28583859910259e-12,
+       761.298541110839
+      ],
+      "u_local": [
+       2.535709570444843e-06,
+       2.113091308704072e-06
+      ],
+      "v_local": [
+       0.0024869085676284806,
+       0.001613529963520855
+      ]
+     }
+    ]
+   },
+   "derivados_adr012": {
+    "nota": "Conversión aplicada por este script, no por CALFEM: (u_y, u_z, θ_x) = (u_Y, −u_X, φ).",
+    "desplazamientos_fisicos": [
+     {
+      "nudo": 1,
+      "u_y": 0.0,
+      "u_z": -0.0,
+      "theta_x": 0.0
+     },
+     {
+      "nudo": 2,
+      "u_y": -0.00021501479338934614,
+      "u_z": -9.933042945775675e-05,
+      "theta_x": -0.0006344154509256302
+     },
+     {
+      "nudo": 3,
+      "u_y": -0.0007520159582772418,
+      "u_z": -0.00034880556976682757,
+      "theta_x": -0.0010150647214810097
+     },
+     {
+      "nudo": 4,
+      "u_y": -0.0014632478015316965,
+      "u_z": -0.0006799921173419202,
+      "theta_x": -0.0012053893567587047
+     },
+     {
+      "nudo": 5,
+      "u_y": -0.0022549762376607935,
+      "u_z": -0.0010487148426298438,
+      "theta_x": -0.0012688309018512743
+     }
+    ]
+   }
+  }
+ }
+}
