@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f04-portico" viewBox="0 0 400 330" data-niveles="tecnica">
   <title>Pórtico plano del problema resuelto 2</title>
-  <desc>Pórtico rectangular de 6 m de luz y 4 m de altura. Nudo 1 en la base del pilar izquierdo, empotrado; nudo 2 en su cabeza; nudo 3 en la cabeza del pilar derecho; nudo 4 en su base, con una articulación fija. Elemento 1: pilar izquierdo; elemento 2: pilar derecho; elemento 3: dintel. Sobre el dintel, una carga uniforme q hacia abajo; en el nudo 2, una carga horizontal H hacia la derecha. Vista técnica: flechas del sentido i a j de cada elemento: los pilares van de la cabeza a la base (hacia abajo) y el dintel, del nudo 2 al 3 (hacia la derecha); cotas de 6 m y 4 m.</desc>
+  <desc>Pórtico rectangular de luz b y altura h, más ancho que alto. Nudo 1 en la base del pilar izquierdo, empotrado; nudo 2 en su cabeza; nudo 3 en la cabeza del pilar derecho; nudo 4 en su base, con una articulación fija. Elemento 1: pilar izquierdo; elemento 2: pilar derecho; elemento 3: dintel. Sobre el dintel, una carga uniforme q hacia abajo; en el nudo 2, una carga horizontal H hacia la derecha. Vista técnica: flechas del sentido i a j de cada elemento: los pilares van de la cabeza a la base (hacia abajo) y el dintel, del nudo 2 al 3 (hacia la derecha); cotas de la luz b y la altura h.</desc>
   <path class="fim-fig-trazo" d="M80,120 L80,280" style="stroke-width:6"/>
   <path class="fim-fig-trazo" d="M320,120 L320,280" style="stroke-width:6"/>
   <path class="fim-fig-trazo" d="M80,120 L320,120" style="stroke-width:6"/>
@@ -34,9 +34,9 @@
     <text class="fim-fig-eje fim-fig-mat" x="350" y="196">x̄</text>
     <text class="fim-fig-eje fim-fig-mat" x="248" y="172">x̄</text>
     <path class="fim-fig-cota" d="M80,318 H320" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
-    <text class="fim-fig-cota fim-fig-halo" x="200" y="314" text-anchor="middle">6 m</text>
+    <text class="fim-fig-cota fim-fig-halo" x="200" y="314" text-anchor="middle"><tspan class="fim-fig-mat">b</tspan></text>
     <path class="fim-fig-cota" d="M380,120 V280" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
-    <text class="fim-fig-cota fim-fig-halo" x="384" y="205" transform="rotate(-90 384 205)" text-anchor="middle">4 m</text>
+    <text class="fim-fig-cota fim-fig-halo" x="384" y="205" transform="rotate(-90 384 205)" text-anchor="middle"><tspan class="fim-fig-mat">h</tspan></text>
   </g>
 </svg>
 ```

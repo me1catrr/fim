@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f04-celosia" viewBox="0 0 400 330" data-niveles="tecnica">
   <title>Celosía de tres barras: nudos, elementos y grados de libertad</title>
-  <desc>Celosía plana con cuatro nudos en las esquinas de un rectángulo de 1,6 m de ancho por 1,2 m de alto. Nudo 1 abajo a la izquierda, nudo 2 arriba a la izquierda, nudo 3 abajo a la derecha y nudo 4 arriba a la derecha. Barra 1 horizontal del nudo 1 al 3; barra 2 vertical del nudo 3 al 4; barra 3 diagonal del nudo 2 al 3. Los nudos 1 y 2 tienen articulaciones fijas a la izquierda y el nudo 4, a la derecha. En el nudo 3, libre, actúa una carga P vertical hacia abajo. Vista técnica: cada nudo n tiene los grados de libertad 2n−1 (u_X) y 2n (u_Y); en el nudo 3 se dibujan u5 hacia la derecha y u6 hacia arriba; los apoyos llevan los gdl 1, 2, 3, 4, 7 y 8.</desc>
+  <desc>Celosía plana con cuatro nudos en las esquinas de un rectángulo algo más ancho que alto. Nudo 1 abajo a la izquierda, nudo 2 arriba a la izquierda, nudo 3 abajo a la derecha y nudo 4 arriba a la derecha. Barra 1 horizontal del nudo 1 al 3; barra 2 vertical del nudo 3 al 4; barra 3 diagonal del nudo 2 al 3. Los nudos 1 y 2 tienen articulaciones fijas a la izquierda y el nudo 4, a la derecha. En el nudo 3, libre, actúa una carga P vertical hacia abajo. Vista técnica: cada nudo n tiene los grados de libertad 2n−1 (u_X) y 2n (u_Y); en el nudo 3 se dibujan u5 hacia la derecha y u6 hacia arriba; los apoyos llevan los gdl 1, 2, 3, 4, 7 y 8.</desc>
   <path class="fim-fig-trazo" d="M95,250 L335,250" style="stroke-width:5"/>
   <path class="fim-fig-trazo" d="M335,250 L335,70" style="stroke-width:5"/>
   <path class="fim-fig-trazo" d="M95,70 L335,250" style="stroke-width:5"/>

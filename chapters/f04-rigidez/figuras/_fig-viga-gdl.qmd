@@ -20,7 +20,7 @@
   <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="226" y="256">V</text>
   <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="158" y="278">V</text>
   <path class="fim-fig-esfuerzo" d="M284,298 A54,54 0 0 0 284,226" fill="none" marker-end="url(#fim-m-esfuerzo)"/>
-  <path class="fim-fig-esfuerzo" d="M116,226 A54,54 0 0 0 116,298" fill="none" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M116,298 A54,54 0 0 1 116,226" fill="none" marker-end="url(#fim-m-esfuerzo)"/>
   <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="310" y="268">M</text>
   <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="70" y="268">M</text>
   <g class="fim-fig-tecnica">

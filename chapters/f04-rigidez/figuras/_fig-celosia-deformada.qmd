@@ -1,6 +1,6 @@
 ::: {#fig-f04-celosia-deformada}
 ```{=html}
-<svg class="fim-fig" id="svg-f04-celosia-deformada" viewBox="0 0 400 330" data-niveles="tecnica">
+<svg class="fim-fig" id="svg-f04-celosia-deformada" viewBox="0 0 400 352" data-niveles="tecnica">
   <title>Celosía resuelta: deformada y tipo de esfuerzo de cada barra</title>
   <desc>La celosía del problema resuelto 1 con su deformada exagerada 200 veces en discontinuo: el nudo 3 baja y se desplaza un poco hacia la izquierda; los nudos 1, 2 y 4 no se mueven. La barra 1, horizontal, se acorta: compresión. La barra 2, vertical, y la barra 3, diagonal, se alargan: tracción.</desc>
   <path class="fim-fig-trazo" d="M95,250 L335,250" style="stroke-width:5"/>

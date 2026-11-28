@@ -27,9 +27,10 @@
 #
 # Contraste independiente: cada modelo se compara, antes de escribir, con
 # soluciones cerradas (resolución manual 2×2 de la celosía, flecha y momentos
-# del voladizo de B-22, energía integrada a mano, equilibrio global) y, para
-# los modelos 1 y 2, con las salidas de CALFEM cuando el PR #26 aporte
-# data/externos/calfem/b07.json (contraste B-07, línea Núcleo).
+# del voladizo de B-22, energía integrada a mano, equilibrio global) y con las
+# salidas de CALFEM Python 3.6.16 guardadas en data/externos/calfem/: b07.json
+# para los modelos 1 y 2 (B-07) y b24.json para el brazo derecho de E04 (B-24).
+# Los dos contrastes son preliminares (borrador-ia) hasta que Núcleo cierre N2d.
 #
 # Clases de dato (ADR-007): NOR normativo, SIN sintético, IDE geometría
 # idealizada, HIP hipótesis, NUM resultado numérico.
@@ -277,6 +278,7 @@ M_max_d = Md[1] - Vd[1] * x_V0 - q_d * x_V0^2 / 2
 # cambiarían entre plataformas).
 # =====================================================================
 const CALFEM_B07 = joinpath(RAIZ, "data", "externos", "calfem", "b07.json")
+const CALFEM_B24 = joinpath(RAIZ, "data", "externos", "calfem", "b24.json")
 calfem = leer_referencia(CALFEM_B07)["casos"]
 difrel(a, b) = maximum(abs, a .- b) / maximum(abs, b)
 cb = calfem["exs_bar2"]
@@ -420,6 +422,32 @@ U_brazo = (P * c)^2 * (∫cuad(1.5L, 2.0, 0.0, L / 2) + ∫cuad(L, 1.0, L / 2, L
 U_e04 = dot(e04.u, e04.f) / 2
 @assert isapprox(U_e04, 2U_brazo; rtol = rt_e04)
 
+# ---- error típico (ejercicio «detecta el error»): ensamblar K̄ sin transformar ----
+# Cada K̄ local colocada sin girar sigue cumpliendo ΣF_X = ΣF_Y = 0 en el
+# elemento, pero no el equilibrio de momentos con la geometría real: el
+# momento de reacción en O deja de ser nulo y la flecha cambia. Solo los
+# elementos con β = 0 (orientados según +X₂D) no se ven afectados: el brazo
+# izquierdo (β = 180° − α) tampoco lo estaría con α = 0.
+K_mal = zeros(15, 15)
+for e in 1:4
+    nodos = e04.conect[e, :]
+    ex, ey = coordenadas_elemento(e04.coord, nodos)
+    Lm, _, _ = geometria_barra2d(ex, ey)
+    ensamblar!(K_mal, gdl_elemento(gdl, nodos), rigidez_local_viga2d(E, A, I, Lm))
+end
+u_mal, r_mal = resolver(K_mal, e04.f, gdl[1, :])
+RY_mal = r_mal[gdl[1, 2]]
+RX_mal = r_mal[gdl[1, 1]]
+Mφ_mal = r_mal[gdl[1, 3]]
+@assert isapprox(RY_mal, 4P; rtol = 1e-10)             # ΣF_Y se sigue cumpliendo
+RX_mal = anular(RX_mal, 4P)                             # ΣF_X también
+# Momentos respecto de O con la geometría real: cargas (0 por simetría) + reacción ≠ 0.
+@assert abs(Mφ_mal) > 1e-3 * P * L                     # el error se detecta
+# La flecha normal de la punta coincide con la correcta: en este modelo cada
+# brazo es un voladizo horizontal con la carga entera transversal, y su
+# proyección sobre ȳ da P cos α (...)/EI. No sirve para detectar el error.
+@assert isapprox(-dot(u_mal[gdl[3, 1:2]], ybar_der), δ_ana; rtol = 1e-10)
+
 # ---- muelle de giro finito con carga simétrica: el giro de O es nulo ----
 kφ_sin = 5e5                                            # N·m/rad (SIN; k_φ ≈ GJ/ℓ, HIP)
 e04_k = resolver_costilla(; kφ = kφ_sin)
@@ -462,6 +490,28 @@ amp_t = maximum(1:4) do e
     ex, ey = coordenadas_elemento(e04_t.coord, nodos)
     ue = extraer_desplazamientos(gdl_elemento(gdl, nodos), e04_t.u)
     amplificacion_hermite(ex, ey, ue; E = E, I = I, Mmax = maximum(abs, e04_t.esf[e].M))
+end
+
+# ---- contraste B-24: brazo derecho de E04 frente a CALFEM (brazo de B-22, n = 4) ----
+# CALFEM resuelve el mismo brazo con 4 elementos; con cargas nodales y elementos
+# de Euler–Bernoulli, los valores nodales son exactos con cualquier malla que
+# contenga los nudos cargados: se comparan en O, L/2 y la punta (nudos 1, 3 y 5
+# de CALFEM; 1, 2 y 3 de E04). Los esfuerzos, en los extremos de cada tramo.
+c24 = leer_referencia(CALFEM_B24)["casos"]["brazo_b22"]
+d24 = c24["modelo"]["datos"]
+@assert (d24["L"], d24["alpha_grados"], d24["P"], d24["E"], d24["A"], d24["I"]) == (L, rad2deg(α), P, E, A, I)
+u24 = Float64.(c24["resultados"]["desplazamientos"])
+mio = vcat(e04.u[gdl[1, :]], e04.u[gdl[2, :]], e04.u[gdl[3, :]])
+suyo = vcat(u24[1:3], u24[7:9], u24[13:15])
+tol24 = rtol_resolucion(κ_e04)
+dif24_u = difrel(mio, suyo)
+@assert dif24_u <= tol24 "B-24: u $(dif24_u) > $(tol24)"
+e24 = c24["resultados"]["esfuerzos"]
+for (k, f) in (("N", :N), ("V", :V), ("M", :M))
+    mio_k = [getfield(e04.esf[1], f)[1], getfield(e04.esf[2], f)[1], getfield(e04.esf[2], f)[end]]
+    suyo_k = [Float64(e24[1][k][1]), Float64(e24[3][k][1]), Float64(e24[4][k][end])]
+    d = maximum(abs, mio_k .- suyo_k) / maximum(abs, suyo_k)
+    @assert d <= tol24 * amp_e04 "B-24: $k $(d) > $(tol24 * amp_e04)"
 end
 
 # κ declarado para la reproducibilidad: el mayor de las resoluciones guardadas,
@@ -521,7 +571,9 @@ documento = (
         clase = "SIN: datos adaptados de examples/exs_beam2.py de CALFEM Python 3.6.16 (MIT); resultados NUM",
         caso_benchmark = "B-07 (exs_beam2)",
         coord = filas(coord_p), conect = filas(conect_p),
-        E = E_p, A = A_p, I = I_p, q = q_p, q_kN_m = -q_p[3] / kN, H_kN = 2.0,
+        luz = coord_p[3, 1] - coord_p[2, 1], altura = coord_p[2, 2] - coord_p[1, 2],
+        E = E_p, E_GPa = E_p / 1e9, A = A_p, I = I_p, A_cm2 = A_p .* 1e4, I_cm4 = I_p .* 1e8,
+        q = q_p, q_kN_m = -q_p[3] / kN, H_kN = 2.0, carga_dintel_kN = -q_p[3] * (coord_p[3, 1] - coord_p[2, 1]) / kN,
         prescritos = prescritos_p,
         fe_dintel = fe_dintel, fe_dintel_kN = fe_dintel[[2, 5]] ./ kN,
         fe_dintel_kNm = fe_dintel[[3, 6]] ./ kN,
@@ -558,6 +610,10 @@ documento = (
         U = U_e04, U_ana = 2U_brazo,
         condicion = κ_e04, amplificacion_hermite = amp_e04,
         muelle = (kphi = kφ_sin, kphi_kNm_rad = kφ_sin / kN, phiO = φO_k),
+        error_transformacion = (
+            RY_kN = RY_mal / kN, RX_kN = RX_mal,
+            M_reaccion_kNm = Mφ_mal / kN,
+        ),
         mecanismo = (
             n_libres = length(d0.libres), rango = d0.rango, deficit = length(d0.libres) - d0.rango,
             momento_carga = Mcarga0,
@@ -576,21 +632,30 @@ documento = (
         ),
     ),
     contraste_calfem = (
-        caso = "B-07",
-        fuente = "data/externos/calfem/b07.json (calfem-python 3.6.16; PR #26)",
-        celosia = "u, N y reacciones de exs_bar2: diferencia relativa en norma infinito ≤ rtol_resolucion(κ)",
-        portico = "u de exs_beam2 ≤ rtol_resolucion(κ); N, V y M en 21 puntos por elemento ≤ rtol_resolucion(κ)·amplificación de Hermite",
-        superado = true,
+        estado = "preliminar (borrador-ia) hasta que Núcleo cierre N2d",
+        version = "calfem-python 3.6.16",
+        b07 = (
+            fuente = "data/externos/calfem/b07.json",
+            celosia = "u, N y reacciones de exs_bar2: diferencia relativa en norma infinito ≤ rtol_resolucion(κ)",
+            portico = "u de exs_beam2 ≤ rtol_resolucion(κ); N, V y M en 21 puntos por elemento ≤ rtol_resolucion(κ)·amplificación de Hermite",
+            superado = true,
+        ),
+        b24 = (
+            fuente = "data/externos/calfem/b24.json (brazo_b22, 4 elementos)",
+            e04 = "brazo derecho de E04: u en O, L/2 y la punta ≤ rtol_resolucion(κ); N, V y M en los extremos de los tramos ≤ rtol_resolucion(κ)·amplificación de Hermite",
+            superado = true,
+        ),
+        tolerancia = "rtol_resolucion(κ) = 10κ·eps + 50·eps, con κ el número de condición escalado guardado en cada modelo (celosia.condicion, portico.condicion, e04.condicion)",
     ),
     verificacion = (
         celosia = "K_LL a mano y regla de Cramer; equilibrio global (fuerzas y momentos) y del nudo 3 con los axiles; energía ½uᵀf = ΣN²L/(2EA)",
         portico = "equilibrio global de fuerzas y momentos; M = 0 en la articulación; equilibrio de momentos del nudo 2; dM/dx̄ = −V; máximo del dintel donde V = 0",
-        e04 = "flecha normal, acortamiento, M, N y V del brazo frente a la solución analítica de B-22; simetría; equilibrio global; energía integrada a mano; muelle con carga simétrica (φ_O = 0); mecanismo con k_φ = 0 (giro alrededor de O); orientación θ: momento de reacción = momento de las cargas",
+        e04 = "flecha normal, acortamiento, M, N y V del brazo frente a la solución analítica de B-22; simetría; equilibrio global; energía integrada a mano; muelle con carga simétrica (φ_O = 0); mecanismo con k_φ = 0 (giro alrededor de O); orientación θ: M_g = Σ X_i(−P) de las cargas respecto de O, reacción −M_g con el giro impedido y φ_O = M_g/k_φ con muelle; error de transformación: sin T, ΣF se cumple pero el momento de reacción en O no es nulo",
         tolerancias = "rtol_resolucion(κ) (10κ·eps + 50 eps) en desplazamientos; ×amplificación de Hermite en M y V; equilibrio global con 1e-9 relativo a la carga",
     ),
 )
 
 destino = escribir_referencia(joinpath(RAIZ, "data", "referencia", "f04.json"), documento;
                               generador = @__FILE__, fecha = FECHA, raiz = RAIZ,
-                              condicion = condicion, entradas = [CALFEM_B07])
+                              condicion = condicion, entradas = [CALFEM_B07, CALFEM_B24])
 println("escrito ", relpath(destino, RAIZ), " (κ declarado = ", round(condicion; sigdigits = 3), ")")
