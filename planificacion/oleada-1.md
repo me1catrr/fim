@@ -93,8 +93,8 @@ resuelve ese conflicto al integrar.
       huella SHA-256 del generador y del código de `FIM.jl` y la fecha
       declarada por el generador). **Sin commit**: el JSON no puede contener
       el identificador del commit que lo incluye; se obtiene con `git log`
-      del propio JSON. Desviación aceptada por la coordinadora tras la
-      revisión de N0, pendiente de confirmación del profesor;
+      del propio JSON. Desviación **aceptada por el profesor el
+      2026-11-28**, al aprobar la fusión de N0;
     - `test/runtests.jl`;
     - trabajo Julia en `pruebas.yml`: `Pkg.test`, cada
       `code/julia/*/test/runtests.jl` y comprobación de reproducibilidad.
@@ -235,7 +235,7 @@ Nunca hay más de un capítulo esperando la revisión científica del profesor.
 | Línea | Rama | Estado | Pruebas | Estado científico | Bloqueos | Siguiente acción |
 |:--|:--|:--|:--|:--|:--|:--|
 | Coordinación | `coord/integracion-n0-n1` | C0 fusionado (PR #1, `158cee2`); ajustes derivados de las revisiones de N0 y N1 en PR propio | CI | — | — | Aprobación del profesor |
-| Núcleo · N0 | `feat/nucleo-fimjl-n0` (PR #2) | Corregido (`98ee192`): hallazgos de Núcleo resueltos; 118/118 | CI | — | — | Aprobación del profesor |
+| Núcleo · N0 | PR #2 | **Fusionado** en `main` (`85afbf9`), con aprobación del profesor | CI verde (Julia 1.10/1.12) | — | — | — |
 | Núcleo · N1b | Apilada sobre N0 | En curso (fuente: PR #3) | — | `borrador-ia` | N0 | PR de N1b |
 | Núcleo · N1 | `feat/nucleo-fimjl-n1` (PR #4, apilado sobre N0) | Revisado: sin críticos, 2 importantes; B-13 recalculado a mano | CI | `borrador-ia` | Correcciones H1, H2; fusión de N0 | Corregir y pedir revisión científica docente |
 | F01 · propuesta | `feat/f01-propuesta-tensiones` (PR #3) | Entregada para N1b | CI | `borrador-ia` | — | Integración en N1b |
