@@ -1,10 +1,11 @@
 {
-  "f01-cubo-tensiones": "7ce8c3436243e77bf126610e65b9c0a6c30af4b6ab31c7ecf690be53b7fba0f4",
-  "f01-e01-elementos": "788595af43b81eafcfcd0db7d8692fa60fe93d1cb73a831d92b7c1ba66806686",
-  "f01-e01-mohr": "5192b3db02c7942d61c3b5321a414dc92e8ea1d8de198992823da27e2b92b2d4",
-  "f01-ecuaciones-campo": "510dc4f48f0deb2978de8511474a1007cc21c8c148500c28b8aa999c29dbdf90",
-  "f01-energia": "2e1e2c351c5a37433b36d21f6022ec780afe5c549b274715f03eb926220c9d33",
-  "f01-pr1-descomposicion": "0d67ae5c679652c115b55fdbd1ac7ccbec993a8244b5bfbcc95348bb39f0d753",
-  "f01-tetraedro-cauchy": "7fa51b3fc4b902c1f652fe667dca78d45fa9847dbce07b7136af143aa857e0a8",
-  "muestra-tensor-deformacion": "3dc89a2f1d5afc077320a85fab8f17b76b423959f2e8c756ef01ce9e73608fb9"
+  "f01-cubo-tensiones": "5be119c4290bb8a58fec21cf3575bb70035a3a95ae24b012de2cffd58bd14c58",
+  "f01-e01-elementos": "5dec738e3b085689cb639eb997170eb8635c876b2a1b4e9c3e473c79479e3421",
+  "f01-e01-mohr": "715b79b3a63b4779df74da5cf4ab1c851b1b9fa721ce005d7f67724ea4e65958",
+  "f01-ecuaciones-campo": "60d8834ba757bf2e89b939753160021b5c50366001d134781994a578c9d6e09c",
+  "f01-energia": "91bdfe7d148d07de0651101dd396a039e4c53e38da4cbacc40ca9eeeef40beed",
+  "f01-pr1-descomposicion": "7fe2aebb66e352e3df1dd24eb0f95322071ba6e606420c803ab8cc05dc66d240",
+  "f01-tetraedro-cauchy": "dd27ea9bafa7349746a8a7539cd6bdeda01f1cdd96741ffbd4196a2e39986ae3",
+  "muestra-curva-galga": "c7759e01e0e1c8d86893be0d5077711f9f49ca5f207137162cd8a7d527a91bbd",
+  "muestra-tensor-deformacion": "23ace363354196860b0968fc9cf1c877dd972d7bcf72024a2cfc1c2638ea7f3e"
 }

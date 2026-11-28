@@ -1,0 +1,125 @@
+---
+title: "Roseta de E01 interactiva (demostración)"
+---
+
+Página del perfil de pruebas (línea Visual, Entrega 2). Demuestra el
+componente de la roseta de E01 antes de integrarlo en F01, problema resuelto 2;
+la integración la decide la línea F01. Lecturas **sintéticas** (SIN), las de
+`data/referencia/f01.json` (ADR-002). Sin JavaScript se ve la vista técnica en
+ψ = 0 con las lecturas de E01 y la tabla equivalente.
+
+::: convenio
+Ejes de la galga (ADR-010 y ADR-012): $\bar x$ a lo largo del brazo,
+alejándose del eje de seguimiento; $\bar y$ = $\bar x$ girado +90° alrededor del
+eje de seguimiento $+x$, que apunta hacia el lector. Los ángulos se miden desde
+$\bar x$ hacia $+\bar y$ (antihorario en el dibujo). Girar la roseta un ángulo
+$\psi$ lleva sus galgas a $\psi$, $\psi + 45°$ y $\psi + 90°$. Las tres galgas
+miden el estado del punto C, su centro común: se supone deformación uniforme en
+el área de la roseta, pequeña frente a la variación del campo.
+:::
+
+## Predice {#sec-predice}
+
+::: {#roseta-pred .ejercicio tipo="prediccion" nivel="2" duracion="2" desbloquea="roseta-interactivo" respuesta="2"}
+**Predice antes de experimentar.** El punto del alma no cambia: solo giras la
+roseta pegada en él un ángulo $\psi$. ¿Qué pasa con las tres lecturas?
+
+::: opciones
+1. No cambian: el estado de deformación del punto es el mismo
+   - El estado es el mismo, pero cada galga mide la deformación en **su** dirección. Compruébalo con el interactivo.
+2. En general cambian las tres, pero $\varepsilon_a + \varepsilon_c$ se mantiene
+   - Es tu predicción: compruébala con el interactivo y explica después por qué esa suma no depende de $\psi$.
+3. Cambian las tres y también $\varepsilon_a + \varepsilon_c$
+   - Es tu predicción: compruébala con el interactivo. Pista: $a$ y $c$ son siempre perpendiculares.
+:::
+
+::: solucion
+En general cambian las tres, porque $\varepsilon(\theta)$ depende de la
+dirección (salvo en un estado isótropo en el plano, $\varepsilon_{\bar x} =
+\varepsilon_{\bar y}$ con $\gamma = 0$); pero $\varepsilon_a + \varepsilon_c =
+\varepsilon_{\bar x} + \varepsilon_{\bar y}$ para cualquier $\psi$: es la traza del
+tensor del plano $\bar x\bar y$, invariante al girar los ejes en ese plano.
+:::
+:::
+
+## Experimenta {#sec-experimenta}
+
+::: {#roseta-interactivo}
+**Instrucciones.**
+
+1. Gira la roseta con el control (o con las flechas del teclado) y observa las
+   tres lecturas y la suma $\varepsilon_a + \varepsilon_c$.
+2. Busca el giro $\psi$ con el que la galga $a$ lee el **máximo** y responde a
+   la primera pregunta de «Interpreta» calculando antes $\theta_p$ con la
+   fórmula.
+3. Solo después, activa la dirección principal para comprobar tu resultado.
+
+::: {#fig-roseta-e01}
+{{< include ../assets/figures/roseta/_roseta-e01.qmd >}}
+
+Roseta rectangular de E01 (lecturas sintéticas). Gira la roseta para ver cómo
+cambian las lecturas; sin JavaScript, la roseta en la posición de E01.
+:::
+:::
+
+**Equivalente textual** (posición de E01, $\psi = 0$):
+
+| Galga | Dirección | Lectura |
+|:--|:--|--:|
+| $a$ | $0°$ ($\bar x$) | {{< num f01 e01.eps_a_me dec=0 >}}&nbsp;με |
+| $b$ | $45°$ | {{< num f01 e01.eps_b_me dec=0 >}}&nbsp;με |
+| $c$ | $90°$ ($\bar y$) | {{< num f01 e01.eps_c_me dec=0 >}}&nbsp;με |
+
+## Interpreta {#sec-interpreta}
+
+<!-- tol = 1°: el control gira de grado en grado (limitarGiro redondea). -->
+::: {#roseta-thetap .ejercicio tipo="numerico" nivel="2" duracion="3" fuente="f01 e01.theta_p_deg" tol="1" unidad="°"}
+¿Con qué giro $\psi$ lee la galga $a$ su valor máximo? Responde en grados,
+medidos de $\bar x$ hacia $+\bar y$.
+
+::: {.diagnostico caso="signo"}
+Has girado en sentido contrario: $\psi$ es positivo de $\bar x$ hacia $+\bar y$,
+antihorario en el dibujo (ADR-012).
+:::
+
+::: {.diagnostico caso="factor" factor="2"}
+Has dado $2\theta_p$: la fórmula $\tan 2\theta_p = \gamma/(\varepsilon_{\bar x} - \varepsilon_{\bar y})$
+da el **doble** del ángulo.
+:::
+
+::: pista
+La lectura máxima de una galga es la deformación principal $\varepsilon_1$:
+la galga $a$ debe quedar alineada con la dirección principal.
+:::
+
+::: solucion
+$\psi = \theta_p$, con $\tan 2\theta_p = \gamma_{\bar x\bar y}/(\varepsilon_{\bar x} - \varepsilon_{\bar y})$.
+Esa ecuación da dos direcciones separadas 90° (la de $\varepsilon_1$ y la de
+$\varepsilon_2$); la del máximo es la que tiene $\cos 2\theta_p$ del mismo signo
+que $\varepsilon_{\bar x} - \varepsilon_{\bar y}$, es decir,
+$\theta_p = \tfrac12\,\mathrm{atan2}(\gamma_{\bar x\bar y},\ \varepsilon_{\bar x} - \varepsilon_{\bar y})
+=$ {{< num f01 e01.theta_p_deg dec=1 >}}°. En un material isótropo,
+es también la dirección de $\sigma_1$ (problema resuelto 2).
+:::
+:::
+
+::: {#roseta-invariante .ejercicio tipo="opcion" nivel="2" duracion="2" respuesta="1"}
+¿Por qué $\varepsilon_a + \varepsilon_c$ no cambia al girar la roseta?
+
+::: opciones
+1. Porque es la traza del tensor del plano, $\varepsilon_{\bar x} + \varepsilon_{\bar y}$, que no cambia al girar los ejes en ese plano
+   - Correcto: dos galgas perpendiculares suman siempre la traza, un invariante.
+2. Porque las galgas $a$ y $c$ se compensan y su suma es cero
+   - No es cero: en E01 vale $\varepsilon_{\bar x} + \varepsilon_{\bar y}$, que no es nulo.
+3. Es una casualidad de estas lecturas
+   - Pasa con cualquier estado: suma $\varepsilon(\theta) + \varepsilon(\theta + 90°)$ con la fórmula de la galga.
+:::
+
+::: solucion
+$\varepsilon(\theta) + \varepsilon(\theta + 90°) = \varepsilon_{\bar x} + \varepsilon_{\bar y}$,
+porque $\cos^2\theta + \sin^2\theta = 1$ y los términos en $\sin\theta\cos\theta$
+se anulan: es la traza del tensor del plano $\bar x\bar y$, invariante frente a
+giros alrededor de la normal a la chapa (no es la traza 3D, que incluye
+$\varepsilon_z$).
+:::
+:::
