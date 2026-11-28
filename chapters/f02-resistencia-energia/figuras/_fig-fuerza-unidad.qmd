@@ -1,0 +1,35 @@
+::: {#fig-f02-fuerza-unidad}
+```{=html}
+<svg class="fim-fig" id="svg-f02-fuerza-unidad" viewBox="0 0 400 406" data-niveles="tecnica">
+  <title>Método de la fuerza unidad en el voladizo común</title>
+  <desc>Dos voladizos iguales, empotrados a la izquierda. Arriba, el sistema real, con carga uniforme q y carga P en el extremo, y debajo su diagrama de flectores M(x), parabólico y negativo, dibujado hacia arriba (lado traccionado), con valor −(PL + qL²/2) en el empotramiento. Abajo, el sistema virtual: el mismo voladizo sin cargas reales y con una fuerza unidad hacia abajo en el extremo, y su diagrama m(x), triangular y negativo, con valor −L en el empotramiento. La flecha del extremo es la integral a lo largo de la pieza del producto M m dividido por EI.</desc>
+  <rect class="fim-fig-cuerpo" x="70" y="84" width="240" height="10"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(70,89) scale(0.8)"/>
+  <g transform="translate(70,44)"><rect width="240" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H240"/></g>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(310,84)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="320" y="50">P</text>
+  <text x="10" y="22" font-weight="700">Sistema real</text>
+  <path class="fim-fig-diagrama" d="M70,172 L70,122 L76,124.1 L82,126.1 L88,128.1 L94,130 L100,131.9 L106,133.8 L112,135.6 L118,137.3 L124,139.1 L130,140.8 L136,142.4 L142,144 L148,145.6 L154,147.1 L160,148.6 L166,150 L172,151.4 L178,152.8 L184,154.1 L190,155.3 L196,156.6 L202,157.8 L208,158.9 L214,160 L220,161.1 L226,162.1 L232,163.1 L238,164 L244,164.9 L250,165.8 L256,166.6 L262,167.3 L268,168.1 L274,168.8 L280,169.4 L286,170 L292,170.6 L298,171.1 L304,171.6 L310,172 L310,172 Z"/>
+  <path class="fim-fig-trazo" d="M60,172 H330" stroke-width="1.4"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="340" y="178">M(x)</text>
+  <rect class="fim-fig-cuerpo" x="70" y="268" width="240" height="10"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(70,273) scale(0.8)"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(310,268)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="320" y="234">1</text>
+  <text x="10" y="214" font-weight="700">Sistema virtual</text>
+  <path class="fim-fig-diagrama" d="M70,346 L70,296 L310,346 Z"/>
+  <path class="fim-fig-trazo" d="M60,346 H330" stroke-width="1.4"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="340" y="352">m(x)</text>
+  <g class="fim-fig-tecnica">
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="76" y="196" font-size="18">−(PL + qL²/2)</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="76" y="370">−L</text>
+  <text class="fim-fig-mat" x="200" y="396" text-anchor="middle">δ = ∫ M m ⁄ EI dx</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+  <text class="fim-fig-tenue" x="200" y="396" text-anchor="middle">flecha = «producto» de los dos diagramas</text>
+  </g>
+</svg>
+```
+
+Fuerza unidad: el sistema virtual tiene **la misma estructura** y una fuerza unidad en el punto y la dirección del desplazamiento buscado. Como $M$ y $m$ tienen el mismo signo en toda la pieza, el integrando es positivo y la flecha sale hacia abajo, como la fuerza unidad.
+:::

@@ -1,0 +1,28 @@
+::: {#fig-f02-galileo}
+```{=html}
+<svg class="fim-fig" id="svg-f02-galileo" viewBox="0 0 400 262" data-niveles="tecnica">
+  <title>El voladizo: modelo de rotura sin fibra neutra frente a la teoría lineal</title>
+  <desc>Esquema propio. Una viga de sección rectangular empotrada en un muro, con un peso colgado del extremo. B es el borde inferior de la sección del empotramiento. A la derecha, dos distribuciones de tensión normal en la sección del empotramiento: (a) tracción uniforme en todo el canto, con la sección girando alrededor del borde inferior B; (b) distribución lineal con fibra neutra en el centro, tracción arriba y compresión abajo. Con la misma tensión máxima, el momento resistente vale σbh²/2 en (a) y σbh²/6 en (b).</desc>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(40,90) scale(1.4)"/>
+  <rect class="fim-fig-cuerpo" x="40" y="70" width="200" height="40"/>
+  <path class="fim-fig-trazo" d="M226,110 V150"/>
+  <rect class="fim-fig-cuerpo" x="212" y="150" width="28" height="30"/>
+  <text class="fim-fig-carga" x="250" y="172">peso</text>
+  <circle class="fim-fig-punto" cx="40" cy="110" r="5"/>
+  <text x="16" y="140">B</text>
+  <text x="300" y="40" text-anchor="middle" font-weight="700">Sección</text>
+  <path class="fim-fig-trazo" d="M290,70 V110" stroke-width="3"/>
+  <path class="fim-fig-diagrama" d="M290,70 H340 V110 H290 Z"/>
+  <text x="345" y="96">(a)</text>
+  <path class="fim-fig-trazo" d="M290,160 V200" stroke-width="3"/>
+  <path class="fim-fig-diagrama" d="M290,160 L340,160 L240,200 L290,200 Z"/>
+  <text x="345" y="186">(b)</text>
+  <g class="fim-fig-tecnica">
+  <text x="20" y="230" font-size="15">(a) tracción uniforme, giro en B: M = σ b h² ⁄ 2</text>
+  <text x="20" y="252" font-size="15">(b) lineal, fibra neutra centrada: M = σ b h² ⁄ 6</text>
+  </g>
+</svg>
+```
+
+Esquema propio (no reproduce la lámina de los *Discorsi*). (a) Hipótesis sin fibra neutra que la historiografía suele atribuir a Galileo (pendiente de contrastar con el original, H-01); (b) teoría elástica lineal (apartado 3.3). Con la misma tensión máxima, (a) da un momento tres veces mayor: la relación de escala que buscaba Galileo ($M \propto b h^2$) se conserva, el coeficiente no.
+:::

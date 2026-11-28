@@ -35,6 +35,7 @@ book:
     - index.qmd
     - chapters/f00-preparacion/index.qmd
     - chapters/f01-elasticidad/index.qmd
+    - chapters/f02-resistencia-energia/index.qmd
   search: true
   sidebar:
     title: "FIM · Bloque III"

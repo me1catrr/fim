@@ -1,0 +1,33 @@
+::: {#fig-f02-castigliano}
+```{=html}
+<svg class="fim-fig" id="svg-f02-castigliano" viewBox="0 0 400 300" data-niveles="tecnica">
+  <title>Energía de deformación y teorema de Castigliano</title>
+  <desc>Dos gráficas. A la izquierda, la recta carga–desplazamiento P frente a δ de una estructura elástica lineal con una sola carga; el triángulo sombreado bajo la recta es la energía de deformación U = ½ P δ. A la derecha, la energía U como función de la carga P, una parábola que pasa por el origen; en un punto se dibuja su tangente, cuya pendiente es el desplazamiento δ = ∂U/∂P en el punto y la dirección de la carga.</desc>
+  <path class="fim-fig-eje" d="M30,230 H185" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-eje" d="M30,230 V40" marker-end="url(#fim-m-eje)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="176" y="254">δ</text>
+  <text class="fim-fig-eje fim-fig-mat" x="40" y="46">P</text>
+  <path class="fim-fig-diagrama" d="M30,230 L150,90 L150,230 Z"/>
+  <path class="fim-fig-trazo" d="M30,230 L165,72"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="112" y="205" text-anchor="middle">U</text>
+  <path class="fim-fig-eje" d="M225,230 H385" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-eje" d="M225,230 V40" marker-end="url(#fim-m-eje)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="374" y="254">P</text>
+  <text class="fim-fig-eje fim-fig-mat" x="235" y="46">U</text>
+  <path class="fim-fig-trazo" d="M225,230 L228.8,229.9 L232.5,229.6 L236.2,229 L240,228.3 L243.8,227.3 L247.5,226.2 L251.2,224.8 L255,223.2 L258.8,221.4 L262.5,219.4 L266.2,217.1 L270,214.7 L273.8,212 L277.5,209.2 L281.2,206.1 L285,202.8 L288.8,199.3 L292.5,195.6 L296.2,191.6 L300,187.5 L303.8,183.1 L307.5,178.6 L311.2,173.8 L315,168.8 L318.8,163.6 L322.5,158.2 L326.2,152.5 L330,146.7 L333.8,140.6 L337.5,134.4 L341.2,127.9 L345,121.2 L348.8,114.3 L352.5,107.2 L356.2,99.8 L360,92.3 L363.8,84.5 L367.5,76.6 L371.2,68.4 L375,60"/>
+  <path class="fim-fig-esfuerzo" d="M262.5,246.6 L377.5,77.1"/>
+  <circle class="fim-fig-punto" cx="322.5" cy="158.2" r="4"/>
+  <g class="fim-fig-tecnica">
+  <text class="fim-fig-mat" x="70" y="290">U = ½ P δ</text>
+  <text class="fim-fig-mat" x="250" y="290">δ = ∂U ⁄ ∂P</text>
+  <text class="fim-fig-esfuerzo fim-fig-halo" x="330.5" y="194.2" font-size="16">pendiente δ</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+  <text class="fim-fig-tenue" x="40" y="290">energía = área</text>
+  <text class="fim-fig-tenue" x="240" y="290">flecha = pendiente</text>
+  </g>
+</svg>
+```
+
+Izquierda: con una sola carga y comportamiento lineal, el trabajo de la carga, que crece desde cero, es el área del triángulo, $U = \tfrac12 P\delta$. Derecha: $U(P)$ es cuadrática y su pendiente es el desplazamiento conjugado (teorema de Castigliano).
+:::

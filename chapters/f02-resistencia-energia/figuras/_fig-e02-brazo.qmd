@@ -1,0 +1,44 @@
+::: {#fig-f02-e02-brazo}
+```{=html}
+<svg class="fim-fig" id="svg-f02-e02-brazo" viewBox="0 0 400 360" data-niveles="tecnica">
+  <title>Modelo E02: brazo aislado en voladizo inclinado</title>
+  <desc>Sección transversal del colector. A la izquierda, el eje de seguimiento O_g, perpendicular al dibujo y hacia el lector, en el tubo de torsión. De él sale hacia la derecha y hacia arriba el brazo, una barra de longitud L inclinada un ángulo β sobre la horizontal, empotrada en el tubo. Actúan el peso propio q, repartido a lo largo del brazo y vertical hacia abajo, y dos pesos de espejo verticales, P₁ en el centro y P₂ en el extremo. En discontinuo, la deformada exagerada, perpendicular al brazo, con la flecha δ en el extremo. Ejes locales x̄ a lo largo del brazo, alejándose del eje, e ȳ girado 90° antihorario. Abajo, los ejes computacionales 2D (X₂D a la derecha, Y₂D hacia arriba, φ antihorario) y los globales de la sección (y hacia arriba, z hacia la izquierda, x hacia el lector). Para el brazo derecho, β = α + θ.</desc>
+  <path class="fim-fig-trazo" d="M80,252 L306.6,146.3" stroke-width="9"/>
+  <circle class="fim-fig-cuerpo" cx="80" cy="252" r="16"/>
+  <use href="#fim-s-hacia-lector" class="fim-fig-eje" transform="translate(80,252)"/>
+  <path class="fim-fig-carga" d="M102.7,211.4 V232.4" marker-end="url(#fim-m-carga)" stroke-width="1.8"/>
+  <path class="fim-fig-carga" d="M125.3,200.9 V221.9" marker-end="url(#fim-m-carga)" stroke-width="1.8"/>
+  <path class="fim-fig-carga" d="M148,190.3 V211.3" marker-end="url(#fim-m-carga)" stroke-width="1.8"/>
+  <path class="fim-fig-carga" d="M170.6,179.7 V200.7" marker-end="url(#fim-m-carga)" stroke-width="1.8"/>
+  <path class="fim-fig-carga" d="M215.9,158.6 V179.6" marker-end="url(#fim-m-carga)" stroke-width="1.8"/>
+  <path class="fim-fig-carga" d="M238.6,148 V169" marker-end="url(#fim-m-carga)" stroke-width="1.8"/>
+  <path class="fim-fig-carga" d="M261.3,137.5 V158.5" marker-end="url(#fim-m-carga)" stroke-width="1.8"/>
+  <path class="fim-fig-carga" d="M283.9,126.9 V147.9" marker-end="url(#fim-m-carga)" stroke-width="1.8"/>
+  <path class="fim-fig-carga" d="M193.3,125.2 V191.2" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="201.3" y="141.2">P<tspan class="fim-fig-sub" dy="5">1</tspan></text>
+  <path class="fim-fig-carga" d="M306.6,72.3 V138.3" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="314.6" y="88.3">P<tspan class="fim-fig-sub" dy="5">2</tspan></text>
+  <path class="fim-fig-deformada" d="M80,252 L87.6,248.5 L95.2,245.2 L102.9,241.9 L110.6,238.7 L118.3,235.6 L126.1,232.6 L134,229.7 L141.8,226.8 L149.7,224 L157.7,221.3 L165.6,218.7 L173.6,216.1 L181.6,213.6 L189.7,211.2 L197.8,208.8 L205.9,206.5 L214,204.2 L222.2,201.9 L230.3,199.7 L238.5,197.5 L246.7,195.4 L254.9,193.3 L263.1,191.2 L271.4,189.2 L279.6,187.1 L287.9,185.1 L296.1,183.1 L304.4,181.1 L312.7,179.1 L320.9,177.2"/>
+  <path class="fim-fig-guia" d="M80,252 H270"/>
+  <path class="fim-fig-trazo" d="M200,252 A120,120 0 0 0 188.8,201.3" stroke-width="1.6"/>
+  <text class="fim-fig-mat fim-fig-halo" x="206" y="238">β</text>
+  <g class="fim-fig-tecnica">
+  <use href="#fim-s-ejes-2d" class="fim-fig-eje" transform="translate(40,342) scale(0.8)"/>
+  <use href="#fim-s-ejes-seccion" class="fim-fig-eje" transform="translate(372,342) scale(0.8)"/>
+  <use href="#fim-s-ejes-locales" class="fim-fig-eje" transform="translate(129.4,180.4) rotate(-25) scale(0.7)"/>
+  <text class="fim-fig-eje fim-fig-mat fim-fig-halo" x="175.1" y="181">x̄</text>
+  <text class="fim-fig-eje fim-fig-mat fim-fig-halo" x="89.9" y="142.7">ȳ</text>
+  <text class="fim-fig-mat fim-fig-halo" x="102" y="282">O<tspan class="fim-fig-sub" dy="5">g</tspan></text>
+  <text class="fim-fig-carga fim-fig-mat fim-fig-halo" x="227.3" y="135.5">q</text>
+  <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="296.6" y="210.3">δ</text>
+  <text class="fim-fig-mat" x="200" y="30" text-anchor="middle">β = α + θ (brazo derecho)</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+  <text class="fim-fig-tenue" x="200" y="30" text-anchor="middle">solo flecta la componente</text>
+  <text class="fim-fig-tenue" x="200" y="52" text-anchor="middle">del peso normal al brazo</text>
+  </g>
+</svg>
+```
+
+Modelo E02 (especificación §7 y §10): empotramiento en el tubo de torsión (HIP), Euler–Bernoulli, peso propio y pesos de espejo verticales. Solo la componente de la gravedad **normal** al brazo, proporcional a $\cos\beta$, lo flecta; la componente axial, proporcional a $\sin\beta$, lo comprime. Los ejes siguen ADR-012: el brazo se orienta alejándose del eje de seguimiento.
+:::
