@@ -56,19 +56,33 @@ casos_b05(d) = (resolver_b05(; d...), s -> AnaliticaDistribuidas.b05(; L = d.L, 
         @test concuerda(diff(s.V) ./ diff(s.x), fill(-q, 4); atol = 1e3eps() * abs(q), rtol = 0.0)   # dV/dx̄ = −q
         @test concuerda(diff(s.M) ./ diff(s.x), -(s.V[1:4] .+ s.V[2:5]) ./ 2; atol = 1e3eps() * abs(q) * L, rtol = 0.0)
         @test concuerda(s.N, 2q .* (L / 2 .- s.x); atol = 100eps() * abs(q) * L, rtol = 0.0)  # dN/dx̄ = −qx
-        # Con q = 0 explícito el resultado es el mismo que sin q.
+        # Con q = 0 explícito el resultado es bit a bit el mismo que sin q, en
+        # la misma plataforma (el camino sin carga no suma nada).
         ue = [1e-4, -2e-4, 3e-4, -1e-4, 5e-4, -2e-4]
         @test esfuerzos_viga2d([0.0, L], [0.0, 1.0], ue; E, A, I, n = 3) ==
               esfuerzos_viga2d([0.0, L], [0.0, 1.0], ue; E, A, I, n = 3, qx = 0.0, qy = 0.0)
-        # Y sin carga el cálculo es bit a bit el de antes de N2b: M y V de B-08
-        # coinciden exactamente con los de data/referencia/b08.json, generados
-        # antes de añadir la carga en el vano (m-2).
+        s8 = resolver_b08(; DATOS_B08...)
+        for (e, el) in enumerate(((k, k + 1) for k in 1:DATOS_B08.n))
+            ge = gdl_elemento(s8.gdl, el)
+            ex, ey = coordenadas_elemento(s8.coord, el)
+            @test s8.esf[e] == esfuerzos_viga2d(ex, ey, s8.u[ge]; E = DATOS_B08.E, A = DATOS_B08.A,
+                                                I = DATOS_B08.I, qx = 0.0, qy = 0.0)
+        end
+        # Frente a data/referencia/b08.json (generado antes de añadir la carga
+        # en el vano, m-2): entre plataformas (macOS arm64 frente a Linux
+        # x86_64 en la CI) solo se garantiza la tolerancia de reproducibilidad,
+        # la misma de scripts/comprobar_referencias.jl: ‖a − b‖∞ ≤ 100·κ·eps·‖b‖∞
+        # por bloque, con κ = metadatos.condicion (que incluye la amplificación
+        # de la recuperación de M y V con Hermite). La CI mostró diferencias de
+        # ≈ 2·10⁻¹⁴ relativas en V; la tolerancia es ≈ 1,8·10⁻⁸.
         ruta = joinpath(FIM.raiz_repositorio(), "data", "referencia", "b08.json")
         if isfile(ruta)
             doc = leer_referencia(ruta)
-            s8 = resolver_b08(; DATOS_B08...)
-            @test Float64.(doc["matricial"]["M"]) == [e.M[1] for e in s8.esf]
-            @test Float64.(doc["matricial"]["V"]) == [e.V[1] for e in s8.esf]
+            rtol8 = 100 * doc["metadatos"]["condicion"] * eps()
+            for (clave, calc) in (("M", [e.M[1] for e in s8.esf]), ("V", [e.V[1] for e in s8.esf]))
+                guardado = Float64.(doc["matricial"][clave])
+                @test maximum(abs, calc .- guardado) <= rtol8 * maximum(abs, guardado)
+            end
         end
         @test_throws ArgumentError esfuerzos_viga2d([0.0, L], [0.0, 0.0], zeros(6); E, A, I, qy = Inf)
         # Barra: sin n con carga, error razonado; con n, N lineal.
