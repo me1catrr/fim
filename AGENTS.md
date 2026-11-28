@@ -232,6 +232,23 @@ Siempre debe existir una vía equivalente sin servicios de IA de pago.
 - Teclado, foco visible, contraste AA, etiquetas, alternativas textuales y
   movimiento reducido. No comunicar información solo mediante color.
   Toda página debe ser útil sin JavaScript.
+- **Política gráfica híbrida (ADR-014; decisión del profesor del
+  2026-11-28):**
+  - **SVG propio** es la base técnica para esquemas mecánicos, figuras de
+    ejercicios y diagramas de esfuerzos;
+  - **TikZ**, para diagramas matemáticos (se versionan el `.tex` y el SVG);
+  - **JS + SVG**, para simulaciones;
+  - **FigureLabs**, solo para ilustraciones conceptuales, históricas,
+    industriales y para la portada, siempre con revisión técnica. Nunca para
+    figuras con cotas o signos, ni como referencia numérica. No se le envían
+    fotografías privadas ni material de `privado/`;
+  - en todas las figuras: tokens `--fim-*`, escala legible en móvil,
+    accesibilidad, modo claro y oscuro, fuente editable, procedencia
+    registrada y ADR-010 y ADR-012 en lo mecánico;
+  - reutilizar antes que duplicar: la cadena TikZ con sellos de
+    `resistencia` y su registro de FigureLabs.
+  - Cada bloque conceptual importante lleva apoyo visual o interacción, sin
+    figuras decorativas.
 - Las bibliotecas que gestiona el runtime de Quarto (OJS, Plot, Inputs, d3
   y MathJax) se cargan desde CDN (ADR-013, aceptado el 2026-11-28). Sin red,
   cada interactivo conserva su alternativa textual. El JS propio de

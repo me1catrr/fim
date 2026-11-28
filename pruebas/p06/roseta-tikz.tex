@@ -1,0 +1,48 @@
+% P06 · Roseta extensométrica de E01 en TikZ. Código original de FIM (MIT).
+% Misma geometría que roseta-svg.html. Ejes según ADR-012: x̄ a lo largo del
+% brazo, ȳ = x̄ girado +90° alrededor de +x (antihorario), x hacia el lector.
+% Compilación: pdflatex roseta-tikz.tex && pdftocairo -svg roseta-tikz.pdf roseta-tikz.svg
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,angles,quotes,calc}
+\definecolor{fimink}{HTML}{0F2233}
+\definecolor{fimaccent}{HTML}{0B6E63}
+\definecolor{fimmuted}{HTML}{546673}
+\definecolor{fimsurface}{HTML}{F6F8FA}
+\definecolor{fimborder}{HTML}{DDE5EA}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=2.4mm]},
+  galga/.style={draw=fimink,fill=white,rounded corners=0.3pt,line width=0.5pt},
+  rejilla/.style={draw=fimaccent,line width=0.55pt},
+  guia/.style={draw=fimmuted,dashed,line width=0.4pt},
+  nota/.style={font=\footnotesize,text=fimmuted}]
+  % alma del brazo
+  \draw[fill=fimsurface,draw=fimborder,line width=0.6pt,rounded corners=2pt] (0,0) rectangle (11,7);
+  \node[nota,anchor=north west] at (0.3,6.8) {Alma del brazo (chapa, caras libres)};
+  % roseta con centro común C
+  \coordinate (C) at (6.5,3.2);
+  \foreach \ang/\lab/\pos in {0/a/below, 45/b/above right, 90/c/right} {
+    \draw[guia] (C) -- ++(\ang:1.25);
+    \begin{scope}[shift={(C)},rotate=\ang]
+      \draw[galga] (1.25,-0.3) rectangle (2.75,0.3);
+      \foreach \y in {-0.18,-0.09,0,0.09,0.18} \draw[rejilla] (1.4,\y) -- (2.6,\y);
+      \draw[fimmuted,line width=0.4pt] (1.25,-0.1) -- (1.05,-0.1) (1.25,0.1) -- (1.05,0.1);
+      \node[\pos] at (2.9,0) {$\varepsilon_{\lab}$\,\footnotesize\color{fimmuted}(\ang$^\circ$)};
+    \end{scope}
+  }
+  \fill[fimink] (C) circle (1.6pt);
+  % ángulo de 45° de x̄ hacia +ȳ
+  \draw[fimaccent,->,line width=0.5pt] ($(C)+(0.95,0)$) arc[start angle=0,end angle=45,radius=0.95];
+  \node[font=\footnotesize] at ($(C)+(22.5:1.25)$) {$45^\circ$};
+  % ejes locales (ADR-012)
+  \coordinate (O) at (1.6,1.0);
+  \draw[->,fimink,line width=0.6pt] (O) -- ++(2,0) node[right] {$\bar x$};
+  \draw[->,fimink,line width=0.6pt] (O) -- ++(0,2) node[above] {$\bar y$};
+  \draw[fimink,line width=0.6pt] (O) circle (0.16);
+  \fill[fimink] (O) circle (0.05);
+  \node[anchor=north east] at ($(O)+(-0.15,-0.1)$) {$x$};
+  \node[nota,anchor=north west] at ($(O)+(0,-0.25)$) {hacia el lector};
+  \node[nota,anchor=west] at ($(O)+(2.5,0)$) {$\to$ extremo libre};
+\end{tikzpicture}
+\end{document}
