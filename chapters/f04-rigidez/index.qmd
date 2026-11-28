@@ -136,13 +136,11 @@ $(4-1)\cdot 3 + 3 =$ {{< num f04 e04.gdl_phi_nudo4 dec=0 >}}. Los gdl del nudo 4
 Una barra articulada de longitud $L$, sección $A$ y módulo $E$ solo trabaja a axil. En sus **ejes locales**, con los gdl $\bar{\mathbf u}_e = (\bar u_i, \bar v_i, \bar u_j, \bar v_j)$, el axil es $N = \dfrac{EA}{L}(\bar u_j - \bar u_i)$, y las fuerzas en los extremos son $\bar f_i = -N$ y $\bar f_j = +N$ según $\bar x$. Es decir, $\bar{\mathbf f}_e = \bar{\mathbf K}_e\,\bar{\mathbf u}_e$ con
 
 $$
-\bar{\mathbf K}_e = \frac{EA}{L}
-\begin{pmatrix}
-1 & 0 & -1 & 0\\
-0 & 0 & 0 & 0\\
--1 & 0 & 1 & 0\\
-0 & 0 & 0 & 0
-\end{pmatrix}.
+\begin{aligned}
+\bar{\mathbf K}_e &= \frac{EA}{L}
+\begin{pmatrix} \mathbf e & -\mathbf e\\ -\mathbf e & \mathbf e \end{pmatrix},\\
+\mathbf e &= \begin{pmatrix} 1 & 0\\ 0 & 0 \end{pmatrix}.
+\end{aligned}
 $$ {#eq-barra-local}
 
 {{< include figuras/_fig-columnas.qmd >}}
@@ -170,25 +168,20 @@ $EA_1/L_1 =$ {{< num f04 celosia.k_MN.1 dec=0 >}}&nbsp;MN/m. Es la fuerza, en MN
 Para sumar las contribuciones de barras con orientaciones distintas, todas deben expresarse en los **mismos ejes**: los globales. Si $\bar x$ forma el ángulo $\beta$ con $X_{2D}$ (@fig-f04-barra-local), con $c = \cos\beta$ y $s = \sin\beta$, los desplazamientos de cada nudo se proyectan así, $\bar{\mathbf u}_e = \mathbf T\,\mathbf u_e$, con
 
 $$
-\mathbf T =
-\begin{pmatrix}
-c & s & 0 & 0\\
--s & c & 0 & 0\\
-0 & 0 & c & s\\
-0 & 0 & -s & c
-\end{pmatrix}.
+\begin{aligned}
+\mathbf T &= \begin{pmatrix} \mathbf r & \mathbf 0\\ \mathbf 0 & \mathbf r \end{pmatrix},\\
+\mathbf r &= \begin{pmatrix} c & s\\ -s & c \end{pmatrix}.
+\end{aligned}
 $$ {#eq-transformacion}
 
 $\mathbf T$ es **ortogonal** ($\mathbf T^{-1} = \mathbf T^{\mathsf T}$), así que las fuerzas se transforman igual: $\mathbf f_e = \mathbf T^{\mathsf T}\bar{\mathbf f}_e$. Sustituyendo en @eq-barra-local, $\mathbf K_e = \mathbf T^{\mathsf T}\bar{\mathbf K}_e\,\mathbf T$:
 
 $$
-\mathbf K_e = \frac{EA}{L}
-\begin{pmatrix}
-c^2 & cs & -c^2 & -cs\\
-cs & s^2 & -cs & -s^2\\
--c^2 & -cs & c^2 & cs\\
--cs & -s^2 & cs & s^2
-\end{pmatrix}.
+\begin{aligned}
+\mathbf K_e &= \frac{EA}{L}
+\begin{pmatrix} \mathbf B & -\mathbf B\\ -\mathbf B & \mathbf B \end{pmatrix},\\
+\mathbf B &= \begin{pmatrix} c^2 & cs\\ cs & s^2 \end{pmatrix}.
+\end{aligned}
 $$ {#eq-barra-global}
 
 {{< include figuras/_fig-barra-local.qmd >}}
@@ -220,24 +213,25 @@ $K_{e,12} = \dfrac{EA}{L}\,cs =$ {{< num f04 celosia.e3.Ke12_MN dec=0 >}}&nbsp;M
 En un pórtico, las barras están unidas rígidamente y trabajan a axil y flexión. Con los seis gdl locales de la @fig-f04-viga-gdl, $(\bar u_i, \bar v_i, \varphi_i, \bar u_j, \bar v_j, \varphi_j)$, la matriz local superpone la de la barra (axil) y la de la viga de Euler–Bernoulli (flexión), que ya conoces de F03 como coeficientes de rigidez. Como axil y flexión están desacoplados, se escribe por bloques: en $(\bar u_i, \bar u_j)$, la de la barra, $\dfrac{EA}{L}\begin{pmatrix}1 & -1\\ -1 & 1\end{pmatrix}$; y en $(\bar v_i, \varphi_i, \bar v_j, \varphi_j)$,
 
 $$
-\bar{\mathbf K}^{\text{flex}}_e = \frac{EI}{L^3}
+\bar{\mathbf K}^{\text{flex}}_e =
 \begin{pmatrix}
-12 & 6L & -12 & 6L\\
-6L & 4L^2 & -6L & 2L^2\\
--12 & -6L & 12 & -6L\\
-6L & 2L^2 & -6L & 4L^2
-\end{pmatrix}.
-$$ {#eq-viga-local}
+a & b & -a & b\\
+b & g & -b & h\\
+-a & -b & a & -b\\
+b & h & -b & g
+\end{pmatrix},
+$$
 
-Los términos que acoplan $\bar u$ con $\bar v$ o $\varphi$ son nulos, y el orden completo de los seis gdl es el de la @fig-f04-viga-gdl (`rigidez_local_viga2d`).
+con los coeficientes de rigidez de la viga $a = 12EI/L^3$, $b = 6EI/L^2$, $g = 4EI/L$ y $h = 2EI/L$. Los términos que acoplan $\bar u$ con $\bar v$ o $\varphi$ son nulos, y el orden completo de los seis gdl es el de la @fig-f04-viga-gdl (`rigidez_local_viga2d`).
 
-Por ejemplo, la segunda columna de @eq-viga-local es el **caso de giro unidad en $i$** con los demás gdl impedidos: momentos $4EI/L$ en $i$ y $2EI/L$ en $j$ (el «factor de transmisión» 1/2) y las fuerzas transversales que los equilibran. La transformación es la de la barra ampliada con el giro, que **no cambia** al girar los ejes en el plano, porque los dos sistemas comparten el eje perpendicular, $+x$:
+Por ejemplo, la segunda columna de esta matriz es el **caso de giro unidad en $i$** con los demás gdl impedidos: momentos $4EI/L$ en $i$ y $2EI/L$ en $j$ (el «factor de transmisión» 1/2) y las fuerzas transversales que los equilibran. La transformación es la de la barra ampliada con el giro, que **no cambia** al girar los ejes en el plano, porque los dos sistemas comparten el eje perpendicular, $+x$:
 
 $$
-\mathbf T = \begin{pmatrix}\mathbf R & \mathbf 0\\ \mathbf 0 & \mathbf R\end{pmatrix},\qquad
-\mathbf R = \begin{pmatrix} c & s & 0\\ -s & c & 0\\ 0 & 0 & 1\end{pmatrix},\qquad
-\mathbf K_e = \mathbf T^{\mathsf T}\bar{\mathbf K}_e\mathbf T .
+\mathbf T = \begin{pmatrix}\mathbf R & \mathbf 0\\ \mathbf 0 & \mathbf R\end{pmatrix},\quad
+\mathbf R = \begin{pmatrix} c & s & 0\\ -s & c & 0\\ 0 & 0 & 1\end{pmatrix},
 $$
+
+y de nuevo $\mathbf K_e = \mathbf T^{\mathsf T}\bar{\mathbf K}_e\mathbf T$.
 
 Es `rigidez_viga2d` en `FIM.jl` y `beam2e` en CALFEM.
 
@@ -509,19 +503,23 @@ p04_dibujo = {
   return svg;
 }
 p04_tabla = {
+  // Tabla completa como una sola cadena: una celda por término K_ab con las
+  // barras que aportan un valor no nulo; recuadrados, los términos de K_LL.
   const filas = [];
   for (let a = 0; a < 8; a++) {
     const celdas = [];
     for (let b = 0; b < 8; b++) {
       const q = p04.quien[a][b];
       const libre = p04.libres.includes(a + 1) && p04.libres.includes(b + 1);
-      celdas.push(`<td style="text-align:center;padding:0.15rem 0.35rem;${libre ? "font-weight:700;outline:2px solid var(--fim-fig-desplazamiento);" : "color:var(--fim-fig-tenue);"}">${q.length ? q.join(",") : "·"}</td>`);
+      celdas.push(`<td style="text-align:center;padding:0.15rem 0.3rem;${libre ? "font-weight:700;outline:2px solid var(--fim-fig-desplazamiento);" : "color:var(--fim-fig-tenue);"}">${q.length ? q.join(",") : "·"}</td>`);
     }
-    filas.push(`<tr><th scope="row">${a + 1}</th>${celdas.join("")}</tr>`);
+    filas.push(`<tr><th scope="row" style="padding:0.15rem 0.3rem">${a + 1}</th>${celdas.join("")}</tr>`);
   }
-  return html`<div class="table-responsive"><table class="table table-sm" style="width:auto"><caption>Barras que aportan un término no nulo a cada K<sub>ab</sub>; recuadrados y en negrita, los de K<sub>LL</sub> (gdl libres).</caption>
-  <thead><tr><th></th>${[1, 2, 3, 4, 5, 6, 7, 8].map((k) => html`<th scope="col">${k}</th>`)}</tr></thead>
-  <tbody>${filas.map((f) => html([f]))}</tbody></table></div>`;
+  const cabecera = [1, 2, 3, 4, 5, 6, 7, 8].map((k) => `<th scope="col" style="padding:0.15rem 0.3rem;text-align:center">${k}</th>`).join("");
+  const div = document.createElement("div");
+  div.className = "table-responsive";
+  div.innerHTML = `<table style="width:auto;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:0.5rem 0"><caption style="caption-side:bottom;font-size:0.85rem;color:var(--fim-fig-tenue)">Barras que aportan un término no nulo a cada K<sub>ab</sub>; recuadrados y en negrita, los de K<sub>LL</sub> (gdl libres).</caption><thead><tr><th></th>${cabecera}</tr></thead><tbody>${filas.join("")}</tbody></table>`;
+  return div;
 }
 ```
 
@@ -607,12 +605,12 @@ La 3. En el modo de las barras 1 y 2, $(u_5, u_6)$ es proporcional a $(0{,}6;\ 0
 $$
 \mathbf K_{LL} =
 \begin{pmatrix}
-k_1 + 0{,}64\,k_3 & -0{,}48\,k_3\\
--0{,}48\,k_3 & k_2 + 0{,}36\,k_3
+K_{55} & K_{56}\\
+K_{56} & K_{66}
 \end{pmatrix},
 $$
 
-es decir, $K_{55} =$ {{< num f04 celosia.K55_MN dec=0 >}}, $K_{56} =$ {{< num f04 celosia.K56_MN dec=0 >}} y $K_{66} =$ {{< num f04 celosia.K66_MN dec=0 >}}&nbsp;MN/m.
+con $K_{55} = k_1 + 0{,}64\,k_3$, $K_{56} = -0{,}48\,k_3$ y $K_{66} = k_2 + 0{,}36\,k_3$; es decir, $K_{55} =$ {{< num f04 celosia.K55_MN dec=0 >}}, $K_{56} =$ {{< num f04 celosia.K56_MN dec=0 >}} y $K_{66} =$ {{< num f04 celosia.K66_MN dec=0 >}}&nbsp;MN/m.
 
 **4. Resolución** ($\mathbf u_P = \mathbf 0$, $\mathbf f_L = (0, -P)$). Por la regla de Cramer (con 2×2 es lo más rápido a mano; el programa usa Cholesky): $u_{X3} =$ {{< num f04 celosia.uX3_mm dec=4 unidad=mm >}} y $u_{Y3} =$ {{< num f04 celosia.uY3_mm dec=4 unidad=mm >}}. El nudo baja y se desplaza hacia la izquierda.
 
@@ -865,9 +863,9 @@ Tolerancias: $10\,\kappa\,\varepsilon$ en desplazamientos, con $\kappa$ el núme
 **Detecta el error del ingeniero.** Un compañero programa la costilla y obtiene una flecha de la punta que no coincide con la de B-22, aunque el equilibrio global se cumple. ¿En qué paso está el error?
 
 ::: pasos
-1. `coord` con los nudos en el sistema 2D y `conect = [1 2; 2 3; 1 4; 4 5]`
+1. `coord` con los nudos en el sistema 2D y la conectividad `[1 2; 2 3; 1 4; 4 5]`
    - Correcto: brazos orientados desde $O$ hacia fuera (ADR-012 §4).
-2. Para cada elemento, `Ke = rigidez_local_viga2d(E, A, I, L)` y `ensamblar!(K, gdl_elemento(gdl, nodos), Ke)`
+2. Para cada elemento, `Ke` se calcula con `rigidez_local_viga2d(E, A, I, L)` y se suma con `ensamblar!`
    - **Aquí está el error**: ensambla la matriz **local**, sin transformar. En brazos inclinados, las direcciones $\bar x$ e $\bar y$ de cada elemento se suman como si fueran $X$ e $Y$. Hay que usar `rigidez_viga2d(ex, ey; E, A, I)`, que calcula $\mathbf T^{\mathsf T}\bar{\mathbf K}\mathbf T$. El equilibrio global se cumple igual, porque $\mathbf r = \mathbf K\mathbf u - \mathbf f$ siempre cuadra con la $\mathbf K$ que se ha usado: por eso no basta como verificación.
 3. `prescritos = gdl[1, :]` (giro de $O$ impedido)
    - Correcto para el caso base, $k_\varphi \to \infty$.
@@ -898,6 +896,7 @@ Como mínimo: (1) el **sistema de referencia** (computacional 2D de ADR-012) y e
 **6 h de trabajo autónomo obligatorio.** Es la sección **E04** del informe Quarto reproducible (medios de ejecución práctica, 16 %), que defenderás en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). E04 es **individual**.
 :::
 
+::: {.table-responsive}
 | Tarea | Contenido | min |
 |:--|:--|--:|
 | 1. Funciones de clase | Reproduce con `FIM.jl`, desde un fichero vacío, la celosía y el pórtico de los problemas resueltos; compara cada cifra con `f04.json` y explica las diferencias, si las hay | 60 |
@@ -909,6 +908,7 @@ Como mínimo: (1) el **sistema de referencia** (computacional 2D de ADR-012) y e
 | **Total** | | **360** |
 
 : Trabajo posterior de F04 (minutos orientativos; total de `temario.toml`). {.striped}
+:::
 
 {{< include figuras/_fig-costilla-tirantes.qmd >}}
 
@@ -977,6 +977,7 @@ El nombre CALFEM es el acrónimo de *Computer Aided Learning of the Finite Eleme
 
 ## Guion de la sesión (240 min)
 
+::: {.table-responsive}
 | Actividad | Tipo (`temario.toml`) | min |
 |:--|:--|--:|
 | Activación: punto de partida (3.0) | evaluacion-formativa | 2 |
@@ -990,3 +991,4 @@ El nombre CALFEM es el acrónimo de *Computer Aided Learning of the Finite Eleme
 | Verificación, interpretación y defensa del trabajo posterior de F03 (E03) | defensa | 20 |
 | Autoevaluación final (08) | evaluacion-formativa | 8 |
 | **Total** | | **240** |
+:::

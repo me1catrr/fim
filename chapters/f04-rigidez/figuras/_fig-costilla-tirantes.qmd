@@ -26,5 +26,5 @@
 </svg>
 ```
 
-Tarea 4: cada tirante es una barra articulada que se ensambla en la numeración de tres gdl por nudo con `gdl_elemento(gdl, nodos; componentes = 1:2)`. La posición del anclaje es una hipótesis (HIP), como en E03 (B-13). Esquema sin cargas ni cotas.
+Tarea 4: cada tirante es una barra articulada que se ensambla en la numeración de tres gdl por nudo con `gdl_elemento` y `componentes = 1:2`. La posición del anclaje es una hipótesis (HIP), como en E03 (B-13). Esquema sin cargas ni cotas.
 :::
