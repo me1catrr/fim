@@ -22,9 +22,25 @@ module FIM
 
 include("referencia.jl")
 include("tensiones.jl")
+include("elementos.jl")
+include("topologia.jl")
+include("resolucion.jl")
+include("esfuerzos.jl")
+include("verificacion.jl")
 
-export escribir_referencia, leer_referencia, diferencias_referencia,
-       CONVENCIONES
+# Referencias JSON (ADR-002)
+export escribir_referencia, leer_referencia, diferencias_referencia, CONVENCIONES
+# Elementos (ADR-011)
+export geometria_barra2d, transformacion_barra2d, transformacion_viga2d,
+       rigidez_local_barra2d, rigidez_local_viga2d, rigidez_barra2d, rigidez_viga2d
+# Topología, ensamblaje y extracción
+export numerar_gdl, gdl_elemento, coordenadas_elemento, ensamblar!, extraer_desplazamientos
+# Resolución
+export resolver, diagnosticar_rigidez, identificar_modo, MecanismoError
+# Esfuerzos (ADR-010)
+export esfuerzos_barra2d, esfuerzos_viga2d
+# Verificación
+export concuerda, cota_residuo
 
 # Tensiones, deformaciones y constitutivas (F01, N1b; ADR-011)
 export es_tensor_simetrico, vector_unitario, vector_tension, componentes_plano,
