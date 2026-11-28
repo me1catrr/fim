@@ -929,7 +929,7 @@ La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea defi
 **Software:**
 
 - Julia 1.12.3, biblioteca estándar (`LinearAlgebra`). Propuesta `TensionesF01` 0.1.0 (`code/julia/propuestas/f01/`), que se integrará en `FIM.jl`.
-- Quarto 1.10.19 con Observable JS; el runtime OJS de Quarto carga Observable Plot, Inputs y d3 desde jsdelivr (interactivo P01).
+- Quarto 1.10.19 con Observable JS; el runtime OJS de Quarto carga Observable Plot, Inputs y d3 desde jsdelivr (interactivo P01; aceptado en ADR-013, con la condición de que la página siga siendo útil sin JavaScript ni red, que cumple la tabla equivalente).
 - CALFEM (función `hooke`), como documentación de la metodología: <https://github.com/CALFEM/calfem-matlab> (licencia MIT).
 - Adaptación de `resistencia` (`Resistencia.jl/src/Tensiones.jl` y `recursos/js/tensiones.js`, commit `3b2d487`, MIT): <https://github.com/me1catrr/resistencia>.
 
