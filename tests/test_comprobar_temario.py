@@ -33,6 +33,17 @@ class ComprobarTemarioTests(unittest.TestCase):
         self.assertTrue(any("exactamente un descanso" in e for e in errores))
         self.assertTrue(any("desconocido" in e for e in errores))
 
+    def test_reparto_de_despues_debe_sumar_lo_declarado(self):
+        d = copy.deepcopy(temario())
+        f02 = d["unidad"][2]
+        self.assertIn("despues", f02)
+        f02["despues"][0]["minutos"] -= 5
+        self.assertTrue(any("reparto" in e for e in comprobar(d)))
+
+    def test_e00_conserva_su_trazabilidad_en_f02(self):
+        f02 = temario()["unidad"][2]
+        self.assertTrue(any(a.get("ejercicio") == "E00" for a in f02.get("despues", [])))
+
     def test_carga_autonoma_distinta_de_30_h(self):
         d = copy.deepcopy(temario())
         d["unidad"][5]["despues_minutos"] -= 60

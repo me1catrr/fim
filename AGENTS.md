@@ -247,8 +247,11 @@ Siempre debe existir una vía equivalente sin servicios de IA de pago.
     registrada y ADR-010 y ADR-012 en lo mecánico;
   - reutilizar antes que duplicar: la cadena TikZ con sellos de
     `resistencia` y su registro de FigureLabs.
-  - Cada bloque conceptual importante lleva apoyo visual o interacción, sin
-    figuras decorativas.
+  - **Máxima densidad gráfica** (profesor, 2026-11-28): todas las sesiones,
+    secciones y subsecciones, de teoría y de prácticas, llevan tantas
+    figuras y gráficos explicativos como sea posible: esquemas, diagramas,
+    gráficas de resultados, figuras de enunciado y de solución, e
+    interactivos. Cada una con función didáctica; ninguna decorativa.
 - Las bibliotecas que gestiona el runtime de Quarto (OJS, Plot, Inputs, d3
   y MathJax) se cargan desde CDN (ADR-013, aceptado el 2026-11-28). Sin red,
   cada interactivo conserva su alternativa textual. El JS propio de
