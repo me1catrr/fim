@@ -2,8 +2,9 @@
 # F00 · Valores de referencia del diagnóstico y de la recuperación.
 #
 # Problemas de nivel ERM-I y de álgebra matricial con datos SINTÉTICOS (clase
-# SIN, ADR-007). Todo en SI dentro de las funciones; las claves del JSON que
-# genera generar_f00.jl llevan la unidad de presentación en el sufijo.
+# SIN, ADR-007). Todo en SI dentro de las funciones; las claves de
+# data/referencia/f00.json (code/julia/referencia/generar_f00.jl) llevan la
+# unidad de presentación en el sufijo.
 #
 # Convenio de signos (ADR-010): N > 0 a tracción; M > 0 si tracciona la fibra
 # inferior; dM/dx = −V.

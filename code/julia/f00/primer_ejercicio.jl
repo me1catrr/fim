@@ -5,7 +5,10 @@
 #   - Barras rectas, articuladas en ambos extremos y sin cargas intermedias:
 #     solo transmiten esfuerzo axil N (ADR-010: N > 0 a tracción).
 #   - Pequeños desplazamientos: el equilibrio se plantea en la geometría inicial.
-#   - Plano computacional 2D (ADR-012): X horizontal, Y vertical hacia arriba.
+#   - Anclajes A y B: articulaciones fijas (condiciones esenciales); se
+#     desprecia el peso propio de las barras.
+#   - Plano computacional 2D (ADR-012): X horizontal hacia la derecha, Y
+#     vertical hacia arriba.
 #   - Unidades SI coherentes: N y m (las conversiones se hacen fuera).
 #
 # Equilibrio del nudo C: la barra e tira del nudo hacia su otro extremo con una
@@ -20,9 +23,9 @@
 # Código original de FIM (MIT). Lo prueba code/julia/f00/test/runtests.jl.
 # =============================================================================
 
-using LinearAlgebra
-
 #region equilibrio
+using LinearAlgebra   # norm y det
+
 """
     vector_unitario(desde, hasta) -> Vector{Float64}
 
@@ -101,6 +104,11 @@ end
     residuo_equilibrio(nudo, extremos, fuerza, N) -> Vector{Float64}
 
 Residuo A · N + F (N), que debe ser nulo salvo errores de redondeo.
+
+Usa la misma matriz A que `esfuerzos_nudo`: detecta errores al resolver (por
+ejemplo, olvidar el signo de −F), pero no errores de formulación (unitarios
+mal orientados). Para eso hace falta un contraste independiente, como la
+solución manual.
 """
 function residuo_equilibrio(nudo, extremos, fuerza, N)
     return matriz_equilibrio_nudo(nudo, extremos) * N .+ fuerza

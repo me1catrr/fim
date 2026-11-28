@@ -3,9 +3,12 @@
 #
 #   julia code/julia/f00/test/runtests.jl
 #
-# Cubren primer_ejercicio.jl, diagnostico.jl y generar_f00.jl (el JSON de
-# referencia del capítulo debe ser reproducible). Solo stdlib (Test,
-# LinearAlgebra), Julia ≥ 1.10.
+# Cubren primer_ejercicio.jl y diagnostico.jl, y contrastan con soluciones
+# manuales los valores publicados en data/referencia/f00.json (lo genera
+# code/julia/referencia/generar_f00.jl con FIM.jl; su reproducibilidad la
+# vigila code/julia/FIM.jl/scripts/comprobar_referencias.jl). Solo stdlib
+# (Test, LinearAlgebra), Julia ≥ 1.10: el alumnado escribe este código sin
+# FIM.jl.
 #
 # Tolerancias: los sistemas son 2 × 2, bien condicionados (cond(A) < 10) y con
 # muy pocas operaciones, así que el error relativo esperado es de unas pocas
@@ -18,7 +21,18 @@ using Test
 using LinearAlgebra
 
 const DIR = normpath(joinpath(@__DIR__, ".."))
-include(joinpath(DIR, "generar_f00.jl"))   # incluye primer_ejercicio.jl y diagnostico.jl
+const RAIZ = normpath(joinpath(DIR, "..", "..", ".."))
+include(joinpath(DIR, "primer_ejercicio.jl"))
+include(joinpath(DIR, "diagnostico.jl"))
+
+# Lectura mínima del JSON de referencia sin dependencias: el valor numérico de
+# una clave que aparece una sola vez en el fichero.
+const JSON_F00 = read(joinpath(RAIZ, "data", "referencia", "f00.json"), String)
+function valor_unico(clave)
+    ms = collect(eachmatch(Regex("\"" * clave * "\": (-?[0-9.eE+-]+)"), JSON_F00))
+    length(ms) == 1 || error("la clave $clave aparece $(length(ms)) veces en f00.json")
+    return parse(Float64, ms[1][1])
+end
 
 const RTOL = 1e3 * eps()
 
@@ -62,6 +76,16 @@ const RTOL = 1e3 * eps()
     @test err isa ArgumentError
     @test occursin("mecanismo", err.msg)
 
+    # Caso del texto (apartado 4.2): anclaje del tirante en la recta del brazo,
+    # h = 0, es decir, B = A. Las dos barras coinciden: mecanismo.
+    err0 = try
+        esfuerzos_nudo(d.C, [d.A, copy(d.A)], d.fuerza); nothing
+    catch e
+        e
+    end
+    @test err0 isa ArgumentError
+    @test occursin("mecanismo", err0.msg)
+
     # Entradas inválidas.
     @test_throws ArgumentError vector_unitario([1.0, 1.0], [1.0, 1.0])
     @test_throws ArgumentError esfuerzos_nudo(d.C, [d.A], d.fuerza)
@@ -90,18 +114,28 @@ end
     @test m.σ1 ≥ m.σ2
 end
 
-@testset "generar_f00.jl · JSON reproducible" begin
-    ref = referencia_f00()
-    @test first.(ref) == ["metadatos", "diagnostico", "recuperacion", "primer_ejercicio"]
-    # El JSON versionado coincide byte a byte con el que se genera ahora.
-    @test isfile(SALIDA)
-    @test read(SALIDA, String) == texto_referencia()
-    # El generador es determinista.
-    @test texto_referencia() == texto_referencia()
-    # Los valores publicados coinciden con las soluciones manuales.
-    pe = Dict(ref[4].second)
-    @test isapprox(pe["N2_kN"], 10.0 / sin(atan(1.5, 2.0)); rtol = 1e-11)
-    @test isapprox(pe["N1_kN"], -10.0 / tan(atan(1.5, 2.0)); rtol = 1e-11)
+@testset "data/referencia/f00.json · valores publicados" begin
+    # Contraste independiente: soluciones manuales con los datos del ejercicio.
+    α = atan(1.5, 2.0)
+    @test isapprox(valor_unico("N2_kN"), 10.0 / sin(α); rtol = 1e-12)
+    @test isapprox(valor_unico("N1_kN"), -10.0 / tan(α); rtol = 1e-12)
+    @test isapprox(valor_unico("sigma2_MPa"), 10e3 / sin(α) / 200e-6 / 1e6; rtol = 1e-12)
+    @test isapprox(valor_unico("M_empotramiento_kNm"), -1.5 * 4.0; rtol = 1e-12)
+    @test isapprox(valor_unico("sigma_max_MPa"), 6 * 2.0e3 / (0.05 * 0.10^2) / 1e6; rtol = 1e-12)
+    @test isapprox(valor_unico("u2_mm"), 3.0e3 * (1 / 2.0e6 + 1 / 1.0e6) * 1e3; rtol = 1e-12)
+    @test isapprox(valor_unico("M_max_kNm"), 8.0 * 3.0 / 4; rtol = 1e-12)
+    @test isapprox(valor_unico("sigma_1_MPa"), 50 + hypot(30, 40); rtol = 1e-12)
+end
+
+@testset "index.qmd · valores de diagnóstico tecleados" begin
+    # El componente .diagnostico obliga hoy a escribir `valor="…"` a mano. Este
+    # test comprueba que esos valores coinciden con las claves del JSON que los
+    # justifican (u2 con un solo muelle), para que no queden desfasados.
+    qmd = read(joinpath(RAIZ, "chapters", "f00-preparacion", "index.qmd"), String)
+    bloque = match(r"\{#f00-diag-muelles .*?\n:::\n:::"s, qmd)
+    @test bloque !== nothing
+    valores = [parse(Float64, m[1]) for m in eachmatch(r"caso=\"valor\" valor=\"([^\"]+)\"", bloque.match)]
+    @test sort(valores) == sort([valor_unico("u2_solo_k1_mm"), valor_unico("u2_solo_k2_mm")])
 end
 
 end
