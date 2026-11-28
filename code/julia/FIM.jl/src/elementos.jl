@@ -196,3 +196,49 @@ function rigidez_viga2d(ex, ey; E, A, I)
     T = transformacion_viga2d(ex, ey)
     return _simetrizar(transpose(T) * rigidez_local_viga2d(E, A, I, L) * T)
 end
+
+"""
+    rigidez_muelle(k) -> Ke::Matrix{Float64}  (2×2)
+
+Rigidez de un muelle lineal de constante `k > 0` entre dos grados de
+libertad (i, j) de la misma naturaleza: traslaciones colineales (k en N/m)
+o giros alrededor del mismo eje (k en N·m/rad).
+
+Hipótesis: muelle lineal, sin masa, de longitud irrelevante (solo cuenta el
+desplazamiento relativo u_j − u_i, según el sentido i → j).
+`k = 0` se rechaza (`ArgumentError`): un muelle nulo no aporta rigidez y
+dejaría el grado de libertad sin restringir sin avisar; para quitarlo, no se
+ensambla.
+
+    Ke = k ⋅ [ 1 −1
+              −1  1 ]
+
+Para un muelle a tierra en un solo grado de libertad basta con ensamblar
+`fill(k, 1, 1)` (por ejemplo, el muelle de giro k_φ).
+
+Correspondencia con CALFEM: `spring1e(k)` (ADR-011).
+"""
+function rigidez_muelle(k)
+    k = _positivo("k", k)
+    return [k -k; -k k]
+end
+
+"""
+    fuerza_muelle(k, ue) -> N::Float64
+
+Esfuerzo del muelle a partir de los desplazamientos de sus extremos
+`ue = (u_i, u_j)`: N = k (u_j − u_i), según el sentido i → j.
+
+- Muelle de traslación: fuerza en N, positiva si el muelle se alarga
+  (tracción, convenio de ADR-010).
+- Muelle de giro: momento en N·m, positivo si el extremo j gira más que el i
+  en sentido antihorario («tracción» no tiene sentido en un giro).
+
+Exige k > 0, como [`rigidez_muelle`](@ref).
+
+Correspondencia con CALFEM: `spring1s(k, ed)` (ADR-011).
+"""
+function fuerza_muelle(k, ue)
+    length(ue) == 2 || throw(DimensionMismatch("ue debe tener 2 componentes (u_i, u_j)"))
+    return _positivo("k", k) * (ue[2] - ue[1])
+end

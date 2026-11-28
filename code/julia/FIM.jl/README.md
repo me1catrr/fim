@@ -30,15 +30,15 @@ de `HEAD` (ADR-002).
 |:--|:--|
 | `src/referencia.jl` | `escribir_referencia`, `leer_referencia`, `diferencias_referencia` y `CONVENCIONES` (ADR-002) |
 | `src/tensiones.jl` | Tensor de tensiones, deformaciones, constantes elásticas, Hooke generalizada y `matriz_constitutiva` (≈ `hooke` de CALFEM: Voigt con γ ingenieril; deformación plana 3×3); integrado de la propuesta de F01 (N1b) |
-| `src/elementos.jl` | Barra articulada y viga-pórtico 2D: geometría, transformación y rigidez local y global |
+| `src/elementos.jl` | Muelle, barra articulada y viga-pórtico 2D: geometría, transformación y rigidez local y global |
 | `src/topologia.jl` | `numerar_gdl`, `gdl_elemento`, `coordenadas_elemento`, `ensamblar!`, `extraer_desplazamientos` |
 | `src/resolucion.jl` | `resolver` (partición, Cholesky, sin inversas), `diagnosticar_rigidez`, `MecanismoError` |
 | `src/esfuerzos.jl` | `esfuerzos_barra2d`, `esfuerzos_viga2d` (ADR-010) |
-| `src/verificacion.jl` | `concuerda` y `cota_residuo` (tolerancias justificadas) |
+| `src/verificacion.jl` | `concuerda`, `cota_residuo` y `rtol_resolucion` (tolerancias justificadas) |
 | `analiticas/` | Soluciones analíticas **independientes del motor** (no cargan `FIM`) |
 | `ejemplos/` | Casos resueltos con la API, probados y aptos para el shortcode `codigo` |
 | `scripts/comprobar_referencias.jl` | Reproducibilidad de los JSON (lo ejecuta la CI) |
-| `test/` | Infraestructura, tensiones (propuesta F01, signos y unidades), elementos, resolución, esfuerzos y B-13 |
+| `test/` | Infraestructura, tensiones (propuesta F01, signos y unidades), elementos, resolución, esfuerzos, B-13 y benchmarks básicos (B-01, B-03, B-04, B-06, B-08) |
 
 ## Correspondencia con CALFEM (ADR-011)
 
@@ -46,6 +46,8 @@ Una sola implementación, sin alias. CALFEM se lee como documentación.
 
 | `FIM.jl` | CALFEM | Diferencias |
 |:--|:--|:--|
+| `rigidez_muelle(k)` | `spring1e(k)` | — |
+| `fuerza_muelle(k, ue)` | `spring1s(k, ed)` | N > 0 si el muelle se alarga |
 | `rigidez_barra2d(ex, ey; E, A)` | `bar2e(ex, ey, ep)` | E y A con nombre; sin carga distribuida (N2) |
 | `esfuerzos_barra2d(ex, ey, ue; E, A)` | `bar2s(ex, ey, ep, ed)` | Devuelve N (constante) |
 | `rigidez_viga2d(ex, ey; E, A, I)` | `beam2e(ex, ey, ep)` | Sin carga distribuida (N2) |
