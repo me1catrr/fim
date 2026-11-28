@@ -16,12 +16,10 @@ la API integrada.
 Desde la raíz del repositorio:
 
 ```sh
+julia --project=code/julia/propuestas/f01 -e 'using Pkg; Pkg.test()'
+# o, sin Pkg:
 julia --project=code/julia/propuestas/f01 code/julia/propuestas/f01/test/runtests.jl
 ```
-
-`Pkg.test()` también sirve con un registro General al día. En el equipo de
-desarrollo (sin red, registro local antiguo) falla al resolver `Test` como
-paquete registrado; la orden anterior no depende del registro.
 
 ## API propuesta
 
@@ -63,7 +61,7 @@ y `tension_desde_principales`: pertenecen al estudio de la tensión en un punto,
 previo del Bloque II, y F01 no los usa. Se pueden añadir si otro capítulo los
 necesita.
 
-## Pruebas (`test/runtests.jl`, 147 comprobaciones)
+## Pruebas (`test/runtests.jl`)
 
 Cada bloque contrasta con una referencia **independiente** de la
 implementación:
