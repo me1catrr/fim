@@ -63,3 +63,49 @@ jobs:
             --accesibilidad "$(r '${{ steps.tests_js.outcome }}')" \
             --navegador "$(r '${{ steps.navegador.outcome }}')"
           cat _estado-informatico.json
+
+  # Trabajo Julia (propietario: línea Núcleo, planificacion/oleada-1.md §2).
+  # FIM.jl solo usa la biblioteca estándar: no hace falta caché de paquetes.
+  julia:
+    name: Julia ${{ matrix.julia }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # 1.10: mínimo declarado en Project.toml ([compat] julia = "1.10").
+        # 1.12.3: versión con la que se generan los JSON de data/referencia;
+        # la comprobación de reproducibilidad solo tiene sentido con ella,
+        # porque cada JSON registra la versión de Julia que lo generó.
+        julia: ["1.10", "1.12.3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.julia }}
+      - name: Pkg.test de FIM.jl
+        run: julia --project=code/julia/FIM.jl -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
+      - name: Tests de los demás proyectos Julia (code/julia/**/test/runtests.jl)
+        run: |
+          set -euo pipefail
+          encontrados=0
+          while IFS= read -r t; do
+            dir=$(dirname "$(dirname "$t")")
+            encontrados=$((encontrados + 1))
+            echo "::group::$t"
+            if [ -f "$dir/Project.toml" ] && grep -q '^name *=' "$dir/Project.toml"; then
+              julia --project="$dir" -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
+            elif [ -f "$dir/Project.toml" ]; then
+              julia --project="$dir" -e 'using Pkg; Pkg.instantiate()'
+              julia --project="$dir" "$t"
+            else
+              julia "$t"
+            fi
+            echo "::endgroup::"
+          done < <(find code/julia -path '*/test/runtests.jl' -not -path 'code/julia/FIM.jl/*' | sort)
+          echo "Proyectos Julia adicionales probados: $encontrados"
+      - name: Reproducibilidad de data/referencia/*.json
+        if: matrix.julia == '1.12.3'
+        run: |
+          julia --project=code/julia/FIM.jl code/julia/FIM.jl/scripts/comprobar_referencias.jl
+          git status --porcelain -- data/referencia
