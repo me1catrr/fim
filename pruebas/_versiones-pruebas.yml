@@ -1,0 +1,6 @@
+# Estado SINTÉTICO para probar estado_capitulo.lua (no es un capítulo real).
+versiones:
+  PRUEBA:
+    version: "0.0"
+    estado: borrador-ia
+    revision: "sin revisar (página de pruebas)"

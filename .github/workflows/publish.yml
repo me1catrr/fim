@@ -19,14 +19,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
           version: "1.10.19"
       - name: Probar herramientas
         run: python3 -m unittest discover -s tests -v
+      - name: Pruebas JS
+        run: npm test
+      - name: Comprobar temario
+        run: python3 scripts/comprobar_temario.py
+      - name: Perfil de pruebas y navegador real
+        run: |
+          quarto render --profile pruebas
+          python3 scripts/check_site.py _book-pruebas
+          node scripts/revisar_componentes.mjs
+      - name: Estado informático (solo comprobaciones automáticas)
+        run: >-
+          python3 scripts/estado_informatico.py --render ok --tests ok
+          --datos ok --accesibilidad ok --navegador ok
       - name: Renderizar libro
         run: quarto render
       - name: Validar HTML y enlaces locales

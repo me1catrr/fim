@@ -1,0 +1,15 @@
+title: FIM
+author: Rafael Castro Triguero
+version: 0.1.0
+quarto-required: ">=1.10.0"
+contributes:
+  filters:
+    - estado_capitulo.lua
+    - bloques.lua
+    - path: ejercicios.lua
+      at: post-quarto
+  shortcodes:
+    - codigo.lua
+    - num.lua
+    - pregunta.lua
+    - foto.lua

@@ -46,9 +46,18 @@ herramienta ni sustituyas el criterio del profesor.
 
   Decisiones del 2026-11-28.
 
-**Estado actual:** planificación conceptual cerrada (Plan Maestro v3) y Fase 0
-documental. No desarrollar capítulos, prototipos, código científico ni
-ampliar el alcance sin autorización expresa de la fase correspondiente.
+**Estado actual:**
+
+- La Fase 0 (documental) está cerrada.
+- La **Fase 1 (infraestructura Quarto y plantilla de capítulo)** está
+  implementada, pendiente de revisión del profesor
+  (`planificacion/informe-fase1.md`).
+- No desarrollar capítulos, problemas científicos completos, `FIM.jl`,
+  prototipos ni ampliar el alcance sin autorización expresa de la fase
+  correspondiente.
+- **Componentes comunes:** extensión `_extensions/fim/`, con su contrato en
+  `_extensions/fim/README.md`. Usarlos en lugar de reconstruirlos en cada
+  capítulo.
 
 ## Marco docente
 
@@ -118,10 +127,27 @@ no una aplicación complementaria.
   Definir ejes globales/locales y signos antes de utilizarlos.
 - **Convenio de signos único**, coherente con ERM-I/ERM-II (ADR-010,
   `planificacion/convenio-signos.md`): tracción positiva; distinguir siempre
-  acciones nodales (según ejes locales) de esfuerzos internos (N, V, M). Al
-  comparar con CALFEM, documentar la conversión (V_FIM = −V_CALFEM). El
-  convenio de M y V está pendiente de aprobación docente: no desarrollar
-  contenidos que dependan de él hasta entonces.
+  acciones nodales (según ejes locales) de esfuerzos internos (N, V, M).
+  - N positivo a tracción.
+  - M positivo si tracciona la fibra inferior.
+  - V positivo según +ȳ en la cara de normal +x̄, es decir, hacia abajo en
+    la cara izquierda; dM/dx = −V.
+  - Coincide con CALFEM en N, V y M.
+  - **Ejes de dibujo:** y hacia arriba y z hacia la izquierda en la sección,
+    con x (eje de la pieza) hacia el lector.
+  - **Aceptado por el profesor el 2026-11-28** (ADR-010, figura confirmada).
+    Es obligatorio en todo contenido mecánico, código, interactivo y dato
+    de referencia.
+- **Tres sistemas de referencia** (ADR-012), que nunca deben mezclarse sin
+  declarar la transformación:
+  - **global físico:** x = eje de seguimiento, y ↑, z ← en la sección; la
+    estructura transversal está en el plano y–z;
+  - **computacional 2D:** X₂D = −z, Y₂D = y, giro positivo alrededor de +x
+    (u_X = −u_z, u_Y = u_y, φ = θ_x);
+  - **local de barra:** x̄ de i a j, ȳ = x̄ girado +90°.
+  - El signo de M depende del sentido i→j: los diagramas de M se dibujan del
+    lado traccionado y los brazos se orientan alejándose del eje de
+    seguimiento.
 - Revisar dimensiones y unidades; usar SI salvo justificación.
 - Explicitar cargas, vínculos y condiciones de contorno; distinguir
   condiciones esenciales y naturales.
@@ -277,15 +303,31 @@ bibliografía ficticia a `references/`.
 Desde la raíz:
 
 ```sh
-python3 -m unittest discover -s tests -v
-quarto render
-python3 scripts/check_site.py
+python3 -m unittest discover -s tests -v     # infraestructura (incluye renders reales)
+npm test                                     # JS: núcleo, DOM y contraste (Node ≥ 22)
+python3 scripts/comprobar_temario.py         # 240 min por sesión y 30 h autónomas
+quarto render && python3 scripts/check_site.py
+quarto render --profile pruebas && python3 scripts/check_site.py _book-pruebas
+node scripts/revisar_componentes.mjs         # navegador real sobre la página de pruebas
 quarto preview
 ```
 
-El comprobador valida HTML, recursos locales, destinos y fragmentos de
-enlaces, y la ausencia de `privado/` y `planificacion/` en el sitio; no
-comprueba webs externas ni ejecuta JavaScript. Tras cambios visuales, revisar
+Fotos locales (solo en el equipo del profesor):
+
+```sh
+python3 scripts/derivar_fotos.py && FIM_FOTOS_LOCALES=1 quarto render
+```
+
+**Qué comprueba cada herramienta:**
+
+- **`check_site.py`:** HTML, recursos locales, destinos y fragmentos de
+  enlaces; que no haya `privado/` ni `planificacion/` en el sitio; que no
+  haya JPEG con metadatos, originales FOT-xx ni derivados en un render no
+  local. No comprueba webs externas.
+- **`revisar_componentes.mjs`:** ejecuta JavaScript en Chrome real y prueba
+  teclado, accesibilidad, consola y recursos externos.
+- **CI:** `.github/workflows/pruebas.yml` repite todo en cada push, sin
+  desplegar. Tras cambios visuales, revisar
 en navegador a anchuras móvil y escritorio, teclado y consola. Con JavaScript
 propio: sintaxis con Node, tests y consola del navegador. Con código docente:
 pruebas numéricas de equilibrio, energía, contorno, casos límite y contraste
@@ -312,10 +354,15 @@ integrador que revise y ejecute la validación global.
   ejecución manual desde `main` y bloquea ambos trabajos salvo que la variable
   `ENABLE_PAGES` sea exactamente `true`. No quitar estas condiciones, habilitar
   la variable ni configurar Pages sin permiso expreso.
-- Licencias, **aceptadas en principio por el propietario (2026-11-27)**:
-  MIT para el código propio (Julia, Python, JavaScript/TypeScript, Lean 4) y
-  CC BY-SA 4.0 para textos, ejercicios y figuras originales. Los datos y
-  documentos de terceros conservan su licencia o sus derechos. No añadir
-  ficheros de licencia hasta la confirmación definitiva (prevista al inicio
-  de la Fase 1). Revisar por separado código, texto, figuras y datos.
+- Licencias **confirmadas por el propietario (2026-11-28)**:
+  - `LICENSE`: MIT para el código propio (Julia, Python, JavaScript/TypeScript,
+    Lua, Lean 4).
+  - `LICENSE-CONTENIDO`: CC BY-SA 4.0 para textos, ejercicios y figuras
+    originales.
+  - `CITATION.cff`: datos de cita.
+  - Los datos y documentos de terceros conservan su licencia o sus derechos.
+    Las fotografías FOT-xx quedan excluidas.
+  - Antes de incorporar material reutilizado, verificar su procedencia y
+    licencia en `planificacion/procedencia.md`. Revisar por separado código,
+    texto, figuras y datos.
 - No versionar `_book/`, cachés, entornos, secretos ni documentos privados.

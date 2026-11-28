@@ -1,6 +1,9 @@
 """Comprueba el HTML local de Quarto sin dependencias ni acceso a la red."""
 
 import argparse
+import os
+import re
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -8,7 +11,46 @@ from urllib.parse import unquote, urlsplit
 # Carpetas del repositorio que nunca deben aparecer en el sitio generado:
 # material privado (no versionado) y planificación interna (versionada, pero
 # no publicable en Pages).
-NO_PUBLICABLES = ("privado", "planificacion")
+NO_PUBLICABLES = ("privado", "planificacion", "plantillas", "tests", "_book", "_book-pruebas")
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from jpeg_seguro import JPEGNoValido, metadatos  # noqa: E402
+
+RAIZ_REPO = Path(__file__).resolve().parents[1]
+
+
+def originales_fotos(catalogo=RAIZ_REPO / "data" / "fotos.yml"):
+    """Nombres (en minúsculas) de los originales FOT-xx, que nunca pueden publicarse."""
+    if not catalogo.is_file():
+        return set()
+    texto = catalogo.read_text(encoding="utf-8")
+    return {m.lower() for m in re.findall(r"^\s*original:\s*(\S+)", texto, re.M)}
+
+
+def revisar_imagenes(root, fotos_locales=None):
+    """Errores de imágenes: originales FOT-xx, derivados en un render no local y
+    cualquier JPEG con metadatos (APP1–APP15, COM) o estructura no válida."""
+    if fotos_locales is None:
+        fotos_locales = os.environ.get("FIM_FOTOS_LOCALES") == "1"
+    originales = originales_fotos()
+    errores = []
+    for path in sorted(root.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root)
+        if path.name.lower() in originales:
+            errores.append(f"{rel}: fotografía original FOT-xx en el sitio")
+        if "fotos-privadas" in rel.parts and not fotos_locales:
+            errores.append(f"{rel}: derivado de foto en un render no local (FIM_FOTOS_LOCALES≠1)")
+        if path.suffix.lower() in {".jpg", ".jpeg"}:
+            try:
+                restantes = metadatos(path.read_bytes())
+            except JPEGNoValido as e:
+                errores.append(f"{rel}: JPEG no válido ({e})")
+                continue
+            if restantes:
+                errores.append(f"{rel}: JPEG con metadatos ({', '.join(f'FF{m:02X}' for m in restantes)})")
+    return errores
 
 
 class Page(HTMLParser):
@@ -76,6 +118,7 @@ def check_site(root):
         if path.relative_to(root).parts[0] in NO_PUBLICABLES
         and path.is_file()
     ]
+    errors.extend(revisar_imagenes(root))
     for path, page in pages.items():
         label = str(path.relative_to(root))
         issues = list(page.errors)

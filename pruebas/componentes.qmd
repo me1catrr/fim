@@ -1,0 +1,90 @@
+---
+title: "Página de pruebas de componentes"
+capitulo-id: PRUEBA
+preguntas: preguntas-prueba.yml
+fim-referencia: tests/fixtures/referencia
+---
+
+Página **sintética** del perfil de pruebas (`quarto render --profile pruebas`).
+No forma parte del libro y no se publica. Ejercita cada componente de la
+extensión `_extensions/fim/`; `scripts/revisar_componentes.mjs` la recorre en un
+navegador real.
+
+## Cajas didácticas {#sec-cajas}
+
+::: antes
+Lectura previa de 20–30 minutos.
+:::
+
+::: durante
+Contenido de la sesión presencial.
+:::
+
+::: despues
+Trabajo autónomo obligatorio.
+:::
+
+::: {.definicion titulo="Tensión"}
+Fuerza por unidad de superficie.
+:::
+
+::: {.convenio}
+V positivo según $+\bar y$ en la cara de normal $+\bar x$; $\mathrm{d}M/\mathrm{d}x = -V$.
+:::
+
+::: hipotesis
+Pequeños desplazamientos y material elástico lineal.
+:::
+
+::: verificacion
+Equilibrio global y simetría de $\mathbf{K}$.
+:::
+
+::: {.clase-dato clase="HIP"}
+Muelle de giro $k_\varphi \approx GJ/\ell$.
+:::
+
+::: {.profundizar titulo="Lean 4"}
+Contenido voluntario.
+:::
+
+## Código desde fichero probado {#sec-codigo}
+
+{{< codigo archivo="pruebas/fixtures/ejemplo_codigo.py" region="flecha" lang="python" >}}
+
+## Cifras desde JSON {#sec-num}
+
+Flecha: {{< num componentes voladizo.flecha_mm dec=2 unidad=mm >}}.
+Momento: {{< num componentes voladizo.momento_kNm dec=1 unidad=kN·m >}}.
+
+## Ejercicios {#sec-ejercicios}
+
+::: {#prueba-num .ejercicio tipo="numerico" nivel="2" intentos="8" respuesta="12.5" tolrel="0.01" unidad="kN"}
+Escribe 12,5 kN (o su equivalente en N).
+
+::: {.diagnostico caso="signo"}
+Has cambiado el signo: revisa el sentido según el convenio.
+:::
+
+::: {.diagnostico caso="unidades"}
+Revisa las unidades: el orden de magnitud no cuadra.
+:::
+
+::: {.diagnostico caso="factor" factor="2"}
+Te sobra un factor 2.
+:::
+
+::: {.diagnostico caso="otro"}
+Revisa hipótesis, unidades y signos paso a paso.
+:::
+
+::: solucion
+$12{,}5\ \mathrm{kN} = 12\,500\ \mathrm{N}$.
+:::
+:::
+
+{{< pregunta todas >}}
+
+## Fotografías {#sec-fotos}
+
+{{< foto FOT-03 >}}

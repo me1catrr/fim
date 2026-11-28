@@ -1,0 +1,262 @@
+// Pruebas funcionales en un navegador REAL sobre la página renderizada por Quarto
+// (_book-pruebas/pruebas/componentes.html, perfil «pruebas»).
+//
+// Lanza Chrome en modo headless, lo controla por el protocolo DevTools con el
+// WebSocket nativo de Node (≥ 22) y sirve el sitio por HTTP local. Sin dependencias.
+// Comprueba: respuestas correctas e incorrectas, entradas vacías y no numéricas,
+// unidades, diagnóstico, reintento y reinicio, teclado (Enter, Tab, foco visible),
+// etiquetas accesibles, regiones vivas, consola sin errores y que los componentes
+// locales no piden recursos externos.
+//
+// Uso: node scripts/revisar_componentes.mjs [directorio del sitio]
+// Variable CHROME_PATH para indicar el navegador. Código original de FIM (MIT);
+// el patrón «servidor + DevTools» se inspira en resistencia/scripts/lib/navegador.mjs.
+import { spawn, spawnSync } from "node:child_process";
+import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve, extname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const RAIZ = fileURLToPath(new URL("..", import.meta.url));
+const SITIO = resolve(process.argv[2] ?? join(RAIZ, "_book-pruebas"));
+const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
+  ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
+  ".woff2": "font/woff2", ".woff": "font/woff" };
+const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function servidor(dir) {
+  return new Promise((res) => {
+    const srv = createServer(async (req, rsp) => {
+      try {
+        let archivo = join(dir, decodeURIComponent(new URL(req.url, "http://x").pathname));
+        if (!archivo.startsWith(dir)) { rsp.writeHead(403); return rsp.end(); }
+        if ((await stat(archivo).catch(() => null))?.isDirectory()) archivo = join(archivo, "index.html");
+        const datos = await readFile(archivo);
+        rsp.writeHead(200, { "Content-Type": MIME[extname(archivo)] ?? "application/octet-stream" });
+        rsp.end(datos);
+      } catch { rsp.writeHead(404); rsp.end("no encontrado"); }
+    });
+    srv.listen(0, "127.0.0.1", () => res(srv));
+  });
+}
+
+function rutaNavegador() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  const mac = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+  if (existsSync(mac)) return mac;
+  for (const n of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]) {
+    const r = spawnSync("which", [n], { encoding: "utf8" });
+    if (r.status === 0 && r.stdout.trim()) return r.stdout.trim();
+  }
+  return null;
+}
+
+async function lanzar(ruta) {
+  const perfil = mkdtempSync(join(tmpdir(), "fim-chrome-"));
+  const proc = spawn(ruta, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${perfil}`,
+    "--no-first-run", "--no-default-browser-check", "--disable-gpu", "--no-sandbox", "about:blank"],
+  { stdio: ["ignore", "ignore", "pipe"] });
+  const ws = await new Promise((res, rej) => {
+    let buf = "";
+    const t = setTimeout(() => rej(new Error("Chrome no respondió")), 20000);
+    proc.stderr.on("data", (d) => {
+      buf += d;
+      const m = buf.match(/DevTools listening on (ws:\/\/\S+)/);
+      if (m) { clearTimeout(t); res(m[1]); }
+    });
+  });
+  return { proc, ws, perfil };
+}
+
+class CDP {
+  constructor(url) { this.url = url; this.id = 0; this.pend = new Map(); this.oyentes = []; }
+  abrir() {
+    return new Promise((res, rej) => {
+      this.sock = new WebSocket(this.url);
+      this.sock.onopen = () => res();
+      this.sock.onerror = (e) => rej(e);
+      this.sock.onmessage = (ev) => {
+        const m = JSON.parse(ev.data);
+        if (m.id && this.pend.has(m.id)) {
+          const { res: r, rej: j } = this.pend.get(m.id); this.pend.delete(m.id);
+          m.error ? j(new Error(m.error.message)) : r(m.result);
+        } else if (m.method) for (const f of this.oyentes) f(m);
+      };
+    });
+  }
+  enviar(method, params = {}, sessionId) {
+    const id = ++this.id;
+    this.sock.send(JSON.stringify({ id, method, params, sessionId }));
+    return new Promise((res, rej) => this.pend.set(id, { res, rej }));
+  }
+}
+
+const resultados = [];
+function comprobar(nombre, ok, detalle = "") {
+  resultados.push({ nombre, ok: Boolean(ok), detalle });
+}
+
+async function main() {
+  if (!existsSync(join(SITIO, "pruebas", "componentes.html"))) {
+    console.error(`No existe ${SITIO}/pruebas/componentes.html: ejecuta antes «quarto render --profile pruebas».`);
+    return 1;
+  }
+  const ruta = rutaNavegador();
+  if (!ruta) { console.error("No se ha encontrado Chrome/Chromium (define CHROME_PATH)."); return 1; }
+  const srv = await servidor(SITIO);
+  const origen = `http://127.0.0.1:${srv.address().port}`;
+  const { proc, ws, perfil } = await lanzar(ruta);
+  const cdp = new CDP(ws);
+  try {
+    await cdp.abrir();
+    const { targetId } = await cdp.enviar("Target.createTarget", { url: "about:blank" });
+    const { sessionId: s } = await cdp.enviar("Target.attachToTarget", { targetId, flatten: true });
+    const errores = [];
+    const peticiones = [];
+    cdp.oyentes.push((m) => {
+      if (m.sessionId !== s) return;
+      if (m.method === "Runtime.exceptionThrown") errores.push(m.params.exceptionDetails.text);
+      if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") errores.push(JSON.stringify(m.params.args.map((a) => a.value)));
+      if (m.method === "Log.entryAdded" && m.params.entry.level === "error") errores.push(m.params.entry.text);
+      if (m.method === "Network.requestWillBeSent") peticiones.push({ url: m.params.request.url, iniciador: JSON.stringify(m.params.initiator) });
+    });
+    for (const d of ["Runtime.enable", "Log.enable", "Network.enable", "Page.enable"]) await cdp.enviar(d, {}, s);
+    const ev = async (expr) => {
+      const r = await cdp.enviar("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true }, s);
+      if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
+      return r.result.value;
+    };
+    const tecla = async (key, code = key, extra = {}) => {
+      const base = { key, code, windowsVirtualKeyCode: { Enter: 13, Tab: 9, " ": 32 }[key] ?? 0, ...extra };
+      await cdp.enviar("Input.dispatchKeyEvent", { type: "keyDown", ...base, text: key === "Enter" ? "\r" : key === " " ? " " : undefined }, s);
+      await cdp.enviar("Input.dispatchKeyEvent", { type: "keyUp", ...base }, s);
+      await dormir(60);
+    };
+    const escribir = async (texto) => {
+      await ev(`(() => { const c = document.querySelector('#prueba-num input'); c.focus(); c.select(); return true; })()`);
+      await cdp.enviar("Input.dispatchKeyEvent", { type: "keyDown", key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 }, s);
+      await cdp.enviar("Input.dispatchKeyEvent", { type: "keyUp", key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 }, s);
+      if (texto) await cdp.enviar("Input.insertText", { text: texto }, s);
+      await tecla("Enter");
+    };
+    const estadoNum = () => ev(`(() => {
+      const el = document.querySelector('#prueba-num');
+      return { resultado: el.querySelector('.ej-resultado').textContent,
+        diag: [...el.querySelectorAll('.ej-diagnostico.visible')].map((d) => d.dataset.caso),
+        valor: el.querySelector('input').value,
+        intentos: JSON.parse(localStorage.getItem('fim.ej.v1.prueba-num') || '{"intentos":0}').intentos };
+    })()`);
+
+    // ---- carga ----
+    const cargada = new Promise((res) => cdp.oyentes.push((m) => { if (m.sessionId === s && m.method === "Page.loadEventFired") res(); }));
+    await cdp.enviar("Page.navigate", { url: `${origen}/pruebas/componentes.html` }, s);
+    await cargada;
+    await dormir(800);
+    await ev("localStorage.clear(); location.reload(); true");
+    await dormir(1200);
+
+    comprobar("todos los ejercicios se montan", (await ev("document.querySelectorAll('.ejercicio.ej-js').length")) === 4);
+
+    // ---- entradas no válidas: no gastan intentos ----
+    await escribir("");
+    let e = await estadoNum();
+    comprobar("entrada vacía: mensaje y sin intento", /Escribe tu respuesta/.test(e.resultado) && e.intentos === 0, e.resultado);
+    await escribir("doce");
+    e = await estadoNum();
+    comprobar("entrada no numérica: mensaje", /Escribe un número/.test(e.resultado) && e.intentos === 0, e.resultado);
+    await escribir("12 kg");
+    e = await estadoNum();
+    comprobar("unidad desconocida: mensaje", /No reconozco/.test(e.resultado) && e.intentos === 0, e.resultado);
+    await escribir("12,5 MPa");
+    e = await estadoNum();
+    comprobar("unidad incompatible: mensaje", /no es una unidad/.test(e.resultado) && e.intentos === 0, e.resultado);
+
+    // ---- diagnóstico según el error (Enter real) ----
+    for (const [valor, caso] of [["−12,5", "signo"], ["12500", "unidades"], ["25", "factor"], ["13,9", "otro"]]) {
+      await escribir(valor);
+      e = await estadoNum();
+      comprobar(`diagnóstico «${caso}» para ${valor}`, e.diag.length === 1 && e.diag[0] === caso && /No es correcto/.test(e.resultado), JSON.stringify(e));
+    }
+    // ---- límite de tolerancia y acierto con otra unidad ----
+    await escribir("12 626 N");  // 1 % de 12,5 kN = 0,125 kN → 12,625 kN está justo fuera del borde
+    e = await estadoNum();
+    comprobar("fuera de tolerancia por poco: incorrecto", /No es correcto/.test(e.resultado), e.resultado);
+    await escribir("12 500 N");
+    e = await estadoNum();
+    comprobar("acierto con unidad equivalente", /Correcto/.test(e.resultado) && e.diag.length === 0, e.resultado);
+
+    // ---- reinicio con teclado ----
+    await ev("[...document.querySelectorAll('#prueba-num .ej-boton')].find((b) => b.textContent === 'Reiniciar').focus(); true");
+    await tecla("Enter");
+    e = await estadoNum();
+    comprobar("reiniciar con teclado limpia el ejercicio", e.resultado === "" && e.valor === "" && e.diag.length === 0 && e.intentos === 0, JSON.stringify(e));
+
+    // ---- Tab y foco visible ----
+    await ev("document.querySelector('#prueba-num input').focus(); true");
+    await tecla("Tab");
+    const foco = await ev(`(() => { const a = document.activeElement; const st = getComputedStyle(a);
+      return { texto: a.textContent, visible: a.matches(':focus-visible'), contorno: st.outlineStyle !== 'none' && parseFloat(st.outlineWidth) > 0 }; })()`);
+    comprobar("Tab lleva del campo al botón Comprobar con foco visible", foco.texto === "Comprobar" && foco.visible && foco.contorno, JSON.stringify(foco));
+
+    // ---- opción múltiple y verdadero/falso razonado ----
+    const opcion = await ev(`(() => {
+      const el = document.querySelector('#prueba-q01');
+      el.querySelectorAll('input')[1].click();
+      [...el.querySelectorAll('.ej-boton')].find((b) => b.textContent === 'Comprobar').click();
+      const op = el.querySelectorAll('.ej-opcion')[1];
+      return { marca: op.querySelector('.ej-marca').textContent, fb: op.querySelector('.ej-feedback').classList.contains('visible') };
+    })()`);
+    comprobar("opción incorrecta: marca de texto y retroalimentación específica", /Incorrecta/.test(opcion.marca) && opcion.fb, JSON.stringify(opcion));
+    const vf = await ev(`(() => {
+      const el = document.querySelector('#prueba-q03');
+      el.querySelectorAll('input')[1].click();
+      [...el.querySelectorAll('.ej-boton')].find((b) => b.textContent === 'Comprobar').click();
+      return el.querySelector('.ej-resultado').textContent;
+    })()`);
+    comprobar("V/F razonado exige justificación", /justificación/.test(vf), vf);
+
+    // ---- accesibilidad ----
+    const acc = await ev(`(() => {
+      const sinEtiqueta = [...document.querySelectorAll('.ejercicio input[type=text], .ejercicio textarea')]
+        .filter((c) => !c.getAttribute('aria-label') && !c.closest('label')).length;
+      const radiosSinLabel = [...document.querySelectorAll('.ejercicio input[type=radio], .ejercicio input[type=checkbox]')]
+        .filter((c) => !c.closest('label')).length;
+      const botonesSinTexto = [...document.querySelectorAll('.ejercicio button')].filter((b) => !b.textContent.trim()).length;
+      const vivas = [...document.querySelectorAll('.ej-resultado')].every((r) => r.getAttribute('role') === 'status' && r.getAttribute('aria-live') === 'polite');
+      return { sinEtiqueta, radiosSinLabel, botonesSinTexto, vivas };
+    })()`);
+    comprobar("etiquetas accesibles y regiones vivas", acc.sinEtiqueta === 0 && acc.radiosSinLabel === 0 && acc.botonesSinTexto === 0 && acc.vivas, JSON.stringify(acc));
+
+    // ---- fotos: alternativa textual sin imagen ----
+    const foto = await ev(`({ alt: document.querySelectorAll('.fim-foto-alternativa').length,
+      img: document.querySelectorAll('img[src*="fotos-privadas"]').length })`);
+    comprobar("foto: alternativa textual y ninguna imagen privada", foto.alt === 1 && foto.img === 0, JSON.stringify(foto));
+
+    // ---- recursos: los componentes locales no piden nada fuera ----
+    const propias = peticiones.filter((p) => /\/assets\/js\//.test(p.url) || /\/assets\/js\//.test(p.iniciador));
+    const externasPropias = propias.filter((p) => !p.url.startsWith(origen) && !p.url.startsWith("data:"));
+    comprobar("los módulos de assets/js se sirven en local y no piden recursos externos",
+      propias.some((p) => p.url.endsWith("/assets/js/ejercicios.js")) && externasPropias.length === 0,
+      JSON.stringify(externasPropias.map((p) => p.url)));
+
+    // ---- portada del libro ----
+    await cdp.enviar("Page.navigate", { url: `${origen}/index.html` }, s);
+    await dormir(1200);
+    comprobar("consola sin errores (componentes y portada)", errores.length === 0, errores.join(" | "));
+  } finally {
+    try { cdp.sock?.close(); } catch { /* nada */ }
+    proc.kill("SIGKILL");
+    srv.close();
+    await dormir(200);
+    try { rmSync(perfil, { recursive: true, force: true }); } catch { /* nada */ }
+  }
+
+  for (const r of resultados) console.log(`${r.ok ? "✔" : "✘"} ${r.nombre}${r.ok ? "" : ` — ${r.detalle}`}`);
+  const fallos = resultados.filter((r) => !r.ok).length;
+  console.log(`\nNavegador: ${resultados.length - fallos}/${resultados.length} comprobaciones superadas.`);
+  return fallos ? 1 : 0;
+}
+
+main().then((c) => process.exit(c), (e) => { console.error(e); process.exit(1); });

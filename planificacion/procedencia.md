@@ -9,7 +9,25 @@ que se incorporen al libro.
 
 | ID | Componente en FIM | Origen (repositorio) | Commit de origen | Archivo de origen | Licencia de origen | Acción | Modificaciones | Tests conservados | Fecha | Responsable |
 |:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|:--|
-| — | *(sin entradas: en la Fase 0 no se ha copiado ningún componente)* | | | | | | | | | |
+| R-01 | `_extensions/fim/bloques.lua` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `scripts/lua/bloques.lua` | MIT | adaptar | Rótulos de FIM (momentos, convenio, verificación, clase de dato ADR-007), sin TikZ ni modo clase, error → salida 1 | Ninguno en origen; cubierto por `tests/test_extension_quarto.py` | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-02 | `_extensions/fim/codigo.lua` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `scripts/lua/codigo.lua` | MIT | copiar | Atributo `data-fim-codigo`; error → salida 1 | Cubierto por `tests/test_extension_quarto.py` y `tests/test_validacion_separada.py` | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-03 | `_extensions/fim/ejercicios.lua` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `scripts/lua/ejercicios.lua` | MIT | adaptar | Ruta `assets/js/`, bloques de diagnóstico, validación estricta del contrato | DOM tests (R-08) y `tests/test_extension_quarto.py` | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-04 | `_extensions/fim/num.lua` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `scripts/lua/num.lua` | MIT | adaptar | Carpeta `fim-referencia` (por defecto `data/referencia/`), marca `data-fim-num` | `tests/test_extension_quarto.py` | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-05 | `_extensions/fim/pregunta.lua` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `scripts/lua/pregunta.lua` | MIT | adaptar | Carpeta configurable, `diagnosticos`, claves estrictas | `tests/test_extension_quarto.py` | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-06 | `_extensions/fim/estado_capitulo.lua` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `scripts/lua/version_tema.lua` | MIT | adaptar | Dos estados independientes (científico/editorial y comprobación informática) | `tests/test_extension_quarto.py`, `tests/test_validacion_separada.py` | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-07 | `assets/js/ejercicios-core.js`, `assets/js/ejercicios.js` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `recursos/js/ejercicios-core.js, recursos/js/ejercicios.js` | MIT | adaptar | Notación científica con coma, unidades SI, diagnóstico, Enter, región viva, clave `fim.ej.v1.` | Sí (R-08) + `assets/js/ejercicios-fim.test.js` (nuevo) | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-08 | `assets/js/ejercicios-core.test.js`, `assets/js/ejercicios.dom.test.js`, `assets/js/test/dom-falso.js` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `recursos/js/ejercicios-core.test.js, recursos/js/ejercicios.dom.test.js, recursos/js/test/dom-falso.js` | MIT | copiar | Prefijo de almacenamiento; DOM falso con teclas y diagnósticos | Son los tests | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-09 | `assets/js/contraste.test.js` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `recursos/js/contraste.test.js` | MIT | adaptar | Lee los tokens `--fim-*` de `fim-claro.scss` y `fim-oscuro.scss` | Es un test | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-10 | Estilos de componentes en `assets/css/fim.css` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `recursos/css/resistencia.css` | MIT | adaptar | Tokens `--fim-*`, solo bloques, ejercicios y estado | `contraste.test.js` | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-11 | `LICENSE` (texto MIT) | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `LICENSE` | MIT | copiar | Ninguna (mismo titular) | — | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-12 | Modelo de `LICENSE-CONTENIDO` y `CITATION.cff` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `LICENSE-CONTENIDO, CITATION.cff` | MIT | adaptar | Textos de FIM; exclusión de las fotos FOT-xx | — | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-13 | Patrón servidor + DevTools de `scripts/revisar_componentes.mjs` | resistencia (github.com/me1catrr/resistencia) | `3b2d487` | `scripts/lib/navegador.mjs` | MIT | referencia | Código nuevo; solo se toma la idea | — | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+| R-14 | Ideas de `::: retro` y parser con coma decimal | resonancia (github.com/me1catrr/resonancia) | `4491572` | `recursos/js/ejercicios.js` | MIT | referencia | Reimplementado en `ejercicios-core.js` | — | 2026-11-28 | R. Castro Triguero (asistido por IA) |
+
+Todos los componentes copiados o adaptados conservan en su cabecera el aviso
+MIT y la referencia a este registro. Los repositorios de origen no se han
+modificado: `resistencia` sigue en `3b2d487` y `resonancia` en `4491572`, sin
+cambios locales (comprobado el 2026-11-28).
 
 Reglas:
 
@@ -28,9 +46,9 @@ Reglas:
 
 Reglas:
 
-- Las licencias propuestas para FIM (MIT para código, CC BY-SA 4.0 para
-  contenido original) **no se aplican** a recursos de terceros, que conservan
-  la suya.
+- Las licencias de FIM (MIT para código, CC BY-SA 4.0 para contenido
+  original; confirmadas el 2026-11-28) **no se aplican** a recursos de
+  terceros, que conservan la suya.
 - Código, texto, figuras y datos se revisan por separado.
 - Ningún material de `privado/` (guías docentes, material del Bloque II de FIM, Máquinas) se
   reproduce en el repositorio; solo se resume o se enlaza a la fuente pública.

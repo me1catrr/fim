@@ -136,13 +136,14 @@ dependencias y no se ha modificado ningún otro repositorio.
 4. Revisión científica de la especificación del colector, especialmente el
    eje de seguimiento (e_g = η_G), los apoyos de E04 (muelle k_φ) y la
    progresión E00–E05.
-5. Aprobación del convenio de signos de M y V frente a los apuntes o la
-   bibliografía de ERM-I (la guía no lo fija).
+5. ~~Aprobación del convenio de signos~~: aceptado el 2026-11-28 (ADR-010;
+   cortante según +ȳ en la cara positiva, ejes y ↑ y z ← en la sección).
 6. Revisión de la derivación de B-13 y contraste con CALFEM (Fase 2).
 7. Fuentes pendientes: cotas de SENERtrough, zona eólica de Posadas (CTE),
    práctica de situar el eje cerca del centro de gravedad, Mohr (1874),
    Clapeyron (1857).
-8. Confirmación definitiva de las licencias.
+8. ~~Confirmación definitiva de las licencias~~: confirmadas el 2026-11-28
+   (`LICENSE`, `LICENSE-CONTENIDO`, `CITATION.cff`; Fase 1).
 
 ## 6. Propuesta para la Fase 1 (infraestructura, sin capítulos)
 

@@ -1,0 +1,63 @@
+# Pruebas de FIM en cada push y pull request. Solo lectura: no publica ni
+# despliega nada (la publicación está en publish.yml, manual y bloqueada).
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # fechas de git en el recuadro de estado
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.10.19"
+      - name: Pruebas de infraestructura (Python)
+        id: tests_py
+        run: python3 -m unittest discover -s tests -v
+      - name: Pruebas JS (núcleo, DOM, contraste)
+        id: tests_js
+        run: npm test
+      - name: Temario (240 min por sesión y 30 h autónomas)
+        id: temario
+        run: python3 scripts/comprobar_temario.py
+      - name: Renderizar el libro y validar el sitio
+        id: libro
+        run: |
+          quarto render
+          python3 scripts/check_site.py
+      - name: Perfil de pruebas y navegador real
+        id: navegador
+        run: |
+          quarto render --profile pruebas
+          python3 scripts/check_site.py _book-pruebas
+          node scripts/revisar_componentes.mjs
+      - name: Estado informático (no toca el estado científico)
+        if: always()
+        run: |
+          r() { [ "$1" = "success" ] && echo ok || { [ "$1" = "skipped" ] && echo pendiente || echo fallo; }; }
+          python3 scripts/estado_informatico.py --incluir-pruebas \
+            --render "$(r '${{ steps.libro.outcome }}')" \
+            --tests "$(r '${{ steps.tests_py.outcome }}')" \
+            --datos "$(r '${{ steps.temario.outcome }}')" \
+            --accesibilidad "$(r '${{ steps.tests_js.outcome }}')" \
+            --navegador "$(r '${{ steps.navegador.outcome }}')"
+          cat _estado-informatico.json

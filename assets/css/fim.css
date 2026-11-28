@@ -496,3 +496,188 @@ img, svg, video, canvas {
     margin-bottom: 1rem;
   }
 }
+
+/* =====================================================================
+   Componentes de la extensión _extensions/fim (Fase 1).
+   Adaptado de resistencia@3b2d487, recursos/css/resistencia.css (MIT):
+   tokens --r-* → --fim-*, rótulos de FIM. El color nunca es la única
+   señal: cada bloque lleva rótulo de texto e icono.
+   ===================================================================== */
+
+.bloque {
+  margin: 1.25rem 0;
+  overflow: hidden;
+  border: 1px solid var(--fim-border);
+  border-left-width: 6px;
+  border-radius: 0.6rem;
+  background: var(--fim-card);
+}
+
+.bloque-titulo {
+  padding: 0.4rem 0.95rem;
+  border-bottom: 1px solid var(--fim-border);
+  background: var(--fim-surface);
+  color: var(--fim-ink);
+  font-weight: 650;
+}
+
+.bloque-titulo p { margin: 0; }
+.bloque-titulo::before { margin-right: 0.5rem; font-weight: 400; }
+.bloque-cuerpo { padding: 0.6rem 0.95rem; }
+.bloque-cuerpo > :last-child { margin-bottom: 0; }
+
+.bloque-antes { border-left-color: var(--fim-accent); border-left-style: dashed; }
+.bloque-antes > .bloque-titulo::before { content: "\25D0"; }
+.bloque-durante { border-left-color: var(--fim-accent); }
+.bloque-durante > .bloque-titulo::before { content: "\25CF"; }
+.bloque-despues { border-left-color: var(--fim-accent); border-left-style: double; }
+.bloque-despues > .bloque-titulo::before { content: "\25D1"; }
+.bloque-definicion, .bloque-teorema { border-left-color: var(--fim-ink); }
+.bloque-definicion > .bloque-titulo::before { content: "\25A3"; }
+.bloque-teorema > .bloque-titulo::before { content: "\220E"; }
+.bloque-ejemplo > .bloque-titulo::before { content: "\270E"; }
+.bloque-ejemplo { border-left-color: var(--fim-ok); }
+.bloque-advertencia, .bloque-errores { border-left-color: var(--fim-mal); }
+.bloque-advertencia > .bloque-titulo::before,
+.bloque-errores > .bloque-titulo::before { content: "\26A0\FE0E"; }
+.bloque-idea-clave > .bloque-titulo::before { content: "\2605"; }
+.bloque-hipotesis { border-left-color: var(--fim-ink); border-left-style: dashed; }
+.bloque-hipotesis > .bloque-titulo::before { content: "\22A2"; }
+.bloque-convenio { border-left-color: var(--fim-sun); }
+.bloque-convenio > .bloque-titulo::before { content: "\00B1"; }
+.bloque-verificacion { border-left-color: var(--fim-ok); border-left-style: double; }
+.bloque-verificacion > .bloque-titulo::before { content: "\2713"; }
+.bloque-historia > .bloque-titulo::before { content: "\231B\FE0E"; }
+.bloque-clase-dato { border-left-color: var(--fim-muted); border-left-style: dotted; }
+.bloque-clase-dato > .bloque-titulo::before { content: "\24D8"; }
+
+details.bloque { padding: 0 0.95rem 0.6rem; }
+details.bloque > summary { padding: 0.55rem 0; color: var(--fim-ink); font-weight: 650; cursor: pointer; }
+details.bloque-profundizar { border-color: var(--fim-violeta); }
+details.bloque-profundizar > summary { color: var(--fim-violeta); }
+
+/* ---------- Estado del capítulo ---------- */
+.estado-capitulo {
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--fim-border);
+  border-left: 5px solid var(--fim-sun);
+  border-radius: 0.6rem;
+  background: var(--fim-surface);
+  color: var(--fim-muted);
+  font-size: 0.9rem;
+}
+
+.estado-capitulo p { margin: 0.15rem 0; }
+.estado-cientifico { color: var(--fim-ink); font-weight: 650; }
+.estado-aprobado-docente { border-left-color: var(--fim-ok); }
+
+/* ---------- Fotografías ---------- */
+.fim-foto-alternativa {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--fim-border);
+  border-radius: 0.6rem;
+  background: var(--fim-surface);
+}
+
+.fim-foto-alternativa p:last-child { margin-bottom: 0; color: var(--fim-muted); }
+
+/* ---------- Ejercicios ---------- */
+.aviso-ejercicios {
+  margin: 1rem 0;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--fim-border);
+  border-left: 5px solid var(--fim-accent);
+  border-radius: 0.6rem;
+  background: var(--fim-surface);
+}
+
+.aviso-ejercicios > :last-child { margin-bottom: 0; }
+
+.ejercicio {
+  margin: 1.4rem 0;
+  border: 1px solid var(--fim-border);
+  border-radius: 0.75rem;
+  background: var(--fim-card);
+  box-shadow: var(--fim-shadow);
+}
+
+.ej-cabecera { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.6rem 0.95rem 0; }
+.ej-cabecera p { display: contents; margin: 0; }
+
+.ej-insignia {
+  padding: 0.05rem 0.65rem;
+  border: 1px solid var(--fim-border);
+  border-radius: 1em;
+  color: var(--fim-muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.ej-nivel-4 { border-style: dashed; }
+.ej-enunciado, .ej-opciones, .ej-pasos, .ej-pistas, .ej-razonamiento, .ej-solucion,
+.ej-diagnosticos, .ej-controles, .ej-resultado { padding: 0.3rem 0.95rem; }
+.ej-controles { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.ej-opcion, .ej-paso {
+  margin: 0.4rem 0;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--fim-border);
+  border-radius: 0.5rem;
+}
+
+.ej-opcion > .ej-texto > :last-child, .ej-paso > .ej-texto > :last-child { margin-bottom: 0; }
+
+.ej-feedback, .ej-diagnostico {
+  margin-top: 0.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px dashed var(--fim-border);
+  color: var(--fim-muted);
+  font-size: 0.93rem;
+}
+
+.ej-diagnostico { padding: 0.4rem 0.7rem; border: 1px solid var(--fim-mal); border-left-width: 4px; border-radius: 0.5rem; color: var(--fim-text); }
+.ej-diagnostico > :last-child { margin-bottom: 0; }
+
+.ejercicio label { display: flex; align-items: flex-start; gap: 0.6rem; width: 100%; cursor: pointer; }
+.ejercicio label input { margin-top: 0.4rem; }
+
+.ejercicio input[type="text"], .ejercicio textarea {
+  max-width: 100%;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--fim-border);
+  border-radius: 0.4rem;
+  background: var(--fim-card);
+  color: var(--fim-text);
+  font: inherit;
+}
+
+.ejercicio input[type="text"] { width: min(100%, 24rem); }
+.ejercicio textarea { width: 100%; min-height: 5rem; }
+
+.ej-boton {
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--fim-accent);
+  border-radius: 0.45rem;
+  background: var(--fim-accent);
+  color: var(--fim-sobre-acento);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ej-boton.secundario { background: transparent; color: var(--fim-accent); }
+.ej-boton[disabled] { opacity: 0.5; cursor: not-allowed; }
+.ej-resultado { font-weight: 600; }
+.ej-resultado.ok { color: var(--fim-ok); }
+.ej-resultado.mal { color: var(--fim-mal); }
+.ej-opcion.ok, .ej-paso.ok { border-color: var(--fim-ok); border-left: 6px solid var(--fim-ok); }
+.ej-opcion.mal, .ej-paso.mal { border-color: var(--fim-mal); border-left: 6px dashed var(--fim-mal); }
+
+.ej-js .ej-feedback, .ej-js .ej-solucion, .ej-js .ej-pista, .ej-js .ej-razonamiento,
+.ej-js .ej-diagnostico { display: none; }
+.ej-js .ej-feedback.visible, .ej-js .ej-solucion.visible, .ej-js .ej-pista.visible,
+.ej-js .ej-razonamiento.visible, .ej-js .ej-diagnostico.visible { display: block; }
+.ej-solucion.visible, .ej-pista.visible { border-top: 1px dashed var(--fim-border); }
+.ej-etiqueta { display: block; font-weight: 650; }

@@ -8,9 +8,10 @@ Profesor: Rafael Castro Triguero.
 
 Repositorio público: <https://github.com/me1catrr/fim>.
 **GitHub Pages no está activado.** La planificación conceptual está cerrada
-(Plan Maestro v3) y el proyecto está en la **Fase 0 documental**: todavía no
-hay capítulos, laboratorios ni código científico. No sustituye a la guía
-docente oficial.
+(Plan Maestro v3) y la **Fase 1 (infraestructura)** está implementada y
+pendiente de revisión: componentes comunes, pruebas y CI. Todavía no hay
+capítulos, laboratorios ni código científico. No sustituye a la guía docente
+oficial.
 
 ## Objetivo
 
@@ -51,28 +52,35 @@ La asociación con las sesiones 1–5 y las dedicaciones son provisionales.
 
 ```text
 fim/
-├── .github/workflows/publish.yml   # publicación bloqueada (ENABLE_PAGES)
-├── AGENTS.md · CLAUDE.md · README.md
-├── _quarto.yml · index.qmd         # index.qmd: única página del libro
-├── planificacion/                  # Plan Maestro y documentos de la Fase 0
-├── chapters/f00…f05/               # reservadas (.gitkeep)
-├── practicas/ · ejercicios/ · interactive/ · references/
-├── assets/{css/fim.css, js/, figures/}
-├── code/{julia,python}/            # reservadas (.gitkeep)
-├── scripts/check_site.py
-└── tests/test_check_site.py
+├── .github/workflows/
+│   ├── pruebas.yml                 # pruebas en cada push (sin despliegue)
+│   └── publish.yml                 # publicación manual y bloqueada (ENABLE_PAGES)
+├── AGENTS.md · CLAUDE.md · README.md · LICENSE · LICENSE-CONTENIDO · CITATION.cff
+├── _quarto.yml · _quarto-pruebas.yml · index.qmd   # index.qmd: única página del libro
+├── _extensions/fim/                # cajas, código, ejercicios, cifras, estado, fotos
+├── assets/{css,js,figures}/        # estilos (temas claro/oscuro) y módulos JS con tests
+├── data/fotos.yml                  # catálogo público de fotos (sin imágenes)
+├── temario.toml                    # sesiones de 240 min y 30 h autónomas
+├── plantillas/_capitulo.qmd        # plantilla de 10 apartados (no se publica)
+├── pruebas/                        # página de componentes del perfil de pruebas
+├── planificacion/                  # Plan Maestro, ADR, informes (no se publica)
+├── chapters/f00…f05/ · practicas/ · ejercicios/ · interactive/ · references/ · code/
+├── scripts/                        # comprobaciones, fotos, temario, navegador
+└── tests/                          # pruebas de infraestructura
 ```
 
 Las carpetas reservadas se conservan con `.gitkeep`; los capítulos se
-añadirán a `book.chapters` solo cuando existan y estén autorizados. La salida
-HTML se genera en `_book/` y no se versiona.
+añadirán a `book.chapters` solo cuando existan y estén autorizados. Las
+salidas `_book/` y `_book-pruebas/` no se versionan.
 
 ## Requisitos
 
-Para construir: Quarto 1.10.x. Para controles: Python 3.10 o posterior, solo
-biblioteca estándar. Julia será el lenguaje científico principal y Node.js se
-usará para la interactividad, pero ninguno es necesario todavía. No se
-requiere instalar paquetes de Python, Julia ni npm.
+- **Construir:** Quarto 1.10.x.
+- **Controles:** Python 3.11 o posterior y Node.js 22 o posterior, ambos solo
+  con su biblioteca estándar (sin paquetes de pip ni de npm).
+- **Revisión en navegador:** Chrome o Chromium.
+- **Fotos locales:** derivarlas requiere macOS (`sips`).
+- **Julia** será el lenguaje científico principal y llegará con `FIM.jl`.
 
 ## Desarrollo local
 
@@ -87,9 +95,15 @@ Para validar desde la raíz:
 
 ```sh
 python3 -m unittest discover -s tests -v
-quarto render
-python3 scripts/check_site.py
+npm test
+python3 scripts/comprobar_temario.py
+quarto render && python3 scripts/check_site.py
+quarto render --profile pruebas && python3 scripts/check_site.py _book-pruebas
+node scripts/revisar_componentes.mjs
 ```
+
+El contrato de los componentes (cajas, código, ejercicios, cifras, estado y
+fotos) está en [`_extensions/fim/README.md`](_extensions/fim/README.md).
 
 El comprobador revisa idioma, título, viewport, contenido principal, textos
 alternativos, recursos locales, enlaces internos con fragmentos y la
@@ -132,7 +146,11 @@ a `false`; esto no retira un sitio que ya se haya publicado.
 
 ## Licencias
 
-Pendientes de confirmación del propietario. Propuesta: MIT para el código
-propio y CC BY-SA 4.0 para el contenido docente original; los recursos de
-terceros conservarán su propia licencia. No se ha añadido ninguna licencia: la
-visibilidad pública no concede por sí sola permiso de reutilización.
+- Código propio: licencia MIT ([`LICENSE`](LICENSE)).
+- Contenido docente original (textos, ejercicios y figuras): CC BY-SA 4.0
+  ([`LICENSE-CONTENIDO`](LICENSE-CONTENIDO)).
+- Para citar el material: [`CITATION.cff`](CITATION.cff).
+
+Los recursos de terceros conservan su propia licencia, indicada en su pie o
+en `planificacion/procedencia.md`. Las fotografías propias de La Africana no
+están en el repositorio ni se redistribuyen.

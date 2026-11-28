@@ -48,3 +48,7 @@ node_modules/
 /assets/fotos-privadas/
 
 **/*.quarto_ipynb
+
+# Fase 1: salidas del perfil de pruebas y estado informático generado por CI.
+/_book-pruebas/
+/_estado-informatico.json

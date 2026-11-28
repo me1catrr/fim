@@ -1,0 +1,111 @@
+# Temario de FIM · Bloque III (Fundamentos de Ingeniería Estructural).
+# Fuente única de la distribución de tiempos: Plan Maestro §1 y
+# correspondencia curricular §6 (20 h presenciales + 30 h autónomas).
+# Lo comprueba scripts/comprobar_temario.py; no genera páginas.
+#
+# Tipos de actividad presencial:
+#   evaluacion-formativa  activación de conocimientos previos y preguntas en clase
+#   docencia              teoría y formulación (pizarra)
+#   problemas             problemas resueltos e interactivos
+#   practica-julia        programación Julia guiada
+#   defensa               verificación, interpretación y presentación del trabajo
+#                         posterior (medios orales, 17 %)
+#   descanso              descanso (incluido en los 240 min)
+
+[bloque]
+nombre = "Bloque III · Fundamentos de Ingeniería Estructural"
+minutos_por_sesion = 240
+horas_autonomas = 30
+
+[[unidad]]
+id = "F00"
+titulo = "Preparación autónoma"
+entregable = "E00"
+grupo = false
+autonomo = [
+  { actividad = "Diagnóstico", minutos = 20 },
+  { actividad = "Recuperación personalizada", minutos = 60 },
+  { actividad = "Entorno Julia, VS Code y Claude Code", minutos = 40 },
+  { actividad = "Primer ejercicio Julia", minutos = 40 },
+  { actividad = "Introducción al proyecto y a sus tipologías estructurales", minutos = 20 },
+]
+
+[[unidad]]
+id = "F01"
+titulo = "Elasticidad y Mecánica del Medio Continuo"
+entregable = "E01"
+grupo = false
+antes_minutos = 30
+despues_minutos = 210
+sesion = [
+  { tipo = "evaluacion-formativa", minutos = 15 },
+  { tipo = "docencia", minutos = 75 },
+  { tipo = "problemas", minutos = 50 },
+  { tipo = "descanso", minutos = 20 },
+  { tipo = "practica-julia", minutos = 60 },
+  { tipo = "defensa", minutos = 20 },
+]
+
+[[unidad]]
+id = "F02"
+titulo = "Modelos estructurales y métodos energéticos"
+entregable = "E02"
+grupo = false
+antes_minutos = 30
+despues_minutos = 270
+sesion = [
+  { tipo = "evaluacion-formativa", minutos = 10 },
+  { tipo = "docencia", minutos = 65 },
+  { tipo = "problemas", minutos = 65 },
+  { tipo = "descanso", minutos = 20 },
+  { tipo = "practica-julia", minutos = 60 },
+  { tipo = "defensa", minutos = 20 },
+]
+
+[[unidad]]
+id = "F03"
+titulo = "Hiperestaticidad, flexibilidad y equilibrio"
+entregable = "E03"
+grupo = false
+antes_minutos = 30
+despues_minutos = 270
+sesion = [
+  { tipo = "evaluacion-formativa", minutos = 10 },
+  { tipo = "docencia", minutos = 60 },
+  { tipo = "problemas", minutos = 65 },
+  { tipo = "descanso", minutos = 20 },
+  { tipo = "practica-julia", minutos = 65 },
+  { tipo = "defensa", minutos = 20 },
+]
+
+[[unidad]]
+id = "F04"
+titulo = "Método directo de rigidez"
+entregable = "E04"
+grupo = false
+antes_minutos = 30
+despues_minutos = 360
+sesion = [
+  { tipo = "evaluacion-formativa", minutos = 10 },
+  { tipo = "docencia", minutos = 45 },
+  { tipo = "problemas", minutos = 45 },
+  { tipo = "descanso", minutos = 20 },
+  { tipo = "practica-julia", minutos = 100 },
+  { tipo = "defensa", minutos = 20 },
+]
+
+[[unidad]]
+id = "F05"
+titulo = "Introducción al Método de los Elementos Finitos"
+entregable = "E05"
+grupo = true
+antes_minutos = 30
+despues_minutos = 360
+sesion = [
+  { tipo = "evaluacion-formativa", minutos = 10 },
+  { tipo = "docencia", minutos = 40 },
+  { tipo = "problemas", minutos = 40 },
+  { tipo = "descanso", minutos = 20 },
+  { tipo = "practica-julia", minutos = 100 },
+  { tipo = "defensa", minutos = 30 },
+]

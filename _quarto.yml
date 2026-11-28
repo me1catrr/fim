@@ -7,6 +7,17 @@ project:
     - "**/*.qmd"
     - "!privado/"
     - "!planificacion/"
+    - "!plantillas/"
+    - "!pruebas/"
+  # Módulos JS de los componentes (sin tests). Ver _extensions/fim/README.md.
+  resources:
+    - assets/js/**/*.js
+    - "!assets/js/**/*.test.js"
+    - "!assets/js/test/**"
+    # Los patrones coinciden en cualquier nivel: excluir las salidas evita que se
+    # copien unas dentro de otras.
+    - "!_book/**"
+    - "!_book-pruebas/**"
 
 lang: es
 
@@ -25,6 +36,9 @@ book:
     collapse-level: 2
   page-footer:
     center: "Universidad de Córdoba · Material en preparación · No sustituye a la guía docente oficial"
+
+filters:
+  - fim
 
 format:
   html:

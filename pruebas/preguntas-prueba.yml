@@ -1,0 +1,35 @@
+# Banco SINTÉTICO para probar el shortcode `pregunta` (no es contenido del libro).
+preguntas:
+  - id: prueba-q01
+    tipo: opcion
+    nivel: 1
+    intentos: 2
+    enunciado: "¿Qué signo tiene el axil de una barra traccionada según el convenio de FIM?"
+    opciones:
+      - texto: "Positivo"
+        correcta: true
+        feedback: "Correcto: tracción positiva."
+      - texto: "Negativo"
+        feedback: "Ese es el criterio de compresión positiva; FIM usa tracción positiva."
+    solucion: "Tracción positiva (ADR-010)."
+  - id: prueba-q02
+    tipo: numerico
+    nivel: 2
+    enunciado: "Escribe la flecha de referencia en mm (dato sintético de la página de pruebas)."
+    fuente: "componentes voladizo.flecha_mm"
+    tolrel: 0.01
+    unidad: mm
+    diagnosticos:
+      - caso: signo
+        texto: "Has cambiado el signo: la flecha pedida es un valor absoluto."
+      - caso: unidades
+        texto: "El orden de magnitud no cuadra: revisa si has dado el resultado en m en lugar de mm."
+    solucion: "El valor está en `tests/fixtures/referencia/componentes.json`."
+  - id: prueba-q03
+    tipo: vf
+    nivel: 1
+    razonado: si
+    respuesta: f
+    enunciado: "Superar todas las pruebas automáticas valida la formulación mecánica de un capítulo."
+    razonamiento: "Las pruebas comprueban el código y el render; la formulación solo la aprueba el profesor."
+    solucion: "Falso."

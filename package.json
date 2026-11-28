@@ -1,0 +1,11 @@
+{
+  "name": "fim",
+  "private": true,
+  "type": "module",
+  "description": "Pruebas JS de FIM (sin dependencias; solo node:test).",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node scripts/ejecutar_tests_js.mjs"
+  }
+}

@@ -240,7 +240,7 @@ Progresión: F00 Geometría → F01 Elasticidad → F02 Resistencia y energía (
   - plantilla de unidad de resonancia.
   - Todo ello en una extensión local `_extensions/fim`.
   - Nada de esto se hace antes de la Fase 1. No se modifican los repositorios de origen.
-- **Licencias.** Propuesta: MIT para el código y CC BY-SA 4.0 para el contenido original, **pendiente de confirmación expresa**. Los terceros conservan su licencia. Código, texto, figuras y datos se revisan por separado.
+- **Licencias.** MIT para el código y CC BY-SA 4.0 para el contenido original, **confirmadas el 2026-11-28** (`LICENSE`, `LICENSE-CONTENIDO`, `CITATION.cff`). Los terceros conservan su licencia. Código, texto, figuras y datos se revisan por separado.
 - **Gobernanza:**
   - `AGENTS.md` canónico; `CLAUDE.md` = `@AGENTS.md` + lo específico de Claude Code;
   - ADR;

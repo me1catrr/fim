@@ -1,0 +1,15 @@
+# Perfil de pruebas: quarto render --profile pruebas
+# Añade la página de componentes y escribe en _book-pruebas/ (ignorada; nunca se
+# publica). El libro normal no incluye nada de pruebas/.
+project:
+  output-dir: _book-pruebas
+  render:
+    - pruebas/componentes.qmd
+
+book:
+  chapters:
+    - index.qmd
+    - pruebas/componentes.qmd
+
+metadata-files:
+  - pruebas/_versiones-pruebas.yml

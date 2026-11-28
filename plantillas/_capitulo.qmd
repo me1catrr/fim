@@ -1,0 +1,93 @@
+---
+# PLANTILLA de capítulo F01–F05 (Plan Maestro §2). No se renderiza: el prefijo
+# «_» y la exclusión «!plantillas/» de _quarto.yml la dejan fuera del libro.
+# Para crear un capítulo: copiarla a chapters/f0x-…/index.qmd, completar SOLO
+# con contenido autorizado y añadirla a book.chapters. No crear páginas vacías.
+title: "F0X · Título del capítulo"
+capitulo-id: F0X          # estado científico en _versiones.yml (lo asigna el profesor)
+preguntas: preguntas.yml  # banco YAML de ejercicios (contrato en _extensions/fim/README.md)
+---
+
+<!-- El recuadro de estado (científico/editorial e informático) lo inserta
+     estado_capitulo.lua. Las cifras salen de data/referencia/*.json ({{< num >}})
+     y el código, de ficheros probados ({{< codigo >}}). -->
+
+*F0X · Título — 4 h presenciales · N h de trabajo posterior* (cifras de `temario.toml`).
+
+## 01 · Objetivos de aprendizaje
+
+Objetivos observables (verbos evaluables), ligados a las competencias de la
+guía de FIM y al entregable E0X.
+
+## 02 · Antes de venir a clase
+
+::: antes
+Lectura breve, contexto e historia, test diagnóstico (30 min).
+:::
+
+## 03 · Fundamentos y formulación
+
+::: durante
+Principios físicos → formulación matemática → resolución manual.
+:::
+
+::: hipotesis
+Hipótesis y ámbito de validez del modelo.
+:::
+
+::: convenio
+Ejes y signos usados (ADR-010): sección con y ↑, z ←; V según +ȳ en la cara positiva.
+:::
+
+## 04 · Experimentación interactiva
+
+Predicción antes de simular. Toda simulación tiene alternativa sin JavaScript.
+
+## 05 · Problemas resueltos
+
+::: {.resolucion titulo="Problema resuelto"}
+Planteamiento, resolución manual y comprobación.
+:::
+
+## 06 · Programación científica
+
+Julia (fichero probado), predicción, prompt razonado, tests y registro del uso de IA.
+
+<!-- {{< codigo archivo="code/julia/…" region="…" lang="julia" >}} -->
+
+::: verificacion
+Equilibrio, compatibilidad, energía, casos límite y contraste independiente.
+:::
+
+## 07 · Trabajo posterior
+
+::: despues
+Problemas, código, tests y sección E0X del informe (medios de ejecución
+práctica, 16 %). E05 se elabora y se defiende en grupo.
+:::
+
+## 08 · Autoevaluación
+
+<!-- {{< pregunta todas >}} -->
+
+## 09 · Para profundizar
+
+::: {.profundizar titulo="Historia, Lean 4 y formulaciones avanzadas"}
+Contenido voluntario; no computa en la carga.
+:::
+
+## 10 · Referencias
+
+Bibliografía verificada, datos con ficha (clase de dato) y software con versión.
+
+## Guion de la sesión (240 min)
+
+| Actividad | Tipo (`temario.toml`) | min |
+|:--|:--|--:|
+| Activación de conocimientos previos | evaluacion-formativa | — |
+| Teoría y formulación | docencia | — |
+| Problemas resueltos e interactivos | problemas | — |
+| Descanso | descanso | 20 |
+| Programación Julia guiada | practica-julia | — |
+| Verificación, interpretación y defensa | defensa | — |
+| **Total** | | **240** |

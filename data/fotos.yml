@@ -1,0 +1,35 @@
+# Catálogo PÚBLICO de las fotografías propias de La Africana (FOT-xx).
+# Aquí no hay imágenes: los originales están solo en privado/ (fuera de Git) y
+# los derivados web, en assets/fotos-privadas/ (ignorada). Ver
+# planificacion/fuentes-historia-datos.md, parte E.
+#
+# Campos: id, original (nombre en privado/), derivado (nombre en
+# assets/fotos-privadas/), alt (texto alternativo), descripcion (alternativa
+# textual cuando la foto no se incluye). El pie común está en `pie`.
+pie: "Central termosolar La Africana (Posadas, Córdoba). Fotografía: R. Castro Triguero, abril de 2013. Uso docente; no se redistribuye."
+fotos:
+  - id: FOT-01
+    original: P1060023.JPG
+    derivado: fot-01.jpg
+    alt: "Extremo de un colector cilindroparabólico sobre un pilono de celosía, con los brazos en voladizo desde el tubo de torsión."
+    descripcion: "Extremo de un colector: pilono de perfiles galvanizados en celosía sobre zapata circular, brazos estampados en voladizo desde el tubo de torsión, soportes del tubo receptor y tubería aislada con codos que acompañan el giro."
+  - id: FOT-02
+    original: P1060024.JPG
+    derivado: fot-02.jpg
+    alt: "Fila de colectores con sus pilonos intermedios y la tubería de campo sobre soportes."
+    descripcion: "Fila de colectores con sus pilonos intermedios y la tubería de campo sobre soportes; los soportes del receptor se repiten a lo largo del colector."
+  - id: FOT-03
+    original: P1060026.JPG
+    derivado: fot-03.jpg
+    alt: "Cara posterior de un colector con brazos de chapa estampada aligerada unidos al tubo de torsión."
+    descripcion: "Cara posterior: brazos de chapa estampada aligerada, con aberturas triangulares, atornillados a las facetas y unidos al tubo de torsión; a la derecha, el apoyo sobre el pilono."
+  - id: FOT-04
+    original: P1060027.JPG
+    derivado: fot-04.jpg
+    alt: "Vista general del campo solar con los espejos girados y los brazos vistos por detrás."
+    descripcion: "Vista general del campo con los espejos girados, los brazos vistos por detrás y las tuberías de campo."
+  - id: FOT-05
+    original: P1060030.JPG
+    derivado: fot-05.jpg
+    alt: "Filas paralelas de colectores con los espejos inclinados y sus sombras sobre el terreno."
+    descripcion: "Filas paralelas con los espejos inclinados y sus sombras sobre el terreno."
