@@ -1,12 +1,18 @@
 project:
   type: book
   output-dir: _book
+  # Defensa adicional: privado/ (no versionado) y planificacion/ (interna)
+  # nunca se renderizan. scripts/check_site.py falla si aparecen en _book/.
+  render:
+    - "**/*.qmd"
+    - "!privado/"
+    - "!planificacion/"
 
 lang: es
 
 book:
   title: "Fundamentos de Ingeniería Mecánica"
-  subtitle: "Bloque 3 · Mecánica del Medio Continuo y Teoría de Estructuras"
+  subtitle: "Bloque II · Mecánica de los Medios Continuos. Del sólido deformable al Método de los Elementos Finitos"
   author: "Rafael Castro Triguero"
   description: "Máster Universitario en Ingeniería Industrial · Universidad de Córdoba"
   favicon: assets/figures/favicon.svg
@@ -14,7 +20,7 @@ book:
     - index.qmd
   search: true
   sidebar:
-    title: "FIM · Bloque 3"
+    title: "FIM · Bloque II"
     style: docked
     collapse-level: 2
   page-footer:
@@ -22,7 +28,10 @@ book:
 
 format:
   html:
-    theme: cosmo
+    theme:
+      light: [cosmo, assets/css/fim-claro.scss]
+      dark: [cosmo, assets/css/fim-oscuro.scss]
+    respect-user-color-scheme: true
     css: assets/css/fim.css
     toc: true
     toc-title: "En esta página"

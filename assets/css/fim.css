@@ -1,82 +1,384 @@
-/* Estilos originales de FIM: sin fuentes remotas ni dependencias adicionales. */
-:root {
-  --fim-ink: #17354b;
-  --fim-accent: #12665c;
-  --fim-surface: #eef5f8;
-  --fim-border: #b6cad4;
-}
+/* Componentes de FIM. Los colores salen de los tokens --fim-* definidos en
+   fim-claro.scss y fim-oscuro.scss. Sin fuentes remotas ni dependencias. */
 
 body {
-  line-height: 1.65;
+  line-height: 1.7;
+  font-feature-settings: "kern", "liga", "calt";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 main {
   min-width: 0;
 }
 
-.fim-hero {
-  padding: clamp(1.25rem, 3vw, 2.75rem);
-  margin-block: 1rem 2.5rem;
-  border: 1px solid var(--fim-border);
-  border-left: 0.4rem solid var(--fim-accent);
-  border-radius: 0.8rem;
-  background: linear-gradient(120deg, var(--fim-surface), #fff);
-  color: var(--fim-ink);
+/* ---------- Tipografía del contenido ---------- */
+
+#quarto-document-content h2 {
+  margin-top: 3rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: 1.65rem;
+  letter-spacing: -0.015em;
 }
 
-.fim-hero h2 {
-  margin-top: 0.75rem;
-  border: 0;
-  font-size: clamp(1.65rem, 2.6vw, 2.5rem);
-  line-height: 1.2;
+#quarto-document-content h2::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 0.22rem;
+  margin-bottom: 0.85rem;
+  border-radius: 1rem;
+  background: var(--fim-accent);
+}
+
+#quarto-document-content h3 {
+  letter-spacing: -0.01em;
+}
+
+#title-block-header .title {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+a {
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Cabecera de portada ---------- */
+
+/* En la portada, la cabecera propia sustituye al bloque de título de Quarto,
+   que se conserva solo para lectores de pantalla (mantiene el h1). */
+main:has(.fim-hero) #title-block-header {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Pandoc envuelve los <span> sueltos en un <p>: que no rompa la rejilla. */
+.fim-cifras > p,
+.fim-etapa > p {
+  display: contents;
+}
+
+.fim-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+  overflow: hidden;
+  margin-block: 0.5rem 3rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 1.1rem;
+  color: #e9f1f5;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(79, 209, 185, 0.22), transparent 55%),
+    linear-gradient(135deg, #0d1e2c 0%, #0f2c3a 55%, #0b3f45 100%);
+  box-shadow: var(--fim-shadow);
+}
+
+/* Retícula técnica muy tenue, como papel milimetrado. */
+.fim-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(90deg, transparent, #000 60%);
+}
+
+.fim-hero > * {
+  position: relative;
+}
+
+.fim-hero-texto p {
+  margin-bottom: 0.6rem;
+  color: #c4d4dd;
+}
+
+.fim-hero-texto strong {
+  color: #ffffff;
+}
+
+#quarto-document-content .fim-hero h2 {
+  margin: 0.6rem 0 1rem;
+  color: #ffffff;
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
+#quarto-document-content .fim-hero h2::before {
+  display: none;
+}
+
 .fim-eyebrow {
-  font-size: 0.8rem;
+  display: inline-block;
+  color: #8fe3d3;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.14em;
 }
 
 .fim-status {
-  display: inline-block;
-  padding: 0.25rem 0.8rem;
-  border: 1px solid var(--fim-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid rgba(242, 181, 68, 0.55);
   border-radius: 2rem;
-  font-size: 0.9rem;
+  background: rgba(242, 181, 68, 0.12);
+  color: #ffd98f;
+  font-size: 0.82rem;
   font-weight: 600;
 }
 
+.fim-status::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #f2b544;
+}
+
+.fim-hero-arte {
+  width: 100%;
+  max-width: 22rem;
+  justify-self: end;
+}
+
+/* Cifras clave bajo la cabecera. */
+.fim-cifras {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.fim-cifra {
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 1rem;
+  background: rgba(9, 22, 32, 0.55);
+}
+
+.fim-cifra-valor {
+  color: #ffffff;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fim-cifra-etiqueta {
+  color: #a9bdc8;
+  font-size: 0.82rem;
+}
+
+/* ---------- Ruta de unidades F00–F05 ---------- */
+
+.fim-ruta {
+  position: relative;
+  margin: 1.75rem 0 1.25rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.fim-ruta::before {
+  content: "";
+  position: absolute;
+  top: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.6rem;
+  width: 2px;
+  background: linear-gradient(var(--fim-accent), var(--fim-border));
+}
+
+.fim-etapa {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: 0 1.1rem;
+  margin-bottom: 0.9rem;
+}
+
+.fim-codigo {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: 2px solid var(--fim-accent);
+  border-radius: 50%;
+  background: var(--fim-card);
+  color: var(--fim-accent);
+  font-family: var(--bs-font-monospace);
+  font-size: 0.9rem;
+  font-weight: 700;
+  z-index: 1;
+}
+
+.fim-etapa-previa .fim-codigo {
+  border-style: dashed;
+}
+
+.fim-etapa-cuerpo {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--fim-border);
+  border-radius: 0.85rem;
+  background: var(--fim-card);
+  box-shadow: var(--fim-shadow);
+}
+
+#quarto-document-content .fim-etapa-cuerpo h3 {
+  margin: 0 0 0.3rem;
+  color: var(--fim-ink);
+  font-size: 1.08rem;
+}
+
+.fim-etapa-cuerpo p {
+  margin-bottom: 0.6rem;
+}
+
+.fim-etapa-cuerpo p:last-child {
+  margin-bottom: 0;
+}
+
+.fim-pregunta {
+  color: var(--fim-muted);
+  font-style: italic;
+}
+
+.fim-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.fim-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.6rem;
+  border: 1px solid var(--fim-border);
+  border-radius: 2rem;
+  background: var(--fim-surface);
+  color: var(--fim-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.fim-chip-entregable {
+  border-color: transparent;
+  background: var(--fim-accent-soft);
+  color: var(--fim-accent);
+  font-weight: 600;
+  white-space: normal;
+}
+
+/* ---------- Tarjetas «Comprender · … · Aplicar» ---------- */
+
 .fim-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 1rem;
-  margin-block: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 0.9rem;
+  margin-block: 1.5rem 2rem;
+  counter-reset: fim-paso;
+}
+
+@media (min-width: 1320px) {
+  .fim-cards {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .fim-card {
-  padding: 1.1rem;
+  position: relative;
+  padding: 1.1rem 1.1rem 1.2rem;
   border: 1px solid var(--fim-border);
-  border-radius: 0.6rem;
+  border-top: 3px solid var(--fim-accent);
+  border-radius: 0.75rem;
+  background: var(--fim-card);
+  box-shadow: var(--fim-shadow);
+  counter-increment: fim-paso;
+  transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
-.fim-card h3 {
+.fim-card::before {
+  content: counter(fim-paso, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--fim-accent);
+  font-family: var(--bs-font-monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.fim-card:hover {
+  transform: translateY(-2px);
+}
+
+#quarto-document-content .fim-card h3 {
   margin-top: 0;
   color: var(--fim-ink);
-  font-size: 1.2rem;
+  font-size: 1.12rem;
+}
+
+.fim-card p {
+  color: var(--fim-muted);
+  font-size: 0.93rem;
+  line-height: 1.55;
 }
 
 .fim-card p:last-child {
   margin-bottom: 0;
 }
 
-a {
-  text-underline-offset: 0.18em;
+/* ---------- Avisos (callouts) ---------- */
+
+.callout {
+  border-radius: 0.75rem !important;
+  box-shadow: var(--fim-shadow);
+}
+
+/* ---------- Navegación ---------- */
+
+.sidebar-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sidebar-navigation .sidebar-item a.active {
+  font-weight: 600;
 }
 
 :focus-visible {
   outline: 3px solid var(--fim-accent);
   outline-offset: 3px;
+}
+
+/* El índice lateral de Quarto anula el contorno de foco de sus enlaces. */
+#TOC a:focus-visible {
+  outline: 3px solid var(--fim-accent);
+  outline-offset: 2px;
 }
 
 img, svg, video, canvas {
@@ -86,17 +388,64 @@ img, svg, video, canvas {
 
 .table {
   font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Móvil ---------- */
+
+@media (max-width: 767.98px) {
+  .fim-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fim-hero-arte {
+    display: none;
+  }
+
+  .fim-cifras {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 575.98px) {
   .fim-hero {
-    padding: 1rem;
-    margin-block: 0.5rem 1.5rem;
+    margin-block: 0 2rem;
+    padding: 1.25rem;
+    border-radius: 0.9rem;
+  }
+
+  .fim-ruta::before {
+    left: 1.25rem;
+  }
+
+  .fim-etapa {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0 0.75rem;
+  }
+
+  .fim-codigo {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 0.78rem;
+  }
+
+  .fim-etapa-cuerpo {
+    padding: 0.85rem 0.95rem;
+  }
+
+  /* Tablas anchas: desplazamiento horizontal propio en lugar de partir
+     palabras letra a letra; la página no se desborda. */
+  .table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
   }
 
   .table th, .table td {
     padding: 0.45rem;
-    overflow-wrap: anywhere;
+    min-width: 6.5rem;
+    overflow-wrap: normal;
+    hyphens: auto;
   }
 }
 
@@ -106,19 +455,44 @@ img, svg, video, canvas {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+
+  .fim-card:hover {
+    transform: none;
+  }
 }
 
 @media print {
   .fim-hero {
-    background: white;
+    display: block;
+    color: #000;
+    background: none;
+    box-shadow: none;
+    border: 1px solid #999;
+  }
+
+  .fim-hero::before, .fim-hero-arte {
+    display: none;
+  }
+
+  .fim-hero-texto p, .fim-cifra-etiqueta, .fim-eyebrow, .fim-status {
+    color: #000;
+  }
+
+  #quarto-document-content .fim-hero h2, .fim-cifra-valor {
+    color: #000;
+  }
+
+  .fim-cifra {
+    background: none;
   }
 
   .fim-cards {
     display: block;
   }
 
-  .fim-card {
+  .fim-card, .fim-etapa {
     break-inside: avoid;
+    box-shadow: none;
     margin-bottom: 1rem;
   }
 }

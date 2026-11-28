@@ -3,66 +3,189 @@ title: "Presentación"
 ---
 
 ::: {.fim-hero}
+::: {.fim-hero-texto}
 [MÁSTER UNIVERSITARIO EN INGENIERÍA INDUSTRIAL]{.fim-eyebrow}
 
-## De los principios del continuo al análisis de estructuras {.unnumbered}
+## Del sólido deformable al Método de los Elementos Finitos {.unnumbered}
 
 **Fundamentos de Ingeniería Mecánica · Universidad de Córdoba**
 
-Bloque 3: Mecánica del Medio Continuo y Teoría de Estructuras.
+Bloque II: Mecánica de los Medios Continuos.
+Profesor: Rafael Castro Triguero.
 
-**Profesor:** Rafael Castro Triguero.
+[Libro docente en preparación]{.fim-status}
+:::
 
-[Base docente en preparación]{.fim-status}
+```{=html}
+<svg class="fim-hero-arte" viewBox="0 0 320 210" aria-hidden="true" focusable="false">
+  <!-- Esquema original: sección de un colector cilindroparabólico.
+       La curva es una parábola exacta (Bézier cuadrática) y los rayos
+       verticales se reflejan hacia el foco, donde está el tubo receptor. -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#f2b544" stroke-width="1.4" opacity="0.85">
+      <path d="M60 14 V103.7 L160 132.3"/>
+      <path d="M100 14 V146.1 L160 132.3"/>
+      <path d="M220 14 V146.1 L160 132.3"/>
+      <path d="M260 14 V103.7 L160 132.3"/>
+    </g>
+    <g stroke="#7fd6c6" stroke-width="1.3" opacity="0.75">
+      <path d="M40 74.5 L160 182 L280 74.5"/>
+      <path d="M60 103.7 L160 182 L260 103.7"/>
+      <path d="M100 146.1 L160 182 L220 146.1"/>
+    </g>
+    <path d="M20 40 Q160 300 300 40" stroke="#eaf4f2" stroke-width="3.2"/>
+    <path d="M160 182 V204 M138 204 H182" stroke="#9fb4c0" stroke-width="2.4"/>
+  </g>
+  <circle cx="160" cy="182" r="5.5" fill="#0f2c3a" stroke="#9fb4c0" stroke-width="2"/>
+  <circle cx="160" cy="132.3" r="5" fill="#f2b544"/>
+  <circle cx="160" cy="132.3" r="10" fill="none" stroke="#f2b544" stroke-opacity="0.35" stroke-width="1.2"/>
+</svg>
+```
+
+::: {.fim-cifras}
+[[5]{.fim-cifra-valor} [sesiones presenciales de 4 h]{.fim-cifra-etiqueta}]{.fim-cifra}
+[[20 h]{.fim-cifra-valor} [de clase, descansos incluidos]{.fim-cifra-etiqueta}]{.fim-cifra}
+[[1]{.fim-cifra-valor} [ejercicio estructural acumulativo]{.fim-cifra-etiqueta}]{.fim-cifra}
+[[Julia]{.fim-cifra-valor} [lenguaje de programación del curso]{.fim-cifra-etiqueta}]{.fim-cifra}
+:::
 :::
 
 ## Propósito
 
-Conectar los principios físicos, la formulación matemática y el cálculo
-estructural para preparar la asignatura de **Elementos Finitos de segundo
-curso del Máster**.
+Este bloque es una **nivelación** en mecánica estructural computacional.
+Parte de lo estudiado en Elasticidad y Resistencia de Materiales I y conduce,
+a través de la formulación tensorial, energética y matricial, hasta la
+asignatura de **Cálculo Avanzado de Estructuras**, centrada en el Método de
+los Elementos Finitos.
 
-Este repositorio contiene exclusivamente el Bloque 3. En esta fase solo
-se inicializa la infraestructura: todavía no hay capítulos, laboratorios
-ni ejercicios desarrollados.
+Un libro, cinco sesiones presenciales de cuatro horas y **un único ejercicio
+estructural que evoluciona durante todo el curso**.
 
-## Itinerario previsto
+## El ejercicio que conecta las cinco sesiones
 
-| Bloque | Ámbito | Encaje provisional |
-|:--|:--|:--|
-| F00 | Preparación matemática y computacional | Preparación transversal; diagnóstico al inicio |
-| F01 | Tensiones, deformaciones y elasticidad lineal | Sesión 1 · 4 h |
-| F02 | Resistencia de Materiales, trabajo y energía | Sesión 2 · 4 h |
-| F03 | Método de la flexibilidad | Sesión 3 · 4 h |
-| F04 | Método matricial de rigidez | Sesión 4 · 4 h |
-| F05 | Proyecto integrador y transición conceptual al MEF | Sesión 5 · 4 h |
+A lo largo del curso se calcula, paso a paso, el soporte estructural de un
+**colector cilindroparabólico inspirado en la planta termosolar La Africana**
+(Córdoba). Cada sesión añade un modelo más completo, y el trabajo posterior
+de cada sesión se incorpora a un único informe técnico reproducible.
 
-Las **20 horas presenciales incluyen descansos**, teoría, resolución manual,
-simulaciones y programación. La distribución es provisional, no una guía
-docente oficial; la preparación transversal no añade una sexta sesión.
+::: {.fim-ruta}
+::: {.fim-etapa .fim-etapa-previa}
+[F00]{.fim-codigo}
+
+::: {.fim-etapa-cuerpo}
+### Preparación autónoma {.unnumbered}
+
+[Diagnóstico, entorno Julia y primer contacto con el colector.]{.fim-pregunta}
+
+[[Sin sesión presencial]{.fim-chip} [≈ 3 h autónomas]{.fim-chip} [E00 · Geometría y datos]{.fim-chip .fim-chip-entregable}]{.fim-meta}
+:::
+:::
+
+::: {.fim-etapa}
+[F01]{.fim-codigo}
+
+::: {.fim-etapa-cuerpo}
+### Elasticidad y Mecánica del Medio Continuo {.unnumbered}
+
+[¿Cómo describir la deformación de un sólido y relacionarla con su estado tensional?]{.fim-pregunta}
+
+[[4 h presenciales]{.fim-chip} [≈ 2 h 30 min después]{.fim-chip} [E01 · Material y comportamiento elástico]{.fim-chip .fim-chip-entregable}]{.fim-meta}
+:::
+:::
+
+::: {.fim-etapa}
+[F02]{.fim-codigo}
+
+::: {.fim-etapa-cuerpo}
+### Modelos estructurales y métodos energéticos {.unnumbered}
+
+[¿Cómo calcular desplazamientos sin resolver todas las ecuaciones diferenciales?]{.fim-pregunta}
+
+[[4 h presenciales]{.fim-chip} [≈ 3 h después]{.fim-chip} [E02 · Brazo resistente aislado]{.fim-chip .fim-chip-entregable}]{.fim-meta}
+:::
+:::
+
+::: {.fim-etapa}
+[F03]{.fim-codigo}
+
+::: {.fim-etapa-cuerpo}
+### Hiperestaticidad, flexibilidad y equilibrio {.unnumbered}
+
+[¿Qué ocurre cuando el equilibrio no basta?]{.fim-pregunta}
+
+[[4 h presenciales]{.fim-chip} [≈ 3 h después]{.fim-chip} [E03 · Brazo reforzado con un tirante]{.fim-chip .fim-chip-entregable}]{.fim-meta}
+:::
+:::
+
+::: {.fim-etapa}
+[F04]{.fim-codigo}
+
+::: {.fim-etapa-cuerpo}
+### Método directo de rigidez {.unnumbered}
+
+[¿Cómo programar un ordenador para resolver una estructura de muchas barras?]{.fim-pregunta}
+
+[[4 h presenciales]{.fim-chip} [≈ 4 h después]{.fim-chip} [E04 · Estructura transversal por el método de rigidez]{.fim-chip .fim-chip-entregable}]{.fim-meta}
+:::
+:::
+
+::: {.fim-etapa}
+[F05]{.fim-codigo}
+
+::: {.fim-etapa-cuerpo}
+### Introducción al Método de los Elementos Finitos {.unnumbered}
+
+[¿Cómo obtener una matriz de rigidez sin una expresión analítica previa?]{.fim-pregunta}
+
+[[4 h presenciales]{.fim-chip} [≈ 4 h después]{.fim-chip} [E05 · Análisis paramétrico, verificación e informe final]{.fim-chip .fim-chip-entregable}]{.fim-meta}
+:::
+:::
+:::
+
+Las **20 horas presenciales incluyen los descansos**. A cada sesión se suma
+una preparación previa de 20–30 minutos. Las dedicaciones son orientativas y
+están pendientes de contrastar con la guía docente oficial; la asociación de
+unidades y sesiones es provisional.
+
+::: {.callout-warning title="Modelos docentes idealizados"}
+El colector del curso es una secuencia de modelos docentes **inspirados** en
+una instalación real. No es un cálculo industrial certificado ni reproduce
+planos constructivos no disponibles. En cada dato se indicará si es
+documentado, medido, calculado, idealizado o una hipótesis docente.
+:::
 
 ## Cómo se aprenderá
+
+Cada capítulo distingue qué preparar **antes** de clase, qué se trabaja
+**durante** la sesión, qué se consolida **después** y qué es ampliación
+voluntaria para **profundizar**.
 
 ::: {.fim-cards}
 ::: {.fim-card}
 ### Comprender
-Principios físicos, hipótesis y formulación matemática antes de programar.
+Principios físicos e hipótesis, con historia y datos reales.
 :::
 ::: {.fim-card}
-### Resolver
-Cálculo manual y laboratorios reproducibles en Julia y Python.
+### Formular
+Ecuaciones, unidades, signos y condiciones de contorno.
+:::
+::: {.fim-card}
+### Programar
+Julia, con programación asistida por IA y una vía sin servicios de pago.
 :::
 ::: {.fim-card}
 ### Verificar
-Interpretación, unidades, equilibrio y análisis de errores.
+Soluciones analíticas, casos límite, equilibrio y energía.
+:::
+::: {.fim-card}
+### Aplicar
+Un ejercicio estructural acumulativo, del brazo aislado al MEF.
 :::
 :::
-
-Cada sesión incorporará objetivos, tiempos con descansos, ejercicios
-autocorregibles y laboratorio computacional en una fase posterior.
 
 ::: {.callout-note title="Estado del proyecto"}
-La web no está publicada en GitHub Pages. El repositorio es público, pero
-no se ha asignado todavía una licencia al código ni a los contenidos.
-Los futuros borradores generados con IA requerirán revisión del profesorado.
+La planificación del libro está cerrada y los capítulos se desarrollarán por
+fases. La web no está publicada en GitHub Pages y el repositorio no tiene
+todavía licencia asignada. Los borradores generados con IA requieren revisión
+del profesorado. Este material no sustituye a la guía docente oficial.
 :::

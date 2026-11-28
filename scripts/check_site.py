@@ -5,6 +5,11 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+# Carpetas del repositorio que nunca deben aparecer en el sitio generado:
+# material privado (no versionado) y planificación interna (versionada, pero
+# no publicable en Pages).
+NO_PUBLICABLES = ("privado", "planificacion")
+
 
 class Page(HTMLParser):
     def __init__(self, text):
@@ -23,7 +28,13 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         identifier = attrs.get("id")
-        if identifier:
+        # Con tema claro y oscuro, Quarto repite a propósito el id de las
+        # hojas de estilo alternativas (<link class="quarto-color-scheme…">)
+        # para conmutarlas. No son destinos de enlace: no se comprueban.
+        alternativa = tag == "link" and "quarto-color-scheme" in (
+            attrs.get("class") or ""
+        )
+        if identifier and not alternativa:
             if identifier in self.ids:
                 self.errors.append(f"id duplicado: {identifier}")
             self.ids.add(identifier)
@@ -59,7 +70,12 @@ def check_site(root):
         path.resolve(): Page(path.read_text(encoding="utf-8"))
         for path in root.rglob("*.html")
     }
-    errors = []
+    errors = [
+        f"{path.relative_to(root)}: contenido no publicable en el sitio"
+        for path in sorted(root.rglob("*"))
+        if path.relative_to(root).parts[0] in NO_PUBLICABLES
+        and path.is_file()
+    ]
     for path, page in pages.items():
         label = str(path.relative_to(root))
         issues = list(page.errors)

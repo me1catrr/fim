@@ -71,6 +71,26 @@ class CheckSiteTests(unittest.TestCase):
         errors = check_site(self.root)
         self.assertEqual(len(errors), 3)
 
+    def test_color_scheme_stylesheets_may_share_id(self):
+        # Tema claro/oscuro de Quarto: hojas alternativas con el mismo id.
+        enlaces = "".join(
+            f'<link href="{nombre}.css" rel="stylesheet" '
+            f'class="quarto-color-scheme{extra}" id="quarto-bootstrap">'
+            for nombre, extra in (("claro", ""), ("oscuro", " quarto-color-alternate"))
+        )
+        self.write("index.html", html(enlaces))
+        self.write("claro.css", "body {}")
+        self.write("oscuro.css", "body {}")
+        self.assertEqual(check_site(self.root), [])
+
+    def test_duplicate_id_on_other_links_still_rejected(self):
+        self.write("index.html", html(
+            '<link href="a.css" rel="stylesheet" id="x">'
+            '<link href="a.css" rel="stylesheet" id="x">'
+        ))
+        self.write("a.css", "body {}")
+        self.assertEqual(len(check_site(self.root)), 1)
+
     def test_empty_alt_is_allowed_for_decoration(self):
         self.write("index.html", html('<img src="data:image/png;base64,AA" alt="">'))
         self.assertEqual(check_site(self.root), [])
@@ -78,6 +98,21 @@ class CheckSiteTests(unittest.TestCase):
     def test_title_viewport_and_main_required(self):
         self.write("index.html", '<html lang="es"><body>FIM</body></html>')
         self.assertEqual(len(check_site(self.root)), 3)
+
+    def test_private_and_planning_folders_rejected(self):
+        self.write("index.html", html())
+        self.write("privado/guia.pdf", "%PDF señuelo")
+        self.write("planificacion/plan-maestro.html", html())
+        errors = check_site(self.root)
+        self.assertEqual(
+            sum("contenido no publicable" in e for e in errors), 2
+        )
+
+    def test_similar_names_are_allowed(self):
+        self.write("index.html", html('<a href="privados.html">Ir</a>'))
+        self.write("privados.html", html())
+        self.write("capitulo/planificacion.html", html())
+        self.assertEqual(check_site(self.root), [])
 
     def test_text_fragment(self):
         self.write("index.html", html(

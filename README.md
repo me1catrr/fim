@@ -1,89 +1,78 @@
 # FIM · Fundamentos de Ingeniería Mecánica
 
-**Bloque 3: Mecánica del Medio Continuo y Teoría de Estructuras**
+**Bloque II: Mecánica de los Medios Continuos**
+*Del sólido deformable al Método de los Elementos Finitos*
 
-Máster Universitario en Ingeniería Industrial · Universidad de Córdoba
+Máster Universitario en Ingeniería Industrial · Universidad de Córdoba.
 Profesor: Rafael Castro Triguero.
 
 Repositorio público: <https://github.com/me1catrr/fim>.
-**GitHub Pages no está activado.** Esta es únicamente la inicialización técnica:
-no contiene todavía capítulos, laboratorios ni ejercicios desarrollados.
-No sustituye a la guía docente oficial.
+**GitHub Pages no está activado.** La planificación conceptual está cerrada
+(Plan Maestro v3) y el proyecto está en la **Fase 0 documental**: todavía no
+hay capítulos, laboratorios ni código científico. No sustituye a la guía
+docente oficial.
 
-## Objetivos y organización académica
+## Objetivo
 
-Preparar al alumnado para Elementos Finitos en segundo de Máster, conectando
-principios físicos, cálculo manual, programación e interpretación estructural.
+Nivelación en mecánica estructural computacional para alumnado procedente,
+sobre todo, de Electricidad y Electrónica, que ya ha cursado Elasticidad y
+Resistencia de Materiales I. Aporta lo esencial de ERM-II y de Cálculo y
+Diseño de Estructuras para llegar a **Cálculo Avanzado de Estructuras**,
+centrada en el Método de los Elementos Finitos.
 
-| Identificador | Ámbito | Encaje provisional |
+Un único libro Quarto, cinco sesiones presenciales de cuatro horas (descansos
+incluidos) y un **ejercicio vertebrador**: el soporte estructural de un
+colector cilindroparabólico inspirado en la planta termosolar La Africana.
+
+| Unidad | Ámbito | Paso del ejercicio |
 |:--|:--|:--|
-| F00 | Preparación matemática y computacional | Transversal |
-| F01 | Tensiones, deformaciones y elasticidad lineal | Sesión 1 |
-| F02 | Resistencia de Materiales, trabajo y energía | Sesión 2 |
-| F03 | Método de la flexibilidad | Sesión 3 |
-| F04 | Método matricial de rigidez | Sesión 4 |
-| F05 | Proyecto integrador y transición conceptual al MEF | Sesión 5 |
+| F00 | Preparación autónoma | E00 · Geometría y datos |
+| F01 | Elasticidad y Mecánica del Medio Continuo | E01 · Material |
+| F02 | Modelos estructurales y métodos energéticos | E02 · Brazo aislado |
+| F03 | Hiperestaticidad, flexibilidad y equilibrio | E03 · Brazo reforzado |
+| F04 | Método directo de rigidez | E04 · Estructura transversal |
+| F05 | Introducción al MEF | E05 · Análisis, verificación e informe |
 
-Cinco sesiones de cuatro horas **incluyendo descansos**: 20 horas presenciales.
-F00 no añade una sexta sesión. Cada sesión futura tendrá objetivos, tiempos,
-ejercicios autocorregibles y laboratorio computacional. Esta distribución
-es provisional y no desarrolla todavía el temario.
+La asociación con las sesiones 1–5 y las dedicaciones son provisionales.
 
-## Estructura
+## Documentación del proyecto
+
+- [`AGENTS.md`](AGENTS.md): instrucciones permanentes canónicas para
+  asistentes (Claude Code, Codex…). [`CLAUDE.md`](CLAUDE.md) lo importa.
+- [`planificacion/`](planificacion/plan-maestro.md): Plan Maestro, decisiones
+  de arquitectura (ADR), correspondencia curricular, especificación del
+  colector, benchmarks, estudio de CALFEM, inventario de reutilización,
+  fuentes, formalizaciones en Lean y registro de procedencia.
+  **No se publica en el sitio web, pero es visible en este repositorio.**
+- `privado/`: guías docentes y material de terceros. No se versiona ni se
+  renderiza; el comprobador falla si aparece en el sitio.
+
+## Estructura actual
 
 ```text
 fim/
-├── .github/workflows/publish.yml
-├── .gitignore
-├── CLAUDE.md
-├── README.md
-├── _quarto.yml
-├── index.qmd
-├── chapters/
-│   ├── f00-preparacion/
-│   ├── f01-elasticidad/
-│   ├── f02-resistencia-energia/
-│   ├── f03-flexibilidad/
-│   ├── f04-rigidez/
-│   └── f05-proyecto/
-├── practicas/
-├── ejercicios/
-│   ├── autocorreccion/
-│   └── problemas/
-├── interactive/
-├── assets/
-│   ├── css/fim.css
-│   ├── js/
-│   └── figures/
-├── code/
-│   ├── julia/
-│   └── python/
-├── references/
+├── .github/workflows/publish.yml   # publicación bloqueada (ENABLE_PAGES)
+├── AGENTS.md · CLAUDE.md · README.md
+├── _quarto.yml · index.qmd         # index.qmd: única página del libro
+├── planificacion/                  # Plan Maestro y documentos de la Fase 0
+├── chapters/f00…f05/               # reservadas (.gitkeep)
+├── practicas/ · ejercicios/ · interactive/ · references/
+├── assets/{css/fim.css, js/, figures/}
+├── code/{julia,python}/            # reservadas (.gitkeep)
 ├── scripts/check_site.py
 └── tests/test_check_site.py
 ```
 
-Las carpetas reservadas se conservan con `.gitkeep`. `index.qmd` es la única
-página del libro; los futuros capítulos se añadirán a `book.chapters`.
-La salida HTML se genera en `_book/` y no se versiona.
+Las carpetas reservadas se conservan con `.gitkeep`; los capítulos se
+añadirán a `book.chapters` solo cuando existan y estén autorizados. La salida
+HTML se genera en `_book/` y no se versiona.
 
 ## Requisitos
 
-Para construir: Quarto 1.10.x. Para controles: Python 3.10 o posterior,
-solo biblioteca estándar. Julia y Node.js quedan disponibles para el futuro
-código científico y la interactividad; no son necesarios para renderizar
-esta portada. No se requiere instalar paquetes de Python, Julia ni npm.
-
-Versiones detectadas al inicializar:
-
-| Herramienta | Versión |
-|:--|:--|
-| Git | 2.55.0 |
-| GitHub CLI | 2.103.0 |
-| Quarto | 1.10.19 |
-| Julia | 1.12.3 |
-| Python | 3.11.4 |
-| Node.js | 26.12.0 |
+Para construir: Quarto 1.10.x. Para controles: Python 3.10 o posterior, solo
+biblioteca estándar. Julia será el lenguaje científico principal y Node.js se
+usará para la interactividad, pero ninguno es necesario todavía. No se
+requiere instalar paquetes de Python, Julia ni npm.
 
 ## Desarrollo local
 
@@ -102,34 +91,35 @@ quarto render
 python3 scripts/check_site.py
 ```
 
-Abrir `_book/index.html` o utilizar `quarto preview`. El comprobador revisa
-idioma, título, viewport, presencia de contenido principal, textos alternativos
-de imágenes, recursos locales y enlaces internos con fragmentos.
-No accede a webs externas ni ejecuta JavaScript; no sustituye la revisión
-visual, de teclado y de consola del navegador.
-No hay aún modelos numéricos que verificar ni JavaScript propio.
+El comprobador revisa idioma, título, viewport, contenido principal, textos
+alternativos, recursos locales, enlaces internos con fragmentos y la
+ausencia de `privado/` y `planificacion/` en el sitio. No accede a webs
+externas ni ejecuta JavaScript; no sustituye la revisión visual, de teclado y
+de consola del navegador.
 
-`execute.enabled: false` impide la ejecución de código durante el render
-inicial. No hacen falta Jupyter, R ni paquetes de cálculo para esta portada.
-Los futuros ejemplos definirán sus entornos y pruebas cuando se implementen.
+`execute.enabled: false` impide ejecutar código durante el render: las cifras
+del libro procederán de resultados de referencia generados y probados en Julia
+(ver `planificacion/adr/002-resultados-json-sin-ejecucion.md`).
 
-## Reutilización y trabajo con asistentes
+## Reutilización
 
-Consultar [CLAUDE.md](CLAUDE.md) antes de modificar el proyecto desde Cursor,
-Claude Code u otro asistente. Los repositorios preferentes para analizar
-material reutilizable son [resistencia](https://github.com/me1catrr/resistencia)
-y [resonancia](https://github.com/me1catrr/resonancia), localizados inicialmente
-en `../resistencia` y `../resonancia`.
-No se ha copiado material de ellos y FIM no depende de esos clones.
+FIM reutilizará infraestructura de
+[resistencia](https://github.com/me1catrr/resistencia) y
+[resonancia](https://github.com/me1catrr/resonancia) (y, como referencia,
+[juliado](https://github.com/me1catrr/juliado),
+[claudedo](https://github.com/me1catrr/claudedo) y
+[leanlab](https://github.com/me1catrr/leanlab)), registrando la procedencia
+de cada componente. Todavía no se ha copiado nada y FIM no depende de esos
+repositorios.
 
 ## Publicación futura: desactivada
 
-`.github/workflows/publish.yml` contiene el workflow de publicación, **bloqueado
-por condición**. Solo admite ejecución manual (`workflow_dispatch`), desde
-`main` y con la variable de repositorio `ENABLE_PAGES` igual a `true`.
-Si la variable no existe o tiene otro valor, ambos trabajos se omiten.
-No hay disparador por push ni por pull request. No se ha habilitado la variable.
-Con autorización expresa, habrá que:
+`.github/workflows/publish.yml` contiene el workflow de publicación,
+**bloqueado por condición**: solo admite ejecución manual
+(`workflow_dispatch`), desde `main` y con la variable de repositorio
+`ENABLE_PAGES` igual a `true`. Si la variable no existe o tiene otro valor,
+ambos trabajos se omiten. No hay disparador por push ni por pull request. No
+se ha habilitado la variable. Con autorización expresa, habrá que:
 
 1. Revisar materiales, permisos y licencias antes de publicar el HTML.
 2. Revisar el workflow y configurar Pages con origen GitHub Actions.
@@ -140,10 +130,9 @@ Con autorización expresa, habrá que:
 Para volver a bloquear futuras publicaciones, eliminar la variable o cambiarla
 a `false`; esto no retira un sitio que ya se haya publicado.
 
-No se han configurado Pages, dominio ni URL de sitio publicada.
-
 ## Licencias
 
-Pendientes de decisión del propietario, tanto para código como para contenidos.
-No se ha añadido ninguna licencia. La visibilidad pública no concede por sí
-sola una licencia de reutilización.
+Pendientes de confirmación del propietario. Propuesta: MIT para el código
+propio y CC BY-SA 4.0 para el contenido docente original; los recursos de
+terceros conservarán su propia licencia. No se ha añadido ninguna licencia: la
+visibilidad pública no concede por sí sola permiso de reutilización.
