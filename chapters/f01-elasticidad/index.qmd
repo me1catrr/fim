@@ -820,6 +820,75 @@ $\tau_{\max} = R =$ {{< num f01 e01.tau_max_MPa dec=1 unidad=MPa >}}.
 :::
 :::
 
+#### Experimenta con la roseta: predecir, girar, interpretar
+
+El mismo punto del alma, con la roseta que puedes **girar** un ángulo $\psi$ sobre la chapa: sus galgas pasan a $\psi$, $\psi + 45°$ y $\psi + 90°$, medidos de $\bar x$ hacia $+\bar y$. El estado de deformación del punto no cambia; cambia lo que mide cada galga. Se supone deformación uniforme en el área de la roseta, pequeña frente a la variación del campo. Las lecturas siguen siendo **sintéticas** (SIN).
+
+::: {#f01-e01-roseta-pred .ejercicio tipo="prediccion" nivel="2" clase="si" duracion="2" desbloquea="e01-roseta-interactiva" respuesta="2"}
+**Predice antes de experimentar.** Si giras la roseta pegada en el mismo punto, ¿qué pasa con las tres lecturas?
+
+::: opciones
+1. No cambian: el estado de deformación del punto es el mismo
+   - El estado es el mismo, pero cada galga mide la deformación en **su** dirección. Compruébalo con el interactivo.
+2. En general cambian las tres, pero $\varepsilon_a + \varepsilon_c$ se mantiene
+   - Es tu predicción: compruébala con el interactivo y explica después por qué esa suma no depende de $\psi$.
+3. Cambian las tres y también $\varepsilon_a + \varepsilon_c$
+   - Es tu predicción: compruébala con el interactivo. Pista: $a$ y $c$ son siempre perpendiculares.
+:::
+
+::: solucion
+En general cambian las tres, porque $\varepsilon(\theta)$ depende de la dirección (salvo en un estado isótropo en el plano, $\varepsilon_{\bar x} = \varepsilon_{\bar y}$ con $\gamma = 0$); pero $\varepsilon_a + \varepsilon_c = \varepsilon_{\bar x} + \varepsilon_{\bar y}$ para cualquier $\psi$.
+:::
+:::
+
+::: {#e01-roseta-interactiva}
+**Instrucciones.** Gira la roseta con el control (o con las flechas del teclado) y observa las tres lecturas y la suma $\varepsilon_a + \varepsilon_c$. Busca el giro con el que la galga $a$ lee el **máximo**; calcula antes $\theta_p$ con la fórmula y activa la dirección principal solo para comprobarlo.
+
+::: {#fig-f01-e01-roseta-interactiva}
+{{< include ../../assets/figures/roseta/_roseta-e01.qmd >}}
+
+E01: roseta interactiva en el punto de @fig-f01-e01-roseta (lecturas sintéticas). Sin JavaScript se ve la roseta en la posición de E01, $\psi = 0$, con las lecturas del enunciado.
+:::
+:::
+
+<!-- tol = 1°: el control gira de grado en grado. -->
+::: {#f01-e01-roseta-thetap .ejercicio tipo="numerico" nivel="2" clase="si" duracion="3" fuente="f01 e01.theta_p_deg" tol="1" unidad="°"}
+¿Con qué giro $\psi$ lee la galga $a$ su valor máximo? Responde en grados, medidos de $\bar x$ hacia $+\bar y$.
+
+::: {.diagnostico caso="signo"}
+Has girado en sentido contrario: $\psi$ es positivo de $\bar x$ hacia $+\bar y$, antihorario en el dibujo (ADR-012).
+:::
+
+::: {.diagnostico caso="factor" factor="2"}
+Has dado $2\theta_p$: la fórmula $\tan 2\theta_p = \gamma/(\varepsilon_{\bar x} - \varepsilon_{\bar y})$ da el **doble** del ángulo.
+:::
+
+::: pista
+La lectura máxima de una galga es la deformación principal $\varepsilon_1$: la galga $a$ debe quedar alineada con la dirección principal.
+:::
+
+::: solucion
+$\psi = \theta_p = \tfrac12\,\mathrm{atan2}(\gamma_{\bar x\bar y},\ \varepsilon_{\bar x} - \varepsilon_{\bar y}) =$ {{< num f01 e01.theta_p_deg dec=1 >}}°. La ecuación $\tan 2\theta_p = \gamma/(\varepsilon_{\bar x} - \varepsilon_{\bar y})$ da dos direcciones separadas 90°; la del máximo es la que tiene $\cos 2\theta_p$ del mismo signo que $\varepsilon_{\bar x} - \varepsilon_{\bar y}$. En un material isótropo es también la dirección de $\sigma_1$ (@fig-f01-e01-elementos).
+:::
+:::
+
+::: {#f01-e01-roseta-invariante .ejercicio tipo="opcion" nivel="2" clase="si" duracion="2" respuesta="1"}
+¿Por qué $\varepsilon_a + \varepsilon_c$ no cambia al girar la roseta?
+
+::: opciones
+1. Porque es la traza del tensor del plano, $\varepsilon_{\bar x} + \varepsilon_{\bar y}$, que no cambia al girar los ejes en ese plano
+   - Correcto: dos galgas perpendiculares suman siempre la traza, un invariante.
+2. Porque las galgas $a$ y $c$ se compensan y su suma es cero
+   - No es cero: en E01 vale $\varepsilon_{\bar x} + \varepsilon_{\bar y}$, que no es nulo.
+3. Es una casualidad de estas lecturas
+   - Pasa con cualquier estado: suma $\varepsilon(\theta) + \varepsilon(\theta + 90°)$ con la fórmula de la galga.
+:::
+
+::: solucion
+$\varepsilon(\theta) + \varepsilon(\theta + 90°) = \varepsilon_{\bar x} + \varepsilon_{\bar y}$, porque $\cos^2\theta + \sin^2\theta = 1$ y los términos en $\sin\theta\cos\theta$ se anulan: es la traza del tensor del plano $\bar x\bar y$, invariante frente a giros alrededor de la normal a la chapa (no es la traza 3D, que incluye $\varepsilon_z$).
+:::
+:::
+
 ## 06 · Programación científica
 
 ### 6.1 · Especificación y predicción
@@ -1008,11 +1077,11 @@ La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea defi
 | Activación: punto de partida (3.0, dos actividades) y dudas del test diagnóstico (1 min) | evaluacion-formativa | 6 |
 | Teoría I: desplazamiento, gradiente, deformaciones y compatibilidad (3.1–3.3), con 3 actividades | docencia | 25 |
 | Teoría II: tensión y equilibrio, Hooke generalizada y Lamé (3.4–3.5), con 3 actividades | docencia | 25 |
-| Problema resuelto 1: del campo de desplazamientos a las tensiones | problemas | 15 |
+| Problema resuelto 1: del campo de desplazamientos a las tensiones | problemas | 13 |
 | Descanso | descanso | 20 |
 | Teoría III: problema de contorno, estados planos y energía (3.6–3.8), con 3 actividades | docencia | 25 |
-| Interactivo P01: predecir, experimentar, interpretar | problemas | 13 |
-| Problema resuelto 2 (E01): roseta en el alma del brazo | problemas | 22 |
+| Interactivo P01: predecir, experimentar, interpretar | problemas | 11 |
+| Problema resuelto 2 (E01): roseta en el alma del brazo, con la roseta interactiva | problemas | 26 |
 | Programación Julia guiada (6.1–6.4) | practica-julia | 60 |
 | Verificación, interpretación y defensa del trabajo posterior de F00 (E00) | defensa | 20 |
 | Autoevaluación final (08) | evaluacion-formativa | 9 |
