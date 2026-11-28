@@ -14,7 +14,7 @@ preguntas:
     nivel: 1
     duracion: 3
     enunciado: >-
-      Con los datos del voladizo de E02 dados arriba, calcula la flecha de su
+      Con los datos del voladizo de referencia sin tirante dados arriba, calcula la flecha de su
       extremo libre, $\delta_0 = PL^3/(3EI)$, en **mm**.
     fuente: "f03 e03.delta0_mm"
     tolrel: 0.01
@@ -30,8 +30,8 @@ preguntas:
       - caso: otro
         texto: "Comprueba que elevas $L$ al cubo y que $I$ está en m⁴, no en cm⁴."
     solucion: >-
-      $\delta_0 = PL^3/(3EI)$ con los datos de B-13 (el valor está en el bloque plegable de resultados, debajo del test). Es la flecha de
-      E02, la referencia con la que compararemos el brazo reforzado.
+      $\delta_0 = PL^3/(3EI)$ con los datos de B-13 (el valor está en el bloque plegable de resultados, debajo del test). Es la flecha del
+      voladizo sin tirante, la referencia con la que compararemos el brazo reforzado.
 
   - id: f03-d02
     tipo: opcion
@@ -73,7 +73,7 @@ preguntas:
     nivel: 2
     duracion: 3
     enunciado: >-
-      Al brazo en voladizo de E02 le añadimos un tirante articulado entre su
+      Al brazo en voladizo de F02 le añadimos un tirante articulado entre su
       extremo y un punto fijo por encima del empotramiento. ¿Qué esperas?
     opciones:
       - texto: "Que la flecha baje, y que el reparto de la carga entre brazo y tirante dependa de sus rigideces"

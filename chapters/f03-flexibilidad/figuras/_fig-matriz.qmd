@@ -1,7 +1,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f03-matriz" viewBox="0 0 400 400" data-niveles="tecnica">
   <title>Coeficientes de flexibilidad de la viga continua de tres vanos</title>
-  <desc>Arriba, la viga real: tres vanos iguales sobre una articulación y tres apoyos deslizantes, con carga uniforme w; GH = 2. En medio, la estructura base (biapoyada de luz 3L) con una fuerza unidad hacia arriba en el primer apoyo interior: la viga sube f₁₁ en ese punto y f₂₁ en el segundo apoyo interior, algo menos. Abajo, la base con la carga w: los dos puntos bajan δ₁₀ y δ₂₀, iguales por simetría. Deformadas exageradas y en discontinuo.</desc>
+  <desc>Arriba, la viga real: tres vanos iguales sobre una articulación y tres apoyos deslizantes, con carga uniforme w; GH = 2. En medio, la estructura base (biapoyada de luz 3L) con una fuerza unidad hacia arriba en el primer apoyo interior: la viga sube f₁₁ en ese punto y f₂₁ en el segundo apoyo interior, algo menos. Abajo, la base con la carga w: los dos puntos bajan |δ₁₀| = |δ₂₀|, iguales por simetría (δ₁₀ y δ₂₀ son negativos, porque se miden hacia arriba). Deformadas exageradas y en discontinuo.</desc>
   <g transform="translate(20,10)"><rect width="360" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H360"/></g>
   <rect class="fim-fig-cuerpo" x="20" y="54" width="360" height="12"/>
   <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(20,60)"/>
@@ -28,10 +28,14 @@
   <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(20,330)"/>
   <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(380,330)"/>
   <path class="fim-fig-deformada" fill="none" d="M20.0,330.0 L35.0,333.4 L50.0,336.7 L65.0,339.8 L80.0,342.8 L95.0,345.6 L110.0,348.0 L125.0,350.2 L140.0,352.0 L155.0,353.4 L170.0,354.5 L185.0,355.1 L200.0,355.3 L215.0,355.1 L230.0,354.5 L245.0,353.4 L260.0,352.0 L275.0,350.2 L290.0,348.0 L305.0,345.6 L320.0,342.8 L335.0,339.8 L350.0,336.7 L365.0,333.4 L380.0,330.0"/>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="200" y="160" text-anchor="middle">la fuerza unidad levanta toda la viga</text>
+    <text class="fim-fig-tenue" x="200" y="392" text-anchor="middle">la carga baja los dos puntos</text>
+  </g>
   <g class="fim-fig-tecnica">
     <path class="fim-fig-guia" d="M140,352 V370 M260,352 V370"/>
-    <text class="fim-fig-mat fim-fig-desplazamiento" x="122" y="392">δ<tspan class="fim-fig-sub" dy="5">10</tspan></text>
-    <text class="fim-fig-mat fim-fig-desplazamiento" x="242" y="392">δ<tspan class="fim-fig-sub" dy="5">20</tspan></text>
+    <text class="fim-fig-mat fim-fig-desplazamiento" x="112" y="392">−δ<tspan class="fim-fig-sub" dy="5">10</tspan></text>
+    <text class="fim-fig-mat fim-fig-desplazamiento" x="232" y="392">−δ<tspan class="fim-fig-sub" dy="5">20</tspan></text>
   </g>
 </svg>
 ```

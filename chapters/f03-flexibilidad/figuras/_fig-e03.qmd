@@ -12,6 +12,10 @@
   <text x="82" y="256">A</text><text x="340" y="256">B</text><text x="82" y="92">C</text>
   <text x="180" y="210">brazo</text>
   <text x="170" y="140">tirante</text>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="70" y="300">el tirante sostiene el extremo B</text>
+    <text class="fim-fig-tenue" x="70" y="326">y comprime el brazo</text>
+  </g>
   <g class="fim-fig-tecnica">
     <path class="fim-fig-cota" fill="none" d="M280,230 A50,50 0 0 1 285.3,207.6"/>
     <text class="fim-fig-mat fim-fig-halo" x="256" y="218">α</text>

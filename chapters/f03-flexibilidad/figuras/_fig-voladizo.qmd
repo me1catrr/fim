@@ -1,6 +1,6 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f03-voladizo" viewBox="0 0 400 250" data-niveles="tecnica">
-  <title>Repaso de E02: voladizo con una carga en el extremo</title>
+  <title>Repaso de F02: voladizo con una carga en el extremo</title>
   <desc>Viga horizontal de longitud L empotrada en el extremo izquierdo A y libre en el derecho B. Una carga P vertical hacia abajo actúa en B. En discontinuo, la deformada exagerada: la viga baja cada vez más hacia la derecha y la flecha máxima, δ₀ = PL³/(3EI), está en B. Debajo, la cota L.</desc>
   <rect class="fim-fig-cuerpo" x="60" y="104" width="260" height="12"/>
   <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(60,110)"/>

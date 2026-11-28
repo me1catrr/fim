@@ -62,7 +62,7 @@ test("identidades y casos límite", () => {
   // La fracción que recoge el tirante es la parte de f11 debida a la flexión.
   cerca(r.fraccion, r.fb / r.f11, 1e-12, 0, "fracción = f_b/f11");
   cerca(r.deltaRel, 1 - r.fraccion, 1e-12, 0, "δ/δ0 = 1 − fracción");
-  // Sin tirante: E02.
+  // Sin tirante: voladizo de B-08.
   const r0 = reparto({ ...datos, At: 0 });
   assert.equal(r0.X, 0);
   cerca(r0.delta, f03.e03.delta0, 1e-12, 0, "δ0");

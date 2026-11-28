@@ -1,10 +1,10 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f03-e03-diagramas" viewBox="0 0 400 375">
-  <title>E03 frente a E02: momentos flectores y axil del brazo a la misma escala</title>
-  <desc>Diagramas del brazo AB (A, empotramiento, a la izquierda; B a la derecha), dibujados del lado traccionado (ADR-010) y a la misma escala de momentos. Arriba, el voladizo de E02 sin tirante: momento lineal, {{< num f03 e03.M0_A_kNm dec=1 >}} kN·m en A y cero en B; tracciona la fibra superior. En medio, el brazo de E03 con el tirante: el mismo reparto lineal, pero con {{< num f03 e03.M_A_kNm dec=2 >}} kN·m en A, {{< num f03 e03.M_reduccion dec=1 >}} veces menos; a esta escala casi no se ve. Abajo, el axil del brazo de E03, constante, N = {{< num f03 e03.N_brazo_kN dec=2 >}} kN, de compresión: el tirante empuja el brazo contra el empotramiento.</desc>
+  <title>E03 frente al voladizo sin tirante: momentos flectores y axil del brazo a la misma escala</title>
+  <desc>Diagramas del brazo AB (A, empotramiento, a la izquierda; B a la derecha), dibujados del lado traccionado (ADR-010) y a la misma escala de momentos. Arriba, el voladizo de referencia sin tirante (B-08): momento lineal, {{< num f03 e03.M0_A_kNm dec=1 >}} kN·m en A y cero en B; tracciona la fibra superior. En medio, el brazo de E03 con el tirante: el mismo reparto lineal, pero con {{< num f03 e03.M_A_kNm dec=2 >}} kN·m en A, {{< num f03 e03.M_reduccion dec=1 >}} veces menos; a esta escala casi no se ve. Abajo, el axil del brazo de E03, constante, N = {{< num f03 e03.N_brazo_kN dec=2 >}} kN, de compresión: el tirante empuja el brazo contra el empotramiento.</desc>
   <path class="fim-fig-diagrama" d="M60,110 L60,30 L340,110 Z"/>
   <path class="fim-fig-trazo" d="M60,110 H340"/>
-  <text x="220" y="40">M en E02 (sin tirante)</text>
+  <text x="220" y="40">M sin tirante</text>
   <text class="fim-fig-esfuerzo" x="66" y="24">{{< num f03 e03.M0_A_kNm dec=1 unidad=kN·m >}}</text>
 
   <path class="fim-fig-diagrama" d="M60,200 L60,195.3 L340,200 Z"/>

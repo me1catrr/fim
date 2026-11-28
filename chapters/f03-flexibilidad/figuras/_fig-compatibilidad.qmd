@@ -1,14 +1,14 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f03-compatibilidad" viewBox="0 0 400 400" data-niveles="tecnica">
   <title>Compatibilidad por superposición en la viga empotrada y apoyada</title>
-  <desc>Tres filas. Arriba, la estructura base (voladizo) con la carga w: el extremo B baja δ₁₀. En medio, la misma base con la redundante X hacia arriba en B: B sube f₁₁·X, donde f₁₁ es la flecha producida por X = 1. Abajo, la estructura real, suma de las dos: como el apoyo B no se mueve, la condición de compatibilidad es δ₁₀ + f₁₁·X = 0. Deformadas exageradas, en discontinuo; las escalas de las tres filas son distintas.</desc>
+  <desc>Tres filas. Arriba, la estructura base (voladizo) con la carga w: el extremo B baja |δ₁₀| (δ₁₀ < 0, porque se mide hacia arriba, en el sentido de X). En medio, la misma base con la redundante X hacia arriba en B: B sube f₁₁·X, donde f₁₁ es la flecha producida por X = 1. Abajo, la estructura real, suma de las dos: como el apoyo B no se mueve, la condición de compatibilidad es δ₁₀ + f₁₁·X = 0. Deformadas exageradas, en discontinuo; las escalas de las tres filas son distintas.</desc>
   <g transform="translate(40,10)"><rect width="260" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H260"/></g>
   <rect class="fim-fig-cuerpo" x="40" y="54" width="260" height="12"/>
   <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(40,60)"/>
   <path class="fim-fig-deformada" fill="none" d="M40.0,60.0 L50.8,60.2 L61.7,60.7 L72.5,61.4 L83.3,62.5 L94.2,63.8 L105.0,65.3 L115.8,67.0 L126.7,68.8 L137.5,70.9 L148.3,73.0 L159.2,75.3 L170.0,77.7 L180.8,80.2 L191.7,82.7 L202.5,85.3 L213.3,88.0 L224.2,90.7 L235.0,93.4 L245.8,96.1 L256.7,98.9 L267.5,101.7 L278.3,104.4 L289.2,107.2 L300.0,110.0"/>
   <path class="fim-fig-desplazamiento" d="M322,62 V108" marker-end="url(#fim-m-desplazamiento)"/>
   <text class="fim-fig-mat fim-fig-carga" x="310" y="30">w</text>
-  <text class="fim-fig-mat fim-fig-desplazamiento fim-fig-halo" x="332" y="96">δ<tspan class="fim-fig-sub" dy="5">10</tspan></text>
+  <text class="fim-fig-mat fim-fig-desplazamiento fim-fig-halo" x="332" y="96">−δ<tspan class="fim-fig-sub" dy="5">10</tspan></text>
 
   <text class="fim-fig-mat" x="12" y="160">+</text>
   <rect class="fim-fig-cuerpo" x="40" y="184" width="260" height="12"/>

@@ -106,7 +106,7 @@ X = F \ (-d0)                                     # compatibilidad F·X + δ₀ 
 #endregion
 R_ext = (3w * L3 - sum(X)) / 2                    # reacciones extremas por simetría
 M_apoyo = R_ext * L3 - w * L3^2 / 2               # flector sobre el apoyo interior
-@assert issymmetric(F)                            # Maxwell
+@assert isapprox(F, F'; rtol = 1e-14)              # Maxwell (las dos ramas de la fórmula)
 @assert isposdef(Symmetric(F))
 @assert cerca(F[1, 1], 4L3^3 / (9EI)) && cerca(F[1, 2], 7L3^3 / (18EI))
 @assert cerca(d0[1], -11w * L3^4 / (12EI))
@@ -171,6 +171,11 @@ end
 d13 = DATOS_B13
 sol_e03 = tirante_flexibilidad(; d13...)
 b13 = leer_referencia(joinpath(RAIZ, "data", "referencia", "b13.json"))
+# Tolerancias frente a b13.json (ficha de B-13, §8): el motor resuelve con
+# κ(K̃) = 2,74, así que X lleva un error relativo ≲ 10·κ·eps ≈ 6·10⁻¹⁵; δ sale
+# de F = P − X sen α, que lo amplifica por P/F = 17,2 (≈ 10⁻¹³). f11 es la
+# misma fórmula cerrada (≈ 30 operaciones, 50·eps ≈ 10⁻¹⁴). Se usan 10⁻¹²,
+# 10⁻¹¹ y 10⁻¹⁴, con margen ≥ 100 sobre esas cotas salvo en f11 (×1).
 @assert cerca(sol_e03.X, b13["matricial"]["X"]; rtol = 1e-12)
 @assert cerca(sol_e03.delta, b13["matricial"]["delta"]; rtol = 1e-11)
 @assert cerca(sol_e03.f11, b13["analitica"]["f11"]; rtol = 1e-14)
@@ -178,10 +183,18 @@ sol13 = resolver_b13(; d13...)
 ana13 = AnaliticaB13.solucion(; d13...)
 push!(condiciones, sol13.diagnostico.condicion)
 @assert cerca(sol13.N_tirante, sol_e03.X; rtol = 1e-12)
-# Menabrea: la energía U(X) es mínima en la solución
+# Menabrea: dU/dX = 0 en la solución. Derivada analítica de
+# U(X) = F²L³/(6EI) + (X cos α)²L/(2EA) + X²L_t/(2E_tA_t), con F = P − X sen α,
+# y contraste con diferencias centradas (paso relativo 10⁻⁴). Escala: |dU/dX| en
+# X = 0, que vale P sen α L³/(3EI) = −δ₁P.
 Uf(Xv) = AnaliticaB13.estatica(Xv; d13...).U
-dX = 1e-3 * sol_e03.X
-@assert Uf(sol_e03.X) < Uf(sol_e03.X + dX) && Uf(sol_e03.X) < Uf(sol_e03.X - dX)
+dUdX(Xv) = -sol_e03.s * (d13.P - Xv * sol_e03.s) * d13.L^3 / (3d13.E * d13.I) +
+           Xv * sol_e03.c^2 * d13.L / (d13.E * d13.A) + Xv * sol_e03.Lt / (d13.Et * d13.At)
+escala_U = abs(dUdX(0.0))
+@assert abs(dUdX(sol_e03.X)) <= 1e-12 * escala_U
+hX = 1e-4 * sol_e03.X
+@assert abs((Uf(sol_e03.X + hX) - Uf(sol_e03.X - hX)) / (2hX)) <= 1e-6 * escala_U
+@assert Uf(sol_e03.X) < Uf(sol_e03.X + hX) && Uf(sol_e03.X) < Uf(sol_e03.X - hX)
 
 # --- Interactivo: barrido del área del tirante (factor sobre A_t de B-13)
 # y de la altura h del anclaje, con flexibilidad y con el motor de rigidez.
@@ -201,6 +214,7 @@ barrido_At = map(factores) do k
      delta = a.delta, delta_rel = a.delta / a.delta0,
      delta_matricial = -s.v_B, X_matricial = s.N_tirante)
 end
+Pcr = π^2 * d13.E * d13.I / (2d13.L)^2               # N
 alturas = [0.05, 0.1, 0.25, 0.5, 1.0, 1.5, 2.0]
 barrido_h = map(alturas) do hh
     a = tirante_flexibilidad(; d13..., h = hh)
@@ -208,9 +222,18 @@ barrido_h = map(alturas) do hh
     push!(condiciones, s.diagnostico.condicion)
     @assert cerca(-s.v_B, a.delta; rtol = 1e-8)
     @assert cerca(s.N_tirante, a.X; rtol = 1e-8)
-    (h = hh, alfa_deg = rad2deg(atan(hh, d13.L)), X = a.X, fraccion = a.fraccion,
-     delta_rel = a.delta / a.delta0, delta_matricial = -s.v_B)
+    (h = hh, alfa_deg = rad2deg(atan(hh, d13.L)), X = a.X, X_kN = a.X / 1e3, fraccion = a.fraccion,
+     delta_rel = a.delta / a.delta0, delta_matricial = -s.v_B,
+     N_brazo_kN = -a.X * a.c / 1e3, N_Pcr_pct = 100 * a.X * a.c / Pcr)
 end
+# Carga crítica de Euler del brazo como voladizo (K = 2, cota conservadora;
+# ficha de B-13, §2) y barrido fino de h para localizar el máximo de X.
+h_fino = range(0.05, 2.0; length = 391)
+X_fino = [tirante_flexibilidad(; d13..., h = hh).X for hh in h_fino]
+i_max = argmax(X_fino)
+@assert 1 < i_max < length(h_fino)               # máximo interior: X no es monótono en h
+N_Pcr_max_pct = maximum(100 * tirante_flexibilidad(; d13..., h = hh).X *
+                        tirante_flexibilidad(; d13..., h = hh).c / Pcr for hh in h_fino)
 doble = tirante_flexibilidad(; d13..., At = 2d13.At)
 
 # =====================================================================
@@ -218,8 +241,18 @@ doble = tirante_flexibilidad(; d13..., At = 2d13.At)
 # abierta; GH = r + 3·(anillos cerrados) − 3 − (liberaciones internas)… se
 # documentan en el texto; aquí solo los que se usan como respuesta.
 # =====================================================================
-gh = (voladizo = 0, empotrada_apoyada = 1, biempotrada = 3, continua_3_vanos = 2,
-      brazo_tirante = 1, portico_biempotrado = 3)
+#region grado
+# GH = r + 3c − 3 − e (r reacciones, c anillos cerrados, e ecuaciones de
+# condición). E03 se cuenta por piezas: 3 por pieza en lugar de 3 en total.
+grado(; r, c = 0, e = 0, piezas = 1) = r + 3c - 3piezas - e
+#endregion
+gh = (voladizo = grado(r = 3), empotrada_apoyada = grado(r = 4),
+      biempotrada = grado(r = 6), continua_3_vanos = grado(r = 5),
+      brazo_tirante = grado(r = 5 + 2, piezas = 2),      # 3 en A, 2 en C y 2 en la rótula B
+      portico_biempotrado = grado(r = 6),
+      portico_rotula = grado(r = 6, e = 1))
+@assert gh.empotrada_apoyada == 1 && gh.continua_3_vanos == 2 && gh.brazo_tirante == 1
+@assert gh.portico_biempotrado == 3 && gh.portico_rotula == 2
 
 # κ declarado para la reproducibilidad: el mayor de todas las resoluciones,
 # multiplicado por la amplificación P/F de las magnitudes de B-13 que se
@@ -247,6 +280,8 @@ documento = (
         k_BB = k_BB, m_emp_kNm = m_emp / 1e3,
         x = xs1, M_x = M.(xs1), V_x = V.(xs1),
         # errores típicos (diagnósticos «valor»)
+        M_A_reac_kNm = (w * L1^2 / 2 - X1 * L1) / 1e3,   # momento de reacción (antihorario +)
+        M_reac_voladizo_kNm = w * L1^2 / 2 / 1e3,        # error: reacción del voladizo sin B
         X_reparto_igual_kN = w * L1 / 2 / 1e3,   # error: repartir wL a partes iguales
         M_biapoyada_kNm = w * L1^2 / 8 / 1e3,    # error: tomar el máximo de la biapoyada
     ),
@@ -261,7 +296,7 @@ documento = (
         X_sin_acoplamiento_kN = -d0[1] / F[1, 1] / 1e3,   # error: ignorar f12
         reacciones_matricial_kN = [r3[gdl3[i, 2]] for i in 1:4] ./ 1e3,
         Kc = Kc, producto_Kc_F = producto,
-        error_producto = norm(producto - Matrix(1.0LinearAlgebra.I, 2, 2), Inf),
+        l_sobre_d0 = l / abs(d0[1]),            # la flecha ficticia de la base es l/…
     ),
     e03 = (
         clase = "SIN (datos de B-13); HIP (modelo); NUM (resultados)",
@@ -290,8 +325,16 @@ documento = (
         X_error_sen_kN = d13.P / 1e3,                               # error: X = P (sin proyectar)
         X_toda_carga_kN = d13.P / sol_e03.s / 1e3,                  # error: X sen α = P (el tirante lo recoge todo)
         fraccion_sin_proyectar_pct = 100 * sol_e03.X / d13.P,       # error: 100·X/P
+        Pcr_kN = Pcr / 1e3, N_Pcr_pct = 100 * sol_e03.X * sol_e03.c / Pcr,
+        N_Pcr_max_pct = N_Pcr_max_pct, h_Xmax = h_fino[i_max], X_max_kN = X_fino[i_max] / 1e3,
         doble_At_fraccion_pct = 100 * doble.fraccion,
         doble_At_delta_rel = doble.delta / doble.delta0,
+    ),
+    reproducibilidad = (
+        condicion_declarada = condicion,
+        condicion_max = maximum(condiciones),
+        amplificacion_P_F = amplificacion,
+        nota = "metadatos.condicion = 10·max(κ₂(K̃))·max(P/F), con K̃ la rigidez reducida escalada por su diagonal de cada resolución (viga de tres vanos, base y barridos de B-13) y F = P − X sen α (A_t × 100 da P/F ≈ 150). Solo fija la tolerancia de reproducibilidad del JSON (rtol = 100·κ·eps en comprobar_referencias.jl); no es el número de condición de ninguna matriz ni la tolerancia de verificación.",
     ),
     barrido_At = barrido_At,
     barrido_h = barrido_h,

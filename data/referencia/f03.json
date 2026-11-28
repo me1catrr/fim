@@ -8,7 +8,7 @@
     "julia": "1.12.3",
     "condicion": 82612.845994601,
     "huellas": {
-      "code/julia/referencia/generar_f03.jl": "sha256:dee1da154248e6f2faf3c2c72b35d582177378dcf5f320b70f1d3c8dde707fa6",
+      "code/julia/referencia/generar_f03.jl": "sha256:260231f9a77bcfd8da15cd4141259b4aee3107df7093bccf782b47b50923c847",
       "code/julia/FIM.jl/analiticas/b13_brazo_tirante.jl": "sha256:013d013d1bf4bc4a76562af1aa6802bf93b12bf99e7013ab87c346f13fec2fa0",
       "code/julia/FIM.jl/ejemplos/b13_brazo_tirante.jl": "sha256:a00133eb071e9885cf79c1ffb3691cff0f4f057c0210ddd6264f7f3389e31d21",
       "data/referencia/b11.json": "sha256:fdbfa4e1f2535e1d797f9051959db49c838dd44471500cb6193884bbde3cf29f",
@@ -86,7 +86,8 @@
     "biempotrada": 3,
     "continua_3_vanos": 2,
     "brazo_tirante": 1,
-    "portico_biempotrado": 3
+    "portico_biempotrado": 3,
+    "portico_rotula": 2
   },
   "pr1": {
     "clase": "SIN (datos de B-11); NUM (resultados)",
@@ -120,6 +121,8 @@
     "x": [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0],
     "M_x": [-5000.000000000002, -2187.500000000002, -1.8189894035458565e-12, 1562.4999999999982, 2499.999999999999, 2812.499999999999, 2499.9999999999995, 1562.4999999999998, 0.0],
     "V_x": [-12500.0, -10000.0, -7500.000000000001, -5000.000000000001, -2500.000000000001, -9.094947017729282e-13, 2499.999999999999, 4999.999999999999, 7499.999999999999],
+    "M_A_reac_kNm": 5.000000000000002,
+    "M_reac_voladizo_kNm": 20.0,
     "X_reparto_igual_kN": 10.0,
     "M_biapoyada_kNm": 5.0
   },
@@ -144,7 +147,7 @@
     "reacciones_matricial_kN": [8.0, 22.0, 22.0, 8.0],
     "Kc": [[1.0080000000000002e6, -882000.0], [-882000.0, 1.008e6]],
     "producto_Kc_F": [[1.0000000000000009, 8.881784197001252e-16], [0.0, 1.0]],
-    "error_producto": 8.881784197001252e-16
+    "l_sobre_d0": 34.36363636363637
   },
   "e03": {
     "clase": "SIN (datos de B-13); HIP (modelo); NUM (resultados)",
@@ -205,8 +208,19 @@
     "X_error_sen_kN": 5.0,
     "X_toda_carga_kN": 11.180339887498949,
     "fraccion_sin_proyectar_pct": 210.57203116675197,
+    "Pcr_kN": 518.1542310571913,
+    "N_Pcr_pct": 1.817425575733999,
+    "N_Pcr_max_pct": 4.465483204898087,
+    "h_Xmax": 0.215,
+    "X_max_kN": 23.271400903810605,
     "doble_At_fraccion_pct": 96.71639616834955,
     "doble_At_delta_rel": 0.03283603831650453
+  },
+  "reproducibilidad": {
+    "condicion_declarada": 82612.845994601,
+    "condicion_max": 53.8328157299972,
+    "amplificacion_P_F": 153.4618705604261,
+    "nota": "metadatos.condicion = 10·max(κ₂(K̃))·max(P/F), con K̃ la rigidez reducida escalada por su diagonal de cada resolución (viga de tres vanos, base y barridos de B-13) y F = P − X sen α (A_t × 100 da P/F ≈ 150). Solo fija la tolerancia de reproducibilidad del JSON (rtol = 100·κ·eps en comprobar_referencias.jl); no es el número de condición de ninguna matriz ni la tolerancia de verificación."
   },
   "barrido_At": [
     {
@@ -325,57 +339,78 @@
       "h": 0.05,
       "alfa_deg": 1.4320961841646465,
       "X": 10304.530831248861,
+      "X_kN": 10.304530831248861,
       "fraccion": 0.051506560870155566,
       "delta_rel": 0.9484934391298444,
-      "delta_matricial": 0.015055451414759438
+      "delta_matricial": 0.015055451414759438,
+      "N_brazo_kN": -10.30131217403111,
+      "N_Pcr_pct": 1.9880783667467736
     },
     {
       "h": 0.1,
       "alfa_deg": 2.862405226111748,
       "X": 17831.65714520176,
+      "X_kN": 17.83165714520176,
       "fraccion": 0.17809409279838087,
       "delta_rel": 0.821905907201619,
-      "delta_matricial": 0.013046125511136812
+      "delta_matricial": 0.013046125511136812,
+      "N_brazo_kN": -17.80940927983809,
+      "N_Pcr_pct": 3.4370865299124373
     },
     {
       "h": 0.25,
       "alfa_deg": 7.125016348901798,
       "X": 23021.098424514374,
+      "X_kN": 23.021098424514374,
       "fraccion": 0.571083166607337,
       "delta_rel": 0.42891683339266296,
-      "delta_matricial": 0.006808203704645439
+      "delta_matricial": 0.006808203704645439,
+      "N_brazo_kN": -22.843326664293482,
+      "N_Pcr_pct": 4.408595992294841
     },
     {
       "h": 0.5,
       "alfa_deg": 14.036243467926479,
       "X": 17190.608919424532,
+      "X_kN": 17.190608919424534,
       "fraccion": 0.8338670158055578,
       "delta_rel": 0.16613298419444217,
-      "delta_matricial": 0.002637031495149873
+      "delta_matricial": 0.002637031495149873,
+      "N_brazo_kN": -16.677340316111156,
+      "N_Pcr_pct": 3.2186054492085
     },
     {
       "h": 1.0,
       "alfa_deg": 26.56505117707799,
       "X": 10528.601558337597,
+      "X_kN": 10.528601558337597,
       "fraccion": 0.9417067516981235,
       "delta_rel": 0.05829324830187652,
-      "delta_matricial": 0.0009252896555853448
+      "delta_matricial": 0.0009252896555853448,
+      "N_brazo_kN": -9.417067516981234,
+      "N_Pcr_pct": 1.817425575733999
     },
     {
       "h": 1.5,
       "alfa_deg": 36.86989764584402,
       "X": 8032.98880736893,
+      "X_kN": 8.03298880736893,
       "fraccion": 0.9639586568842715,
       "delta_rel": 0.03604134311572852,
-      "delta_matricial": 0.0005720848113607715
+      "delta_matricial": 0.0005720848113607715,
+      "N_brazo_kN": -6.426391045895144,
+      "N_Pcr_pct": 1.2402467567973658
     },
     {
       "h": 2.0,
       "alfa_deg": 45.0,
       "X": 6866.552548233927,
+      "X_kN": 6.866552548233927,
       "fraccion": 0.9710771740459955,
       "delta_rel": 0.028922825954004475,
-      "delta_matricial": 0.00045909247546039206
+      "delta_matricial": 0.00045909247546039206,
+      "N_brazo_kN": -4.855385870229978,
+      "N_Pcr_pct": 0.9370541779275877
     }
   ]
 }

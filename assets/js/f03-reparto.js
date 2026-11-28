@@ -15,7 +15,7 @@ function positivo(nombre, v) {
 
 /**
  * Solución de E03 por flexibilidad (incógnita: esfuerzo del tirante X,
- * tracción positiva). Con At = 0 reproduce el voladizo de E02 (X = 0).
+ * tracción positiva). Con At = 0 reproduce el voladizo sin tirante de B-08 (X = 0).
  */
 export function reparto({ L, h, E, A, I, Et, At, P }) {
   positivo("L", L); positivo("h", h); positivo("E", E); positivo("A", A);
@@ -30,7 +30,7 @@ export function reparto({ L, h, E, A, I, Et, At, P }) {
   const d1P = (-P * s * L ** 3) / (3 * E * I);
   const X = Number.isFinite(ft) ? -d1P / f11 : 0; // f11·X + d1P = 0
   const F = P - X * s;                            // carga que se queda el brazo
-  const delta0 = (P * L ** 3) / (3 * E * I);      // E02: voladizo sin tirante
+  const delta0 = (P * L ** 3) / (3 * E * I);      // voladizo sin tirante (B-08)
   return {
     Lt, s, c, fb, fa, ft, f11, d1P, X, F,
     fraccion: (X * s) / P,
