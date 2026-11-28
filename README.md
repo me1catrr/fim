@@ -7,7 +7,9 @@ Máster Universitario en Ingeniería Industrial · Universidad de Córdoba.
 Profesor: Rafael Castro Triguero.
 
 Repositorio público: <https://github.com/me1catrr/fim>.
-**GitHub Pages no está activado.** `main` está protegida: solo admite
+**Sitio publicado en GitHub Pages:** <https://me1catrr.github.io/fim/>
+(desde el 2026-11-28; se actualiza solo al lanzar a mano la publicación).
+`main` está protegida: solo admite
 cambios por PR con la CI en verde ([`planificacion/proteccion-main.md`](planificacion/proteccion-main.md)).
 No sustituye a la guía docente oficial.
 
@@ -75,7 +77,7 @@ La asociación con las sesiones 1–5 y las dedicaciones son provisionales.
 fim/
 ├── .github/workflows/
 │   ├── pruebas.yml                 # pruebas en cada push (sin despliegue)
-│   └── publish.yml                 # publicación manual y bloqueada (ENABLE_PAGES)
+│   └── publish.yml                 # publicación manual en Pages (ENABLE_PAGES)
 ├── AGENTS.md · CLAUDE.md · README.md · LICENSE · LICENSE-CONTENIDO · CITATION.cff
 ├── _quarto.yml · _quarto-pruebas.yml · _versiones.yml · index.qmd   # portada y estado de capítulos
 ├── _extensions/fim/                # cajas, código, ejercicios, cifras, estado, fotos
@@ -159,23 +161,25 @@ de cada componente en
 commit, archivo, licencia y cambios). FIM es autónomo: no depende de esos
 repositorios en tiempo de construcción ni de ejecución.
 
-## Publicación futura: desactivada
+## Publicación en GitHub Pages
 
-`.github/workflows/publish.yml` contiene el workflow de publicación,
-**bloqueado por condición**: solo admite ejecución manual
-(`workflow_dispatch`), desde `main` y con la variable de repositorio
-`ENABLE_PAGES` igual a `true`. Si la variable no existe o tiene otro valor,
-ambos trabajos se omiten. No hay disparador por push ni por pull request. No
-se ha habilitado la variable. Con autorización expresa, habrá que:
+Activada el 2026-11-28 por autorización expresa del profesor:
+<https://me1catrr.github.io/fim/>.
 
-1. Revisar materiales, permisos y licencias antes de publicar el HTML.
-2. Revisar el workflow y configurar Pages con origen GitHub Actions.
-3. Crear la variable de repositorio `ENABLE_PAGES` con valor `true` en
-   Settings → Secrets and variables → Actions → Variables.
-4. Lanzar manualmente el workflow desde `main` y revisar el sitio resultante.
-
-Para volver a bloquear futuras publicaciones, eliminar la variable o cambiarla
-a `false`; esto no retira un sitio que ya se haya publicado.
+- **Configuración:** Pages con origen GitHub Actions y la variable de
+  repositorio `ENABLE_PAGES = true`.
+- **Funcionamiento:** `.github/workflows/publish.yml` solo admite ejecución
+  manual (`workflow_dispatch`) desde `main`. No hay disparador por push ni
+  por pull request. Antes de desplegar repite la batería (Python, JS,
+  temario, microevaluación, navegador) y valida el sitio con `check_site.py`.
+- **Qué no se publica:**
+  - las fotografías de La Africana (se muestra su alternativa textual);
+  - `planificacion/`;
+  - `privado/`.
+- **Publicar una versión nueva:** Actions → «Publicar libro en GitHub Pages»
+  → Run workflow, desde `main`.
+- **Dejar de publicar:** poner `ENABLE_PAGES` a `false`. Esto no retira el
+  sitio ya publicado; para eso hay que desactivar Pages en Settings → Pages.
 
 ## Licencias
 

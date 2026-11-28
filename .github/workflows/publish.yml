@@ -1,6 +1,6 @@
-# PUBLICACIÓN DESACTIVADA: requiere ENABLE_PAGES = "true" en las variables
-# del repositorio y ejecución manual desde main. Si falta la variable, se omite.
-# No habilitar la variable ni configurar Pages sin autorización expresa.
+# Publicación en GitHub Pages, activada el 2026-11-28 por autorización expresa
+# del profesor. Requiere ENABLE_PAGES = "true" y ejecución manual desde main;
+# si falta la variable, se omite. Cada publicación necesita autorización.
 name: Publicar libro en GitHub Pages
 
 on:

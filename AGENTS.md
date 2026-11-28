@@ -417,10 +417,17 @@ científicos separados.
   soliciten**. No sobrescribir trabajo ni reescribir historia.
 - No hacer push, publicar, activar workflows ni desplegar sin autorización
   expresa.
-- GitHub Pages no está activado. `.github/workflows/publish.yml` solo admite
-  ejecución manual desde `main` y bloquea ambos trabajos salvo que la variable
-  `ENABLE_PAGES` sea exactamente `true`. No quitar estas condiciones, habilitar
-  la variable ni configurar Pages sin permiso expreso.
+- **GitHub Pages está activado** desde el 2026-11-28, por autorización expresa
+  del profesor: <https://me1catrr.github.io/fim/>.
+  - Origen: GitHub Actions; variable `ENABLE_PAGES = true`.
+  - `.github/workflows/publish.yml` solo admite ejecución manual desde `main`,
+    repite toda la batería y valida el sitio antes de desplegar.
+  - Cada publicación nueva requiere autorización expresa: no lanzar el
+    workflow por iniciativa propia ni quitar sus condiciones.
+  - Para dejar de publicar: `ENABLE_PAGES = false` (no retira el sitio ya
+    publicado; para eso, desactivar Pages en Settings).
+- `main` está protegida (ruleset «Proteger main»): PR obligatorio y CI en
+  verde; sin force-push ni borrado (`planificacion/proteccion-main.md`).
 - Licencias **confirmadas por el propietario (2026-11-28)**:
   - `LICENSE`: MIT para el código propio (Julia, Python, JavaScript/TypeScript,
     Lua, Lean 4).
