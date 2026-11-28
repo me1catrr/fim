@@ -27,6 +27,7 @@ include("topologia.jl")
 include("resolucion.jl")
 include("esfuerzos.jl")
 include("verificacion.jl")
+include("sistemas.jl")
 
 # Referencias JSON (ADR-002)
 export escribir_referencia, leer_referencia, diferencias_referencia, CONVENCIONES
@@ -43,6 +44,8 @@ export resolver, diagnosticar_rigidez, identificar_modo, MecanismoError
 export esfuerzos_barra2d, esfuerzos_viga2d
 # Verificación
 export concuerda, cota_residuo, rtol_resolucion
+# Sistemas de referencia (ADR-012)
+export coordenadas_2d, coordenadas_fisicas, desplazamientos_2d, desplazamientos_fisicos
 
 # Tensiones, deformaciones y constitutivas (F01, N1b; ADR-011)
 export es_tensor_simetrico, vector_unitario, vector_tension, componentes_plano,

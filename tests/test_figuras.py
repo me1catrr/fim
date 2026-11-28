@@ -192,6 +192,7 @@ class BibliotecaSimbolos(unittest.TestCase):
         "fim-m-carga", "fim-m-reaccion", "fim-m-esfuerzo", "fim-m-desplazamiento", "fim-m-eje",
         "fim-m-cota", "fim-m-trazo", "fim-p-carga-distribuida",
     }
+    ESPERADOS = ESPERADOS | {"fim-s-muelle-giro"}  # E04: rigidez a torsión k_φ
 
     def test_xml_ids_y_colores(self):
         texto = self.RUTA.read_text(encoding="utf-8")
