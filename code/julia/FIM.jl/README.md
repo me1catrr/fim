@@ -38,8 +38,9 @@ de `HEAD` (ADR-002).
 | `src/sistemas.jl` | `coordenadas_2d`, `coordenadas_fisicas`, `desplazamientos_2d`, `desplazamientos_fisicos` (ADR-012: X₂D = −z, Y₂D = y, φ = θ_x) |
 | `analiticas/` | Soluciones analíticas **independientes del motor** (no cargan `FIM`) |
 | `ejemplos/` | Casos resueltos con la API, probados y aptos para el shortcode `codigo` |
+| `ejemplos/referencias_calfem.jl` | Contraste con las salidas de calfem-python 3.6.16 guardadas en `data/externos/calfem/` (B-07, B-24); CALFEM no es dependencia |
 | `scripts/comprobar_referencias.jl` | Reproducibilidad de los JSON (lo ejecuta la CI) |
-| `test/` | Infraestructura, tensiones (propuesta F01, signos y unidades), elementos, resolución, esfuerzos, B-13, benchmarks básicos (B-01, B-03, B-04, B-06, B-08) con cargas distribuidas (B-05, B-09 a B-12), pórtico (B-14) y sistemas de ADR-012 (B-21 a B-23) |
+| `test/` | Infraestructura, tensiones (propuesta F01, signos y unidades), elementos, resolución, esfuerzos, B-13, benchmarks básicos (B-01, B-03, B-04, B-06, B-08) con cargas distribuidas (B-05, B-09 a B-12), pórtico (B-14), sistemas de ADR-012 (B-21 a B-23) y contraste con CALFEM (B-07, B-24) |
 
 ## Correspondencia con CALFEM (ADR-011)
 
