@@ -27,7 +27,7 @@ export escribir_referencia, leer_referencia, diferencias_referencia,
        CONVENCIONES
 
 # Tensiones, deformaciones y constitutivas (F01, N1b; ADR-011)
-export es_simetrica, normalizar, vector_tension, componentes_plano,
+export es_tensor_simetrico, vector_unitario, vector_tension, componentes_plano,
        matriz_rotacion_ejes, es_ortogonal, rotar_tensor,
        principales, principales_cubica, invariantes, esferico_desviador,
        circulos_mohr, tau_max,

@@ -3,7 +3,8 @@
 # Pruebas de la propuesta F01 `TensionesF01` (me1catrr/fim, PR #3, commit
 # 50cbdfe5e83e321bdaf2f5d847511f514047188c, test/runtests.jl), integradas sin
 # cambios en las comprobaciones: solo cambian `using TensionesF01` por las
-# funciones exportadas de FIM, la ruta del fuente y el nombre del testset.
+# funciones exportadas de FIM, la ruta del fuente, el nombre del testset y
+# `normalizar` → `vector_unitario` (renombrada en la revisión de N1b, H-11).
 # Los tests de signos y unidades que exige el contrato N1b están en
 # test_tensiones_signos.jl.
 #
@@ -186,7 +187,7 @@ const MPa = 1e6
         r = componentes_plano(σA, [1, 2, 2])
         @test cerca(r.sigma_n, 280 / 9 * MPa)
         @test cerca(r.tau, 200sqrt(2) / 9 * MPa)
-        @test abs(dot(r.tau_vec, normalizar([1, 2, 2]))) <= 1e-12 * MPa
+        @test abs(dot(r.tau_vec, vector_unitario([1, 2, 2]))) <= 1e-12 * MPa
         # Mohr
         c = circulos_mohr(p.valores)
         @test cerca(c.r13, 50MPa; atol = 1e-6)

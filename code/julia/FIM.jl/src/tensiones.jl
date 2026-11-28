@@ -31,19 +31,35 @@
 # - Integrado de la propuesta de la línea F01 `TensionesF01` (me1catrr/fim,
 #   PR #3, rama feat/f01-propuesta-tensiones, commit
 #   50cbdfe5e83e321bdaf2f5d847511f514047188c,
-#   code/julia/propuestas/f01/src/TensionesF01.jl), sin cambios en el código
-#   de las funciones; se suprimen el módulo propio y sus exportaciones, que
-#   pasan a FIM.
+#   code/julia/propuestas/f01/src/TensionesF01.jl). En la integración
+#   (165ad06) el código de las funciones no cambió; se suprimieron el módulo
+#   propio y sus exportaciones, que pasan a FIM. Los cambios posteriores de
+#   la revisión se enumeran más abajo.
 # - Las funciones del tensor de tensiones de esa propuesta se adaptaron de
 #   me1catrr/resistencia, commit 3b2d487a5d065c80adf300a224f02261cb1ee3df,
 #   Resistencia.jl/src/Tensiones.jl (MIT, © 2026 Rafael Castro Triguero):
 #   SI en lugar de MPa·mm y nombres de ADR-011.
-# - Las tolerancias internas (`rtol = 1e-12` en `es_simetrica` y
-#   `es_ortogonal`, 1e-12 en la ortogonalidad de `distorsion_angular`) son
-#   umbrales de validación de entradas, no tolerancias de verificación: son
-#   relativas a la mayor componente (o absolutas sobre vectores unitarios) y
-#   dejan pasar el redondeo de unas pocas operaciones (≈ 10·eps ≈ 2·10⁻¹⁵)
-#   con un margen de ≈ 450.
+# - Cambios de la línea Núcleo tras la revisión científica de N1b (#6):
+#   `es_simetrica` → `es_tensor_simetrico` y `normalizar` → `vector_unitario`
+#   (nombres específicos, H-11); `es_ortogonal(Q; atol)` en lugar de `rtol`
+#   (la tolerancia es absoluta, H-12); mensajes de `comprobar_elasticas` para
+#   ν = 1/2 y ν > 1/2 (H-01); validación de entradas en las funciones fuera
+#   del plano y de Voigt (H-06); unidades en los docstrings (H-08).
+#
+# Tolerancias internas (H-09). Son umbrales de validación de entradas o de
+# decisión, no tolerancias de verificación:
+# - `es_tensor_simetrico(A; rtol = 1e-12)`: |A − Aᵀ|máx ≤ rtol·|A|máx,
+#   relativa a la mayor componente;
+# - `es_ortogonal(Q; atol = 1e-12)`: |Q Qᵀ − I|máx ≤ atol, absoluta porque
+#   Q Qᵀ − I es adimensional y de orden 1;
+# - `distorsion_angular`: |n̂·m̂| ≤ 1e-12 entre vectores unitarios;
+# - `principales`: una componente de un vector propio unitario se toma como
+#   no nula si |vᵢ| > 1e-12 (para fijar el signo del vector);
+# - `principales_cubica`: si J₂ ≤ 1e-28·escala² (√J₂ ≤ 10⁻¹⁴·escala, con
+#   escala la mayor componente de A), el desviador es ruido de redondeo y el
+#   tensor se trata como esférico.
+# Todas dejan pasar el redondeo de unas pocas operaciones (≈ 10·eps ≈
+# 2·10⁻¹⁵) con un margen de ≈ 450, y rechazan errores reales de datos.
 
 using LinearAlgebra
 
@@ -52,13 +68,13 @@ using LinearAlgebra
 # ---------------------------------------------------------------------------
 
 """
-    es_simetrica(A; rtol = 1e-12) -> Bool
+    es_tensor_simetrico(A; rtol = 1e-12) -> Bool
 
-¿`A` es 3×3 y simétrica? La tolerancia es relativa a la mayor componente
-(sin suelo absoluto): vale igual para tensiones en Pa (≈ 10⁸) que para
-deformaciones (≈ 10⁻³).
+¿`A` es un tensor de 2.º orden 3×3 simétrico? La tolerancia es relativa a la
+mayor componente (sin suelo absoluto): vale igual para tensiones en Pa
+(≈ 10⁸) que para deformaciones (adimensionales, ≈ 10⁻³).
 """
-function es_simetrica(A::AbstractMatrix; rtol = 1e-12)
+function es_tensor_simetrico(A::AbstractMatrix; rtol = 1e-12)
     size(A) == (3, 3) || return false
     escala = maximum(abs, A)
     escala == 0 && return true
@@ -66,11 +82,12 @@ function es_simetrica(A::AbstractMatrix; rtol = 1e-12)
 end
 
 """
-    normalizar(n) -> n̂
+    vector_unitario(n) -> n̂
 
-Vector unitario de `n` (3 componentes). Falla con un mensaje si `n` es nulo.
+Vector unitario (adimensional) de la dirección `n` (3 componentes, en
+cualquier unidad). Falla con un mensaje si `n` es nulo.
 """
-function normalizar(n::AbstractVector)
+function vector_unitario(n::AbstractVector)
     length(n) == 3 || throw(ArgumentError("la normal debe tener 3 componentes"))
     m = norm(n)
     m > 0 || throw(ArgumentError("la normal no puede ser el vector nulo"))
@@ -85,8 +102,8 @@ Vector tensión (Pa) sobre el plano de normal `n` (no hace falta que sea
 unitaria): fórmula de Cauchy `t = σ n̂`.
 """
 function vector_tension(σ::AbstractMatrix, n::AbstractVector)
-    es_simetrica(σ) || throw(ArgumentError("σ debe ser simétrica (sin pares distribuidos)"))
-    return σ * normalizar(n)
+    es_tensor_simetrico(σ) || throw(ArgumentError("σ debe ser simétrica (sin pares distribuidos)"))
+    return σ * vector_unitario(n)
 end
 
 """
@@ -96,7 +113,7 @@ Descompone `t = σ n̂` en la componente normal `sigma_n = t·n̂` (positiva a
 tracción) y la tangencial `tau_vec = t − sigma_n n̂`, de módulo `tau ≥ 0`. Pa.
 """
 function componentes_plano(σ::AbstractMatrix, n::AbstractVector)
-    n̂ = normalizar(n)
+    n̂ = vector_unitario(n)
     t = vector_tension(σ, n̂)
     σn = dot(t, n̂)
     τvec = t - σn * n̂
@@ -107,21 +124,28 @@ end
 """
     matriz_rotacion_ejes(eje, θ) -> Q
 
-`Q` para **girar los ejes** un ángulo `θ` (rad) alrededor de `eje` (regla de
-la mano derecha). Las filas de `Q` son los nuevos ejes en la base antigua.
+`Q` (adimensional) para **girar los ejes** un ángulo `θ` (rad) alrededor de
+`eje` (regla de la mano derecha). Las filas de `Q` son los nuevos ejes en la
+base antigua.
 Para `eje = (0, 0, 1)`: `Q = [c s 0; −s c 0; 0 0 1]`.
 """
 function matriz_rotacion_ejes(eje::AbstractVector, θ::Real)
-    k = normalizar(eje)
+    k = vector_unitario(eje)
     K = [0 -k[3] k[2]; k[3] 0 -k[1]; -k[2] k[1] 0]
     R = cos(θ) * I + sin(θ) * K + (1 - cos(θ)) * (k * k')   # rotación activa (Rodrigues)
     return Matrix(R')                                        # Q = Rᵀ
 end
 
-"""¿`Q` es ortogonal (`Q Qᵀ = I`)? Con `propia = true` exige además `det Q = +1`."""
-function es_ortogonal(Q::AbstractMatrix; rtol = 1e-12, propia = false)
+"""
+    es_ortogonal(Q; atol = 1e-12, propia = false) -> Bool
+
+¿`Q` (3×3, adimensional) es ortogonal, |Q Qᵀ − I|máx ≤ `atol`? La tolerancia
+es absoluta porque Q Qᵀ − I es adimensional y de orden 1. Con
+`propia = true` exige además `det Q = +1` (rotación, sin reflexión).
+"""
+function es_ortogonal(Q::AbstractMatrix; atol = 1e-12, propia = false)
     size(Q) == (3, 3) || return false
-    ok = maximum(abs, Q * Q' - I) <= rtol
+    ok = maximum(abs, Q * Q' - I) <= atol
     return propia ? (ok && det(Q) > 0) : ok
 end
 
@@ -129,7 +153,8 @@ end
     rotar_tensor(A, Q) -> A'
 
 Componentes del tensor simétrico de 2.º orden `A` (tensiones o deformaciones)
-en la base cuyas filas son las de `Q`: `A' = Q A Qᵀ`.
+en la base cuyas filas son las de `Q`: `A' = Q A Qᵀ`, en las mismas unidades
+que `A` (Pa o adimensional).
 """
 function rotar_tensor(A::AbstractMatrix, Q::AbstractMatrix)
     es_ortogonal(Q) || throw(ArgumentError("Q no es ortogonal"))
@@ -144,11 +169,12 @@ Valores principales `λ₁ ≥ λ₂ ≥ λ₃` del tensor simétrico `A` (tensi
 o deformaciones) y sus direcciones (columnas unitarias de `vectores`).
 Convenio de signo: `v₁` y `v₂` con su primera componente no nula positiva y
 `v₃ = v₁ × v₂` (base dextrógira, `det = +1`). `Q = vectoresᵀ` cumple
-`Q A Qᵀ = diag(valores)`. Con valores repetidos, las direcciones de ese
-subespacio no son únicas.
+`Q A Qᵀ = diag(valores)`. Los valores tienen las unidades de `A` (Pa o
+adimensional) y los vectores son adimensionales. Con valores repetidos, las
+direcciones de ese subespacio no son únicas.
 """
 function principales(A::AbstractMatrix)
-    es_simetrica(A) || throw(ArgumentError("el tensor debe ser simétrico"))
+    es_tensor_simetrico(A) || throw(ArgumentError("el tensor debe ser simétrico"))
     F = eigen(Symmetric(Matrix{Float64}(A)))
     orden = sortperm(F.values; rev = true)
     λ = F.values[orden]
@@ -190,7 +216,8 @@ end
     invariantes(A) -> (I1, I2, I3)
 
 `I1 = tr A`, `I2 = ½[(tr A)² − tr(A²)]`, `I3 = det A`: coeficientes de
-`λ³ − I1 λ² + I2 λ − I3 = 0`. No dependen de los ejes.
+`λ³ − I1 λ² + I2 λ − I3 = 0`. No dependen de los ejes. Para tensiones, en
+Pa, Pa² y Pa³; para deformaciones, adimensionales.
 """
 function invariantes(A::AbstractMatrix)
     I1 = tr(A)
@@ -203,7 +230,8 @@ end
     esferico_desviador(A) -> (media, desviador, J2, J3)
 
 Parte esférica `media = tr A / 3`, desviador `S = A − media·I` y sus
-invariantes `J2 = ½ S:S`, `J3 = det S`.
+invariantes `J2 = ½ S:S`, `J3 = det S` (unidades de `A`, al cuadrado y al
+cubo).
 """
 function esferico_desviador(A::AbstractMatrix)
     m = tr(A) / 3
@@ -229,7 +257,7 @@ function circulos_mohr(λ::AbstractVector)
             c23 = (s2 + s3) / 2, r23 = (s2 - s3) / 2)
 end
 
-"""Tensión tangencial máxima absoluta `(λ₁ − λ₃)/2`: radio del círculo grande."""
+"""Tensión tangencial máxima absoluta `(λ₁ − λ₃)/2` (Pa): radio del círculo grande."""
 tau_max(λ::AbstractVector) = (λ[1] - λ[3]) / 2
 # endregion mohr
 
@@ -264,11 +292,11 @@ end
 """
     alargamiento_unitario(ε, n) -> ε_n
 
-Alargamiento unitario de una fibra de dirección `n`: `ε_n = n̂ᵀ ε n̂`
-(positivo si se alarga).
+Alargamiento unitario (adimensional) de una fibra de dirección `n`:
+`ε_n = n̂ᵀ ε n̂` (positivo si se alarga).
 """
 alargamiento_unitario(ε::AbstractMatrix, n::AbstractVector) =
-    (n̂ = normalizar(n); dot(n̂, ε * n̂))
+    (n̂ = vector_unitario(n); dot(n̂, ε * n̂))
 
 """
     distorsion_angular(ε, n, m) -> γ_nm
@@ -277,7 +305,7 @@ Distorsión angular **ingenieril** entre dos fibras ortogonales `n` y `m`:
 `γ = 2 n̂ᵀ ε m̂` (rad), positiva si el ángulo recto entre ellas disminuye.
 """
 function distorsion_angular(ε::AbstractMatrix, n::AbstractVector, m::AbstractVector)
-    n̂, m̂ = normalizar(n), normalizar(m)
+    n̂, m̂ = vector_unitario(n), vector_unitario(m)
     abs(dot(n̂, m̂)) <= 1e-12 || throw(ArgumentError("n y m deben ser ortogonales"))
     return 2 * dot(n̂, ε * m̂)
 end
@@ -285,7 +313,8 @@ end
 """
     deformacion_volumetrica(ε) -> e
 
-Variación unitaria de volumen en pequeñas deformaciones: `e = tr ε`.
+Variación unitaria de volumen (adimensional) en pequeñas deformaciones:
+`e = tr ε`.
 """
 deformacion_volumetrica(ε::AbstractMatrix) = tr(ε)
 # endregion deformaciones
@@ -295,7 +324,8 @@ deformacion_volumetrica(ε::AbstractMatrix) = tr(ε)
 
 Roseta rectangular de tres galgas a 0°, 45° y 90° del eje x, en una superficie
 plana. Cada galga mide `ε(θ) = εx cos²θ + εy sen²θ + γxy senθ cosθ`, luego
-`εx = ε_a`, `εy = ε_c`, `γxy = 2 ε_b − ε_a − ε_c`.
+`εx = ε_a`, `εy = ε_c`, `γxy = 2 ε_b − ε_a − ε_c` (todo adimensional; γ en
+rad).
 """
 function deformaciones_roseta_rectangular(ε_a::Real, ε_b::Real, ε_c::Real)
     return (eps_x = float(ε_a), eps_y = float(ε_c), gamma_xy = 2 * ε_b - ε_a - ε_c)
@@ -310,9 +340,13 @@ end
     comprobar_elasticas(E, nu)
 
 Comprueba los datos de un material isótropo y explica el error. `E` en Pa,
-con `E > 0`; `−1 < nu < 1/2`, para que la energía de deformación sea definida
-positiva. Si `E < 1` y `nu > 1`, lo más probable es que se hayan
-intercambiado los argumentos.
+con `E > 0`; `−1 < nu < 1/2` (adimensional), para que la energía de
+deformación sea definida positiva (G > 0 y K > 0). Si `E < 1` y `nu > 1`, lo
+más probable es que se hayan intercambiado los argumentos.
+
+La cota sobre ν es una propiedad del **material** y se exige en cualquier
+estado (también en tensión plana, aunque allí D sea finita con ν = 1/2): el
+mismo material, sometido a una presión hidrostática, debe tener K > 0.
 """
 function comprobar_elasticas(E::Real, nu::Real)
     if E < 1 && nu > 1
@@ -320,9 +354,23 @@ function comprobar_elasticas(E::Real, nu::Real)
                             "El orden es (E, ν), con E en Pa y ν adimensional"))
     end
     E > 0 || throw(ArgumentError("E = $E Pa: el módulo de elasticidad debe ser positivo"))
-    -1 < nu < 0.5 || throw(ArgumentError(
-        "ν = $nu fuera de (−1, 1/2): con ν ≥ 1/2 el material sería incompresible " *
-        "(λ y K infinitos) y con ν ≤ −1 la energía de deformación no sería positiva"))
+    _comprobar_nu(nu)
+    return nothing
+end
+
+function _comprobar_nu(nu::Real)
+    if nu == 0.5
+        throw(ArgumentError("ν = 1/2: material incompresible (K = E/(3(1 − 2ν)) y λ infinitos). " *
+                            "La elasticidad lineal en desplazamientos no lo admite; con ν → 1/2 " *
+                            "aparece el bloqueo volumétrico. Use ν < 1/2."))
+    elseif nu > 0.5
+        throw(ArgumentError("ν = $nu > 1/2: K = E/(3(1 − 2ν)) < 0, el material no sería estable " *
+                            "(una dilatación volumétrica liberaría energía). Use −1 < ν < 1/2. " *
+                            "La cota es del material y vale también en tensión plana."))
+    elseif !(nu > -1)
+        throw(ArgumentError("ν = $nu ≤ −1: G = E/(2(1 + ν)) ≤ 0 y la energía de deformación no sería " *
+                            "positiva. Use −1 < ν < 1/2."))
+    end
     return nothing
 end
 
@@ -342,7 +390,11 @@ end
 """Módulo de cortante `G = E / (2(1 + ν))` (Pa)."""
 modulo_cortante(E::Real, nu::Real) = constantes_lame(E, nu).mu
 
-"""Módulo de compresibilidad `K = E / (3(1 − 2ν))` (Pa): `p = −K tr ε`."""
+"""
+Módulo de compresibilidad `K = E / (3(1 − 2ν))` (Pa): `p = −K tr ε`, con
+`p = −tr σ / 3` la presión media (Pa, positiva en compresión) y `tr ε` la
+variación unitaria de volumen (adimensional).
+"""
 function modulo_volumetrico(E::Real, nu::Real)
     comprobar_elasticas(E, nu)
     return E / (3 * (1 - 2nu))
@@ -351,8 +403,8 @@ end
 """
     modulos_desde_lame(lambda, mu) -> (E, nu)
 
-Operación inversa de `constantes_lame`: `E = μ(3λ + 2μ)/(λ + μ)`,
-`ν = λ / (2(λ + μ))`.
+Operación inversa de `constantes_lame`: `E = μ(3λ + 2μ)/(λ + μ)` (Pa),
+`ν = λ / (2(λ + μ))` (adimensional), con `λ` y `μ` en Pa.
 """
 function modulos_desde_lame(λ::Real, μ::Real)
     μ > 0 || throw(ArgumentError("μ = $μ Pa: el módulo de cortante debe ser positivo"))
@@ -368,7 +420,7 @@ end
 Hooke generalizada en forma de Lamé (3D, Pa): `σ = λ tr(ε) I + 2μ ε`.
 """
 function tension_desde_deformacion(ε::AbstractMatrix, E::Real, nu::Real)
-    es_simetrica(ε) || throw(ArgumentError("ε debe ser simétrico"))
+    es_tensor_simetrico(ε) || throw(ArgumentError("ε debe ser simétrico"))
     λ, μ = constantes_lame(E, nu)
     return λ * tr(ε) * Matrix(1.0I, 3, 3) + 2μ * ε
 end
@@ -376,10 +428,11 @@ end
 """
     deformacion_desde_tension(σ, E, nu) -> ε
 
-Forma inversa (flexibilidad): `ε = ((1 + ν) σ − ν tr(σ) I) / E`.
+Forma inversa (flexibilidad): `ε = ((1 + ν) σ − ν tr(σ) I) / E`, con `σ` y
+`E` en Pa y `ε` adimensional.
 """
 function deformacion_desde_tension(σ::AbstractMatrix, E::Real, nu::Real)
-    es_simetrica(σ) || throw(ArgumentError("σ debe ser simétrico"))
+    es_tensor_simetrico(σ) || throw(ArgumentError("σ debe ser simétrico"))
     comprobar_elasticas(E, nu)
     return ((1 + nu) * σ - nu * tr(σ) * Matrix(1.0I, 3, 3)) / E
 end
@@ -389,15 +442,22 @@ end
     voigt_deformacion(ε) -> [εx, εy, εz, γxy, γxz, γyz]
 
 Notación de Voigt con distorsiones **ingenieriles** (`γ = 2 εᵢⱼ`).
+`ε` es un tensor simétrico 3×3 (adimensional); γ en rad.
 """
-voigt_deformacion(ε::AbstractMatrix) =
-    [ε[1, 1], ε[2, 2], ε[3, 3], 2ε[1, 2], 2ε[1, 3], 2ε[2, 3]]
+function voigt_deformacion(ε::AbstractMatrix)
+    es_tensor_simetrico(ε) || throw(ArgumentError("ε debe ser un tensor simétrico 3×3"))
+    return [ε[1, 1], ε[2, 2], ε[3, 3], 2ε[1, 2], 2ε[1, 3], 2ε[2, 3]]
+end
 
 """
     voigt_tension(σ) -> [σx, σy, σz, τxy, τxz, τyz]
+
+`σ` es un tensor simétrico 3×3 en Pa; el resultado, en Pa.
 """
-voigt_tension(σ::AbstractMatrix) =
-    [σ[1, 1], σ[2, 2], σ[3, 3], σ[1, 2], σ[1, 3], σ[2, 3]]
+function voigt_tension(σ::AbstractMatrix)
+    es_tensor_simetrico(σ) || throw(ArgumentError("σ debe ser un tensor simétrico 3×3"))
+    return [σ[1, 1], σ[2, 2], σ[3, 3], σ[1, 2], σ[1, 3], σ[2, 3]]
+end
 
 # region matriz_constitutiva
 """
@@ -450,16 +510,24 @@ end
     deformacion_z_tension_plana(eps_x, eps_y, nu) -> eps_z
 
 En tensión plana (σz = 0) la lámina cambia de espesor:
-`εz = −ν (εx + εy) / (1 − ν)`.
+`εz = −ν (εx + εy) / (1 − ν)` (deformaciones adimensionales). Exige
+−1 < ν < 1/2.
 """
-deformacion_z_tension_plana(εx::Real, εy::Real, nu::Real) = -nu * (εx + εy) / (1 - nu)
+function deformacion_z_tension_plana(εx::Real, εy::Real, nu::Real)
+    _comprobar_nu(nu)
+    return -nu * (εx + εy) / (1 - nu)
+end
 
 """
     tension_z_deformacion_plana(sigma_x, sigma_y, nu) -> sigma_z
 
 En deformación plana (εz = 0) aparece la tensión `σz = ν (σx + σy)` (Pa).
+Exige −1 < ν < 1/2.
 """
-tension_z_deformacion_plana(σx::Real, σy::Real, nu::Real) = nu * (σx + σy)
+function tension_z_deformacion_plana(σx::Real, σy::Real, nu::Real)
+    _comprobar_nu(nu)
+    return nu * (σx + σy)
+end
 
 """
     tensor_estado_plano(tipo, eps_plano, E, nu) -> (sigma, eps)
@@ -490,8 +558,10 @@ end
     densidad_energia(σ, ε) -> W
 
 Densidad de energía de deformación (J/m³ = Pa) en régimen elástico lineal:
-`W = ½ σ:ε = ½ Σᵢⱼ σᵢⱼ εᵢⱼ`. Es positiva para toda ε ≠ 0 si E > 0 y
-−1 < ν < 1/2.
+`W = ½ σ:ε = ½ Σᵢⱼ σᵢⱼ εᵢⱼ`, con σ en Pa y ε adimensional. Es positiva para
+toda ε ≠ 0 **solo si σ y ε están relacionadas por la ley constitutiva**
+(σ = D ε) de un material con E > 0 y −1 < ν < 1/2; con una pareja σ, ε
+cualquiera, σ:ε puede tener cualquier signo.
 """
 function densidad_energia(σ::AbstractMatrix, ε::AbstractMatrix)
     size(σ) == size(ε) == (3, 3) || throw(ArgumentError("σ y ε deben ser 3×3"))
