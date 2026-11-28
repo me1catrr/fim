@@ -122,6 +122,16 @@ class Navegacion(unittest.TestCase):
                 uid = re.match(r"chapters/(f0\d)-", ruta).group(1).upper()
                 self.assertIn(uid, ORDEN_PARTES[parte], f"{uid} no va en «{parte}»")
 
+    def test_cada_capitulo_con_pagina_esta_en_su_parte(self):
+        lista = capitulos_del_libro()
+        for indice in sorted((RAIZ / "chapters").glob("f0*/index.qmd")):
+            ruta = str(indice.relative_to(RAIZ))
+            uid = indice.parent.name[:3].upper()
+            partes = [p for p, r in lista if r == ruta]
+            self.assertEqual(len(partes), 1, f"{ruta} debe estar una vez en book.chapters")
+            self.assertIsNotNone(partes[0], f"{ruta} debe ir dentro de una parte")
+            self.assertIn(uid, ORDEN_PARTES[partes[0]], f"{uid} no va en «{partes[0]}»")
+
     def test_enlaces_abrir_del_libro_publicado(self):
         indice = RAIZ / "_book" / "index.html"
         if not indice.is_file():
@@ -143,6 +153,12 @@ class TemarioEnPortada(unittest.TestCase):
         texto = (RAIZ / "index.qmd").read_text(encoding="utf-8")
         sin_shortcodes = re.sub(r"\{\{<[^>]*>\}\}", "", texto)
         self.assertNotRegex(sin_shortcodes, r"\d+\s*(h|min)\b[^\n]{0,20}(antes|después|autónomas|presenciales)")
+        palabras = r"\b(un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|veinte|treinta|cincuenta)\b"
+        self.assertNotRegex(sin_shortcodes.lower(), palabras + r"\s+(sesiones|horas|minutos|h)\b",
+                            "duraciones escritas en palabras: deben salir de temario.toml")
+        self.assertNotRegex(sin_shortcodes, r"\(en grupo\)|· (individual|en grupo)\]", "la modalidad sale de temario.toml")
+        for k in range(6):
+            self.assertIn(f"{{{{< temario F0{k} modalidad >}}}}", texto)
         for k in range(0, 6):
             self.assertIn(f"{{{{< temario F0{k} dedicacion >}}}}", texto)
         self.assertIn("{{< temario grafico >}}", texto)
@@ -206,6 +222,14 @@ def svg_portada(id_):
     texto = (RAIZ / "index.qmd").read_text(encoding="utf-8")
     i = texto.index(f'id="{id_}"')
     return texto[i:texto.index("</svg>", i)]
+
+
+W_F = 5.76 / 1.71  # especificación §4: apertura y focal (DOC-OP, LS-3/EuroTrough)
+
+
+def angulo_borde(w, f):
+    """φ_r con tan(φ_r/2) = W/(4f), en grados."""
+    return math.degrees(2 * math.atan(w / (4 * f)))
 
 
 def num(xs):
@@ -292,7 +316,9 @@ class GeometriaYOptica(unittest.TestCase):
             self.assertTrue(any(math.dist((b[2], b[3]), a) < 0.06 for a in exteriores), "y llega a un apoyo exterior")
 
     def test_convenios_adr_012(self):
-        self.assertIn('href="#fim-s-ejes-seccion"', self.svg, "y ↑, z ←, x ⊙ (ADR-010/012)")
+        tubo = re.search(r'<circle class="fim-fig-cuerpo" cx="([\d.]+)" cy="([\d.]+)" r="14"/>', self.svg).groups()
+        self.assertIn(f'href="#fim-s-ejes-seccion" class="fim-fig-eje" transform="translate({tubo[0]},{tubo[1]})"',
+                      self.svg, "y ↑, z ←, x ⊙ (ADR-010/012), con origen en el eje de seguimiento")
         self.assertIn('href="#fim-s-hacia-lector"', self.svg, "eje de seguimiento x hacia el lector")
         arco = re.search(r'class="fim-fig-eje" d="M([\d.]+),([\d.]+) A24,24 0 0 (\d) ([\d.]+),([\d.]+)" marker-end', self.svg)
         self.assertEqual(arco.group(3), "0", "θ positivo alrededor de +x: antihorario en pantalla (barrido 0)")
@@ -304,6 +330,13 @@ class GeometriaYOptica(unittest.TestCase):
             self.assertIn(parte, tecnica, f"{parte} solo en la vista técnica")
         self.assertIn('data-niveles="conceptual"', self.svg)
 
+    def test_proporcion_de_la_especificacion(self):
+        """W/f y ángulo de borde φ_r como en la especificación §4 (W = 5,76 m, f = 1,71 m)."""
+        x0, _, _, _, x2, _ = self.bezier
+        w, f = x2 - x0, 1 / (4 * self.k)
+        self.assertAlmostEqual(w / f, W_F, delta=0.01 * W_F)
+        self.assertAlmostEqual(angulo_borde(w, f), angulo_borde(5.76, 1.71), delta=0.5)
+
     def test_foco_de_la_vineta_e00(self):
         svg = svg_portada("portada-recorrido")
         m = re.search(r'class="fim-fig-trazo" d="M([\d.]+),([\d.]+) Q([\d.]+),([\d.]+) ([\d.]+),([\d.]+)"', svg)
@@ -311,6 +344,9 @@ class GeometriaYOptica(unittest.TestCase):
         vy = (y0 + y1) / 2
         k = (vy - y0) / ((x2 - x0) / 2) ** 2
         foco = (x1, vy - 1 / (4 * k))
+        self.assertAlmostEqual((x2 - x0) / (1 / (4 * k)), W_F, delta=0.01 * W_F, msg="E00: W/f de §4")
+        self.assertAlmostEqual(angulo_borde(x2 - x0, 1 / (4 * k)), angulo_borde(5.76, 1.71), delta=0.5,
+                               msg="E00: ángulo de borde de §4 (≈ 80°)")
         circulos = [num(c) for c in re.findall(r'<circle class="fim-fig-cuerpo" cx="([\d.]+)" cy="([\d.]+)" r="5"/>', svg)]
         self.assertTrue(any(math.dist(c, foco) < 0.15 for c in circulos), f"receptor de E00 en el foco {foco}")
 

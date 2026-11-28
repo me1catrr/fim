@@ -31,14 +31,16 @@ colector cilindroparabólico:
 ```{=html}
 <svg class="fim-fig" id="portada-colector" viewBox="0 0 400 340" data-niveles="conceptual">
   <title>Anatomía del colector cilindroparabólico docente</title>
-  <desc>Sección transversal esquemática, sin escala, del colector docente con la
+  <desc>Sección transversal esquemática del colector docente con la
     apertura hacia arriba (θ = 0). Los rayos solares, verticales, se reflejan en
     el espejo parabólico hacia el receptor, situado en el foco. El espejo se
     apoya en cuatro apoyos de espejo, sobre dos brazos que salen del tubo de
     torsión. El eje del tubo es el eje de seguimiento x, hacia el lector. En la
-    vista técnica: los ejes de la sección (y hacia arriba, z hacia la izquierda,
-    x hacia el lector; ADR-012), el giro de seguimiento θ, positivo alrededor de
-    +x, y la gravedad g hacia abajo.</desc>
+    vista técnica: los ejes de la sección con origen en el eje de seguimiento
+    (y hacia arriba, z hacia la izquierda, x hacia el lector; ADR-012), el giro
+    de seguimiento θ, positivo alrededor de +x, y la gravedad g hacia abajo. La
+    parábola está a escala (proporción de la especificación, §4); brazos, tubo
+    y receptor son esquemáticos.</desc>
   <path class="fim-fig-guia" d="M90,26 V196 L200,141"/>
   <path class="fim-fig-guia" d="M310,26 V196 L200,141"/>
   <path class="fim-fig-trazo" style="stroke-width:4" d="M200,276 L70,182.5"/>
@@ -54,24 +56,25 @@ colector cilindroparabólico:
   <circle class="fim-fig-cuerpo" cx="200" cy="276" r="14"/>
   <use href="#fim-s-hacia-lector" class="fim-fig-eje" transform="translate(200,276)"/>
   <text class="fim-fig-nota fim-fig-halo" x="214" y="133">receptor</text>
-  <text class="fim-fig-nota" x="20" y="150">espejo</text>
-  <text class="fim-fig-nota fim-fig-halo" x="152" y="262" text-anchor="end">brazo</text>
+  <text class="fim-fig-nota" x="12" y="150">espejo</text>
+  <path class="fim-fig-tenue" style="stroke-width:1" d="M112,228 L124,222.5 M276,247 L262,224 M40,155 L50,166"/>
+  <text class="fim-fig-nota fim-fig-halo" x="110" y="238" text-anchor="end">brazo</text>
   <text class="fim-fig-nota fim-fig-halo" x="395" y="262" text-anchor="end">apoyos de espejo</text>
   <text class="fim-fig-nota" x="200" y="318" text-anchor="middle">tubo de torsión</text>
   <text class="fim-fig-nota" x="104" y="40">sol</text>
   <g class="fim-fig-tecnica">
-    <use href="#fim-s-ejes-seccion" class="fim-fig-eje" transform="translate(76,312)"/>
+    <use href="#fim-s-ejes-seccion" class="fim-fig-eje" transform="translate(200,276)"/>
     <path class="fim-fig-eje" d="M219.7,289.8 A24,24 0 0 0 219.7,262.2" marker-end="url(#fim-m-eje)"/>
     <text class="fim-fig-eje fim-fig-mat fim-fig-halo" x="230" y="284">θ</text>
-    <text class="fim-fig-eje fim-fig-mat" x="166" y="302">x</text>
     <path class="fim-fig-carga" d="M372,26 V74" marker-end="url(#fim-m-carga)"/>
     <text class="fim-fig-carga fim-fig-mat" x="380" y="56">g</text>
   </g>
 </svg>
 ```
 
-Las piezas del colector que se calculan en el curso, en la sección transversal
-(esquema idealizado, sin escala). La vista técnica añade los ejes de la sección
+Las piezas del colector que se calculan en el curso, en la sección transversal.
+La parábola está a escala (proporción de la especificación, §4); brazos, tubo y
+receptor son esquemáticos. La vista técnica añade los ejes de la sección
 (ADR-012), el giro de seguimiento θ y la gravedad.
 :::
 
@@ -83,10 +86,10 @@ a través de la formulación tensorial, energética y matricial, hasta la
 asignatura de **Cálculo Avanzado de Estructuras**, centrada en el Método de
 los Elementos Finitos.
 
-Un libro, cinco sesiones presenciales de cuatro horas y **un único ejercicio
+Un libro, {{< temario total sesiones >}} sesiones presenciales de {{< temario F01 sesion >}} y **un único ejercicio
 estructural que evoluciona durante todo el curso**.
 
-## El ejercicio que conecta las cinco sesiones
+## El ejercicio que conecta todas las sesiones
 
 A lo largo del curso se calcula, paso a paso, el soporte estructural de un
 **colector cilindroparabólico inspirado en la planta termosolar La Africana**
@@ -102,13 +105,15 @@ geometría hasta el modelo de elementos finitos:
   <title>Recorrido del ejercicio vertebrador, de E00 a E05</title>
   <desc>Seis viñetas, de izquierda a derecha y de arriba abajo, con el modelo
     de cada entregable. E00, geometría y datos: la parábola con sus nudos, el
-    foco y el tubo de torsión. E01, material elástico: recta tensión–deformación
+    receptor en el foco y el tubo de torsión. E01, material elástico: recta tensión–deformación
     de pendiente E. E02, brazo aislado: voladizo empotrado con dos cargas de los
     espejos y su deformada. E03, brazo con tirante: el mismo voladizo con un
     tirante articulado desde un punto fijo sobre el empotramiento hasta el
     extremo. E04, costilla transversal: dos brazos unidos en el nudo central,
-    con el muelle de giro kφ. E05, modelo integrador: la costilla discretizada
-    en elementos y girada un ángulo de seguimiento θ.</desc>
+    articulado (traslaciones impedidas) y con el muelle de giro kφ. E05, modelo
+    integrador: la costilla discretizada en elementos, con sus nudos, y en trazo
+    discontinuo la misma costilla girada el ángulo de seguimiento θ. Las
+    parábolas siguen la proporción de la especificación (§4).</desc>
   <rect class="fim-fig-tenue" style="stroke-width:1" x="2" y="2" width="191" height="144" rx="8"/>
   <text x="12" y="120" style="font-weight:700">E00</text>
   <text class="fim-fig-nota" x="12" y="140">geometría y datos</text>
@@ -127,13 +132,13 @@ geometría hasta el modelo de elementos finitos:
   <rect class="fim-fig-tenue" style="stroke-width:1" x="207" y="302" width="191" height="144" rx="8"/>
   <text x="217" y="420" style="font-weight:700">E05</text>
   <text class="fim-fig-nota" x="217" y="440">modelo integrador</text>
-  <path class="fim-fig-trazo" d="M25.0,25 Q97.5,145 170.0,25"/>
-  <circle class="fim-fig-punto" cx="37.5" cy="43.9" r="3.5"/>
-  <circle class="fim-fig-punto" cx="67.5" cy="74.7" r="3.5"/>
-  <circle class="fim-fig-punto" cx="127.5" cy="74.7" r="3.5"/>
-  <circle class="fim-fig-punto" cx="157.5" cy="43.9" r="3.5"/>
-  <circle class="fim-fig-cuerpo" cx="97.5" cy="63.1" r="5"/>
-  <circle class="fim-fig-cuerpo" cx="97.5" cy="97" r="5"/>
+  <path class="fim-fig-trazo" d="M25.0,35 Q97.5,96.1 170.0,35"/>
+  <circle class="fim-fig-punto" cx="37.5" cy="44.6" r="3.5"/>
+  <circle class="fim-fig-punto" cx="67.5" cy="60.3" r="3.5"/>
+  <circle class="fim-fig-punto" cx="127.5" cy="60.3" r="3.5"/>
+  <circle class="fim-fig-punto" cx="157.5" cy="44.6" r="3.5"/>
+  <circle class="fim-fig-cuerpo" cx="97.5" cy="22.5" r="5"/>
+  <circle class="fim-fig-cuerpo" cx="97.5" cy="79.5" r="5"/>
   <path class="fim-fig-tenue" d="M225,92 H382" marker-end="url(#fim-m-trazo)"/>
   <path class="fim-fig-tenue" d="M225,92 V14" marker-end="url(#fim-m-trazo)"/>
   <path class="fim-fig-esfuerzo" d="M225,92 L345,23"/>
@@ -159,9 +164,10 @@ geometría hasta el modelo de elementos finitos:
   <circle class="fim-fig-punto" cx="25" cy="310" r="3.5"/>
   <path class="fim-fig-trazo" style="stroke-width:3.4" d="M97.5,356 L170,310"/>
   <circle class="fim-fig-punto" cx="170" cy="310" r="3.5"/>
-  <use href="#fim-s-muelle-giro" class="fim-fig-apoyo" transform="translate(97.5,356)"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(97.5,356)"/>
+  <use href="#fim-s-muelle-giro" class="fim-fig-apoyo" transform="translate(97.5,356) rotate(-90)"/>
   <circle class="fim-fig-punto" cx="97.5" cy="356" r="3.5"/>
-  <text class="fim-fig-apoyo fim-fig-mat" x="122" y="376">k<tspan class="fim-fig-sub" dy="5">φ</tspan></text>
+  <text class="fim-fig-apoyo fim-fig-mat" x="138" y="372">k<tspan class="fim-fig-sub" dy="5">φ</tspan></text>
   <path transform="rotate(-18 302.5 356)" class="fim-fig-guia" d="M302.5,356 L230,310"/>
   <path transform="rotate(-18 302.5 356)" class="fim-fig-guia" d="M302.5,356 L375,310"/>
   <path class="fim-fig-trazo" style="stroke-width:3" d="M302.5,356 L230,310"/>
@@ -180,7 +186,7 @@ geometría hasta el modelo de elementos finitos:
 </svg>
 ```
 
-Recorrido del ejercicio vertebrador: un modelo por sesión, del dato a la
+Recorrido del ejercicio vertebrador: un modelo por entregable, del dato a la
 estructura completa.
 :::
 
@@ -193,7 +199,7 @@ estructura completa.
 
 [Diagnóstico, entorno Julia y primer contacto con el colector.]{.fim-pregunta}
 
-[[Sin sesión presencial]{.fim-chip} [{{< temario F00 dedicacion >}}]{.fim-chip} [E00 · Geometría y datos]{.fim-chip .fim-chip-entregable} {{< estado F00 >}}]{.fim-meta}
+[[Sin sesión presencial]{.fim-chip} [{{< temario F00 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E00 · Geometría y datos, simbólico (se completa en F02) · {{< temario F00 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F00 >}}]{.fim-meta}
 :::
 :::
 
@@ -205,7 +211,7 @@ estructura completa.
 
 [¿Cómo describir la deformación de un sólido y relacionarla con su estado tensional?]{.fim-pregunta}
 
-[[{{< temario F01 dedicacion >}}]{.fim-chip} [E01 · Material y comportamiento elástico]{.fim-chip .fim-chip-entregable} {{< estado F01 >}}]{.fim-meta}
+[[{{< temario F01 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E01 · Material y comportamiento elástico · {{< temario F01 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F01 >}}]{.fim-meta}
 :::
 :::
 
@@ -217,7 +223,7 @@ estructura completa.
 
 [¿Cómo calcular desplazamientos sin resolver todas las ecuaciones diferenciales?]{.fim-pregunta}
 
-[[{{< temario F02 dedicacion >}}]{.fim-chip} [E02 · Brazo resistente aislado]{.fim-chip .fim-chip-entregable} {{< estado F02 >}}]{.fim-meta}
+[[{{< temario F02 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E02 · Brazo resistente aislado · completa E00 · {{< temario F02 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F02 >}}]{.fim-meta}
 :::
 :::
 
@@ -229,7 +235,7 @@ estructura completa.
 
 [¿Qué ocurre cuando el equilibrio no basta?]{.fim-pregunta}
 
-[[{{< temario F03 dedicacion >}}]{.fim-chip} [E03 · Brazo reforzado con un tirante]{.fim-chip .fim-chip-entregable} {{< estado F03 >}}]{.fim-meta}
+[[{{< temario F03 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E03 · Brazo reforzado con un tirante · {{< temario F03 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F03 >}}]{.fim-meta}
 :::
 :::
 
@@ -241,7 +247,7 @@ estructura completa.
 
 [¿Cómo programar un ordenador para resolver una estructura de muchas barras?]{.fim-pregunta}
 
-[[{{< temario F04 dedicacion >}}]{.fim-chip} [E04 · Estructura transversal por el método de rigidez]{.fim-chip .fim-chip-entregable} {{< estado F04 >}}]{.fim-meta}
+[[{{< temario F04 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E04 · Estructura transversal por el método de rigidez · {{< temario F04 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F04 >}}]{.fim-meta}
 :::
 :::
 
@@ -251,9 +257,9 @@ estructura completa.
 ::: {.fim-etapa-cuerpo}
 ### Introducción al Método de los Elementos Finitos {.unnumbered}
 
-[¿Cómo obtener una matriz de rigidez sin una expresión analítica previa?]{.fim-pregunta}
+[¿Cómo obtener la matriz de rigidez sin una expresión analítica previa?]{.fim-pregunta}
 
-[[{{< temario F05 dedicacion >}}]{.fim-chip} [E05 · Análisis paramétrico, verificación e informe final (en grupo)]{.fim-chip .fim-chip-entregable} {{< estado F05 >}}]{.fim-meta}
+[[{{< temario F05 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E05 · Análisis paramétrico, verificación e informe final · {{< temario F05 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F05 >}}]{.fim-meta}
 :::
 :::
 :::
@@ -275,10 +281,12 @@ Reparto de las horas del bloque, leído de la planificación del curso
 :::
 
 ::: {.callout-warning title="Modelos docentes idealizados"}
-El colector del curso es una secuencia de modelos docentes **inspirados** en
-una instalación real. No es un cálculo industrial certificado ni reproduce
-planos constructivos no disponibles. En cada dato se indicará si es
-documentado, medido, calculado, idealizado o una hipótesis docente.
+Secuencia de modelos docentes idealizados; no es un cálculo industrial
+certificado ni reproduce planos constructivos no disponibles. El colector del
+curso está **inspirado** en la planta termosolar La Africana. Cada dato
+declara su clase (ADR-007): documentado (La Africana u otras plantas),
+medido, resultado numérico, geometría idealizada, parámetro sintético o
+hipótesis docente.
 :::
 
 ## Cómo se aprenderá
@@ -315,14 +323,16 @@ color: cada familia tiene su trazo, su punta y siempre un rótulo.
 
 ::: {#fig-portada-lenguaje}
 ```{=html}
-<svg class="fim-fig" id="portada-lenguaje" viewBox="0 0 400 196">
+<svg class="fim-fig" id="portada-lenguaje" viewBox="0 0 400 240">
   <title>Cómo leer las figuras del libro</title>
   <desc>Leyenda en dos columnas. Izquierda: carga aplicada, flecha continua
     con punta rellena; reacción, flecha con punta hueca; desplazamiento, flecha
     discontinua con punta abierta; deformada, curva discontinua. Derecha:
     esfuerzos, área sombreada con su signo escrito (− negativo); apoyo, triángulo
     con rótula sobre suelo rayado; cota, línea fina con flechas en los dos
-    extremos; eje, flecha de color ocre con su nombre en cursiva.</desc>
+    extremos; eje, flecha de color ocre con su nombre en cursiva. Última fila:
+    guía o línea auxiliar, discontinua fina; pieza, rectángulo con relleno
+    claro y borde.</desc>
   <path class="fim-fig-carga" d="M16,30 H66" marker-end="url(#fim-m-carga)"/>
   <text x="80" y="36">carga aplicada</text>
   <path class="fim-fig-reaccion" d="M16,75 H66" marker-end="url(#fim-m-reaccion)"/>
@@ -343,6 +353,10 @@ color: cada familia tiene su trazo, su punta y siempre un rótulo.
   <path class="fim-fig-eje" d="M214,165 H264" marker-end="url(#fim-m-eje)"/>
   <text class="fim-fig-eje fim-fig-mat" x="242" y="157">x̄</text>
   <text x="280" y="171">eje</text>
+  <path class="fim-fig-guia" d="M16,210 H66"/>
+  <text x="80" y="216">guía</text>
+  <rect class="fim-fig-cuerpo" x="214" y="203" width="50" height="14"/>
+  <text x="280" y="216">pieza</text>
 </svg>
 ```
 

@@ -5,6 +5,7 @@
 --   {{< temario F01 despues >}}     → 3 h 30 min    (trabajo posterior)
 --   {{< temario F01 sesion >}}      → 4 h           (sesión presencial, descanso incluido)
 --   {{< temario F00 autonomo >}}    → 3 h           (preparación autónoma F00)
+--   {{< temario F05 modalidad >}}   → en grupo      (individual si grupo = false)
 --   {{< temario F01 dedicacion >}}  → 30 min antes · 4 h presenciales · 3 h 30 min después
 --                                     (F00: «3 h de preparación autónoma»)
 --   {{< temario total antes|despues|sesion|autonomo|presencial|sesiones >}}
@@ -61,7 +62,9 @@ local function leer()
       despues = tonumber(bloque:match("despues_minutos%s*=%s*(%d+)")) or 0,
       sesion = suma_minutos(bloque:match("sesion%s*=%s*(%b[])") or ""),
       autonomo = suma_minutos(bloque:match("autonomo%s*=%s*(%b[])") or ""),
+      grupo = bloque:match("grupo%s*=%s*(%a+)"),
     }
+    if u.grupo ~= "true" and u.grupo ~= "false" then error(id .. ": falta grupo = true|false") end
     datos.unidades[id] = u
     datos.orden[#datos.orden + 1] = id
   end
@@ -153,6 +156,11 @@ end
 local function texto_campo(args)
   local a, b = pandoc.utils.stringify(args[1] or ""), pandoc.utils.stringify(args[2] or "")
   local d = leer()
+  if b == "modalidad" then
+    local u = d.unidades[a]
+    if not u then error("unidad desconocida «" .. a .. "»") end
+    return u.grupo == "true" and "en grupo" or "individual"
+  end
   if b == "dedicacion" then
     local u = d.unidades[a]
     if not u then error("unidad desconocida «" .. a .. "»") end
