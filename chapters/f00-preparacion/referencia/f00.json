@@ -1,0 +1,68 @@
+{
+  "metadatos": {
+    "capitulo": "F00",
+    "generador": "code/julia/f00/generar_f00.jl",
+    "unidades": "Cálculo en SI (N, m, Pa). El sufijo de cada clave indica la unidad de presentación (kN, m, mm, mm2, MPa, GPa, kNm, kN_mm, grados).",
+    "convenio": "ADR-010: N > 0 a tracción; M > 0 si tracciona la fibra inferior; dM/dx = -V. Plano computacional 2D de ADR-012 (X horizontal, Y hacia arriba).",
+    "clase_dato": "SIN: todos los datos de entrada son parámetros sintéticos docentes.",
+    "redondeo": "Resultados redondeados a 12 cifras significativas."
+  },
+  "diagnostico": {
+    "mensula": {
+      "L_m": 1.5,
+      "P_kN": 4,
+      "R_kN": 4,
+      "M_empotramiento_kNm": -6
+    },
+    "barra": {
+      "N_kN": 20,
+      "A_mm2": 400,
+      "L_m": 2,
+      "E_GPa": 200,
+      "sigma_MPa": 50,
+      "alargamiento_mm": 0.5
+    },
+    "flexion": {
+      "b_mm": 50,
+      "h_mm": 100,
+      "M_kNm": 2,
+      "sigma_max_MPa": 24
+    },
+    "muelles": {
+      "k1_kN_mm": 2,
+      "k2_kN_mm": 1,
+      "F_kN": 3,
+      "u1_mm": 1.5,
+      "u2_mm": 4.5,
+      "u2_solo_k1_mm": 1.5,
+      "u2_solo_k2_mm": 3
+    }
+  },
+  "recuperacion": {
+    "biapoyada": {
+      "L_m": 3,
+      "P_kN": 8,
+      "M_max_kNm": 6,
+      "M_PL2_kNm": 12
+    },
+    "mohr": {
+      "sigma_x_MPa": 80,
+      "sigma_y_MPa": 20,
+      "tau_xy_MPa": 40,
+      "centro_MPa": 50,
+      "radio_MPa": 50,
+      "sigma_1_MPa": 100,
+      "sigma_2_MPa": 0
+    }
+  },
+  "primer_ejercicio": {
+    "L_m": 2,
+    "h_m": 1.5,
+    "P_kN": 10,
+    "A2_mm2": 200,
+    "alfa_grados": 36.8698976458,
+    "N1_kN": -13.3333333333,
+    "N2_kN": 16.6666666667,
+    "sigma2_MPa": 83.3333333333
+  }
+}
