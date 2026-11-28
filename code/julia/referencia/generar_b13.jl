@@ -20,14 +20,16 @@ include(joinpath(pkgdir(FIM), "ejemplos", "b13_brazo_tirante.jl"))
 
 ana = AnaliticaB13.solucion(; DATOS_B13...)
 sol = resolver_b13(; DATOS_B13...)
-comprobaciones = comprobar_b13(sol, ana)
+estatica = X -> AnaliticaB13.estatica(X; DATOS_B13...)
+comprobaciones = comprobar_b13(sol, ana; estatica = estatica)
 fallos = [c.nombre for c in comprobaciones if !c.cumple]
 isempty(fallos) || error("B-13: comprobaciones no superadas: $(join(fallos, "; "))")
 
 # Límite sin tirante (B-08), con el motor y con la analítica.
 sol0 = resolver_b13(; DATOS_B13..., con_tirante = false)
-ana0 = AnaliticaB13.solucion(; merge(DATOS_B13, (At = 0.0,))...)
-fallos0 = [c.nombre for c in comprobar_b13(sol0, ana0) if !c.cumple]
+datos0 = merge(DATOS_B13, (At = 0.0,))
+ana0 = AnaliticaB13.solucion(; datos0...)
+fallos0 = [c.nombre for c in comprobar_b13(sol0, ana0; estatica = X -> AnaliticaB13.estatica(X; datos0...)) if !c.cumple]
 isempty(fallos0) || error("B-13 sin tirante: comprobaciones no superadas: $(join(fallos0, "; "))")
 
 t = tolerancias_b13(sol)
@@ -100,16 +102,30 @@ documento = (
         condicion_K_reducida_escalada = t.condicion,
         rtol = t.rtol,
         atol_desplazamiento = t.atol_desplazamiento,
+        atol_axil = t.atol_axil,
         atol_giro = t.atol_giro,
         atol_fuerza = t.atol_fuerza,
         atol_momento = t.atol_momento,
         atol_energia = t.atol_energia,
-        justificacion = "rtol = 10·κ·eps + 50·eps, con κ el número de condición de la rigidez reducida escalada por su diagonal; atol = rtol × magnitud característica (δ_ref = PL³/(3EI), PL²/(3EI), P, PL y P·δ_ref); equilibrio con la cota de residuo de una resolución estable hacia atrás (cota_residuo).",
+        justificacion = "rtol = 10·κ·eps + 50·eps, con κ el número de condición de la rigidez reducida escalada por su diagonal; atol = rtol × magnitud característica (δ_ref = PL³/(3EI) para la flecha, PL/(EA) para u_B, PL²/(3EI) para los giros, P, PL y P·δ_ref); equilibrio con la cota de residuo de una resolución estable hacia atrás (cota_residuo).",
     ),
     comprobaciones = [(nombre = c.nombre, categoria = c.categoria, cumple = c.cumple)
                       for c in comprobaciones],
+    resumen_comprobaciones = (
+        verificacion_independiente = count(c -> c.categoria == "verificacion_independiente", comprobaciones),
+        consistencia_interna = count(c -> c.categoria == "consistencia_interna", comprobaciones),
+        otras = count(c -> !(c.categoria in ("verificacion_independiente", "consistencia_interna")), comprobaciones),
+        nota = "consistencia_interna: identidades que el motor cumple por construcción; no verifican el modelo",
+    ),
 )
 
+# κ declarado (tolerancia de reproducibilidad): el de la rigidez reducida
+# escalada, multiplicado por el factor de amplificación de la cancelación
+# F = P − X sen α (P/F ≈ 17), que afecta a V, M_A, R_A,Y, δ y φ_B.
+amplificacion = P / (P - ana.X * ana.sen_alfa)
 destino = escribir_referencia(joinpath(RAIZ, "data", "referencia", "b13.json"), documento;
-                              generador = @__FILE__, fecha = FECHA, raiz = RAIZ)
+                              generador = @__FILE__, fecha = FECHA, raiz = RAIZ,
+                              condicion = t.condicion * amplificacion,
+                              entradas = [joinpath(pkgdir(FIM), "analiticas", "b13_brazo_tirante.jl"),
+                                          joinpath(pkgdir(FIM), "ejemplos", "b13_brazo_tirante.jl")])
 println("escrito ", relpath(destino, RAIZ), " (", length(comprobaciones), " comprobaciones superadas)")

@@ -84,7 +84,7 @@ function resolver_b13(; kwargs...)
     m = modelo_b13(; kwargs...)
     E, A, I, Et, At, kphi = m.datos.E, m.datos.A, m.datos.I, m.datos.Et, m.datos.At, m.datos.kphi
     #region resolucion
-    u, r = resolver(m.K, m.f, m.prescritos)          # partición, sin inversas
+    u, r = resolver(m.K, m.f, m.prescritos; gdl = m.gdl, coord = m.coord)  # partición, sin inversas
     ue_brazo = extraer_desplazamientos(m.g_brazo, u)
     ue_tirante = extraer_desplazamientos(m.g_tirante, u)
     brazo = esfuerzos_viga2d(m.ex, m.ey, ue_brazo; E = E, A = A, I = I, n = 3)
@@ -117,32 +117,49 @@ escalado κ de la rigidez reducida (`sol.diagnostico.condicion`):
   hacia atrás (Cholesky) es ≲ κ·eps; ×10 de margen; 50·eps cubren el
   redondeo de la fórmula cerrada (unas 30 operaciones).
 - `atol = rtol × magnitud característica`, en las unidades de cada
-  magnitud: δ_ref = PL³/(3EI) para desplazamientos, δ_ref/L para giros, P
-  para fuerzas, PL para momentos y P·δ_ref para energías. Evita falsos
-  fallos en componentes pequeñas o nulas.
+  magnitud: δ_ref = PL³/(3EI) para la flecha y el alargamiento del
+  tirante, PL/(EA) para el acortamiento del brazo u_B, PL²/(3EI) para los
+  giros, P para las fuerzas, PL para los momentos y P·δ_ref para las
+  energías. Evita falsos fallos en componentes pequeñas o nulas y cubre la
+  cancelación F = P − X sen α (el error absoluto de F es proporcional a P).
 """
 function tolerancias_b13(sol)
-    (; L, E, I, P) = sol.modelo.datos
+    (; L, E, A, I, P) = sol.modelo.datos
     κ = sol.diagnostico.condicion
     rtol = 10 * κ * eps(Float64) + 50 * eps(Float64)
     δref = P * L^3 / (3 * E * I)
+    δaxil = P * L / (E * A)
     return (; condicion = κ, rtol,
-            escala_desplazamiento = δref, escala_giro = δref / L,
+            escala_desplazamiento = δref, escala_axil = δaxil, escala_giro = δref / L,
             escala_fuerza = P, escala_momento = P * L, escala_energia = P * δref,
-            atol_desplazamiento = rtol * δref, atol_giro = rtol * δref / L,
+            atol_desplazamiento = rtol * δref, atol_axil = rtol * δaxil, atol_giro = rtol * δref / L,
             atol_fuerza = rtol * P, atol_momento = rtol * P * L, atol_energia = rtol * P * δref)
 end
 
 """
-    comprobar_b13(sol, ref) -> Vector{NamedTuple}
+    comprobar_b13(sol, ref; estatica = nothing) -> Vector{NamedTuple}
 
-Compara la solución matricial `sol` con la referencia `ref` (la solución
-analítica, que se recibe como dato) y comprueba equilibrio,
-compatibilidad, energía, contorno y signos. Cada elemento del resultado es
+Comprueba la solución matricial `sol`. Cada elemento del resultado es
 `(nombre, categoria, valor, referencia, tolerancia, cumple)`, con
-`tolerancia` = atol + rtol·|referencia| ya evaluada.
+`tolerancia` = atol + rtol·|referencia| ya evaluada. Categorías:
+
+- `verificacion_independiente`: contraste con información que el motor no
+  usa:
+  - la solución analítica `ref` (flexibilidad), recibida como dato;
+  - si se da `estatica` (función X ↦ resultados de la estructura base con
+    un tirante de esfuerzo X, por ejemplo `AnaliticaB13.estatica`), la
+    estática y la teoría del voladizo evaluadas con el X que calcula el
+    motor: reacciones, esfuerzos del brazo, flecha, acortamiento, giro y
+    energía de Menabrea frente a ½fᵀu;
+- `consistencia_interna`: identidades que el motor cumple por construcción
+  (equilibrio global Σ(K u) = 0, residuo nodal, alargamiento del tirante con
+  la misma expresión que `esfuerzos_barra2d`, ½uᵀKu = ½fᵀu, energías
+  elementales, dM/dx̄ = −V de la interpolación de Hermite). Detectan
+  errores de programación o de redondeo, pero **no verifican el modelo**;
+- `consistencia_analitica`: Clapeyron en la propia solución analítica;
+- `contorno`, `signos` y `rigidez`.
 """
-function comprobar_b13(sol, ref)
+function comprobar_b13(sol, ref; estatica = nothing)
     t = tolerancias_b13(sol)
     m = sol.modelo
     (; L, Et, At) = m.datos
@@ -156,61 +173,75 @@ function comprobar_b13(sol, ref)
     function booleana!(nombre, categoria, cumple)
         push!(c, (; nombre, categoria, valor = NaN, referencia = NaN, tolerancia = 0.0, cumple))
     end
+    VI, CI = "verificacion_independiente", "consistencia_interna"
 
-    # 1. Concordancia con la solución analítica
-    cmp!("X (esfuerzo del tirante)", "concordancia", sol.N_tirante, ref.X, t.atol_fuerza)
-    cmp!("delta (flecha de B)", "concordancia", -sol.v_B, ref.delta, t.atol_desplazamiento)
-    cmp!("u_B", "concordancia", sol.u_B, ref.u_B, t.atol_desplazamiento)
-    cmp!("phi_B", "concordancia", sol.phi_B, ref.phi_B, t.atol_giro)
-    cmp!("N del brazo", "concordancia", sol.brazo.N[1], ref.N_brazo, t.atol_fuerza)
-    cmp!("V del brazo", "concordancia", sol.brazo.V[1], ref.V_brazo, t.atol_fuerza)
-    cmp!("M en A", "concordancia", sol.brazo.M[1], ref.M_A, t.atol_momento)
-    cmp!("reacción X en A", "concordancia", sol.R_A.X, ref.R_A.X, t.atol_fuerza)
-    cmp!("reacción Y en A", "concordancia", sol.R_A.Y, ref.R_A.Y, t.atol_fuerza)
-    cmp!("reacción M en A", "concordancia", sol.R_A.M, ref.R_A.M, t.atol_momento)
-    cmp!("reacción X en C", "concordancia", sol.R_C.X, ref.R_C.X, t.atol_fuerza)
-    cmp!("reacción Y en C", "concordancia", sol.R_C.Y, ref.R_C.Y, t.atol_fuerza)
-    cmp!("energía de deformación U", "concordancia", sol.energia, ref.U, t.atol_energia)
+    # 1a. Verificación independiente: solución analítica completa.
+    cmp!("X (esfuerzo del tirante) frente a la analítica", VI, sol.N_tirante, ref.X, t.atol_fuerza)
+    cmp!("delta (flecha de B) frente a la analítica", VI, -sol.v_B, ref.delta, t.atol_desplazamiento)
+    cmp!("u_B frente a la analítica", VI, sol.u_B, ref.u_B, t.atol_axil)
+    cmp!("phi_B frente a la analítica", VI, sol.phi_B, ref.phi_B, t.atol_giro)
+    cmp!("N del brazo frente a la analítica", VI, sol.brazo.N[1], ref.N_brazo, t.atol_fuerza)
+    cmp!("V del brazo frente a la analítica", VI, sol.brazo.V[1], ref.V_brazo, t.atol_fuerza)
+    cmp!("M en A frente a la analítica", VI, sol.brazo.M[1], ref.M_A, t.atol_momento)
+    cmp!("reacción X en A frente a la analítica", VI, sol.R_A.X, ref.R_A.X, t.atol_fuerza)
+    cmp!("reacción Y en A frente a la analítica", VI, sol.R_A.Y, ref.R_A.Y, t.atol_fuerza)
+    cmp!("reacción M en A frente a la analítica", VI, sol.R_A.M, ref.R_A.M, t.atol_momento)
+    cmp!("reacción X en C frente a la analítica", VI, sol.R_C.X, ref.R_C.X, t.atol_fuerza)
+    cmp!("reacción Y en C frente a la analítica", VI, sol.R_C.Y, ref.R_C.Y, t.atol_fuerza)
+    cmp!("energía ½uᵀKu frente a U analítica", VI, sol.energia, ref.U, t.atol_energia)
 
-    # 2. Equilibrio: nodal (residuo en los libres) y global (fuerzas y
-    #    momentos alrededor de A), con la cota de residuo de una resolución
-    #    estable hacia atrás (cota_residuo), sin tolerancias arbitrarias.
+    # 1b. Verificación independiente: estática y voladizo con el X del motor.
+    if estatica !== nothing
+        e = estatica(sol.N_tirante)
+        cmp!("reacción X en A frente a la estática con X del motor", VI, sol.R_A.X, e.R_A.X, t.atol_fuerza)
+        cmp!("reacción Y en A frente a la estática con X del motor", VI, sol.R_A.Y, e.R_A.Y, t.atol_fuerza)
+        cmp!("reacción M en A frente a la estática con X del motor", VI, sol.R_A.M, e.R_A.M, t.atol_momento)
+        cmp!("reacción X en C frente a la estática con X del motor", VI, sol.R_C.X, e.R_C.X, t.atol_fuerza)
+        cmp!("reacción Y en C frente a la estática con X del motor", VI, sol.R_C.Y, e.R_C.Y, t.atol_fuerza)
+        cmp!("N del brazo frente a la estática con X del motor", VI, sol.brazo.N[1], e.N_brazo, t.atol_fuerza)
+        cmp!("V del brazo frente a la estática con X del motor", VI, sol.brazo.V[1], e.V_brazo, t.atol_fuerza)
+        cmp!("M en A frente a la estática con X del motor", VI, sol.brazo.M[1], e.M_A, t.atol_momento)
+        cmp!("delta frente a (P − X sen α)L³/(3EI) con X del motor", VI, -sol.v_B, e.delta, t.atol_desplazamiento)
+        cmp!("u_B frente a −X cos α·L/(EA) con X del motor", VI, sol.u_B, e.u_B, t.atol_axil)
+        cmp!("phi_B frente a −(P − X sen α)L²/(2EI) con X del motor", VI, sol.phi_B, e.phi_B, t.atol_giro)
+        cmp!("½fᵀu frente a U de Menabrea con X del motor", VI, sol.trabajo, e.U, t.atol_energia)
+    end
+
+    # 2. Consistencia interna (se cumple por construcción del motor).
     cota = cota_residuo(m.K, sol.u, m.f)
     libres = sol.diagnostico.libres
-    booleana!("equilibrio nodal en los gdl libres", "equilibrio",
-            all(abs.(sol.r[libres]) .<= cota[libres]))
+    booleana!("residuo nodal en los gdl libres ≤ cota de resolución estable", CI,
+              all(abs.(sol.r[libres]) .<= cota[libres]))
     total = sol.r .+ m.f                       # reacciones + cargas aplicadas
     g = m.gdl
     X, Y = m.coord[:, 1], m.coord[:, 2]
-    cmp!("suma de fuerzas X", "equilibrio", sum(total[g[:, 1]]), 0.0, sum(cota[g[:, 1]]))
-    cmp!("suma de fuerzas Y", "equilibrio", sum(total[g[:, 2]]), 0.0, sum(cota[g[:, 2]]))
+    cmp!("suma de fuerzas X (= Σ(Ku)_X)", CI, sum(total[g[:, 1]]), 0.0, sum(cota[g[:, 1]]))
+    cmp!("suma de fuerzas Y (= Σ(Ku)_Y)", CI, sum(total[g[:, 2]]), 0.0, sum(cota[g[:, 2]]))
     momento = sum(X .* total[g[:, 2]] .- Y .* total[g[:, 1]] .+ total[g[:, 3]])
     cota_m = sum(abs.(X) .* cota[g[:, 2]] .+ abs.(Y) .* cota[g[:, 1]] .+ cota[g[:, 3]])
-    cmp!("suma de momentos en A", "equilibrio", momento, 0.0, cota_m)
-    cmp!("dM/dx̄ = −V en el brazo", "equilibrio",
+    cmp!("suma de momentos en A", CI, momento, 0.0, cota_m)
+    cmp!("dM/dx̄ = −V en el brazo (Hermite)", CI,
          (sol.brazo.M[end] - sol.brazo.M[1]) / L, -sol.brazo.V[1], t.atol_fuerza)
-
-    # 3. Compatibilidad: alargamiento del tirante desde los desplazamientos
-    #    nodales = alargamiento constitutivo N·Lt/(Et·At).
     if m.con_tirante
         ue = sol.ue_tirante
         Lt = hypot(m.ext[2] - m.ext[1], m.eyt[2] - m.eyt[1])
         e = [(m.ext[2] - m.ext[1]) / Lt, (m.eyt[2] - m.eyt[1]) / Lt]
         alargamiento = dot(ue[3:4] - ue[1:2], e)
-        cmp!("alargamiento del tirante (compatibilidad)", "compatibilidad",
+        cmp!("alargamiento del tirante = N·Lt/(Et·At)", CI,
              alargamiento, sol.N_tirante * Lt / (Et * At), t.atol_desplazamiento)
     end
+    cmp!("Clapeyron: ½uᵀKu = ½fᵀu", CI, sol.energia, sol.trabajo, t.atol_energia)
+    cmp!("suma de energías elementales = ½uᵀKu", CI, sol.energia_elementos, sol.energia, t.atol_energia)
 
-    # 4. Energía: Clapeyron (½uᵀKu = ½fᵀu) y suma de energías elementales.
-    cmp!("Clapeyron: ½uᵀKu = ½fᵀu", "energía", sol.energia, sol.trabajo, t.atol_energia)
-    cmp!("suma de energías elementales", "energía", sol.energia_elementos, sol.energia, t.atol_energia)
+    # 3. Consistencia de la referencia analítica.
+    cmp!("analítica: ½Pδ = U (Clapeyron)", "consistencia_analitica", ref.trabajo, ref.U, t.atol_energia)
 
-    # 5. Contorno: esencial (prescritos exactos) y natural (M = 0 en B).
+    # 4. Contorno: esencial (prescritos exactos) y natural (M = 0 en B).
     booleana!("desplazamientos prescritos exactamente nulos", "contorno",
-            all(==(0.0), sol.u[m.prescritos]))
+              all(==(0.0), sol.u[m.prescritos]))
     cmp!("M = 0 en B (extremo articulado)", "contorno", sol.brazo.M[end], 0.0, t.atol_momento)
 
-    # 6. Signos (ADR-010) y rigidez.
+    # 5. Signos (ADR-010) y rigidez.
     if m.con_tirante
         booleana!("brazo comprimido (N < 0)", "signos", sol.brazo.N[1] < 0)
         booleana!("tirante traccionado (N > 0)", "signos", sol.N_tirante > 0)
@@ -223,6 +254,6 @@ function comprobar_b13(sol, ref)
     booleana!("momento de reacción antihorario en A", "signos", sol.R_A.M > 0)
     booleana!("K simétrica bit a bit", "rigidez", m.K == transpose(m.K))
     booleana!("K reducida de rango completo", "rigidez",
-            sol.diagnostico.rango == length(libres) && isfinite(t.condicion))
+              sol.diagnostico.rango == length(libres) && isfinite(t.condicion))
     return c
 end

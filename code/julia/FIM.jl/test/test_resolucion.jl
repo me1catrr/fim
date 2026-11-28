@@ -60,7 +60,9 @@ mensaje(e) = sprint(showerror, e)
         e = try resolver(K, f, [1, 2, 3, 5]) catch e; e end
         @test e isa MecanismoError
         @test e.gdl == [6]
-        @test occursin("[6]", mensaje(e)) && occursin("no tienen rigidez", mensaje(e))
+        @test occursin("gdl [6]", mensaje(e)) && occursin("sin rigidez", mensaje(e))
+        e = try resolver(K, f, [1, 2, 3, 5]; gdl) catch e; e end
+        @test occursin("(nudo 2, φ)", mensaje(e))
     end
 
     @testset "Mecanismo con k_φ = 0: mensaje razonado y modo" begin
@@ -74,10 +76,16 @@ mensaje(e) = sprint(showerror, e)
         f = zeros(6); f[5] = -1.0e3
         d = diagnosticar_rigidez(K, [1, 2])
         @test d.rango == 3 && d.condicion == Inf && size(d.modos, 2) == 1
+        # Sin numeración ni coordenadas: modo por gdl globales.
         e = try resolver(K, f, [1, 2]) catch e; e end
         @test e isa MecanismoError
-        @test occursin("mecanismo", mensaje(e)) && occursin("rango 3", mensaje(e))
-        @test occursin("k_φ = 0", mensaje(e))
+        @test occursin("rango 3", mensaje(e)) && occursin("(gdl 5): 1.0", mensaje(e))
+        # Con ellas: nudos, componentes y giro rígido alrededor del nudo 1.
+        coord = [0.0 0.0; L 0.0]
+        e = try resolver(K, f, [1, 2]; gdl, coord) catch e; e end
+        @test occursin("giro rígido de los nudos 1, 2 alrededor del nudo 1", mensaje(e))
+        @test occursin("(nudo 2, u_Y): 1.0", mensaje(e))
+        @test !occursin("k_φ", mensaje(e))          # nada de texto fijo ajeno al caso
         # El modo es el giro rígido alrededor de A: φ_A = φ_B = θ, v_B = Lθ, u_B = 0.
         @test e.gdl == [3, 5, 6]
         # Precisión del autovector ≈ eps·λ_max/separación; K̃ tiene separación
@@ -95,5 +103,28 @@ mensaje(e) = sprint(showerror, e)
         κ = diagnosticar_rigidez(K, [1, 2]).condicion
         rtol = 10κ * eps() + 50eps()
         @test concuerda(u[5], v_ref; atol = rtol * abs(v_ref), rtol)
+
+        # Casi mecanismo (H11): k_φ minúsculo → aviso con el modo, sin error.
+        K2 = zeros(6, 6)
+        ensamblar!(K2, gdl_elemento(gdl, (1, 2)), rigidez_viga2d([0.0, L], [0.0, 0.0]; E, A, I))
+        ensamblar!(K2, [3], fill(1e-3, 1, 1))
+        @test_logs (:warn, r"casi mecanismo.*alrededor del nudo 1") resolver(K2, f, [1, 2]; gdl, coord)
+        # Sin aviso cuando está bien condicionada.
+        @test_logs resolver(K, f, [1, 2]; gdl, coord)
+    end
+
+    @testset "Varios modos de mecanismo e identificación" begin
+        # Viga libre (sin apoyos): 3 modos rígidos, todos descritos.
+        L, E, A, I = 2.0, 210e9, 2e-3, 4e-6
+        gdl = numerar_gdl(2, 3); coord = [0.0 0.0; L 0.0]
+        K = rigidez_viga2d([0.0, L], [0.0, 0.0]; E, A, I)
+        e = try resolver(K, zeros(6), Int[]; gdl, coord) catch e; e end
+        @test occursin("rango 3, con 3 modo(s)", mensaje(e))
+        @test occursin("Modo 1", mensaje(e)) && occursin("Modo 3", mensaje(e))
+        # identificar_modo: traslación, giro alrededor de un punto y cadena.
+        @test identificar_modo([1.0, 0, 0, 1, 0, 0], gdl, coord).tipo === :traslacion
+        g = identificar_modo([0.0, -1, 1, 0, 1, 1], gdl, coord)    # θ = 1 alrededor de (1, 0)
+        @test g.tipo === :giro && g.nudo_centro === nothing && all(isapprox.(g.centro, (1.0, 0.0); atol = 1e-12))
+        @test identificar_modo([0.0, 0, 1, 0, 0, -1], gdl, coord).tipo === :otro
     end
 end

@@ -10,6 +10,8 @@ include(joinpath(DIR_FIM, "analiticas", "b13_brazo_tirante.jl"))
 include(joinpath(DIR_FIM, "ejemplos", "b13_brazo_tirante.jl"))
 
 fallidas(c) = [x.nombre for x in c if !x.cumple]
+# Estática de la estructura base con los datos d (analítica, independiente).
+est(d) = X -> AnaliticaB13.estatica(X; d...)
 
 @testset "B-13 · brazo con tirante" begin
 
@@ -28,11 +30,16 @@ fallidas(c) = [x.nombre for x in c if !x.cumple]
     sol = resolver_b13(; DATOS_B13...)
 
     @testset "Caso base: todas las comprobaciones" begin
-        c = comprobar_b13(sol, ana)
+        c = comprobar_b13(sol, ana; estatica = est(DATOS_B13))
         @test fallidas(c) == String[]
         cats = Set(x.categoria for x in c)
-        @test cats == Set(["concordancia", "equilibrio", "compatibilidad", "energía",
-                           "contorno", "signos", "rigidez"])
+        @test cats == Set(["verificacion_independiente", "consistencia_interna",
+                           "consistencia_analitica", "contorno", "signos", "rigidez"])
+        # H1: las comprobaciones independientes del motor son mayoría y no
+        # incluyen identidades que el motor cumple por construcción.
+        vi = [x.nombre for x in c if x.categoria == "verificacion_independiente"]
+        @test length(vi) == 25
+        @test !any(contains("Clapeyron"), vi) && !any(contains("suma de fuerzas"), vi)
         # Condicionamiento y tolerancia relativa resultante (registro).
         t = tolerancias_b13(sol)
         @test 1 < t.condicion < 10
@@ -90,7 +97,7 @@ fallidas(c) = [x.nombre for x in c if !x.cumple]
         s0 = resolver_b13(; DATOS_B13..., con_tirante = false)
         @test a0.X == 0
         @test a0.delta == a0.delta_sin_tirante
-        @test fallidas(comprobar_b13(s0, a0)) == String[]
+        @test fallidas(comprobar_b13(s0, a0; estatica = est(datos))) == String[]
         (; P, L, E, I) = DATOS_B13
         @test isapprox(-s0.v_B, P * L^3 / (3E * I); rtol = tolerancias_b13(s0).rtol)
         # Lectura física del caso base: el tirante recoge ≈ 94 % de la carga y
@@ -110,7 +117,7 @@ fallidas(c) = [x.nombre for x in c if !x.cumple]
         for f in (1e2, 1e3, 1e4)
             d = merge(DATOS_B13, (A = DATOS_B13.A * f,))
             s = resolver_b13(; d...)
-            @test fallidas(comprobar_b13(s, AnaliticaB13.solucion(; d...))) == String[]
+            @test fallidas(comprobar_b13(s, AnaliticaB13.solucion(; d...); estatica = est(d))) == String[]
             push!(errores, abs(-s.v_B - a∞.delta) / a∞.delta)
         end
         @test all(isapprox.(errores[1:2] ./ errores[2:3], 10; rtol = 0.01))
@@ -120,7 +127,7 @@ fallidas(c) = [x.nombre for x in c if !x.cumple]
         d = merge(DATOS_B13, (A = DATOS_B13.A * 1e4, At = DATOS_B13.At * 1e4))
         a = AnaliticaB13.solucion(; d...)
         s = resolver_b13(; d...)
-        @test fallidas(comprobar_b13(s, a)) == String[]
+        @test fallidas(comprobar_b13(s, a; estatica = est(d))) == String[]
         @test a.X * a.sen_alfa / DATOS_B13.P > 1 - 1e-5        # el tirante lo recoge casi todo
         @test a.delta / AnaliticaB13.solucion(; DATOS_B13...).delta < 1e-3
         # Con solo el tirante muy rígido, la rigidez de B queda dominada por
@@ -130,7 +137,7 @@ fallidas(c) = [x.nombre for x in c if !x.cumple]
         d6 = merge(DATOS_B13, (At = DATOS_B13.At * 1e6,))
         s6 = resolver_b13(; d6...)
         @test tolerancias_b13(s6).condicion > 1e5 * tolerancias_b13(sol).condicion
-        @test fallidas(comprobar_b13(s6, AnaliticaB13.solucion(; d6...))) == String[]
+        @test fallidas(comprobar_b13(s6, AnaliticaB13.solucion(; d6...); estatica = est(d6))) == String[]
     end
 
     @testset "Tirante casi alineado con el brazo (h → 0)" begin
@@ -143,7 +150,7 @@ fallidas(c) = [x.nombre for x in c if !x.cumple]
             d = merge(DATOS_B13, (h = h,))
             a = AnaliticaB13.solucion(; d...)
             s = resolver_b13(; d...)
-            @test fallidas(comprobar_b13(s, a)) == String[]
+            @test fallidas(comprobar_b13(s, a; estatica = est(d))) == String[]
             @test prueba(a.X * a.sen_alfa / P)
         end
         # Y la flecha tiende a la del voladizo sin tirante.
@@ -152,21 +159,39 @@ fallidas(c) = [x.nombre for x in c if !x.cumple]
     end
 
     @testset "Muelle de giro en A: k_φ = 0" begin
-        # Sin tirante y con k_φ = 0, el brazo articulado en A es un mecanismo.
+        # Sin tirante y con k_φ = 0, el brazo articulado en A es un mecanismo:
+        # el mensaje traduce los gdl a nudos y componentes y reconoce el giro
+        # rígido alrededor de A (nudo 1), con contenido propio de este caso.
         e = try resolver_b13(; DATOS_B13..., kphi = 0.0, con_tirante = false) catch e; e end
         @test e isa MecanismoError
         msg = sprint(showerror, e)
-        @test occursin("mecanismo", msg) && occursin("k_φ = 0", msg)
-        @test e.gdl == [3, 5, 6]                     # φ_A, v_B, φ_B: giro rígido alrededor de A
-        # Con el tirante NO es mecanismo: A–B–C forma un triángulo.
+        @test occursin("rango 3", msg)
+        @test occursin("giro rígido de los nudos 1, 2 alrededor del nudo 1", msg)
+        @test occursin("(nudo 1, φ): 0.5", msg) && occursin("(nudo 2, u_Y): 1.0", msg) &&
+              occursin("(nudo 2, φ): 0.5", msg)
+        @test occursin("Falta impedir el giro alrededor del nudo 1", msg)
+        @test e.gdl == [3, 5, 6]                     # φ_A, v_B, φ_B
+        @test e.modo ≈ [0.5, 1.0, 0.5] atol = 1e3eps()   # v_B = L·θ con L = 2
+
+        # Con el tirante NO es mecanismo: A–B–C es una celosía de dos barras
+        # (H3). Solución analítica propia: X = P/sen α, V = M = 0.
         s = resolver_b13(; DATOS_B13..., kphi = 0.0)
-        c = comprobar_b13(s, ana)
-        @test all(x.cumple for x in c if x.categoria in ("equilibrio", "compatibilidad", "energía"))
+        c = AnaliticaB13.solucion_celosia(; DATOS_B13...)
         t = tolerancias_b13(s)
-        @test abs(s.brazo.M[1]) <= t.atol_momento     # articulación en A: M = 0
-        @test abs(s.R_A.M) == 0
-        # Más flexible que el empotrado.
-        @test -s.v_B > ana.delta
+        (; P, L, E, A) = DATOS_B13
+        @test concuerda(s.N_tirante, c.X; atol = t.atol_fuerza, rtol = t.rtol)
+        @test concuerda(s.brazo.N[1], c.N_brazo; atol = t.atol_fuerza, rtol = t.rtol)
+        @test concuerda(s.brazo.V, zeros(3); atol = t.atol_fuerza, rtol = 0.0)
+        @test concuerda(s.brazo.M, zeros(3); atol = t.atol_momento, rtol = 0.0)
+        @test concuerda(s.u_B, c.u_B; atol = t.atol_axil, rtol = t.rtol)
+        @test concuerda(s.v_B, c.v_B; atol = t.atol_desplazamiento, rtol = t.rtol)
+        @test concuerda([s.u[3], s.phi_B], [c.phi, c.phi]; atol = t.atol_giro, rtol = t.rtol)   # giro rígido
+        @test concuerda([s.R_A.X, s.R_A.Y, s.R_C.X, s.R_C.Y], [c.R_A.X, c.R_A.Y, c.R_C.X, c.R_C.Y];
+                        atol = t.atol_fuerza, rtol = t.rtol)
+        @test concuerda(s.trabajo, c.U; atol = t.atol_energia, rtol = t.rtol)
+        @test isapprox(c.U, c.trabajo; rtol = 50eps())          # Clapeyron en la analítica
+        @test s.R_A.M == 0
+        @test -s.v_B > ana.delta                                 # más flexible que el empotrado
     end
 end
 

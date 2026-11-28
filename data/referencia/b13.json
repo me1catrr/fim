@@ -1,40 +1,70 @@
 {
   "metadatos": {
-    "esquema": 1,
+    "esquema": 2,
     "generador": "code/julia/referencia/generar_b13.jl",
-    "huella_generador": "sha256:91a3220b77f752f77c8954617ba6f9dbbba0bc9e1974cbc4f00b20b48628b13c",
-    "fim_jl": "0.1.0",
-    "julia": "1.12.3",
     "fecha": "2026-11-28",
     "estado": "borrador-ia",
+    "fim_jl": "0.1.0",
+    "julia": "1.12.3",
+    "condicion": 46.981041908348324,
+    "huellas": {
+      "code/julia/referencia/generar_b13.jl": "sha256:095f63934b9d7b61020726e9e4b72d68f35af42c7e1d844fa4d11ec1e99bb0af",
+      "code/julia/FIM.jl/analiticas/b13_brazo_tirante.jl": "sha256:013d013d1bf4bc4a76562af1aa6802bf93b12bf99e7013ab87c346f13fec2fa0",
+      "code/julia/FIM.jl/ejemplos/b13_brazo_tirante.jl": "sha256:129a0e43c559ec6b87f966d8d8941fd45ef99a388c4d9d23aaebaac60f979070",
+      "code/julia/FIM.jl/src/FIM.jl": "sha256:66f07ba03c2e12735d09026adf246cd1ea8943c8e552cb56cba8c62f9761427b",
+      "code/julia/FIM.jl/src/elementos.jl": "sha256:f44d5a53c213a49e950ffb3deba816b70a8d1bddddf13da4c83a3b1147e10ba8",
+      "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:36ff971d801986b65f0176ad260fa14fa24a915e7a8d6fb2fc2a49f1a3a1c8ce",
+      "code/julia/FIM.jl/src/referencia.jl": "sha256:da0a3773d86a4d89f1b101f37c02429cc8370ca91b029c044fada967acddb0db",
+      "code/julia/FIM.jl/src/resolucion.jl": "sha256:38ca105e6b766eb5a52ab5143cd23452aa7865e669d4703e9ca30b60ce6c305a",
+      "code/julia/FIM.jl/src/topologia.jl": "sha256:fe3c3c14163c13782f172e02139e32525cbc6cf0a4ecee1b12098661909bec32",
+      "code/julia/FIM.jl/src/verificacion.jl": "sha256:68cc0978e0ab3feaa71101410d0990527a8919aad9013a29fed654d0c0ea11de",
+      "code/julia/FIM.jl/Manifest.toml": "sha256:127c7ca04c3bc4372ba3630a6e974ec95f1c1c930e28a902698e5f7db950af61"
+    },
     "convenciones": {
       "unidades": {
+        "documento": "especificación del colector §2: SI coherente (N, m, Pa, kg, s, rad)",
         "longitud": "m",
+        "masa": "kg",
+        "tiempo": "s",
         "fuerza": "N",
         "momento": "N·m",
+        "carga_distribuida": "N/m",
         "tension": "Pa",
         "modulo_elastico": "Pa",
+        "deformacion": "adimensional (m/m)",
         "area": "m²",
         "inercia": "m⁴",
+        "densidad": "kg/m³",
+        "aceleracion": "m/s²",
+        "angulo": "rad (en el texto y en los interactivos, grados)",
         "giro": "rad",
         "energia": "J",
+        "densidad_energia": "J/m³",
         "rigidez_traslacion": "N/m",
         "rigidez_giro": "N·m/rad"
+      },
+      "tensiones": {
+        "documento": "planificacion/convenio-signos.md §1",
+        "signo": "tracción positiva",
+        "indices": "σ_ij: componente en la dirección j sobre el plano de normal i; positiva si apunta en el sentido positivo del eje j en la cara de normal exterior positiva",
+        "deformaciones": "ε_ij = (∂u_i/∂x_j + ∂u_j/∂x_i)/2, alargamiento positivo"
       },
       "signos": {
         "documento": "ADR-010 (planificacion/convenio-signos.md)",
         "axil": "N > 0 a tracción",
         "flector": "M > 0 si tracciona la fibra inferior (ȳ < 0)",
-        "cortante": "V > 0 según +ȳ en la cara de normal +x̄; dM/dx̄ = −V",
-        "acciones_nodales": "positivas según los ejes; giros y momentos antihorarios positivos",
+        "cortante": "V > 0 según +ȳ en la cara de normal +x̄",
+        "equilibrio": "dN/dx̄ = −q_x̄; dV/dx̄ = −q_ȳ; dM/dx̄ = −V",
+        "sentido_del_elemento": "el signo de M depende del sentido i→j: al invertirlo, M cambia de signo y N y V se conservan; los diagramas de M se dibujan del lado traccionado y los brazos se orientan alejándose del eje de seguimiento (ADR-012 §4)",
+        "acciones_nodales": "fuerzas y desplazamientos positivos según los ejes del sistema en que se expresan (X₂D, Y₂D en globales; x̄, ȳ en locales), en ambos extremos; giros y momentos antihorarios positivos (alrededor de +x físico)",
         "calfem": "coincide con CALFEM en N, V y M (sin conversión)"
       },
       "sistemas": {
         "documento": "ADR-012",
-        "global_fisico": "x: eje de seguimiento; y: vertical hacia arriba; z: hacia la izquierda en la sección",
-        "computacional_2d": "X₂D = −z, Y₂D = y; φ = θ_x, antihorario positivo; gravedad (0, −g)",
-        "local_barra": "x̄ de i a j; ȳ = x̄ girado +90°",
-        "gdl": "por nodo (u_X, u_Y, φ) en el sistema 2D; numeración nodo a nodo, base 1"
+        "global_fisico": "triedro dextrógiro; x: eje de seguimiento; y: vertical hacia arriba; z: hacia la izquierda en la sección; gravedad (0, −g, 0)",
+        "computacional_2d": "X₂D = −z, Y₂D = y; φ = θ_x, antihorario positivo; u_X = −u_z, u_Y = u_y; gravedad (0, −g)",
+        "local_barra": "x̄ de i a j; ȳ = x̄ girado +90° en el plano X₂D–Y₂D",
+        "gdl": "barra articulada: (u_X, u_Y) por nodo; viga-pórtico: (u_X, u_Y, φ) por nodo; numeración nodo a nodo, base 1"
       }
     }
   },
@@ -178,116 +208,182 @@
     "condicion_K_reducida_escalada": 2.7386775414442157,
     "rtol": 1.7183315973321934e-14,
     "atol_desplazamiento": 2.727510471955862e-16,
+    "atol_axil": 4.091265707933794e-19,
     "atol_giro": 1.363755235977931e-16,
     "atol_fuerza": 8.591657986660967e-11,
     "atol_momento": 1.7183315973321934e-10,
     "atol_energia": 1.3637552359779312e-12,
-    "justificacion": "rtol = 10·κ·eps + 50·eps, con κ el número de condición de la rigidez reducida escalada por su diagonal; atol = rtol × magnitud característica (δ_ref = PL³/(3EI), PL²/(3EI), P, PL y P·δ_ref); equilibrio con la cota de residuo de una resolución estable hacia atrás (cota_residuo)."
+    "justificacion": "rtol = 10·κ·eps + 50·eps, con κ el número de condición de la rigidez reducida escalada por su diagonal; atol = rtol × magnitud característica (δ_ref = PL³/(3EI) para la flecha, PL/(EA) para u_B, PL²/(3EI) para los giros, P, PL y P·δ_ref); equilibrio con la cota de residuo de una resolución estable hacia atrás (cota_residuo)."
   },
   "comprobaciones": [
     {
-      "nombre": "X (esfuerzo del tirante)",
-      "categoria": "concordancia",
+      "nombre": "X (esfuerzo del tirante) frente a la analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "delta (flecha de B)",
-      "categoria": "concordancia",
+      "nombre": "delta (flecha de B) frente a la analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "u_B",
-      "categoria": "concordancia",
+      "nombre": "u_B frente a la analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "phi_B",
-      "categoria": "concordancia",
+      "nombre": "phi_B frente a la analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "N del brazo",
-      "categoria": "concordancia",
+      "nombre": "N del brazo frente a la analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "V del brazo",
-      "categoria": "concordancia",
+      "nombre": "V del brazo frente a la analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "M en A",
-      "categoria": "concordancia",
+      "nombre": "M en A frente a la analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "reacción X en A",
-      "categoria": "concordancia",
+      "nombre": "reacción X en A frente a la analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "reacción Y en A",
-      "categoria": "concordancia",
+      "nombre": "reacción Y en A frente a la analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "reacción M en A",
-      "categoria": "concordancia",
+      "nombre": "reacción M en A frente a la analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "reacción X en C",
-      "categoria": "concordancia",
+      "nombre": "reacción X en C frente a la analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "reacción Y en C",
-      "categoria": "concordancia",
+      "nombre": "reacción Y en C frente a la analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "energía de deformación U",
-      "categoria": "concordancia",
+      "nombre": "energía ½uᵀKu frente a U analítica",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "equilibrio nodal en los gdl libres",
-      "categoria": "equilibrio",
+      "nombre": "reacción X en A frente a la estática con X del motor",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "suma de fuerzas X",
-      "categoria": "equilibrio",
+      "nombre": "reacción Y en A frente a la estática con X del motor",
+      "categoria": "verificacion_independiente",
       "cumple": true
     },
     {
-      "nombre": "suma de fuerzas Y",
-      "categoria": "equilibrio",
+      "nombre": "reacción M en A frente a la estática con X del motor",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "reacción X en C frente a la estática con X del motor",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "reacción Y en C frente a la estática con X del motor",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "N del brazo frente a la estática con X del motor",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "V del brazo frente a la estática con X del motor",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "M en A frente a la estática con X del motor",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "delta frente a (P − X sen α)L³/(3EI) con X del motor",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "u_B frente a −X cos α·L/(EA) con X del motor",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "phi_B frente a −(P − X sen α)L²/(2EI) con X del motor",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "½fᵀu frente a U de Menabrea con X del motor",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "residuo nodal en los gdl libres ≤ cota de resolución estable",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de fuerzas X (= Σ(Ku)_X)",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de fuerzas Y (= Σ(Ku)_Y)",
+      "categoria": "consistencia_interna",
       "cumple": true
     },
     {
       "nombre": "suma de momentos en A",
-      "categoria": "equilibrio",
+      "categoria": "consistencia_interna",
       "cumple": true
     },
     {
-      "nombre": "dM/dx̄ = −V en el brazo",
-      "categoria": "equilibrio",
+      "nombre": "dM/dx̄ = −V en el brazo (Hermite)",
+      "categoria": "consistencia_interna",
       "cumple": true
     },
     {
-      "nombre": "alargamiento del tirante (compatibilidad)",
-      "categoria": "compatibilidad",
+      "nombre": "alargamiento del tirante = N·Lt/(Et·At)",
+      "categoria": "consistencia_interna",
       "cumple": true
     },
     {
       "nombre": "Clapeyron: ½uᵀKu = ½fᵀu",
-      "categoria": "energía",
+      "categoria": "consistencia_interna",
       "cumple": true
     },
     {
-      "nombre": "suma de energías elementales",
-      "categoria": "energía",
+      "nombre": "suma de energías elementales = ½uᵀKu",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "analítica: ½Pδ = U (Clapeyron)",
+      "categoria": "consistencia_analitica",
       "cumple": true
     },
     {
@@ -340,5 +436,11 @@
       "categoria": "rigidez",
       "cumple": true
     }
-  ]
+  ],
+  "resumen_comprobaciones": {
+    "verificacion_independiente": 25,
+    "consistencia_interna": 8,
+    "otras": 11,
+    "nota": "consistencia_interna: identidades que el motor cumple por construcción; no verifican el modelo"
+  }
 }

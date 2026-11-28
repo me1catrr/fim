@@ -102,12 +102,18 @@ end
     end
 
     @testset "Invariancia ante rotación (B-16, parcial)" begin
-        # Girar el elemento conserva el espectro de la matriz local.
+        # Ke = Tᵀ K̄ T con T ortogonal es una semejanza: mismo espectro que K̄.
+        # La matriz mezcla unidades (N/m, N, N·m/rad), así que se compara con
+        # una cota absoluta respecto de su mayor autovalor (Weyl): el error de
+        # redondeo de Ke y de eigvals es ≲ c·n·eps·‖K‖₂ por autovalor, con
+        # c ≈ 10 para el producto Tᵀ K̄ T y el algoritmo simétrico; ×10 de
+        # margen: atol = 100·n·eps·λ_max, sin tolerancia relativa.
         L = 2.5
         λ0 = sort(eigvals(Symmetric(rigidez_local_viga2d(E, A, I, L))))
+        tol = 100 * 6 * eps() * maximum(λ0)
         for β in (0.4, 1.9, -2.2)
             Ke = rigidez_viga2d([0.0, L * cos(β)], [0.0, L * sin(β)]; E, A, I)
-            @test sort(eigvals(Symmetric(Ke))) ≈ λ0 rtol = 1e-12 atol = 1e-12 * maximum(λ0)
+            @test concuerda(sort(eigvals(Symmetric(Ke))), λ0; atol = tol, rtol = 0.0)
         end
     end
 

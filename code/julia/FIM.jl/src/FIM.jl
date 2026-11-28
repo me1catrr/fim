@@ -35,7 +35,7 @@ export geometria_barra2d, transformacion_barra2d, transformacion_viga2d,
 # Topología, ensamblaje y extracción
 export numerar_gdl, gdl_elemento, coordenadas_elemento, ensamblar!, extraer_desplazamientos
 # Resolución
-export resolver, diagnosticar_rigidez, MecanismoError
+export resolver, diagnosticar_rigidez, identificar_modo, MecanismoError
 # Esfuerzos (ADR-010)
 export esfuerzos_barra2d, esfuerzos_viga2d
 # Verificación

@@ -121,9 +121,12 @@ K̄ = [`rigidez_local_barra2d`](@ref) y T = [`transformacion_barra2d`](@ref).
 # Resultado
 
 Ke [N/m], simétrica, semidefinida positiva y de rango 1. Grados de libertad
-(u_Xi, u_Yi, u_Xj, u_Yj), positivos según X₂D e Y₂D. Su núcleo (dimensión 3)
-son los movimientos de sólido rígido del plano y el giro infinitesimal de
-la barra.
+(u_Xi, u_Yi, u_Xj, u_Yj), positivos según X₂D e Y₂D. Su núcleo tiene
+dimensión 3: los tres movimientos de sólido rígido del plano (dos
+traslaciones y el giro infinitesimal, que en una barra aislada equivale a
+desplazar un nudo respecto del otro perpendicularmente a su eje). Por eso un
+nudo al que solo llega una barra articulada no está fijado en la dirección
+perpendicular a ella.
 
 Correspondencia con CALFEM: `bar2e(ex, ey, [E A])` (ADR-011).
 """
