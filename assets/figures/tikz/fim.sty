@@ -16,6 +16,8 @@
 \RequirePackage{amsmath,amssymb}
 \RequirePackage{tikz}
 \usetikzlibrary{arrows.meta,calc,angles,quotes,positioning,decorations.markings,patterns}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
 
 % Paleta: mismos valores que el tema claro (cada uno distinto de los demás).
 \definecolor{fimtrazo}{HTML}{0F2233}
@@ -49,6 +51,21 @@
   eje/.style={-{Stealth[length=2.8mm,width=2.2mm]}, draw=fimeje, line width=0.8pt},
   guia/.style={draw=fimtenue, line width=0.5pt, dash pattern=on 2pt off 2pt},
   nota/.style={text=fimtenue},
+}
+
+% Curvas de resultados (pgfplots): ejes, rejilla y leyenda con la paleta; series
+% distinguidas también por el trazo (continuo, discontinuo, punto y raya, puntos).
+\pgfplotscreateplotcyclelist{fim}{%
+  {fimdesplazamiento, solid},{fimesfuerzo, dashed},{fimcarga, dash dot},{fimreaccion, dotted}}
+\pgfplotsset{
+  every axis/.append style={
+    axis line style={fimtrazo}, tick style={fimtrazo},
+    every tick label/.append style={text=fimtexto}, label style={text=fimtexto},
+    grid style={fimtenue, opacity=0.35}, major grid style={fimtenue, opacity=0.35},
+    legend style={draw=fimtenue, fill=fimfondo, text=fimtexto},
+    cycle list name=fim,
+    /pgf/number format/use comma, /pgf/number format/1000 sep={}},
+  every axis plot/.append style={line width=1.1pt},
 }
 
 % Números de data/referencia/*.json: \fimdato{f01.e01.eps_a_me}. compilar_tikz.py
