@@ -12,8 +12,9 @@
   <!-- giro rígido -->
   <rect class="fim-fig-cuerpo" x="265" y="50" width="70" height="70" transform="rotate(-15 300 85)"/>
   <rect class="fim-fig-guia" x="265" y="50" width="70" height="70" fill="none"/>
-  <path class="fim-fig-desplazamiento" d="M353.7,54 A62,62 0 0 0 321.2,26.7" fill="none" marker-end="url(#fim-m-desplazamiento)"/>
-  <text class="fim-fig-desplazamiento fim-fig-mat" x="350" y="32">θ</text>
+  <path class="fim-fig-guia" d="M300,85 H364 M300,85 L361.8,68.4"/>
+  <path class="fim-fig-trazo" d="M356,85 A56,56 0 0 0 354.1,70.5" fill="none"/>
+  <text class="fim-fig-mat fim-fig-halo" x="366" y="84">θ</text>
   <text x="300" y="158" text-anchor="middle">giro rígido</text>
   <!-- alargamiento -->
   <rect class="fim-fig-cuerpo" x="50" y="254.5" width="100" height="61"/>
@@ -42,5 +43,5 @@
 </svg>
 ```
 
-Movimientos del entorno de un punto. Los dos de arriba son de sólido rígido ($\boldsymbol\varepsilon = \mathbf 0$); los dos de abajo deforman. Discontinua, la posición inicial.
+Movimientos del entorno de un punto. Los dos de arriba son de sólido rígido ($\boldsymbol\varepsilon = \mathbf 0$); los dos de abajo deforman. Discontinua, la posición inicial. El giro está exagerado: $\boldsymbol\varepsilon = \mathbf 0$ en un giro rígido solo vale para giros pequeños.
 :::

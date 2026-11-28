@@ -149,7 +149,7 @@ $$
 \end{aligned}
 $$ {#eq-descomposicion}
 
-La parte antisimétrica $\boldsymbol\omega$ es un **giro infinitesimal** del entorno, que no deforma; la simétrica $\boldsymbol\varepsilon$ es el **tensor de deformaciones**. La descomposición siempre es posible; interpretarla como «deformación más giro rígido» exige $|H_{ij}|\ll 1$: con giros grandes, un giro rígido daría $\boldsymbol\varepsilon \neq \mathbf 0$ y habría que usar medidas no lineales (apartado 09). La @fig-f01-pr1-descomposicion, del problema resuelto 1, muestra la descomposición con un campo concreto.
+La parte antisimétrica $\boldsymbol\omega$ es un **giro infinitesimal** del entorno, que no deforma; la simétrica $\boldsymbol\varepsilon$ es el **tensor de deformaciones**. La descomposición siempre es posible; interpretarla como «deformación más giro rígido» exige $|H_{ij}|\ll 1$: con giros grandes, un giro rígido daría $\boldsymbol\varepsilon \neq \mathbf 0$ y habría que usar medidas no lineales (apartado 09). El problema resuelto 1 la aplica a un campo concreto.
 
 ::: {#f01-giro-rigido .ejercicio tipo="opcion" nivel="1" clase="si" duracion="2" respuesta="3"}
 Un sólido gira como rígido un ángulo pequeño $\theta$ alrededor del eje $z$: $u_x = -\theta y$, $u_y = \theta x$, $u_z = 0$. ¿Qué afirmación es correcta?
@@ -259,9 +259,9 @@ Componentes de $\boldsymbol\sigma$ en las caras de normal exterior positiva, dib
 :::
 
 ::: {#fig-f01-cauchy}
-{{< tikz f01-tetraedro-cauchy titulo="Tetraedro de Cauchy" desc="Tetraedro OABC con tres caras en los planos coordenados y una cara inclinada ABC de área dA y normal exterior n. Ejes x, y y z como en la figura del cubo. Desde el centro de la cara inclinada salen la normal n y el vector tensión t, que en general no es paralelo a n. Debajo, el resultado del equilibrio: t dA = sigma n dA, luego t = sigma n; las caras OBC, OCA y OAB tienen normales menos x, menos y y menos z y áreas nx dA, ny dA y nz dA." >}}
+{{< tikz f01-tetraedro-cauchy titulo="Tetraedro de Cauchy" desc="Tetraedro OABC con tres caras en los planos coordenados y una cara inclinada ABC de área dA y normal exterior n. Ejes x, y y z como en la figura del cubo. Desde el centro de la cara inclinada salen la normal n y el vector tensión t, que en general no es paralelo a n. Debajo, el resultado del equilibrio: t dA = sigma traspuesta por n dA, luego t = sigma traspuesta por n, que es sigma n porque sigma es simétrico; las caras OBC, OCA y OAB tienen normales menos x, menos y y menos z y áreas nx dA, ny dA y nz dA." >}}
 
-Tetraedro de Cauchy. El equilibrio de fuerzas del tetraedro, al reducirlo a un punto, da $\mathbf t = \boldsymbol\sigma\mathbf n$: conocido $\boldsymbol\sigma$, se conoce la tensión sobre cualquier plano.
+Tetraedro de Cauchy. El equilibrio de fuerzas del tetraedro, al reducirlo a un punto, da $\mathbf t = \boldsymbol\sigma^{\mathsf T}\mathbf n = \boldsymbol\sigma\mathbf n$ ($\boldsymbol\sigma$ simétrico): conocido $\boldsymbol\sigma$, se conoce la tensión sobre cualquier plano.
 :::
 
 Lo nuevo es que $\boldsymbol\sigma$ varía de un punto a otro. El equilibrio de un elemento diferencial con fuerzas por unidad de volumen $\mathbf b$ da las **ecuaciones de equilibrio interno** (de Cauchy):
@@ -276,7 +276,7 @@ $$
 \frac{\partial \sigma_x}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z} + b_x = 0 .
 $$
 
-En el plano, esta ecuación es el balance de fuerzas según $x$ de @fig-f01-equilibrio.
+En el plano, esta ecuación es el balance de fuerzas según $x$ de @fig-f01-equilibrio. En las caras de normal $y$ actúa $\tau_{yx}$, que es igual a $\tau_{xy} = \sigma_{xy}$ por la simetría de $\boldsymbol\sigma$.
 
 {{< include figuras/_fig-equilibrio.qmd >}}
 
@@ -400,7 +400,7 @@ Con las ecuaciones anteriores, el problema de la elasticidad lineal queda comple
 La @fig-f01-ecuaciones-campo muestra cómo se encadenan.
 
 ::: {#fig-f01-ecuaciones-campo}
-{{< tikz f01-ecuaciones-campo titulo="Estructura del problema de la elasticidad lineal" desc="Cuatro cajas en un ciclo. Desplazamientos u (3 incógnitas), que dan por la cinemática (6 ecuaciones) las deformaciones epsilon (6 incógnitas); estas dan por las constitutivas (6 ecuaciones, el material) las tensiones sigma (6 incógnitas); y estas se relacionan por el equilibrio (3 ecuaciones) con las fuerzas por unidad de volumen b, que son dato. Una flecha discontinua de u a b indica las 3 ecuaciones de Navier en desplazamientos. Debajo, las condiciones de contorno: esencial en Gamma u, u igual a u barra, junto a los desplazamientos; natural en Gamma t, sigma n igual a t barra, junto a las tensiones." >}}
+{{< tikz f01-ecuaciones-campo titulo="Estructura del problema de la elasticidad lineal" desc="Cuatro cajas en un ciclo. Desplazamientos u (3 incógnitas), que dan por la cinemática (6 ecuaciones) las deformaciones epsilon (6 incógnitas); estas dan por las constitutivas (6 ecuaciones, el material) las tensiones sigma (6 incógnitas); y estas se relacionan por el equilibrio (3 ecuaciones) con las fuerzas por unidad de volumen b, que son dato. Una flecha discontinua de u a b indica las 3 ecuaciones de Navier en desplazamientos. Las condiciones de contorno: encima de la caja de u, la esencial en Gamma u, u igual a u barra; debajo de la caja de sigma, la natural en Gamma t, sigma n igual a t barra." >}}
 
 Las 15 ecuaciones de campo y dónde entra cada condición de contorno: la esencial actúa sobre $\mathbf u$ y la natural sobre $\boldsymbol\sigma$.
 :::
@@ -671,7 +671,7 @@ Coeficientes del campo: $a =$ {{< num f01 pr1.a_me dec=0 >}}&nbsp;με, $b =$ {{
 **1. Gradiente y descomposición.** $\mathbf H = \begin{pmatrix} a & b\\ c & d\end{pmatrix}$ en el plano. Entonces $\varepsilon_x = a =$ {{< num f01 pr1.eps_x_me dec=0 >}}&nbsp;με, $\varepsilon_y = d =$ {{< num f01 pr1.eps_y_me dec=0 >}}&nbsp;με, $\gamma_{xy} = b + c =$ {{< num f01 pr1.gamma_xy_me dec=0 >}}&nbsp;με y $\omega_{yx} = (c-b)/2 =$ {{< num f01 pr1.omega_z_urad dec=0 >}}&nbsp;μrad. El campo es lineal, así que la compatibilidad se cumple sin más. La @fig-f01-pr1-descomposicion dibuja un cuadrado de la chapa con el campo completo y sus dos partes.
 
 ::: {#fig-f01-pr1-descomposicion}
-{{< tikz f01-pr1-descomposicion titulo="Problema resuelto 1: descomposición del gradiente en deformación y giro" desc="Tres paneles con un cuadrado de la chapa, en discontinuo antes de deformarse y relleno después, con desplazamientos exagerados y el vértice inferior izquierdo fijo; ejes x a la derecha e y hacia arriba. Primer panel, H: el campo completo, que alarga el cuadrado según x, lo acorta un poco según y y lo inclina. Segundo panel, epsilon: solo la parte simétrica; el cuadrado se alarga según x y su ángulo recto disminuye, sin giro medio. Tercer panel, omega: solo la parte antisimétrica; el cuadrado gira como rígido en sentido horario, porque omega yx es negativo. El primer panel es la suma de los otros dos." >}}
+{{< tikz f01-pr1-descomposicion titulo="Problema resuelto 1: descomposición del gradiente en deformación y giro" desc="Tres paneles con un cuadrado de la chapa, en discontinuo antes de deformarse y relleno después, con desplazamientos exagerados y el vértice inferior izquierdo fijo; ejes x a la derecha e y hacia arriba. Primer panel, H: el campo completo, que alarga el cuadrado según x, lo acorta un poco según y y lo inclina. Segundo panel, epsilon: solo la parte simétrica; el cuadrado se alarga según x y su ángulo recto disminuye, sin giro medio. Tercer panel, omega: solo la parte antisimétrica; el cuadrado gira como rígido en sentido horario, porque omega yx es negativo. Los desplazamientos del primer panel son la suma de los de los otros dos (se suman los desplazamientos, no las formas)." >}}
 
 Problema resuelto 1: $\mathbf H = \boldsymbol\varepsilon + \boldsymbol\omega$ con los datos de `f01.json` (desplazamientos exagerados). El giro es horario porque $\omega_{yx} = (c-b)/2 < 0$.
 :::

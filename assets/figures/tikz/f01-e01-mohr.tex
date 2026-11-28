@@ -1,5 +1,5 @@
 % F01 · E01: verificación con los círculos de Mohr del punto de la roseta
-% (tensión plana: σ2 = σ_z = 0). Código original de FIM (MIT). Datos de
+% (tensión plana: σ2 = σ_z = 0). Código original de FIM (código MIT; figura CC BY-SA 4.0). Datos de
 % data/referencia/f01.json (ADR-002). Se dibujan los semicírculos de τ ≥ 0,
 % como en el interactivo P01, de modo que la figura no depende del convenio
 % de signos de τ en el plano de Mohr: las caras x̄ e ȳ se marcan en
@@ -9,41 +9,40 @@
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
 \pgfmathsetmacro{\k}{0.058}  % cm de dibujo por MPa (escala de la figura)
-\pgfmathsetmacro{\sa}{\fimdato{f01.e01.s1_MPa}}
-\pgfmathsetmacro{\sb}{\fimdato{f01.e01.s2_MPa}}
-\pgfmathsetmacro{\sc}{\fimdato{f01.e01.s3_MPa}}
+\pgfmathsetmacro{\sUno}{\fimdato{f01.e01.s1_MPa}}
+\pgfmathsetmacro{\sDos}{\fimdato{f01.e01.s2_MPa}}
+\pgfmathsetmacro{\sTres}{\fimdato{f01.e01.s3_MPa}}
 \pgfmathsetmacro{\sx}{\fimdato{f01.e01.sigma_x_MPa}}
 \pgfmathsetmacro{\sy}{\fimdato{f01.e01.sigma_y_MPa}}
-\pgfmathsetmacro{\tt}{abs(\fimdato{f01.e01.tau_xy_MPa})}
+\pgfmathsetmacro{\tAbs}{abs(\fimdato{f01.e01.tau_xy_MPa})}
 \pgfmathsetmacro{\cc}{\fimdato{f01.e01.centro_plano_MPa}}
 \pgfmathsetmacro{\R}{\fimdato{f01.e01.radio_plano_MPa}}
 % semicírculos (τ ≥ 0)
 \newcommand{\semi}[3]{\draw[#3] ({#2*\k},0) arc[start angle=0, end angle=180, radius={(#2-#1)/2*\k}];}
-\semi{\sb}{\sa}{guia}
-\semi{\sc}{\sb}{guia}
-\semi{\sc}{\sa}{esfuerzo, -}
+\semi{\sDos}{\sUno}{guia}
+\semi{\sTres}{\sDos}{guia}
+\semi{\sTres}{\sUno}{esfuerzo, -}
 % ejes
-\draw[eje] ({\sc*\k-0.6},0) -- ({\sa*\k+0.7},0) node[below]{$\sigma$};
+\draw[eje] ({\sTres*\k-0.6},0) -- ({\sUno*\k+0.7},0) node[below]{$\sigma$};
 \draw[eje] (0,-0.25) -- (0,{\R*\k+0.75}) node[left]{$\tau$};
 % principales
-\foreach \v/\n in {\sa/1,\sb/2,\sc/3}{\fill[fimtrazo] ({\v*\k},0) circle (2pt);}
-\node[below] at ({\sa*\k},0) {$\sigma_1$};
-\node[below right=-1pt] at ({\sb*\k},0) {$\sigma_2$};
-\node[below left=-1pt] at ({\sc*\k},0) {$\sigma_3$};
+\foreach \v/\n in {\sUno/1,\sDos/2,\sTres/3}{\fill[fimtrazo] ({\v*\k},0) circle (2pt);}
+\node[below] at ({\sUno*\k},0) {$\sigma_1$};
+\node[below right=-1pt] at ({\sDos*\k},0) {$\sigma_2$};
+\node[below left=-1pt] at ({\sTres*\k},0) {$\sigma_3$};
 % caras x̄ e ȳ
-\fill[fimesfuerzo] ({\sx*\k},{\tt*\k}) circle (2.2pt) node[above right]{$\bar x$};
-\fill[fimesfuerzo] ({\sy*\k},{\tt*\k}) circle (2.2pt) node[above left]{$\bar y$};
-\draw[guia] ({\sx*\k},{\tt*\k}) -- ({\sy*\k},{\tt*\k});
+\fill[fimesfuerzo] ({\sx*\k},{\tAbs*\k}) circle (2.2pt) node[above right]{$\bar x$};
+\fill[fimesfuerzo] ({\sy*\k},{\tAbs*\k}) circle (2.2pt) node[above left]{$\bar y$};
 % centro, radio y tangencial máxima
 \fill[fimtrazo] ({\cc*\k},0) circle (1.6pt);
 \draw[cota, -{Stealth[length=2.2mm]}] ({\cc*\k},0) -- ({\cc*\k},{\R*\k}) node[midway, right]{$R$};
 \node[above] at ({\cc*\k},{\R*\k}) {$\tau_{\max}$};
 \node[below] at ({\cc*\k},-0.05) {$c$};
-\node[anchor=north west, align=left] at ({\sc*\k-0.6},-0.8) {%
+\node[anchor=north west, align=left] at ({\sTres*\k-0.6},-0.8) {%
   $c = \pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{\cc}$ MPa,\enspace
   $R = \tau_{\max} = \pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{\R}$ MPa\\
   $\sigma_{1,3} = c \pm R$:\enspace
-  $\pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{\sa}$ y
-  $\pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{\sc}$ MPa};
+  $\pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{\sUno}$ y
+  $\pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{\sTres}$ MPa};
 \end{tikzpicture}
 \end{document}

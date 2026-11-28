@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f01-estados-planos" viewBox="0 0 400 270">
   <title>Tensión plana y deformación plana</title>
-  <desc>Izquierda: chapa delgada cargada en su plano x–y, con las caras libres; tensión plana, σz = 0 y εz ≠ 0 (la chapa cambia de espesor). Derecha: sólido largo según z, como un muro o una presa, con los extremos coartados y la carga igual en todas las secciones; deformación plana, εz = 0 y σz ≠ 0. En el centro, los ejes: x a la derecha, y hacia arriba y z hacia el lector, dibujado en perspectiva hacia abajo a la izquierda.</desc>
+  <desc>Izquierda: chapa delgada cargada en su plano x–y, con las caras libres; tensión plana, σz = 0 y εz ≠ 0 (la chapa cambia de espesor). Derecha: sólido muy largo según z, como un muro o una presa, con una carga en banda igual a lo largo de toda su longitud; las líneas discontinuas indican que continúa. Todas las secciones se deforman igual y ninguna puede alargarse según z: deformación plana, εz = 0 y σz ≠ 0. En el centro, los ejes: x a la derecha, y hacia arriba y z hacia el lector, dibujado en perspectiva hacia abajo a la izquierda.</desc>
   <!-- chapa delgada -->
   <path class="fim-fig-cuerpo" d="M40,70 L52,60 L162,60 L150,70 Z"/>
   <path class="fim-fig-cuerpo" d="M150,70 L162,60 L162,160 L150,170 Z"/>
@@ -13,8 +13,12 @@
   <path class="fim-fig-cuerpo" d="M250,110 L310,110 L380,54 L320,54 Z"/>
   <path class="fim-fig-cuerpo" d="M310,110 L380,54 L380,114 L310,170 Z"/>
   <rect class="fim-fig-cuerpo" x="250" y="110" width="60" height="60"/>
-  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(300,72)"/>
-  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(330,84) scale(0.8)"/>
+  <path class="fim-fig-guia" d="M380,54 L396,41 M380,114 L396,101 M320,54 L336,41"/>
+  <path class="fim-fig-carga" d="M290.5,69 V99" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M308,55 V85" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M325.5,41 V71" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M343,27 V57" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M290.5,69 L343,27"/>
   <!-- ejes -->
   <path class="fim-fig-eje" d="M205,160 H245" marker-end="url(#fim-m-eje)"/>
   <path class="fim-fig-eje" d="M205,160 V120" marker-end="url(#fim-m-eje)"/>
@@ -23,7 +27,7 @@
   <text class="fim-fig-eje fim-fig-mat" x="212" y="126">y</text>
   <text class="fim-fig-eje fim-fig-mat" x="166" y="194">z</text>
   <text x="95" y="210" text-anchor="middle">chapa delgada</text>
-  <text x="315" y="210" text-anchor="middle">sólido largo</text>
+  <text x="315" y="210" text-anchor="middle">sólido muy largo</text>
   <g class="fim-fig-tecnica">
     <text class="fim-fig-mat" x="95" y="240" text-anchor="middle">σ<tspan class="fim-fig-sub" dy="5">z</tspan><tspan dy="-5"> = 0, ε</tspan><tspan class="fim-fig-sub" dy="5">z</tspan><tspan dy="-5"> ≠ 0</tspan></text>
     <text class="fim-fig-mat" x="315" y="240" text-anchor="middle">ε<tspan class="fim-fig-sub" dy="5">z</tspan><tspan dy="-5"> = 0, σ</tspan><tspan class="fim-fig-sub" dy="5">z</tspan><tspan dy="-5"> ≠ 0</tspan></text>
@@ -33,5 +37,5 @@
 </svg>
 ```
 
-Las dos idealizaciones planas. Los ejes son los del punto material, no los globales del colector (ADR-012).
+Las dos idealizaciones planas. A la derecha, la carga es igual en toda la longitud y el sólido continúa (discontinuo): ninguna sección puede alargarse según $z$. Los ejes son los del punto material, no los globales del colector (ADR-012).
 :::

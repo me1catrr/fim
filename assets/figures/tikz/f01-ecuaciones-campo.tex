@@ -1,9 +1,9 @@
 % F01 · Estructura del problema de la elasticidad lineal: tres campos, tres
 % grupos de ecuaciones y dos tipos de condiciones de contorno (apartado 3.6).
-% Código original de FIM (MIT). Diagrama matemático (familia TikZ, ADR-014):
+% Código original de FIM (código MIT; figura CC BY-SA 4.0). Diagrama matemático (familia TikZ, ADR-014):
 % cada grupo lleva su nombre y su número de ecuaciones, para no depender del
 % color; las condiciones esenciales, en el color de los desplazamientos, y las
-% naturales, en el de las cargas.
+% naturales, en el de las cargas; cada una junto al campo que prescribe (u y σn).
 \documentclass[12pt,border=2pt]{standalone}
 \usepackage{fim}
 \begin{document}
@@ -20,9 +20,9 @@
 \draw[flecha] (s) -- node[rot, left]{equilibrio\\3 ec.} (b);
 \draw[guia, -{Stealth[length=3mm,width=2.4mm]}] (u) -- node[rot, above, text=fimtenue]{Navier: 3 ec. en $\mathbf u$} (b);
 % condiciones de contorno
-\node[anchor=north, text=fimdesplazamiento, align=center] (ce) at (0,-4.55)
+\node[anchor=south, text=fimdesplazamiento, align=center] (ce) at (0,0.7)
   {esencial en $\Gamma_u$\\$\mathbf u = \bar{\mathbf u}$};
-\node[anchor=north, text=fimcarga, align=center] (cn) at (6.2,-4.55)
+\node[anchor=north, text=fimcarga, align=center] (cn) at (6.2,-4.3)
   {natural en $\Gamma_t$\\$\boldsymbol\sigma\mathbf n = \bar{\mathbf t}$};
 \end{tikzpicture}
 \end{document}

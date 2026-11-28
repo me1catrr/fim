@@ -1,5 +1,5 @@
 % F01 · Tetraedro de Cauchy: vector tensión t = σ n sobre el plano inclinado.
-% Adaptado de resistencia@3b2d487, recursos/tikz/tetraedro-cauchy.tex (MIT,
+% Adaptado de resistencia@3b2d487, recursos/tikz/tetraedro-cauchy.tex (código MIT; figura CC BY-SA 4.0,
 % © 2026 Rafael Castro Triguero). Cambios en FIM: los mismos ejes del punto
 % material que f01-cubo-tensiones (x →, y ↑, z hacia el lector); caras
 % ocultas de normales −x, −y, −z rotuladas con su área; paleta de fim.sty;
@@ -36,8 +36,8 @@
 \draw[eje] (B) -- ++(0,0.8,0) node[left]{$y$};
 \draw[eje] (C) -- ++(0,0,0.9) node[below]{$z$};
 % equilibrio del tetraedro al reducirlo a un punto
-\node[anchor=north west, align=left] at (-2.9,-2.45) {$\mathbf t\,\mathrm{d}A = \boldsymbol\sigma\,\mathbf n\,\mathrm{d}A
-  \;\Rightarrow\; \mathbf t = \boldsymbol\sigma\,\mathbf n$};
+\node[anchor=north west, align=left] at (-2.9,-2.45) {$\mathbf t\,\mathrm{d}A = \boldsymbol\sigma^{\mathsf T}\mathbf n\,\mathrm{d}A
+  \;\Rightarrow\; \mathbf t = \boldsymbol\sigma^{\mathsf T}\mathbf n = \boldsymbol\sigma\,\mathbf n$};
 \node[anchor=north west, align=left, nota] at (-2.9,-3.15) {caras $OBC$, $OCA$, $OAB$ (normales $-x$, $-y$, $-z$):\\áreas $n_x\,\mathrm dA$, $n_y\,\mathrm dA$, $n_z\,\mathrm dA$};
 \end{tikzpicture}
 \end{document}

@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f01-compatibilidad" viewBox="0 0 400 258">
   <title>Deformaciones compatibles e incompatibles</title>
-  <desc>Izquierda: cuatro elementos de un sólido deformado según un campo de desplazamientos continuo; siguen encajando, sin huecos ni solapes. Derecha: los mismos cuatro elementos, cada uno deformado por su cuenta con unas deformaciones incompatibles; la fila superior se alarga y los elementos se solapan, la fila inferior se acorta y queda un hueco entre ellos.</desc>
+  <desc>Izquierda: cuatro elementos de un sólido deformado según un campo de desplazamientos continuo; siguen encajando, sin huecos ni solapes. Derecha: los mismos cuatro elementos, cada uno deformado por su cuenta con unas deformaciones incompatibles: los de la fila superior se alargan y los de la inferior no. Dentro de cada fila los elementos siguen juntos, pero en la interfaz entre filas el borde inferior de la fila de arriba es más largo que el superior de la fila de abajo: ningún movimiento de sólido rígido los hace encajar.</desc>
   <!-- compatible -->
   <path class="fim-fig-cuerpo" d="M20,180 L80,180 L97.5,110 L37.5,110 Z"/>
   <path class="fim-fig-cuerpo" d="M80,180 L140,180 L157.5,110 L97.5,110 Z"/>
@@ -11,18 +11,18 @@
   <text x="100" y="230" text-anchor="middle">compatible</text>
   <text class="fim-fig-tenue" x="100" y="252" text-anchor="middle">sin huecos ni solapes</text>
   <!-- incompatible -->
-  <rect class="fim-fig-cuerpo" x="215" y="40" width="80" height="70"/>
-  <rect class="fim-fig-cuerpo" x="285" y="40" width="80" height="70"/>
-  <rect class="fim-fig-diagrama" x="285" y="40" width="10" height="70"/>
-  <rect class="fim-fig-cuerpo" x="215" y="110" width="60" height="70"/>
-  <rect class="fim-fig-cuerpo" x="285" y="110" width="60" height="70"/>
-  <path class="fim-fig-guia" d="M290,36 V26 M280,172 V188"/>
-  <text class="fim-fig-esfuerzo" x="296" y="22">solape</text>
-  <text x="280" y="206" text-anchor="middle">hueco</text>
-  <text x="295" y="230" text-anchor="middle">incompatible</text>
-  <text class="fim-fig-tenue" x="295" y="252" text-anchor="middle">huecos y solapes</text>
+  <rect class="fim-fig-cuerpo" x="215" y="40" width="70" height="70"/>
+  <rect class="fim-fig-cuerpo" x="285" y="40" width="70" height="70"/>
+  <rect class="fim-fig-cuerpo" x="215" y="110" width="50" height="70"/>
+  <rect class="fim-fig-cuerpo" x="265" y="110" width="50" height="70"/>
+  <path class="fim-fig-esfuerzo" d="M315,110 H355" stroke-width="6"/>
+  <text class="fim-fig-esfuerzo" x="320" y="140">desajuste</text>
+  <text class="fim-fig-esfuerzo" x="320" y="162">en la</text>
+  <text class="fim-fig-esfuerzo" x="320" y="184">interfaz</text>
+  <text x="285" y="230" text-anchor="middle">incompatible</text>
+  <text class="fim-fig-tenue" x="285" y="252" text-anchor="middle">las filas no encajan</text>
 </svg>
 ```
 
-Compatibilidad: un campo de deformaciones solo es admisible si procede de un campo de desplazamientos continuo (izquierda). A la derecha, deformaciones elegidas sin esa condición: los elementos ya no encajan.
+Compatibilidad: un campo de deformaciones solo es admisible si procede de un campo de desplazamientos continuo (izquierda). A la derecha, deformaciones elegidas sin esa condición: cada fila sigue unida, pero las dos filas no encajan en su interfaz, y ningún movimiento de sólido rígido lo arregla.
 :::

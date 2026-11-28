@@ -9,7 +9,8 @@
   <text class="fim-fig-eje fim-fig-mat" x="68" y="38">y</text>
   <path class="fim-fig-cuerpo" d="M60,280 L248,258 L266,74 L78,96 Z"/>
   <path class="fim-fig-guia" d="M60,280 H220 V120 H60 Z" fill="none"/>
-  <circle class="fim-fig-punto" cx="60" cy="280" r="3.5"/>
+  <use href="#fim-s-hacia-lector" class="fim-fig-eje" transform="translate(60,280)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="36" y="304">z</text>
   <!-- ángulos -->
   <path class="fim-fig-trazo" d="M150,280 A90,90 0 0 0 149.4,269.5" fill="none"/>
   <text class="fim-fig-mat fim-fig-halo" x="156" y="276">α</text>

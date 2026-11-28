@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f01-barra-deformada" viewBox="0 0 400 252">
   <title>Barra deformada: alarga en x y se contrae en y y en z</title>
-  <desc>Contorno discontinuo: barra sin deformar, de longitud L y canto h. Cuerpo relleno: barra deformada, más larga y algo más estrecha, con desplazamientos exagerados pero con la proporción real entre contracción y alargamiento (ν). Cotas: L arriba y L(1 + εx) abajo; el canto pasa de h a h(1 + εy). Resultados: εx = {{< num f01 barra.eps_x_me dec=1 >}} με (alargamiento) y εy = εz = {{< num f01 barra.eps_y_me dec=1 >}} με (contracción).</desc>
+  <desc>Contorno discontinuo: barra sin deformar, de longitud L y canto h. Cuerpo relleno: barra deformada, más larga y algo más estrecha, con desplazamientos exagerados pero con la proporción real entre contracción y alargamiento (ν). Cotas: L arriba y L(1 + εx) abajo; el canto se reduce en la proporción εy. Resultados: εx = {{< num f01 barra.eps_x_me dec=1 >}} με (alargamiento) y εy = εz = {{< num f01 barra.eps_y_me dec=1 >}} με (contracción).</desc>
   <rect class="fim-fig-cuerpo" x="100" y="53.75" width="200" height="92.5"/>
   <rect class="fim-fig-guia" x="120" y="50" width="160" height="100" fill="none"/>
   <path class="fim-fig-carga" d="M302,100 H352" marker-end="url(#fim-m-carga)"/>

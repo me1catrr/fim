@@ -23,8 +23,10 @@
   <path class="fim-fig-eje" d="M320,270 V224" marker-end="url(#fim-m-eje)"/>
   <text class="fim-fig-eje fim-fig-mat" x="370" y="284">x</text>
   <text class="fim-fig-eje fim-fig-mat" x="328" y="230">y</text>
+  <use href="#fim-s-hacia-lector" class="fim-fig-eje" transform="translate(320,270)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="298" y="292">z</text>
 </svg>
 ```
 
-Fuerzas según $x$ sobre un elemento diferencial de espesor unidad. Sumándolas y dividiendo por $\mathrm dx\,\mathrm dy$ se obtiene la primera de las ecuaciones @eq-equilibrio, sin el término en $z$.
+Fuerzas según $x$ sobre un elemento diferencial de espesor unidad. Sumándolas y dividiendo por $\mathrm dx\,\mathrm dy$ se obtiene la primera de las ecuaciones @eq-equilibrio, sin el término en $z$ y con $\tau_{yx} = \tau_{xy}$ por la simetría de $\boldsymbol\sigma$.
 :::

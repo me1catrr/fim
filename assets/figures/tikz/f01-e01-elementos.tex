@@ -1,6 +1,6 @@
 % F01 · E01: estado tensional del punto de la roseta en los ejes de la galga
 % (x̄, ȳ) y en sus direcciones principales del plano (problema resuelto 2).
-% Código original de FIM (MIT). Datos de data/referencia/f01.json (ADR-002).
+% Código original de FIM (código MIT; figura CC BY-SA 4.0). Datos de data/referencia/f01.json (ADR-002).
 % Signos (ADR-010): tracción positiva, flecha saliente; compresión, flecha
 % entrante. τ_x̄ȳ > 0 apunta según +ȳ en la cara de normal +x̄. El sentido de
 % cada flecha sale del signo del dato, no del dibujo. Ejes locales de ADR-012:
@@ -12,17 +12,17 @@
 \pgfmathsetmacro{\sx}{\fimdato{f01.e01.sigma_x_MPa}}
 \pgfmathsetmacro{\sy}{\fimdato{f01.e01.sigma_y_MPa}}
 \pgfmathsetmacro{\txy}{\fimdato{f01.e01.tau_xy_MPa}}
-\pgfmathsetmacro{\sa}{\fimdato{f01.e01.s1_MPa}}
-\pgfmathsetmacro{\sc}{\fimdato{f01.e01.s3_MPa}}
+\pgfmathsetmacro{\sUno}{\fimdato{f01.e01.s1_MPa}}
+\pgfmathsetmacro{\sTres}{\fimdato{f01.e01.s3_MPa}}
 \pgfmathsetmacro{\tp}{\fimdato{f01.e01.theta_p_deg}}
-\def\h{0.75}\def\ell{0.75}\def\gap{0.08}
+\def\h{0.75}\def\lfl{0.75}\def\gap{0.08}
 % \normal{ángulo de la normal exterior}{valor}{rótulo}
 \newcommand{\normal}[3]{%
   \begin{scope}[rotate=#1]
     \pgfmathsetmacro{\s}{sign(#2)}
-    \pgfmathsetmacro{\ini}{\h+\gap+\ell*max(0,-\s)}
-    \draw[esfuerzo, line width=1.6pt] (\ini,0) -- ++(\ell*\s,0);
-    \node at ({\h+\gap+\ell+0.42},0) {#3};
+    \pgfmathsetmacro{\ini}{\h+\gap+\lfl*max(0,-\s)}
+    \draw[esfuerzo, line width=1.6pt] (\ini,0) -- ++(\lfl*\s,0);
+    \node at ({\h+\gap+\lfl+0.42},0) {#3};
   \end{scope}}
 % \tang{ángulo de la normal exterior}{±1 según la cara}{valor}
 \newcommand{\tang}[3]{%
@@ -49,14 +49,14 @@
   \draw[guia] (0,0) -- (1.55,0);
   \begin{scope}[rotate=\tp]
     \filldraw[cuerpo] (-\h,-\h) rectangle (\h,\h);
-    \normal{0}{\sa}{$\sigma_1$}\normal{180}{\sa}{}
-    \normal{90}{\sc}{$\sigma_3$}\normal{270}{\sc}{}
+    \normal{0}{\sUno}{$\sigma_1$}\normal{180}{\sUno}{}
+    \normal{90}{\sTres}{$\sigma_3$}\normal{270}{\sTres}{}
   \end{scope}
   \draw[trazo, -{Stealth[length=2mm]}] (1.2,0) arc[start angle=0, end angle=\tp, radius=1.2];
   \node[anchor=west] at (1.55,-0.25) {$\theta_p$};
   \node[anchor=north, align=left] at (0,-2.05) {%
-    $\sigma_1 = \pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{\sa}$ MPa\\
-    $\sigma_3 = \pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{\sc}$ MPa\\
+    $\sigma_1 = \pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{\sUno}$ MPa\\
+    $\sigma_3 = \pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{\sTres}$ MPa\\
     $\theta_p = \pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{\tp}^\circ$};
 \end{scope}
 \end{tikzpicture}
