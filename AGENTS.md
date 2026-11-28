@@ -232,6 +232,10 @@ Siempre debe existir una vía equivalente sin servicios de IA de pago.
 - Teclado, foco visible, contraste AA, etiquetas, alternativas textuales y
   movimiento reducido. No comunicar información solo mediante color.
   Toda página debe ser útil sin JavaScript.
+- Las bibliotecas que gestiona el runtime de Quarto (OJS, Plot, Inputs, d3
+  y MathJax) se cargan desde CDN (ADR-013, aceptado el 2026-11-28). Sin red,
+  cada interactivo conserva su alternativa textual. El JS propio de
+  `assets/js/` no añade dependencias externas.
 
 ## Historia y datos
 

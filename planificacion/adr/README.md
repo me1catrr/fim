@@ -21,6 +21,7 @@ Estados posibles: **Propuesta** (pendiente de prototipo o confirmación),
 | [010](010-convenio-de-signos.md) | Convenio de signos y ejes (cortante según +ȳ en la cara positiva; y ↑ y z ← en la sección); coincide con CALFEM | Aceptada (2026-11-28) |
 | [011](011-nomenclatura-fim-jl.md) | Nomenclatura descriptiva en español para `FIM.jl`, con correspondencia CALFEM | Aceptada en principio |
 | [012](012-plano-transversal-y-sistema-2d.md) | Estructura transversal en el plano y–z (x = eje de seguimiento); sistema computacional 2D X₂D = −z, Y₂D = y | Aceptada (2026-11-28) |
+| [013](013-bibliotecas-web-desde-cdn.md) | Bibliotecas del runtime de Quarto (OJS, Plot, Inputs, d3, MathJax) desde CDN, con alternativa útil sin JavaScript ni red | Aceptada (2026-11-28) |
 
 Plantilla: Contexto · Decisión · Alternativas consideradas · Consecuencias ·
 Criterios de revisión.
