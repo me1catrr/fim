@@ -1,0 +1,241 @@
+# F05 · Introducción al MEF — guion de preparación
+
+Estado: `borrador-ia` · oleada 2, línea **F05 · preparación** · 2026-11-28.
+Documento interno en Markdown (no se publica). **No es el capítulo**: fija
+el guion, los criterios de E05, las figuras previstas y las dependencias. El
+desarrollo empieza cuando F02, F03 y F04 tengan resultados validados y Núcleo
+haya entregado N4 (`planificacion/oleada-2.md` §2 y §5).
+
+Fuentes de verdad: Plan Maestro §1 (fila F05), §2 (criterios 1–13) y §3;
+`temario.toml` (F05); `especificacion-colector.md` §7–§10;
+`benchmarks.md`; `estudio-calfem-y-referencias.md`; ADR-001, 002, 007, 010,
+012 y 014; `proyecto/plantilla-informe.qmd` (PR #27).
+
+> Aviso fijo: «Secuencia de modelos docentes idealizados; no es un cálculo
+> industrial certificado ni reproduce planos constructivos no disponibles».
+
+## 1. Pregunta de la sesión y resultados de aprendizaje
+
+**Pregunta:** ¿Cómo obtener la matriz de rigidez sin una expresión analítica
+previa?
+
+Hilo conductor: en F04, **K** de barra y de viga se tomaban de la solución
+exacta del elemento. En F05 se obtienen **integrando** a partir de un campo
+aproximado; se recupera la misma **K** y, a la vez, se gana un método que
+sirve cuando no hay solución analítica (sección variable, cargas no
+uniformes, sólidos 2D).
+
+Resultados de aprendizaje (observables; cada uno con su evidencia):
+
+| RA | Al terminar, el alumnado es capaz de… | Evidencia |
+|:--|:--|:--|
+| RA-1 Funciones de forma | escribir las funciones de forma lineales de barra, comprobar Nᵢ(xⱼ) = δᵢⱼ y ΣNᵢ = 1 y explicar por qué esta última permite el movimiento rígido | microevaluación 5.1; test |
+| RA-2 Aproximación de campos | construir u_h(x) = Σ Nᵢ(x) uᵢ, su derivada (matriz **B**) y distinguir el error nodal del error en el interior | interactivo I1; problema 1 |
+| RA-3 Formulación débil | obtener la forma débil de la barra desde los trabajos virtuales de F02, identificar condiciones esenciales y naturales y aplicar Galerkin | microevaluación 5.2; problema 1 |
+| RA-4 Matrices elementales | calcular **K**ₑ = ∫ **B**ᵀ EA **B** dx y **f**ₑ = ∫ **N**ᵀ q dx, y comprobar que reproducen `rigidez_local_barra2d` y `cargas_nodales_equivalentes_barra2d` de F04; enunciar el resultado análogo para Hermite (viga) | práctica 6.2; test |
+| RA-5 Convergencia | medir el error de energía al refinar, estimar la pendiente en log–log (B-17) y justificar cuántos elementos bastan | interactivo I2; práctica 6.3 |
+| RA-6 Integración numérica (después) | implementar Gauss–Legendre, justificar el número de puntos (exactitud 2n − 1) e integrar **K** de un elemento de sección variable | E05; defensa |
+| RA-7 Aplicación al proyecto | analizar en grupo el colector con cargas y orientaciones, verificarlo (equilibrio, rango, casos límite, E05 → E04 al refinar) e interpretar la precisión óptica | informe E05 y defensa |
+
+## 2. Guiones de tiempo
+
+### 2.1 Antes de clase (30 min)
+
+| Actividad | min |
+|:--|--:|
+| Lectura breve: de los trabajos virtuales (F02) a la «mejor aproximación»; la pregunta de la sesión | 12 |
+| Ficha histórica (Courant, Turner et al.; §6) | 8 |
+| Test diagnóstico (5 preguntas: PTV, energía, **K** de barra de F04, integral de un polinomio, error relativo) | 10 |
+| **Total** | **30** |
+
+### 2.2 Sesión presencial (240 min)
+
+Bloques de `temario.toml`: evaluación formativa 10 · docencia 40 ·
+problemas 40 · descanso 20 · práctica Julia 100 · defensa 30.
+
+| # | Actividad | Tipo | min |
+|:--|:--|:--|--:|
+| 1 | Activación: «¿de dónde salía **K** en F04?» (una pregunta, respuesta en el diagnóstico) | evaluacion-formativa | 2 |
+| 2 | Teoría I: 5.1 aproximación de campos y funciones de forma; 5.2 forma débil y Galerkin desde el PTV (2 microevaluaciones) | docencia | 20 |
+| 3 | Problema resuelto 1: barra con carga lineal q₀x/L con 1 y 2 elementos, a mano (B-17) | problemas | 15 |
+| 4 | Interactivo I1: aproximación de campos (predecir → experimentar → interpretar) | problemas | 8 |
+| 5 | Teoría II: 5.3 matrices elementales por integración (barra; Hermite como resultado); 5.4 convergencia y error de energía (2 microevaluaciones) | docencia | 20 |
+| 6 | Interactivo I2: convergencia log–log | problemas | 7 |
+| 7 | Problema resuelto 2 (E05): brazo de canto variable, ¿cuántos elementos? | problemas | 10 |
+| 8 | Descanso | descanso | 20 |
+| 9 | Práctica Julia: 6.1 especificación y predicción (10); 6.2 **K**ₑ y **f**ₑ por integración frente a F04 (25); 6.3 estudio de convergencia B-17 (25); 6.4 errores sembrados y tests (10); 6.5 arranque de E05 en grupo: plan del modelo, reparto, test «E05 → E04» (30) | practica-julia | 100 |
+| 10 | Verificación y defensa del trabajo posterior de F04 (E04, individual) | defensa | 30 |
+| 11 | Autoevaluación final | evaluacion-formativa | 8 |
+| | **Total** | | **240** |
+
+Comprobación por tipo: 2 + 8 = 10; 20 + 20 = 40; 15 + 8 + 7 + 10 = 40; 20;
+100; 30. Suma 240.
+
+Microevaluación prevista (1–5 min, dentro de los minutos anteriores):
+5.1 «¿qué Nᵢ no es válida?» (partición de la unidad); 5.2 «detecta el error
+del ingeniero»: término de contorno con signo cambiado o condición esencial
+puesta en la forma débil; 5.3 cálculo con unidades de un término de **K**ₑ;
+5.4 predicción de la pendiente antes de I2. Valores esperados desde el JSON
+(`fuente=`), sin puntuación.
+
+### 2.3 Trabajo posterior (6 h = 360 min, en grupo)
+
+| Bloque | Contenido | min |
+|:--|:--|--:|
+| Gauss–Legendre | Puntos y pesos para n = 1–3; exactitud 2n − 1; integrar **K** de barra con A(x) lineal (1 punto exacto) y de viga con I(x) cúbica (BᵀB cuadrático × I cúbico = grado 5 → 3 puntos); tests frente a la integral exacta | 60 |
+| Convergencia aplicada | Brazo de canto variable: n elementos prismáticos frente a elementos con integración de Gauss; pendiente observada | 45 |
+| Análisis final del colector | Modelo E05 sobre la malla de `geometria_colector`: peso propio, espejos, orientación θ (barrido), viento idealizado (si hay coeficientes D-04 seleccionados), sensibilidad a k_φ; giros en los apoyos de espejo y desviación 2δ (§9 de la especificación) | 105 |
+| Comprobaciones | Equilibrio global; simetría y rango; mecanismo con k_φ = 0; E05 → E04 al refinar; límites de E03; unidades; signos ADR-010 y ejes ADR-012; órdenes de magnitud frente a D-01/D-02 | 60 |
+| Conclusiones e informe | Sección E05 de la plantilla, render reproducible, tabla de verificaciones, registro del uso de IA y de la autoría de cada parte | 60 |
+| Preparación de la defensa | Ensayo de la exposición; cada integrante prepara las preguntas del §4.3 | 30 |
+| **Total** | | **360** |
+
+## 3. Mapa de dependencias (estado comprobado el 2026-11-28)
+
+Comprobado con `git fetch`, `git worktree list`, `gh pr list` y búsqueda en
+`code/julia/FIM.jl/src` sobre `main` (837c31b).
+
+| Necesita F05 | De | Estado comprobado |
+|:--|:--|:--|
+| Trabajos virtuales y energía potencial (base de 5.2); Rayleigh–Ritz como puente | F02 | Worktree `claude/f02-energia-9f640d` sin commits sobre `main`; sin rama remota; `chapters/f02-resistencia-energia/` solo tiene `.gitkeep` |
+| Números de E02 (brazo aislado) para comparar modelos | F02 + N3 | No existen (bloqueado por N3 según oleada-2 §2) |
+| Dualidad flexibilidad–rigidez; E03; B-13 | F03 | B-13 en `main` (`data/referencia/b13.json`). Capítulo: worktree sin commits |
+| Método directo, ensamblaje, contorno, E04, figuras de malla y deformada | F04 | Worktree `claude/f04-rigidez-7aac4e` sin commits; capítulo vacío |
+| `rigidez_local_barra2d`, `rigidez_local_viga2d`, `cargas_nodales_equivalentes_*` (carga **uniforme** solo), `resolver` con diagnóstico de mecanismo, `rigidez_muelle` (k_φ), esfuerzos, `escribir_referencia`, `concuerda` | Núcleo | En `main` |
+| B-14, B-21–B-23 | Núcleo N2c | PR #18 abierto |
+| B-07, B-24 (CALFEM) | Núcleo N2d | Datos en PR #26 (borrador) |
+| N3: `geometria_colector`, propiedades de secciones, masas y centro de gravedad; `data/colector/parametros.toml` | Núcleo | **No existe** (sin coincidencias en `src/`; no hay `data/colector/`) |
+| N4: funciones de forma (lineal y Hermite), Gauss–Legendre, matrices por integración, error de energía | Núcleo | **No existe** |
+| B-15, B-16, B-17, B-19, B-20 | Núcleo | Especificados, sin implementar. B-18 queda cubierto en la práctica por B-09–B-12 (`benchmarks.md`) |
+| Plantilla del informe con sección E05 | Coordinadora | PR #27 abierto |
+| Símbolos comunes; `comprobar_figuras.py` | Visual | Símbolos en `main` (`_extensions/fim/figuras/simbolos.svg`); `comprobar_figuras.py` en PR #23 (borrador), no en `main` |
+| Datos: m_e, coeficientes D-04, rango de θ, k_φ, perfiles | Coordinadora / profesor | Pendientes (`especificacion-colector.md` §11) |
+
+**Propuestas a Núcleo para N4** (nombres orientativos según ADR-011; Núcleo
+decide): `funciones_forma_barra`, `funciones_forma_hermite`,
+`puntos_gauss_legendre(n)`, `rigidez_barra_integrada`,
+`rigidez_viga2d_integrada` (A(x), I(x) variables), `error_energia`.
+Cargas consistentes no uniformes (q lineal, para B-17).
+
+**Advertencia para B-17 y E05.** En barra con EA constante y elementos
+lineales, y en viga de Hermite con cargas consistentes, los desplazamientos
+nodales ya son exactos. La convergencia debe medirse en energía (U − U_h ∝
+h²; la norma energía del error ∝ h) o en el interior/esfuerzos, nunca en
+desplazamientos nodales. Por la misma razón, «E05 converge a E04» es trivial
+en pórticos prismáticos: la convergencia real aparece con sección variable o
+cargas no polinómicas (decisión D2).
+
+## 4. Criterios de evaluación de E05 (en grupo)
+
+Marco oficial: ejecución práctica 16 % (informe) y medios orales 17 %
+(defensa); nota mínima 5 en cada instrumento; la ponderación interna la fija
+el profesor (Plan Maestro §3). Las ponderaciones siguientes son **propuesta**.
+
+### 4.1 Ejecución práctica (informe E05)
+
+| Criterio | Peso propuesto | Nivel suficiente (5) |
+|:--|--:|:--|
+| Modelo y discretización justificados (hipótesis, clases de dato ADR-007, malla) | 20 % | Malla y apoyos declarados; hipótesis listadas |
+| Implementación Julia reproducible con `FIM.jl` | 20 % | El informe se renderiza; código propio limpio, sin inversas |
+| Verificación (tabla de la plantilla, B-17, equilibrio, E05 → E04, casos límite) | 25 % | Al menos equilibrio, rango y un contraste con tolerancia justificada |
+| Análisis paramétrico (θ, cargas, k_φ) e interpretación, incluida la precisión óptica | 20 % | Barrido de θ con interpretación física |
+| Calidad del informe, referencias y registro del uso de IA | 15 % | Fuentes de cada dato; registro de IA completo |
+
+### 4.2 Medios orales (defensa)
+
+Exposición del grupo y **preguntas individuales a cada integrante** para
+asegurar autoría y comprensión. Propuesta: 40 % exposición (grupo), 60 %
+respuestas individuales; nota oral individual.
+
+### 4.3 Preguntas de defensa
+
+Código: ¿qué hace `ensamblar!` con la tabla de conectividad? ¿Dónde
+aparece el jacobiano L/2 en vuestra integración y qué pasa si se olvida?
+¿Cuántos puntos de Gauss usáis y por qué? ¿Cómo imponéis el contorno sin
+calcular una inversa? ¿Qué ocurre si k_φ = 0 y cómo lo detecta `resolver`?
+
+Resultados: ¿por qué la flecha depende de θ? ¿Qué nudo controla la
+precisión óptica y qué desviación del rayo implica? ¿Qué cambia entre E02,
+E03, E04 y E05 y por qué? ¿Qué signo tiene M en el empotramiento del brazo
+y qué fibra tracciona (ADR-010)?
+
+Verificación: ¿cómo sabéis que el modelo está bien y no solo que se
+ejecuta? ¿Qué pendiente de convergencia esperabais y cuál habéis medido?
+¿Por qué los desplazamientos nodales no convergen al refinar una barra
+prismática? ¿Qué tolerancia usáis y de qué depende? ¿Qué datos son
+hipótesis y cuáles documentados?
+
+## 5. Figuras e interactivos previstos (ADR-014)
+
+| ID | Contenido | Tecnología | Depende de |
+|:--|:--|:--|:--|
+| F05-01 | Del brazo real al modelo de barra y a la malla (sin fotografía en el repositorio; FOT-03 solo en render local) | SVG propio | N3 |
+| F05-02 | Funciones de forma lineales y de Hermite; partición de la unidad | TikZ | — |
+| I1 | Aproximación de campos: u exacta frente a u_h con n elementos; error nodal frente a interior | JS + SVG (`assets/js/f05-*.js`), datos JSON | N4 |
+| F05-03 | Cadena forma fuerte → débil → Galerkin → sistema discreto | TikZ | — |
+| F05-04 | **K**ₑ como integral de **B**ᵀ EA **B** | TikZ | — |
+| F05-05 | Cuadratura de Gauss–Legendre: puntos, pesos y cambio a [−1, 1] | TikZ (estática) | N4 |
+| I2 | Convergencia log–log del error de energía con triángulo de pendiente (B-17) | Observable Plot desde JSON | N4 |
+| F05-06 | Malla del colector con numeración de nudos y niveles de refinado | SVG generado desde JSON | N3 |
+| I3 | Deformada y diagramas N, V, M frente a θ (valores discretos precalculados, ADR-002) | JS + SVG | N3, N4, F04 |
+| F05-07 | Precisión óptica: giro δ en el apoyo, rayo desviado 2δ y receptor (umbrales HIP) | SVG interactivo | I3 |
+| F05-08 | Herencia de modelos E00 → E05 | SVG propio | — |
+| F05-09 | Cronología breve del MEF | SVG propio | §6 verificado |
+| F05-10 | Figuras de los problemas 1 y 2 y de la autoevaluación | SVG propio | — |
+| F05-11 | Ilustración conceptual opcional (colector bajo viento) | FigureLabs, rotulada como IA, nunca referencial | licencia verificada |
+
+Todas con tokens `--fim-*`, modo claro/oscuro, alternativa textual, 375 px
+y ADR-010/012 en lo mecánico.
+
+## 6. Historia prevista (fuentes por verificar; nada se afirma aún)
+
+Ficha 1 · «La idea que cambió el cálculo»: de Ritz y Galerkin a Courant y
+al elemento finito. Ficha 2 · «Ingeniería en el mundo real» o «Cuando la
+ingeniería falla».
+
+| Afirmación que habría que comprobar | Fuente registrada | Estado actual |
+|:--|:--|:--|
+| Método de Ritz (1909) | H-18 | verificado (cita); versión de 1908 pendiente |
+| Método de Galerkin (1915) | H-19 | verificado (sec.); volumen discrepante |
+| Courant (1943) usa funciones lineales a trozos sobre triángulos | H-21 | cita verificada; **contenido por comprobar en el texto** |
+| Argyris formula los teoremas energéticos en forma matricial (1954–55) | H-22 | cita verificada; contenido por comprobar |
+| Turner, Clough, Martin y Topp (1956) obtienen la rigidez de elementos de ala | H-23 | cita verificada; contexto industrial por comprobar |
+| Clough acuña «finite element» (1960) | H-24 | verificado (sec.); primaria pendiente |
+| Hrennikoff (1941), método de la celosía equivalente | no registrada | **pendiente de registrar y verificar** |
+| Análisis MEF del EuroTrough con peso propio y viento | T-06 | verificado |
+| Sleipner A (1991): fallo atribuido a un análisis MEF insuficiente | no registrada | **pendiente**; solo usar con fuente técnica primaria |
+
+## 7. Riesgos y decisiones para el profesor
+
+Decisiones:
+
+- **D1 · Defensa de E05.** F05 es la última sesión y sus 30 min de defensa
+  corresponden a E04. No hay tramo presencial para defender E05. Opciones:
+  sesión extra o tutoría (fuera de las 20 h), o defensa en convocatoria.
+- **D2 · Qué se discretiza.** Proponer un brazo de **canto variable**
+  (parámetro sintético) para que la convergencia y Gauss tengan sentido;
+  Timoshenko y CST quedan en «Profundizar».
+- **D3 · Evaluación formativa de 10 min:** 2 min de activación y 8 de
+  autoevaluación. ¿Se acepta?
+- **D4 · Grupos:** tamaño y formación **antes** de F05, para usar los 30 min
+  de arranque de 6.5.
+- **D5 · Ponderaciones** del §4 y nota oral individual frente a grupal.
+- **D6 · B-20** solo tiene referencia propia y órdenes de magnitud: ¿se
+  añade un contraste con CALFEM para un θ?
+- **D7 · Datos pendientes** (m_e, D-04, rango de θ, k_φ): si no llegan, se
+  usan como parámetros sintéticos declarados.
+- **D8 · I3** con valores precalculados (recomendado) frente a un
+  resolvedor JS (exigiría contraste JS ↔ Julia).
+- **D9 · Fichas históricas:** Courant/TCMT (recomendada) y EuroTrough o
+  Sleipner, según se verifiquen las fuentes.
+
+Riesgos:
+
+- N4 llega tarde (es el hito 5 de 6): F05 no puede cerrarse.
+- F02–F04 sin commits a fecha de hoy: las figuras y números heredados
+  pueden cambiar.
+- Confusión por la exactitud nodal (§3): medir en energía.
+- 6 h en grupo con informes individuales heterogéneos: fijar qué E04 parte
+  el grupo (el de un miembro o el de referencia de `FIM.jl`).
+- 100 min de práctica con arranque de grupo: riesgo de no acabar 6.3; 6.5
+  puede pasar al trabajo posterior.
