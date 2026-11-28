@@ -343,8 +343,11 @@ documento = (
 destino = escribir_referencia(joinpath(RAIZ, "data", "referencia", "f03.json"), documento;
                               generador = @__FILE__, fecha = FECHA, raiz = RAIZ,
                               condicion = condicion,
+                              # b11.json y b13.json se leen como contraste, pero no se
+                              # declaran como entradas: la CI los regenera antes en otra
+                              # plataforma y pueden diferir en los últimos bits (son
+                              # «equivalentes», no idénticos), lo que cambiaría su huella.
+                              # Sus generadores y FIM.jl/src sí quedan cubiertos por huellas.
                               entradas = [joinpath(pkgdir(FIM), "analiticas", "b13_brazo_tirante.jl"),
-                                          joinpath(pkgdir(FIM), "ejemplos", "b13_brazo_tirante.jl"),
-                                          joinpath(RAIZ, "data", "referencia", "b11.json"),
-                                          joinpath(RAIZ, "data", "referencia", "b13.json")])
+                                          joinpath(pkgdir(FIM), "ejemplos", "b13_brazo_tirante.jl")])
 println("escrito ", relpath(destino, RAIZ), "  (κ declarado = ", round(condicion; sigdigits = 4), ")")
