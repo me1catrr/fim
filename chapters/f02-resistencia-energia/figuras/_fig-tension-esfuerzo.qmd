@@ -6,7 +6,7 @@
   <rect class="fim-fig-cuerpo" x="20" y="80" width="150" height="80"/>
   <path class="fim-fig-guia" d="M14,120 H176"/>
   <use href="#fim-s-momento" class="fim-fig-esfuerzo" transform="translate(196,120) scale(0.9)"/>
-  <text class="fim-fig-esfuerzo fim-fig-mat" x="206" y="88">M</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="180" y="94">M</text>
   <path class="fim-fig-trazo" d="M268,74 V166" stroke-width="3"/>
   <path class="fim-fig-diagrama" d="M268,80 L212,80 L324,160 L268,160 Z"/>
   <path class="fim-fig-esfuerzo" d="M268,90 L226,90" marker-end="url(#fim-m-esfuerzo)" stroke-width="1.8"/>
@@ -15,13 +15,13 @@
   <path class="fim-fig-esfuerzo" d="M268,130 L282,130" marker-end="url(#fim-m-esfuerzo)" stroke-width="1.8"/>
   <path class="fim-fig-esfuerzo" d="M268,140 L296,140" marker-end="url(#fim-m-esfuerzo)" stroke-width="1.8"/>
   <path class="fim-fig-esfuerzo" d="M268,150 L310,150" marker-end="url(#fim-m-esfuerzo)" stroke-width="1.8"/>
-  <path class="fim-fig-guia" d="M198,120 H348"/>
+  <path class="fim-fig-guia" d="M198,120 H288"/>
   <text x="208" y="68" font-size="18">compresión</text>
   <text x="328" y="186" text-anchor="end" font-size="18">tracción</text>
   <g class="fim-fig-tecnica">
-  <text class="fim-fig-tenue" x="332" y="114" font-size="18">fibra neutra</text>
-  <path class="fim-fig-eje" d="M178,120 L178,76" marker-end="url(#fim-m-eje)"/>
-  <text class="fim-fig-eje fim-fig-mat" x="184" y="88">ȳ</text>
+  <text class="fim-fig-tenue" x="396" y="112" text-anchor="end" font-size="18">fibra neutra</text>
+  <path class="fim-fig-eje" d="M8,120 L8,60" marker-end="url(#fim-m-eje)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="14" y="72">ȳ</text>
   <text class="fim-fig-mat" x="200" y="226" text-anchor="middle">σ = −M ȳ ⁄ I</text>
   <text class="fim-fig-mat" x="200" y="254" text-anchor="middle">M = −∫ σ ȳ dA</text>
   </g>

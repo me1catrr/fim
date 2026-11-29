@@ -307,7 +307,7 @@ c.append(f'<circle class="fim-fig-punto" cx="{f(px)}" cy="{f(py)}" r="4"/>')
 c.append('<g class="fim-fig-tecnica">')
 c.append(T(70, 290, "U = ½ P δ", cls="fim-fig-mat"))
 c.append(T(250, 290, "δ = ∂U ⁄ ∂P", cls="fim-fig-mat"))
-c.append(T(px + 8, py + 36, "pendiente δ", cls="fim-fig-esfuerzo fim-fig-halo", extra=' font-size="16"'))
+c.append(T(396, py + 40, "pendiente δ", anchor="end", cls="fim-fig-esfuerzo fim-fig-halo", extra=' font-size="18"'))
 c.append('</g>')
 c.append('<g class="fim-fig-solo-conceptual">')
 c.append(T(40, 290, "energía = área", cls="fim-fig-tenue"))
@@ -511,7 +511,7 @@ yt, yb, ym = 80, 160, 120          # canto de 80 unidades, fibra neutra en 120
 c.append(f'<rect class="fim-fig-cuerpo" x="20" y="{yt}" width="150" height="{yb-yt}"/>')
 c.append(f'<path class="fim-fig-guia" d="M14,{ym} H176"/>')
 c.append(f'<use href="#fim-s-momento" class="fim-fig-esfuerzo" transform="translate(196,{ym}) scale(0.9)"/>')
-c.append(T(206, 88, "M", cls="fim-fig-esfuerzo fim-fig-mat"))
+c.append(T(180, 94, "M", cls="fim-fig-esfuerzo fim-fig-mat fim-fig-halo"))
 x0 = 268
 c.append(f'<path class="fim-fig-trazo" d="M{x0},{yt-6} V{yb+6}" stroke-width="3"/>')
 c.append(f'<path class="fim-fig-diagrama" d="M{x0},{yt} L{x0-56},{yt} L{x0+56},{yb} L{x0},{yb} Z"/>')
@@ -520,13 +520,13 @@ for k in range(1, 8):
     lon = 56 * (y - ym) / (yb - ym)
     if abs(lon) < 6: continue
     c.append(flecha(x0, y, x0 + lon, y, "fim-fig-esfuerzo", ' stroke-width="1.8"'))
-c.append(f'<path class="fim-fig-guia" d="M{x0-70},{ym} H{x0+80}"/>')
+c.append(f'<path class="fim-fig-guia" d="M{x0-70},{ym} H{x0+20}"/>')
 c.append(T(x0 - 60, yt - 12, "compresión", extra=' font-size="18"'))
 c.append(T(x0 + 60, yb + 26, "tracción", anchor="end", extra=' font-size="18"'))
 c.append('<g class="fim-fig-tecnica">')
-c.append(T(x0 + 64, ym - 6, "fibra neutra", cls="fim-fig-tenue", extra=' font-size="18"'))
-c.append(flecha(x0 - 90, ym, x0 - 90, yt - 4, "fim-fig-eje"))
-c.append(T(x0 - 84, yt + 8, "ȳ", cls="fim-fig-eje fim-fig-mat"))
+c.append(T(396, ym - 8, "fibra neutra", anchor="end", cls="fim-fig-tenue", extra=' font-size="18"'))
+c.append(flecha(8, ym, 8, yt - 20, "fim-fig-eje"))
+c.append(T(14, yt - 8, "ȳ", cls="fim-fig-eje fim-fig-mat"))
 c.append(T(200, 226, "σ = −M ȳ ⁄ I", anchor="middle", cls="fim-fig-mat"))
 c.append(T(200, 254, "M = −∫ σ ȳ dA", anchor="middle", cls="fim-fig-mat"))
 c.append('</g>')
@@ -604,18 +604,19 @@ for x, n in ((xa, "1"), (xb, "2")):
     c.append(T(x, yy + 44, n, anchor="middle", extra=' font-weight="700"'))
 # cargas nodales equivalentes en el nudo 2 (las del nudo 1 las absorbe el empotramiento)
 c.append(flecha(xb, yy - 92, xb, yy - 10, "fim-fig-carga"))
-c.append(T(xb + 10, yy - 70, "qL⁄2 + P", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
+c.append(T(xb - 10, yy - 70, "qL⁄2 + P", anchor="end", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
 c.append(f'<use href="#fim-s-momento" class="fim-fig-carga" transform="translate({xb},{yy}) scale(1.1)"/>')
-c.append(T(xb + 30, yy + 34, "qL²⁄12", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
+c.append(T(xb - 28, yy + 32, "qL²⁄12", anchor="end", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
 c.append(flecha(xa + 30, yy - 92, xa + 30, yy - 10, "fim-fig-carga", ' stroke-dasharray="6 4"'))
 c.append(T(xa + 40, yy - 70, "qL⁄2", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
 c.append('<g class="fim-fig-tecnica">')
-c.append(T(xa - 70, 44, "gdl 1, 2, 3: prescritos", extra=' font-size="18"'))
-c.append(T(xb - 150, 44, "gdl 4, 5, 6: libres", extra=' font-size="18"'))
-c.append('<use href="#fim-s-ejes-2d" class="fim-fig-eje" transform="translate(40,300) scale(0.8)"/>')
-c.append(T(200, 262, "f₅ = −qL⁄2 − P · f₆ = +qL²⁄12", anchor="middle", cls="fim-fig-mat"))
+c.append(T(10, 28, "gdl 1, 2, 3 (nudo 1): prescritos", extra=' font-size="18"'))
+c.append(T(10, 52, "gdl 4, 5, 6 (nudo 2): libres", extra=' font-size="18"'))
+c.append('<use href="#fim-s-ejes-2d" class="fim-fig-eje" transform="translate(30,296) scale(0.8)"/>')
+c.append(T(392, 262, "f₅ = −qL⁄2 − P", anchor="end", cls="fim-fig-mat"))
+c.append(T(392, 290, "f₆ = +qL²⁄12", anchor="end", cls="fim-fig-mat"))
 c.append('</g>')
-bloque("un-elemento", "0 0 400 310", "El voladizo común con un elemento de viga",
+bloque("un-elemento", "0 0 400 326", "El voladizo común con un elemento de viga",
        "Un solo elemento de viga entre el nudo 1, empotrado a la izquierda, y el nudo 2, libre a la derecha. Cada nudo tiene tres grados de libertad (u_X, u_Y, φ): los 1, 2 y 3 del nudo 1 están prescritos; los 4, 5 y 6 del nudo 2 son libres. La carga uniforme q se sustituye por cargas nodales equivalentes: qL/2 hacia abajo y qL²/12 en cada extremo, horario en el nudo 1 y antihorario en el nudo 2; en el nudo 2 se suma la carga P. Las del nudo 1, en discontinuo, las absorbe el empotramiento. Abajo, f₅ = −qL/2 − P y f₆ = +qL²/12, y los ejes 2D.",
        c, "Modelo de `voladizo_matricial`: un elemento de Hermite, cargas nodales equivalentes de `cargas_nodales_equivalentes_viga2d` (en globales, con el giro antihorario positivo de ADR-012) y la carga $P$ en el nudo 2. Los momentos $\\pm qL^2/12$ son los que hacen exacta la flecha nodal.",
        niveles="tecnica")
@@ -634,7 +635,8 @@ for k, (nom, d) in enumerate(dif):
 c.append(f'<path class="fim-fig-trazo" d="M{lx0},{186} H{lx1}" stroke-width="1.4"/>')
 for e in range(e0, e1 + 1, 3):
     c.append(f'<path class="fim-fig-trazo" d="M{f(X(e))},186 V192" stroke-width="1.4"/>')
-    c.append(T(X(e), 214, f"10<tspan font-size=\"14\" dy=\"-8\">{e}</tspan>".replace("-", "−"), anchor="middle", extra=' font-size="18"'))
+    exp_ = str(e).replace("-", "−")
+    c.append(T(X(e), 216, f'10<tspan dy="-9">{exp_}</tspan>', anchor="middle", extra=' font-size="18"'))
 c.append(f'<path class="fim-fig-cota" d="M{f(X(-9))},30 V186" stroke-dasharray="6 4"/>')
 c.append(T(X(-9) - 4, 26, "tolerancia 10⁻⁹", anchor="end", cls="fim-fig-cota", extra=' font-size="18"'))
 c.append(f'<path class="fim-fig-guia" d="M{f(X(math.log10(2.22e-16)))},30 V186"/>')
@@ -667,23 +669,22 @@ c = []
 tareas = [("E02.1 analítica", 45, False), ("E02.2 Julia", 60, False), ("E02.3 métodos", 40, False),
           ("E02.4 dimensiones y θ", 35, True), ("E02.5 informe", 30, True),
           ("E00.3 secciones y masas", 30, True), ("E00.4 G, par y peso", 30, True)]
-y = 10
+y = 6
 for nom, mins, n3 in tareas:
-    w = mins * 4
     extra = ' stroke-dasharray="6 4"' if n3 else ""
-    c.append(f'<rect class="fim-fig-cuerpo" x="150" y="{y}" width="{w}" height="30" rx="4"{extra}/>')
-    c.append(T(142, y + 22, nom, anchor="end", extra=' font-size="18"'))
-    y += 40
-c.append(f'<rect class="fim-fig-cuerpo" x="150" y="{y+6}" width="40" height="22" rx="4" stroke-dasharray="6 4"/>')
-c.append(T(198, y + 24, "cifras finales con N3", extra=' font-size="18"'))
-bloque("trabajo-posterior", "0 0 400 330", "Tareas del trabajo posterior",
+    c.append(T(10, y + 18, nom, extra=' font-size="18"'))
+    c.append(f'<rect class="fim-fig-cuerpo" x="10" y="{y+24}" width="{mins*6}" height="18" rx="4"{extra}/>')
+    y += 52
+c.append(f'<rect class="fim-fig-cuerpo" x="10" y="{y+4}" width="40" height="18" rx="4" stroke-dasharray="6 4"/>')
+c.append(T(58, y + 19, "cifras finales con N3", extra=' font-size="18"'))
+bloque("trabajo-posterior", "0 0 400 394", "Tareas del trabajo posterior",
        "Siete barras horizontales, una por tarea, con longitud proporcional a sus minutos: E02.1 analítica, E02.2 Julia, E02.3 comparación de métodos, E02.4 dimensiones y θ, E02.5 informe, E00.3 secciones y masas y E00.4 centro de gravedad, par gravitatorio y peso propio. Las cuatro últimas, con borde discontinuo, necesitan los datos de N3 para sus cifras finales; hasta entonces se hacen en forma simbólica o con el brazo sintético.",
        c, "Reparto del trabajo posterior (la tabla da los minutos). Con borde discontinuo, las tareas cuyas cifras finales esperan a N3: se pueden hacer ya en forma simbólica y con el brazo sintético, y se completan sin cambiar el código cuando lleguen los datos.")
 
 # ------------------------------------------------ 09 contribución del cortante
 c = []
 ct = REF["cortante"]
-gx0, gx1, gy0, gy1 = 70, 370, 230, 30         # L/h de 2 a 22; % de 0 a 10
+gx0, gx1, gy0, gy1 = 56, 320, 230, 30         # L/h de 2 a 22; % de 0 a 10
 X = lambda l: gx0 + (l - 2) * (gx1 - gx0) / 20
 Y = lambda p: gy0 - p * (gy0 - gy1) / 10
 coef = ct["delta_V_sobre_M_pct"][0] * ct["L_sobre_h"][0] ** 2     # = 100·E/(4κG)
@@ -702,7 +703,7 @@ c.append(T(gx1, gy0 + 46, "L ⁄ h", anchor="end", cls="fim-fig-mat"))
 c.append(T(gx0 + 6, gy1 - 12, 'δ<tspan class="fim-fig-sub" dy="5">V</tspan><tspan dy="-5"> ⁄ δ</tspan><tspan class="fim-fig-sub" dy="5">M</tspan><tspan dy="-5"> (%)</tspan>', cls="fim-fig-mat"))
 c.append(T(X(16), gy1 + 30, "Euler–Bernoulli", anchor="middle", extra=' font-size="18"'))
 c.append(T(X(16), gy1 + 52, "suficiente", anchor="middle", extra=' font-size="18"'))
-bloque("cortante", "0 0 400 290", "Contribución del cortante a la flecha",
+bloque("cortante", "0 0 336 290", "Contribución del cortante a la flecha",
        "Gráfica del cociente entre la flecha por cortante y la flecha por flexión, en porcentaje, frente a la esbeltez L/h de un voladizo de sección rectangular con carga en el extremo. La curva decrece como 1/(L/h)²: casi un 9 % con L/h = 3, un 3 % con 5, menos del 1 % con 10 y en torno al 0,2 % con 20. Los cuatro puntos son los valores de la tabla. La zona sombreada, a partir de L/h = 10, es el ámbito en que basta Euler–Bernoulli.",
        c, "Curva $\\delta_V/\\delta_M = \\tfrac{E}{4\\kappa G}(h/L)^2$ con los puntos de la tabla (Julia, `f02.json`). A partir de $L/h \\approx 10$ el cortante aporta menos del 1 %.")
 

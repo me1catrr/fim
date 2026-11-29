@@ -11,13 +11,13 @@
   <rect class="fim-fig-diagrama" x="150" y="138" width="53.4" height="24"/>
   <path class="fim-fig-trazo" d="M150,186 H380" stroke-width="1.4"/>
   <path class="fim-fig-trazo" d="M150,186 V192" stroke-width="1.4"/>
-  <text x="150" y="214" text-anchor="middle" font-size="18">10<tspan font−size="14" dy="−8">−17</tspan></text>
+  <text x="150" y="216" text-anchor="middle" font-size="18">10<tspan dy="-9">−17</tspan></text>
   <path class="fim-fig-trazo" d="M226.7,186 V192" stroke-width="1.4"/>
-  <text x="226.7" y="214" text-anchor="middle" font-size="18">10<tspan font−size="14" dy="−8">−14</tspan></text>
+  <text x="226.7" y="216" text-anchor="middle" font-size="18">10<tspan dy="-9">−14</tspan></text>
   <path class="fim-fig-trazo" d="M303.3,186 V192" stroke-width="1.4"/>
-  <text x="303.3" y="214" text-anchor="middle" font-size="18">10<tspan font−size="14" dy="−8">−11</tspan></text>
+  <text x="303.3" y="216" text-anchor="middle" font-size="18">10<tspan dy="-9">−11</tspan></text>
   <path class="fim-fig-trazo" d="M380,186 V192" stroke-width="1.4"/>
-  <text x="380" y="214" text-anchor="middle" font-size="18">10<tspan font−size="14" dy="−8">−8</tspan></text>
+  <text x="380" y="216" text-anchor="middle" font-size="18">10<tspan dy="-9">−8</tspan></text>
   <path class="fim-fig-cota" d="M354.4,30 V186" stroke-dasharray="6 4"/>
   <text class="fim-fig-cota" x="350.4" y="26" text-anchor="end" font-size="18">tolerancia 10⁻⁹</text>
   <path class="fim-fig-guia" d="M184.4,30 V186"/>

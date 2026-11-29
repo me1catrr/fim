@@ -1,27 +1,27 @@
 ::: {#fig-f02-cortante}
 ```{=html}
-<svg class="fim-fig" id="svg-f02-cortante" viewBox="0 0 400 290">
+<svg class="fim-fig" id="svg-f02-cortante" viewBox="0 0 336 290">
   <title>Contribución del cortante a la flecha</title>
   <desc>Gráfica del cociente entre la flecha por cortante y la flecha por flexión, en porcentaje, frente a la esbeltez L/h de un voladizo de sección rectangular con carga en el extremo. La curva decrece como 1/(L/h)²: casi un 9 % con L/h = 3, un 3 % con 5, menos del 1 % con 10 y en torno al 0,2 % con 20. Los cuatro puntos son los valores de la tabla. La zona sombreada, a partir de L/h = 10, es el ámbito en que basta Euler–Bernoulli.</desc>
-  <rect class="fim-fig-diagrama" x="190" y="30" width="180" height="200" fill-opacity="0.08"/>
-  <path class="fim-fig-eje" d="M70,230 L380,230" marker-end="url(#fim-m-eje)"/>
-  <path class="fim-fig-eje" d="M70,230 L70,20" marker-end="url(#fim-m-eje)"/>
-  <path class="fim-fig-trazo" d="M83.5,44.5 L86.5,67.7 L89.5,86.7 L92.5,102.7 L95.5,116 L98.5,127.4 L101.5,137.2 L104.5,145.6 L107.5,153 L110.5,159.4 L113.5,165 L116.5,170 L119.5,174.5 L122.5,178.4 L125.5,182 L128.5,185.2 L131.5,188.1 L134.5,190.7 L137.5,193.1 L140.5,195.2 L143.5,197.2 L146.5,199.1 L149.5,200.7 L152.5,202.3 L155.5,203.7 L158.5,205 L161.5,206.2 L164.5,207.4 L167.5,208.4 L170.5,209.4 L173.5,210.3 L176.5,211.2 L179.5,212 L182.5,212.7 L185.5,213.4 L188.5,214.1 L191.5,214.7 L194.5,215.3 L197.5,215.9 L200.5,216.4 L203.5,216.9 L206.5,217.3 L209.5,217.8 L212.5,218.2 L215.5,218.6 L218.5,219 L221.5,219.3 L224.5,219.7 L227.5,220 L230.5,220.3 L233.5,220.6 L236.5,220.9 L239.5,221.2 L242.5,221.4 L245.5,221.7 L248.5,221.9 L251.5,222.2 L254.5,222.4 L257.5,222.6 L260.5,222.8 L263.5,223 L266.5,223.2 L269.5,223.3 L272.5,223.5 L275.5,223.7 L278.5,223.8 L281.5,224 L284.5,224.1 L287.5,224.3 L290.5,224.4 L293.5,224.5 L296.5,224.7 L299.5,224.8 L302.5,224.9 L305.5,225 L308.5,225.1 L311.5,225.2 L314.5,225.3 L317.5,225.4 L320.5,225.5 L323.5,225.6 L326.5,225.7 L329.5,225.8 L332.5,225.9 L335.5,226 L338.5,226.1 L341.5,226.1 L344.5,226.2 L347.5,226.3 L350.5,226.4 L353.5,226.4 L356.5,226.5 L359.5,226.6 L362.5,226.6 L365.5,226.7 L368.5,226.7 L371.5,226.8"/>
-  <circle class="fim-fig-punto" cx="85" cy="56.7" r="5"/>
-  <circle class="fim-fig-punto" cx="115" cy="167.6" r="5"/>
-  <circle class="fim-fig-punto" cx="190" cy="214.4" r="5"/>
-  <circle class="fim-fig-punto" cx="340" cy="226.1" r="5"/>
-  <text x="115" y="254" text-anchor="middle" font-size="18">5</text>
-  <text x="190" y="254" text-anchor="middle" font-size="18">10</text>
-  <text x="265" y="254" text-anchor="middle" font-size="18">15</text>
-  <text x="340" y="254" text-anchor="middle" font-size="18">20</text>
-  <text x="62" y="236" text-anchor="end" font-size="18">0</text>
-  <text x="62" y="136" text-anchor="end" font-size="18">5</text>
-  <text x="62" y="36" text-anchor="end" font-size="18">10</text>
-  <text class="fim-fig-mat" x="370" y="276" text-anchor="end">L ⁄ h</text>
-  <text class="fim-fig-mat" x="76" y="18">δ<tspan class="fim-fig-sub" dy="5">V</tspan><tspan dy="-5"> ⁄ δ</tspan><tspan class="fim-fig-sub" dy="5">M</tspan><tspan dy="-5"> (%)</tspan></text>
-  <text x="280" y="60" text-anchor="middle" font-size="18">Euler–Bernoulli</text>
-  <text x="280" y="82" text-anchor="middle" font-size="18">suficiente</text>
+  <rect class="fim-fig-diagrama" x="161.6" y="30" width="158.4" height="200" fill-opacity="0.08"/>
+  <path class="fim-fig-eje" d="M56,230 L330,230" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-eje" d="M56,230 L56,20" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-trazo" d="M67.9,44.5 L70.5,67.7 L73.2,86.7 L75.8,102.7 L78.4,116 L81.1,127.4 L83.7,137.2 L86.4,145.6 L89,153 L91.6,159.4 L94.3,165 L96.9,170 L99.6,174.5 L102.2,178.4 L104.8,182 L107.5,185.2 L110.1,188.1 L112.8,190.7 L115.4,193.1 L118,195.2 L120.7,197.2 L123.3,199.1 L126,200.7 L128.6,202.3 L131.2,203.7 L133.9,205 L136.5,206.2 L139.2,207.4 L141.8,208.4 L144.4,209.4 L147.1,210.3 L149.7,211.2 L152.4,212 L155,212.7 L157.6,213.4 L160.3,214.1 L162.9,214.7 L165.6,215.3 L168.2,215.9 L170.8,216.4 L173.5,216.9 L176.1,217.3 L178.8,217.8 L181.4,218.2 L184,218.6 L186.7,219 L189.3,219.3 L192,219.7 L194.6,220 L197.2,220.3 L199.9,220.6 L202.5,220.9 L205.2,221.2 L207.8,221.4 L210.4,221.7 L213.1,221.9 L215.7,222.2 L218.4,222.4 L221,222.6 L223.6,222.8 L226.3,223 L228.9,223.2 L231.6,223.3 L234.2,223.5 L236.8,223.7 L239.5,223.8 L242.1,224 L244.8,224.1 L247.4,224.3 L250,224.4 L252.7,224.5 L255.3,224.7 L258,224.8 L260.6,224.9 L263.2,225 L265.9,225.1 L268.5,225.2 L271.2,225.3 L273.8,225.4 L276.4,225.5 L279.1,225.6 L281.7,225.7 L284.4,225.8 L287,225.9 L289.6,226 L292.3,226.1 L294.9,226.1 L297.6,226.2 L300.2,226.3 L302.8,226.4 L305.5,226.4 L308.1,226.5 L310.8,226.6 L313.4,226.6 L316,226.7 L318.7,226.7 L321.3,226.8"/>
+  <circle class="fim-fig-punto" cx="69.2" cy="56.7" r="5"/>
+  <circle class="fim-fig-punto" cx="95.6" cy="167.6" r="5"/>
+  <circle class="fim-fig-punto" cx="161.6" cy="214.4" r="5"/>
+  <circle class="fim-fig-punto" cx="293.6" cy="226.1" r="5"/>
+  <text x="95.6" y="254" text-anchor="middle" font-size="18">5</text>
+  <text x="161.6" y="254" text-anchor="middle" font-size="18">10</text>
+  <text x="227.6" y="254" text-anchor="middle" font-size="18">15</text>
+  <text x="293.6" y="254" text-anchor="middle" font-size="18">20</text>
+  <text x="48" y="236" text-anchor="end" font-size="18">0</text>
+  <text x="48" y="136" text-anchor="end" font-size="18">5</text>
+  <text x="48" y="36" text-anchor="end" font-size="18">10</text>
+  <text class="fim-fig-mat" x="320" y="276" text-anchor="end">L ⁄ h</text>
+  <text class="fim-fig-mat" x="62" y="18">δ<tspan class="fim-fig-sub" dy="5">V</tspan><tspan dy="-5"> ⁄ δ</tspan><tspan class="fim-fig-sub" dy="5">M</tspan><tspan dy="-5"> (%)</tspan></text>
+  <text x="240.8" y="60" text-anchor="middle" font-size="18">Euler–Bernoulli</text>
+  <text x="240.8" y="82" text-anchor="middle" font-size="18">suficiente</text>
 </svg>
 ```
 

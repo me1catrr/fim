@@ -578,10 +578,14 @@ La 2. Este cambio de signo con $\theta$ es una de las razones por las que E05 es
 El eje de seguimiento coincide con el **eje del tubo de torsión**, detrás del vértice del reflector ($e_g < 0$, HIP; especificación §3.2, decisión del profesor del 2026-11-28). El centro de gravedad $G$ del conjunto giratorio no está en ese eje, así que el peso produce un **par gravitatorio** respecto de $+x$:
 
 $$
-\frac{M_g(\theta)}{g} = -m\,X_G(\theta) = m\left[(\eta_G - e_g)\sin\theta - \xi_G\cos\theta\right],
+\begin{aligned}
+\frac{M_g}{g} &= -m\,X_G\\
+&= m\big[(\eta_G - e_g)\sin\theta\\
+&\quad - \xi_G\cos\theta\big],
+\end{aligned}
 $$ {#eq-par-gravitatorio}
 
-con $\mathbf r_G(\theta) = \mathbf R(\theta)\big((\xi_G, \eta_G) - (0, e_g)\big)$ y el sentido antihorario positivo (ADR-012). Con $G$ sobre el eje óptico ($\xi_G = 0$) y $d = \eta_G - e_g > 0$, $M_g = m g\,d\sin\theta$: **nulo con la apertura al cénit y de signo contrario a un lado y a otro**. Una estructura equilibrada en una orientación necesita par en otra, sin cambiar su masa ni su geometría.
+donde $M_g$ y $X_G$ dependen de $\theta$ y $\mathbf r_G(\theta) = \mathbf R(\theta)\big((\xi_G, \eta_G) - (0, e_g)\big)$ y el sentido antihorario positivo (ADR-012). Con $G$ sobre el eje óptico ($\xi_G = 0$) y $d = \eta_G - e_g > 0$, $M_g = m g\,d\sin\theta$: **nulo con la apertura al cénit y de signo contrario a un lado y a otro**. Una estructura equilibrada en una orientación necesita par en otra, sin cambiar su masa ni su geometría.
 
 ::: {.clase-dato clase="SIN"}
 **Masas relativas ficticias.** Las masas del interactivo son números sin unidades, elegidos para practicar: **no son masas del colector**, que esperan a N3. Las posiciones del reflector (centroide de su línea) y del receptor (foco) se derivan de la geometría DOC-OP de LS-3/EuroTrough; la del tubo de torsión y del eje, $e_g = \eta_t =$ {{< num f02 cdg.eta_t dec=2 unidad=m >}}, y la de los brazos son hipótesis docentes ilustrativas (HIP). El desplazamiento lateral $\xi_G$ es sintético (SIN).

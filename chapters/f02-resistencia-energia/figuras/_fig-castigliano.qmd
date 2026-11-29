@@ -20,7 +20,7 @@
   <g class="fim-fig-tecnica">
   <text class="fim-fig-mat" x="70" y="290">U = ½ P δ</text>
   <text class="fim-fig-mat" x="250" y="290">δ = ∂U ⁄ ∂P</text>
-  <text class="fim-fig-esfuerzo fim-fig-halo" x="330.5" y="194.2" font-size="16">pendiente δ</text>
+  <text class="fim-fig-esfuerzo fim-fig-halo" x="396" y="198.2" text-anchor="end" font-size="18">pendiente δ</text>
   </g>
   <g class="fim-fig-solo-conceptual">
   <text class="fim-fig-tenue" x="40" y="290">energía = área</text>
