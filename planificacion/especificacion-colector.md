@@ -100,8 +100,21 @@ La gravedad en 2D es (0, −g).
 - **Eje de giro y centro de gravedad** (decisión del profesor del
   2026-11-28, que sustituye a la hipótesis anterior e_g = η_G).
   - **El eje de seguimiento coincide con el eje del tubo de torsión**, detrás
-    del vértice del reflector (e_g < 0, HIP; su valor sale de la geometría
-    de N3). Ya no se impone e_g = η_G: con el tubo en el eje y detrás del
+    del vértice del reflector (e_g < 0, HIP). **Valor base: e_g = −0,30 m**
+    (HIP, elección docente; decisión del profesor del 2026-11-29, a propuesta
+    de N3). Justificación:
+    - con dos espejos por lado (n_e = 2), el brazo exterior mide 2,37 m y se
+      inclina 24,5°, cerca del brazo docente de ADR-012 (2,8 m a 25°) que
+      usan B-22, B-25 y E02; con e_g = −0,325 m serían 25° exactos;
+    - es compatible con un tubo de radio exterior R_t = 0,20 m (**SIN**, solo
+      para comprobar que el tubo no corta el reflector: holgura de 0,10 m);
+    - es el valor que ya usan los tests de N3.
+
+    **No hay datos de La Africana** para la posición ni el radio del tubo.
+    Sensibilidad (útil para E05): con e_g = −0,50 m, brazo exterior de
+    2,46 m a 28,7°; con −0,80 m, 2,62 m a 34,5°. Con un solo espejo por lado
+    (n_e = 1), el modelo concentrado desplaza η_G unos 0,13 m, del orden de
+    |e_g|: en E04 conviene n_e ≥ 2 o declarar esa aproximación. Ya no se impone e_g = η_G: con el tubo en el eje y detrás del
     vértice, todas las demás masas (reflector, receptor, brazos) quedan por
     encima del eje, y el par gravitatorio no puede anularse para todo θ sean
     cuales sean las masas.
@@ -115,9 +128,12 @@ La gravedad en 2D es (0, −g).
 
     M_g(θ) = m g d sen θ  (positivo antihorario, ADR-012), |M_g| = m g |d sen θ|.
 
-    Es nulo en θ = 0 (apertura al cénit) y cambia de signo con θ: **la
-    estructura está equilibrada en una orientación y necesita par en otra**,
-    sin cambiar su masa ni su geometría.
+    Es nulo en θ = 0 (apertura al cénit) y cambia de signo con θ. Con G entre
+    el eje y el foco (d > 0), M_g tiene el mismo sentido que θ: el par es
+    **desestabilizador** y θ = 0 es un equilibrio **inestable**, como en un
+    péndulo invertido. Lo equilibra el accionamiento; la estructura necesita
+    par en cualquier orientación distinta de θ = 0, sin cambiar su masa ni
+    su geometría.
   - **Tres magnitudes distintas:** el momento gravitatorio M_g (acción
     exterior), la rigidez elástica de giro k_φ (relación entre el giro
     relativo y el momento resistente del apoyo en el modelo elástico, §7) y
@@ -127,8 +143,9 @@ La gravedad en 2D es (0, −g).
     k_φ compense el peso**: en el modelo elástico, la parte de M_g que no
     equilibra el accionamiento produce un giro φ = M/k_φ (error de
     seguimiento).
-  - Situar el eje cerca del centro de gravedad reduce el par de
-    accionamiento (afirmación pendiente de fuente). Una rotación alrededor
+  - Consecuencia estática: el par máximo vale m g d, de modo que acercar el
+    eje a G lo reduce. Que los diseños reales sitúen el eje con ese criterio
+    es una afirmación pendiente de fuente. Una rotación alrededor
     del vértice (e_g = 0) solo vale como ilustración geométrica.
 
 ### 3.3 Ejes locales de barra y signos
@@ -189,7 +206,7 @@ indica «derivada de…».
 | Módulos por colector (SCA) | n_m | 12 | **DOC-LA**: La Africana, 12 módulos por SCA de 150 m (T-10). La longitud de módulo de La Africana (≈ 12,5 m = 150/12) es una inferencia, no un dato publicado |
 | Tipología estructural de referencia | — | Tubo de torsión con brazos de chapa estampada (SENERtrough) | **DOC-LA** (fuente secundaria, T-07, G-05). Sus cotas no son públicas |
 | Separación entre costillas (brazos) | s_c | — | HIP |
-| Posición del eje de giro respecto al vértice | e_g | — (< 0: eje del tubo de torsión, detrás del vértice) | HIP (decisión del 2026-11-28; valor desde la geometría de N3) |
+| Posición del eje de giro respecto al vértice | e_g | −0,30 m (eje del tubo de torsión, detrás del vértice) | HIP (decisión del 2026-11-28; valor base del 2026-11-29, propuesta de N3) |
 
 **No documentado para La Africana** (no se ha encontrado fuente pública):
 apertura, focal, ángulo de borde, secciones y materiales del tubo de torsión,
@@ -328,6 +345,6 @@ Reglas de continuidad:
 4. Rango de θ y posición de abrigo (el colector de Nevada Solar One se pone
    en defensa 30° por debajo del horizonte; no extrapolar a SENERtrough).
 5. Aprobación del convenio de signos de esfuerzos (§3.3, ADR-010).
-6. Valor base de e_g, a partir de la geometría del tubo de torsión (propuesta
-   de N3, HIP; §3.2), y valor de k_φ (§7).
+6. Valor de k_φ (§7). (El valor base de e_g se fijó el 2026-11-29: −0,30 m,
+   HIP, §3.2.)
 7. Revisión científica y aprobación docente del profesor.
