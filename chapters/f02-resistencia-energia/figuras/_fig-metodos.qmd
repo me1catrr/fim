@@ -1,0 +1,40 @@
+::: {#fig-f02-metodos}
+```{=html}
+<svg class="fim-fig" id="svg-f02-metodos" viewBox="0 0 400 350" data-niveles="tecnica">
+  <title>Cuándo usar cada método</title>
+  <desc>Diagrama de decisión. Arriba, «¿Qué necesito?». Tres ramas: si se necesita toda la deformada v(x), la elástica, EI v″ = M; si se necesita un movimiento en un punto, la fuerza unidad o Castigliano; si hay muchas barras o nudos, el método de rigidez de F04. Debajo, dos notas: si la estructura es hiperestática, hace falta la compatibilidad de F03; los cuatro métodos dan la misma flecha.</desc>
+  <rect class="fim-fig-cuerpo" x="110" y="10" width="180" height="44" rx="8"/>
+  <text x="200" y="38" text-anchor="middle" font-size="16">¿Qué necesito?</text>
+  <rect class="fim-fig-cuerpo" x="4" y="100" width="124" height="66" rx="8"/>
+  <text x="66" y="129" text-anchor="middle" font-size="16">toda la</text>
+  <text x="66" y="149" text-anchor="middle" font-size="16">deformada v(x)</text>
+  <rect class="fim-fig-cuerpo" x="138" y="100" width="124" height="66" rx="8"/>
+  <text x="200" y="129" text-anchor="middle" font-size="16">un movimiento</text>
+  <text x="200" y="149" text-anchor="middle" font-size="16">en un punto</text>
+  <rect class="fim-fig-cuerpo" x="272" y="100" width="124" height="66" rx="8"/>
+  <text x="334" y="129" text-anchor="middle" font-size="16">muchas barras</text>
+  <text x="334" y="149" text-anchor="middle" font-size="16">o nudos</text>
+  <rect class="fim-fig-cuerpo" x="4" y="220" width="124" height="66" rx="8"/>
+  <text x="66" y="249" text-anchor="middle" font-size="16">elástica</text>
+  <text x="66" y="269" text-anchor="middle" font-size="16">EI v″ = M</text>
+  <rect class="fim-fig-cuerpo" x="138" y="220" width="124" height="66" rx="8"/>
+  <text x="200" y="249" text-anchor="middle" font-size="16">fuerza unidad</text>
+  <text x="200" y="269" text-anchor="middle" font-size="16">o Castigliano</text>
+  <rect class="fim-fig-cuerpo" x="272" y="220" width="124" height="66" rx="8"/>
+  <text x="334" y="249" text-anchor="middle" font-size="16">rigidez</text>
+  <text x="334" y="269" text-anchor="middle" font-size="16">(F04)</text>
+  <path class="fim-fig-trazo" d="M150,56 L66,96" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M200,56 L200,96" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M250,56 L334,96" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M66,168 V216" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M200,168 V216" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M334,168 V216" marker-end="url(#fim-m-trazo)"/>
+  <g class="fim-fig-tecnica">
+  <text class="fim-fig-tenue" x="200" y="316" text-anchor="middle">hiperestática: compatibilidad (F03)</text>
+  <text class="fim-fig-tenue" x="200" y="340" text-anchor="middle">los cuatro dan la misma flecha</text>
+  </g>
+</svg>
+```
+
+Guía para elegir método. No es una regla rígida: en el problema común del apartado 3.7 los cuatro métodos dan la misma flecha, y conviene saber hacerlo con al menos dos para **verificar**.
+:::

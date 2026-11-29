@@ -1,0 +1,46 @@
+::: {#fig-f02-ciclo-ia}
+```{=html}
+<svg class="fim-fig" id="svg-f02-ciclo-ia" viewBox="0 0 400 386">
+  <title>Laboratorio con IA: qué propone la IA y qué te corresponde</title>
+  <desc>Nueve pasos en una columna unidos por flechas: 1 especificación física y matemática, 2 predicción, 3 prompt razonado, 4 plantilla y código, 5 tests propuestos, 6 validación con tus referencias independientes, 7 depuración y explicaciones, 8 interpretación y 9 registro del uso de IA. A la derecha de cada paso se indica quién lo hace: los pasos 4, 5 y 7, con borde discontinuo, los puede proponer la IA; los demás te corresponden a ti. Una flecha de retorno lleva de la depuración a la plantilla y el código.</desc>
+  <rect class="fim-fig-cuerpo" x="10" y="8" width="330" height="32" rx="8"/>
+  <text x="22" y="30" font-size="18">1 · especificación física y matemática</text>
+  <text x="394" y="30" text-anchor="end" font-size="18" font-weight="700">tú</text>
+  <path class="fim-fig-trazo" d="M175,40 L175,49" marker-end="url(#fim-m-trazo)"/>
+  <rect class="fim-fig-cuerpo" x="10" y="50" width="330" height="32" rx="8"/>
+  <text x="22" y="72" font-size="18">2 · predicción</text>
+  <text x="394" y="72" text-anchor="end" font-size="18" font-weight="700">tú</text>
+  <path class="fim-fig-trazo" d="M175,82 L175,91" marker-end="url(#fim-m-trazo)"/>
+  <rect class="fim-fig-cuerpo" x="10" y="92" width="330" height="32" rx="8"/>
+  <text x="22" y="114" font-size="18">3 · prompt razonado</text>
+  <text x="394" y="114" text-anchor="end" font-size="18" font-weight="700">tú</text>
+  <path class="fim-fig-trazo" d="M175,124 L175,133" marker-end="url(#fim-m-trazo)"/>
+  <rect class="fim-fig-cuerpo" x="10" y="134" width="330" height="32" rx="8" stroke-dasharray="6 4"/>
+  <text x="22" y="156" font-size="18">4 · plantilla y código</text>
+  <text x="394" y="156" text-anchor="end" font-size="18" font-weight="700">IA</text>
+  <path class="fim-fig-trazo" d="M175,166 L175,175" marker-end="url(#fim-m-trazo)"/>
+  <rect class="fim-fig-cuerpo" x="10" y="176" width="330" height="32" rx="8" stroke-dasharray="6 4"/>
+  <text x="22" y="198" font-size="18">5 · tests propuestos</text>
+  <text x="394" y="198" text-anchor="end" font-size="18" font-weight="700">IA</text>
+  <path class="fim-fig-trazo" d="M175,208 L175,217" marker-end="url(#fim-m-trazo)"/>
+  <rect class="fim-fig-cuerpo" x="10" y="218" width="330" height="32" rx="8"/>
+  <text x="22" y="240" font-size="18">6 · validación con tus referencias</text>
+  <text x="394" y="240" text-anchor="end" font-size="18" font-weight="700">tú</text>
+  <path class="fim-fig-trazo" d="M175,250 L175,259" marker-end="url(#fim-m-trazo)"/>
+  <rect class="fim-fig-cuerpo" x="10" y="260" width="330" height="32" rx="8" stroke-dasharray="6 4"/>
+  <text x="22" y="282" font-size="18">7 · depuración y explicaciones</text>
+  <text x="394" y="282" text-anchor="end" font-size="18" font-weight="700">IA</text>
+  <path class="fim-fig-trazo" d="M175,292 L175,301" marker-end="url(#fim-m-trazo)"/>
+  <rect class="fim-fig-cuerpo" x="10" y="302" width="330" height="32" rx="8"/>
+  <text x="22" y="324" font-size="18">8 · interpretación</text>
+  <text x="394" y="324" text-anchor="end" font-size="18" font-weight="700">tú</text>
+  <path class="fim-fig-trazo" d="M175,334 L175,343" marker-end="url(#fim-m-trazo)"/>
+  <rect class="fim-fig-cuerpo" x="10" y="344" width="330" height="32" rx="8"/>
+  <text x="22" y="366" font-size="18">9 · registro del uso de IA</text>
+  <text x="394" y="366" text-anchor="end" font-size="18" font-weight="700">tú</text>
+  <path class="fim-fig-trazo" d="M340,276 H356 V150 H344" marker-end="url(#fim-m-trazo)"/>
+</svg>
+```
+
+Secuencia de cada laboratorio con IA (criterio del profesor, como en F01): la IA puede proponer código, tests, depuración y explicaciones (borde discontinuo); a ti te corresponden la especificación, la predicción, el prompt, fijar las referencias independientes y validar con ellas todo lo que propone la IA, interpretar y registrar. Siempre hay una vía equivalente sin IA.
+:::

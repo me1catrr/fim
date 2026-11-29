@@ -1,0 +1,40 @@
+::: {#fig-f02-barra-viga}
+```{=html}
+<svg class="fim-fig" id="svg-f02-barra-viga" viewBox="0 0 400 345">
+  <title>Esfuerzos positivos en una barra y en un elemento de viga (ADR-010)</title>
+  <desc>Arriba, una barra con el axil N positivo saliendo de ambas caras (tracción). Abajo, un elemento de viga de longitud dx̄ con los esfuerzos positivos del convenio del curso: en la cara derecha, de normal +x̄, N hacia la derecha, V hacia arriba (según +ȳ) y M antihorario; en la cara izquierda, de normal −x̄, N hacia la izquierda, V hacia abajo y M horario. Con M positivo la fibra inferior (ȳ negativo) está traccionada. Ejes locales: x̄ hacia la derecha e ȳ hacia arriba. Se cumple dM/dx̄ = −V.</desc>
+  <rect class="fim-fig-cuerpo" x="120" y="54" width="160" height="12"/>
+  <path class="fim-fig-esfuerzo" d="M118,60 H64" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M282,60 H336" marker-end="url(#fim-m-esfuerzo)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="72" y="48">N</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="320" y="48">N</text>
+  <text x="200" y="100" text-anchor="middle">barra: solo N (N &gt; 0 a tracción)</text>
+  <rect class="fim-fig-cuerpo" x="130" y="170" width="140" height="60"/>
+  <path class="fim-fig-esfuerzo" d="M128,200 H74" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M272,200 H326" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M122,176 V226" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M278,224 V174" marker-end="url(#fim-m-esfuerzo)"/>
+  <use href="#fim-s-momento" class="fim-fig-esfuerzo" transform="translate(130,200) scale(-1,1)"/>
+  <use href="#fim-s-momento" class="fim-fig-esfuerzo" transform="translate(270,200)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="80" y="192">N</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="312" y="192">N</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="96" y="246">V</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="288" y="172">V</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="92" y="164">M</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="300" y="238">M</text>
+  <path class="fim-fig-guia" d="M136,226 H264"/>
+  <text class="fim-fig-tenue" x="200" y="222" text-anchor="middle" font-size="15">tracción</text>
+  <g class="fim-fig-tecnica">
+  <use href="#fim-s-ejes-locales" class="fim-fig-eje" transform="translate(20,296)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="80" y="302">x̄</text>
+  <text class="fim-fig-eje fim-fig-mat" x="26" y="246">ȳ</text>
+  <text class="fim-fig-mat" x="200" y="270" text-anchor="middle">dM/dx̄ = −V</text>
+  <text x="200" y="298" text-anchor="middle">cara +x̄: V según +ȳ</text>
+  <path class="fim-fig-cota" d="M130,316 H270" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat" x="200" y="338" text-anchor="middle">dx̄</text>
+  </g>
+</svg>
+```
+
+Convenio de signos de los esfuerzos internos (ADR-010, aceptado el 2026-11-28; coincide con CALFEM): N positivo a tracción; M positivo si tracciona la fibra inferior ($\bar y < 0$); V positivo según $+\bar y$ en la cara de normal $+\bar x$. Con él, $\mathrm dM/\mathrm d\bar x = -V$.
+:::
