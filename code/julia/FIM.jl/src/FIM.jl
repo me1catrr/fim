@@ -27,6 +27,7 @@ include("topologia.jl")
 include("resolucion.jl")
 include("esfuerzos.jl")
 include("verificacion.jl")
+include("integracion.jl")
 include("sistemas.jl")
 
 # Referencias JSON (ADR-002)
@@ -43,7 +44,11 @@ export resolver, diagnosticar_rigidez, identificar_modo, MecanismoError
 # Esfuerzos (ADR-010)
 export esfuerzos_barra2d, esfuerzos_viga2d
 # Verificación
-export concuerda, cota_residuo, rtol_resolucion
+export concuerda, cota_residuo, rtol_resolucion, pendiente_convergencia
+# Integración numérica y funciones de forma (N4; contrato-n4.md)
+export puntos_gauss_legendre, integrar_gauss, funciones_forma_barra, derivadas_forma_barra,
+       funciones_forma_hermite, curvatura_forma_hermite,
+       rigidez_local_barra2d_integrada, rigidez_local_viga2d_integrada, energia_deformacion
 # Sistemas de referencia (ADR-012)
 export coordenadas_2d, coordenadas_fisicas, desplazamientos_2d, desplazamientos_fisicos
 

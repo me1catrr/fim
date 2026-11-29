@@ -26,6 +26,8 @@ qx (L/2 − x̄), que es exacta.
 Correspondencia con CALFEM: `bar2s(ex, ey, [E A], ed)` (ADR-011).
 """
 function esfuerzos_barra2d(ex, ey, ue; E, A, qx = 0.0, n::Union{Nothing,Integer} = nothing)
+    (qx isa Real) ||
+        throw(ArgumentError("con cargas repartidas que son función de x̄ solo se dan valores nodales (contrato N4 §7): los esfuerzos aquí solo suman la solución particular de la carga uniforme"))
     length(ue) == 4 || throw(DimensionMismatch("ue debe tener 4 componentes (u_Xi, u_Yi, u_Xj, u_Yj)"))
     isfinite(qx) || throw(ArgumentError("qx debe ser finita"))
     L, _, _ = geometria_barra2d(ex, ey)
@@ -85,6 +87,8 @@ cambia (ADR-012 §4).
 Correspondencia con CALFEM: `beam2s(ex, ey, [E A I], ed, eq, n)` (ADR-011).
 """
 function esfuerzos_viga2d(ex, ey, ue; E, A, I, n::Integer = 2, qx = 0.0, qy = 0.0)
+    (qx isa Real && qy isa Real) ||
+        throw(ArgumentError("con cargas repartidas que son función de x̄ solo se dan valores nodales (contrato N4 §7): los esfuerzos aquí solo suman la solución particular de la carga uniforme"))
     length(ue) == 6 || throw(DimensionMismatch("ue debe tener 6 componentes (u_Xi, u_Yi, φ_i, u_Xj, u_Yj, φ_j)"))
     n >= 2 || throw(ArgumentError("n debe ser al menos 2"))
     (isfinite(qx) && isfinite(qy)) || throw(ArgumentError("qx y qy deben ser finitas"))

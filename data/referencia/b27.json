@@ -1,0 +1,234 @@
+{
+  "metadatos": {
+    "esquema": 2,
+    "generador": "code/julia/referencia/generar_b27.jl",
+    "fecha": "2026-11-29",
+    "estado": "borrador-ia",
+    "fim_jl": "0.1.0",
+    "julia": "1.12.3",
+    "condicion": 5.797208110734892e6,
+    "huellas": {
+      "code/julia/referencia/generar_b27.jl": "sha256:d309be998e25d6f2f7b6fb0840de080c3d4dd353d9b38715dd9dee5ff69632d5",
+      "code/julia/FIM.jl/analiticas/integracion.jl": "sha256:1fca61aeff1c75394ef4d445cab95e17d59ade46a66fb3b2183fe180b78dbdad",
+      "code/julia/FIM.jl/analiticas/benchmarks_distribuidas.jl": "sha256:4a1171686ecef30eb16f5cb58f9c3d2cb8380d20077c00caeba50e9277c1fad4",
+      "code/julia/FIM.jl/ejemplos/integracion.jl": "sha256:e1e6b8b62cd31af3093db9b1839f65e21cb5808d9a103f972b585080f94a5383",
+      "code/julia/FIM.jl/ejemplos/benchmarks_distribuidas.jl": "sha256:89368a428661594d84458e5ece953066b060c81676fcf121c45f5330c0ac4e28",
+      "code/julia/FIM.jl/ejemplos/benchmarks_basicos.jl": "sha256:c422852db8a9df9bda9c60f5cfaffc41f73bfa6ae209e470404b5517743b4680",
+      "code/julia/FIM.jl/src/FIM.jl": "sha256:7e7d65be4936180e8b2b7f38f2b93604015461832d5dd264eb3bd3edfe242c85",
+      "code/julia/FIM.jl/src/elementos.jl": "sha256:c20cb7c253e1598766aba95a5c2db9a1b724a1fdbace4ca38dcef74004ecb957",
+      "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:604e59756f912928fa4a85cb7f522f7ef181bde0560b805850562d4e16c5df38",
+      "code/julia/FIM.jl/src/integracion.jl": "sha256:e6ff181dd05c179692347555a402b0cd0c3e07f8c5db877820e22a02c82813ba",
+      "code/julia/FIM.jl/src/referencia.jl": "sha256:85f5ed1c0ca7c635adb02abc5cbaaf0e96665045c7f194f6ca6157290037a9f5",
+      "code/julia/FIM.jl/src/resolucion.jl": "sha256:38ca105e6b766eb5a52ab5143cd23452aa7865e669d4703e9ca30b60ce6c305a",
+      "code/julia/FIM.jl/src/sistemas.jl": "sha256:fd9c493af4103f8ba6ed446ca4ac909be3fe3649b7f5daebbd022f280e7e8b84",
+      "code/julia/FIM.jl/src/tensiones.jl": "sha256:79ebfcbaed27eaa568914201da75c46c9b83dc45b40652a9d321e903b2559433",
+      "code/julia/FIM.jl/src/topologia.jl": "sha256:fe3c3c14163c13782f172e02139e32525cbc6cf0a4ecee1b12098661909bec32",
+      "code/julia/FIM.jl/src/verificacion.jl": "sha256:ba98d2d489747318263dd48dfed835ef684fe03e4a714bbacb0a232e9e51be41",
+      "code/julia/FIM.jl/Manifest.toml": "sha256:127c7ca04c3bc4372ba3630a6e974ec95f1c1c930e28a902698e5f7db950af61"
+    },
+    "convenciones": {
+      "unidades": {
+        "documento": "especificación del colector §2: SI coherente (N, m, Pa, kg, s, rad)",
+        "longitud": "m",
+        "masa": "kg",
+        "tiempo": "s",
+        "fuerza": "N",
+        "momento": "N·m",
+        "carga_distribuida": "N/m",
+        "tension": "Pa",
+        "modulo_elastico": "Pa",
+        "deformacion": "adimensional (m/m)",
+        "area": "m²",
+        "inercia": "m⁴",
+        "densidad": "kg/m³",
+        "aceleracion": "m/s²",
+        "angulo": "rad (en el texto y en los interactivos, grados)",
+        "giro": "rad",
+        "energia": "J",
+        "densidad_energia": "J/m³",
+        "rigidez_traslacion": "N/m",
+        "rigidez_giro": "N·m/rad"
+      },
+      "tensiones": {
+        "documento": "planificacion/convenio-signos.md §1",
+        "signo": "tracción positiva",
+        "indices": "σ_ij: componente en la dirección j sobre el plano de normal i; positiva si apunta en el sentido positivo del eje j en la cara de normal exterior positiva",
+        "deformaciones": "ε_ij = (∂u_i/∂x_j + ∂u_j/∂x_i)/2, alargamiento positivo; distorsión ingenieril γ_ij = 2ε_ij (i ≠ j), positiva si el ángulo recto entre las fibras disminuye",
+        "voigt": "[εx, εy, εz, γxy, γxz, γyz] y [σx, σy, σz, τxy, τxz, τyz] (orden de hooke de CALFEM); estados planos [εx, εy, γxy] y [σx, σy, τxy]",
+        "principales": "λ₁ ≥ λ₂ ≥ λ₃; v₃ = v₁ × v₂ (base dextrógira)",
+        "cambio_de_base": "Q con los vectores de la nueva base por filas; A' = Q A Qᵀ",
+        "ejes": "(x, y, z) del punto material, declarados en cada problema; no se mezclan con los sistemas de ADR-012 sin declarar la transformación"
+      },
+      "signos": {
+        "documento": "ADR-010 (planificacion/convenio-signos.md)",
+        "axil": "N > 0 a tracción",
+        "flector": "M > 0 si tracciona la fibra inferior (ȳ < 0)",
+        "cortante": "V > 0 según +ȳ en la cara de normal +x̄",
+        "equilibrio": "dN/dx̄ = −q_x̄; dV/dx̄ = −q_ȳ; dM/dx̄ = −V",
+        "sentido_del_elemento": "el signo de M depende del sentido i→j: al invertirlo, M cambia de signo y N y V se conservan; los diagramas de M se dibujan del lado traccionado y los brazos se orientan alejándose del eje de seguimiento (ADR-012 §4)",
+        "acciones_nodales": "fuerzas y desplazamientos positivos según los ejes del sistema en que se expresan (X₂D, Y₂D en globales; x̄, ȳ en locales), en ambos extremos; giros y momentos antihorarios positivos (alrededor de +x físico)",
+        "calfem": "coincide con CALFEM en N, V y M (sin conversión)"
+      },
+      "sistemas": {
+        "documento": "ADR-012",
+        "global_fisico": "triedro dextrógiro; x: eje de seguimiento; y: vertical hacia arriba; z: hacia la izquierda en la sección; gravedad (0, −g, 0)",
+        "computacional_2d": "X₂D = −z, Y₂D = y; φ = θ_x, antihorario positivo; u_X = −u_z, u_Y = u_y; gravedad (0, −g)",
+        "local_barra": "x̄ de i a j; ȳ = x̄ girado +90° en el plano X₂D–Y₂D",
+        "gdl": "barra articulada: (u_X, u_Y) por nodo; viga-pórtico: (u_X, u_Y, φ) por nodo; numeración nodo a nodo, base 1"
+      }
+    }
+  },
+  "benchmark": "B-27",
+  "titulo": "Voladizo de canto variable, I(x) = I₀(1 − c x/L)³ (B-27, sintético)",
+  "catalogo": "planificacion/benchmarks.md",
+  "aviso": "Datos sintéticos de prueba (clase SIN, ADR-007); no son datos del colector.",
+  "clases_de_dato": {
+    "datos": "SIN",
+    "analitica": "NUM",
+    "matricial": "NUM"
+  },
+  "hipotesis": ["pequeños desplazamientos", "material elástico lineal", "Euler–Bernoulli (vigas)", "sección variable continua según la ley indicada", "datos sintéticos (SIN)", "sección rectangular de ancho constante y canto lineal: A ∝ (1 − c x/L), I ∝ (1 − c x/L)³"],
+  "modelo": {
+    "geometria": "voladizo en el eje X₂D, empotrado en x = 0, carga P según −Y en x = L",
+    "elementos": "n_el elementos viga-pórtico iguales (mallas [1, 2, 4, 8, 10, 12, 14, 16]; rama asintótica [8, 10, 12, 14, 16])",
+    "variantes": {
+      "gauss3": "rigidez_local_viga2d_integrada con 3 puntos (exacta: grado 5)",
+      "gauss2": "rigidez_local_viga2d_integrada con 2 puntos (subintegrada; conserva la pendiente 4)",
+      "prismatica": "rigidez_local_viga2d con A e I en el centro del elemento (pendiente 2)",
+      "gauss1": "1 punto: modo espurio (solo se comprueba el rango y su detección)"
+    },
+    "aviso": "Benchmark sintético: c, h₀ e I₀ son parámetros SIN, sin atribución a La Africana; su incorporación a E05 depende de la decisión D2"
+  },
+  "datos": {
+    "L": 2.0,
+    "E": 2.1e11,
+    "A0": 0.004,
+    "I0": 2.0e-5,
+    "c": 0.5,
+    "P": 1000.0
+  },
+  "unidades": {
+    "L": "m",
+    "E": "Pa",
+    "A0": "m²",
+    "I0": "m⁴",
+    "c": "adimensional",
+    "P": "N",
+    "h": "m",
+    "delta": "m",
+    "delta_h": "m",
+    "error": "m",
+    "U": "J",
+    "U_h": "J"
+  },
+  "analitica": {
+    "delta": 0.0010384332275801187,
+    "U": 0.5192166137900593
+  },
+  "matricial": {
+    "gauss3": {
+      "n_el": [1, 2, 4, 8, 10, 12, 14, 16],
+      "h": [2.0, 1.0, 0.5, 0.25, 0.2, 0.16666666666666666, 0.14285714285714285, 0.125],
+      "delta_h": [0.0010185892538833712, 0.0010351439499426025, 0.0010381371802807092, 0.0010384125572742418, 0.0010384246407010031, 0.0010384290543120488, 0.0010384309643352283, 0.0010384318968371705],
+      "error": [1.9843973696747437e-5, 3.2892776375161286e-6, 2.960472994095048e-7, 2.0670305876874587e-8, 8.586879115526566e-9, 4.173268069876737e-9, 2.263244890327379e-9, 1.3307429481274058e-9],
+      "U_h": [0.5092946269416856, 0.5175719749713013, 0.5190685901403546, 0.5192062786371209, 0.5192123203505016, 0.5192145271560243, 0.5192154821676142, 0.5192159484185853],
+      "kappa": [10.902933975187898, 56.5207929622754, 509.5260141167676, 6834.352749356391, 16359.759284271046, 33593.37770762534, 61907.9724597453, 105294.8083467566],
+      "rama_asintotica": [8, 10, 12, 14, 16],
+      "pendiente": 3.957533533280177
+    },
+    "gauss2": {
+      "n_el": [1, 2, 4, 8, 10, 12, 14, 16],
+      "h": [2.0, 1.0, 0.5, 0.25, 0.2, 0.16666666666666666, 0.14285714285714285, 0.125],
+      "delta_h": [0.0010195721438324987, 0.0010357970510629878, 0.001038211378307885, 0.0010384180596306005, 0.0010384269435067767, 0.0010384301780293253, 0.001038431575243829, 0.0010384322566110616],
+      "error": [1.8861083747619958e-5, 2.636176517130861e-6, 2.2184927223360337e-7, 1.516794951813595e-8, 6.2840733419840256e-9, 3.0495507933117616e-9, 1.6523362897109123e-9, 9.70969057110041e-10],
+      "U_h": [0.5097860719162494, 0.5178985255314938, 0.5191056891539425, 0.5192090298153003, 0.5192134717533884, 0.5192150890146626, 0.5192157876219144, 0.5192161283055308],
+      "kappa": [9.943123934980413, 54.80269799746151, 505.0000724986706, 6818.204293261828, 16334.839505265183, 33557.7164825696, 61859.60026020399, 105231.75591767777],
+      "rama_asintotica": [8, 10, 12, 14, 16],
+      "pendiente": 3.965682492578153
+    },
+    "prismatica": {
+      "n_el": [1, 2, 4, 8, 10, 12, 14, 16],
+      "h": [2.0, 1.0, 0.5, 0.25, 0.2, 0.16666666666666666, 0.14285714285714285, 0.125],
+      "delta_h": [0.001504997060552615, 0.0011543634596695807, 0.0010663442390921088, 0.0010452977447915853, 0.00104281662395658, 0.0010414734360583526, 0.0010406651377311673, 0.0010401411761118426],
+      "error": [-0.00046656383297249623, -0.000115930232089462, -2.7911011511990184e-5, -6.864517211466669e-6, -4.383396376461332e-6, -3.040208478233969e-6, -2.2319101510486026e-6, -1.707948531723966e-6],
+      "U_h": [0.7524985302763074, 0.5771817298347903, 0.5331721195460544, 0.5226488723957927, 0.52140831197829, 0.5207367180291763, 0.5203325688655837, 0.5200705880559213],
+      "kappa": [13.928203230275514, 59.049797174133694, 510.96132840986724, 6807.027032612933, 16293.414325403923, 33463.84886941169, 61685.29111486528, 104943.20092855378],
+      "rama_asintotica": [8, 10, 12, 14, 16],
+      "pendiente": 2.006853289977031
+    },
+    "gauss1": {
+      "rango_1_punto": 2,
+      "rango_3_puntos": 3,
+      "detecta_horizontal": true,
+      "detecta_inclinado": true
+    }
+  },
+  "tolerancias": {
+    "criterio": "|a − b| ≤ atol + rtol·|b| (b: referencia analítica)",
+    "condicion": 105294.8083467566,
+    "rtol": 2.338125434303708e-10,
+    "atol_desplazamiento": 4.453572255816587e-13,
+    "pendiente": "± 0,1 (contrato N4 §5)",
+    "amplificacion_errores": 55.05692257536137,
+    "suelo": "error de la malla más fina ≥ 10³·rtol_resolucion(κ)·|δ|",
+    "justificacion": "rtol = 10·κ·eps + 50·eps (rtol_resolucion), con κ el número de condición de la rigidez reducida escalada; atol = rtol × magnitud característica"
+  },
+  "reproducibilidad": {
+    "condicion_declarada": 5.797208110734892e6,
+    "nota": "metadatos.condicion fija solo la tolerancia de reproducibilidad del JSON (rtol = 100·κ·eps en scripts/comprobar_referencias.jl)"
+  },
+  "comprobaciones": [
+    {
+      "nombre": "pendiente de convergencia: δ con Hermite y 3 puntos de Gauss ∝ h⁴ (rama asintótica)",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "error de la malla más fina por encima del suelo de redondeo: δ con Hermite y 3 puntos de Gauss ∝ h⁴ (rama asintótica)",
+      "categoria": "residuo",
+      "cumple": true
+    },
+    {
+      "nombre": "pendiente de convergencia: δ con 2 puntos de Gauss ∝ h⁴ (cambia la constante)",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "error de la malla más fina por encima del suelo de redondeo: δ con 2 puntos de Gauss ∝ h⁴ (cambia la constante)",
+      "categoria": "residuo",
+      "cumple": true
+    },
+    {
+      "nombre": "pendiente de convergencia: δ con elementos prismáticos de I central ∝ h²",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "error de la malla más fina por encima del suelo de redondeo: δ con elementos prismáticos de I central ∝ h²",
+      "categoria": "residuo",
+      "cumple": true
+    },
+    {
+      "nombre": "δ_h ≤ δ con integración exacta (3 puntos)",
+      "categoria": "signos",
+      "cumple": true
+    },
+    {
+      "nombre": "1 punto de Gauss: K̄ de rango 2 (axil 1 + flexión 1) frente a 3; modo espurio",
+      "categoria": "rigidez",
+      "cumple": true
+    },
+    {
+      "nombre": "resolver detecta el modo espurio (voladizo horizontal e inclinado)",
+      "categoria": "rigidez",
+      "cumple": true
+    }
+  ],
+  "resumen_comprobaciones": {
+    "verificacion_independiente": 3,
+    "residuo": 3,
+    "signos": 1,
+    "rigidez": 2
+  },
+  "contrato": "planificacion/contrato-n4.md (autorizado el 2026-11-29)"
+}

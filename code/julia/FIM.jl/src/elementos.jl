@@ -252,13 +252,31 @@ plana prismática, positiva según el eje local x̄ (de i a j). Resultado en N. 
 sistema computacional 2D: fe = Tᵀ f̄e (ADR-012). Con elementos lineales, los
 desplazamientos nodales resultantes son exactos (B-05).
 
+`qx` puede ser también una **función de x̄** [N/m] (N4): entonces
+f̄e = ∫₀ᴸ Nᵀ qx(x̄) dx̄ con las funciones de forma lineales y
+`integrar_gauss` de `n_gauss` puntos (exacto si qx es un polinomio de
+grado ≤ 2·n_gauss − 2; con qx lineal basta n_gauss = 2). Con qx número
+se usa la expresión cerrada (y `n_gauss` no interviene).
+
 Correspondencia con CALFEM: `fe` de `bar2e(ex, ey, ep, eq)` (ADR-011).
 """
-function cargas_nodales_equivalentes_barra2d(ex, ey; qx)
+function cargas_nodales_equivalentes_barra2d(ex, ey; qx, n_gauss::Integer = 3)
     L, _, _ = geometria_barra2d(ex, ey)
-    q = Float64(qx)
-    isfinite(q) || throw(ArgumentError("qx debe ser finita"))
-    return transpose(transformacion_barra2d(ex, ey)) * [q * L / 2, 0.0, q * L / 2, 0.0]
+    if qx isa Real
+        q = Float64(qx)
+        isfinite(q) || throw(ArgumentError("qx debe ser finita"))
+        return transpose(transformacion_barra2d(ex, ey)) * [q * L / 2, 0.0, q * L / 2, 0.0]
+    end
+    fa = integrar_gauss(x -> vec(funciones_forma_barra(x, L)) .* _carga("qx", qx, x), 0.0, L; n = n_gauss)
+    return transpose(transformacion_barra2d(ex, ey)) * [fa[1], 0.0, fa[2], 0.0]
+end
+
+# Valor de una carga repartida que es función de x̄ (comprobado finito).
+function _carga(nombre, q, x)
+    applicable(q, x) || throw(ArgumentError("$nombre debe ser un número o una función de x̄"))
+    v = q(x)
+    (v isa Real && isfinite(v)) || throw(ArgumentError("$nombre(x̄ = $x) = $v: debe ser real y finita"))
+    return Float64(v)
 end
 
 """
@@ -282,12 +300,29 @@ Hermite y carga uniforme, los desplazamientos nodales resultantes son
 exactos (B-09 a B-12). Una carga vertical en globales (por ejemplo, el peso)
 debe proyectarse antes sobre x̄ e ȳ.
 
+`qx` y `qy` pueden ser también **funciones de x̄** [N/m] (N4): entonces
+f̄e = ∫₀ᴸ [N; H]ᵀ q(x̄) dx̄ con funciones lineales (axil) y de Hermite
+(transversal) y `integrar_gauss` de `n_gauss` puntos. Es exacto si el
+integrando (forma × carga) es un polinomio de grado ≤ 2·n_gauss − 1:
+Hermite (cúbica) × carga lineal = grado 4, n_gauss ≥ 3. Con cargas número
+se usa la expresión cerrada (y `n_gauss` no interviene). Con cargas que son
+función solo se obtienen valores nodales: `esfuerzos_viga2d` no admite
+cargas que son función (contrato N4 §7).
+
 Correspondencia con CALFEM: `fe` de `beam2e(ex, ey, ep, eq)` (ADR-011).
 """
-function cargas_nodales_equivalentes_viga2d(ex, ey; qx = 0.0, qy = 0.0)
+function cargas_nodales_equivalentes_viga2d(ex, ey; qx = 0.0, qy = 0.0, n_gauss::Integer = 3)
     L, _, _ = geometria_barra2d(ex, ey)
-    px, py = Float64(qx), Float64(qy)
-    (isfinite(px) && isfinite(py)) || throw(ArgumentError("qx y qy deben ser finitas"))
-    fl = [px * L / 2, py * L / 2, py * L^2 / 12, px * L / 2, py * L / 2, -py * L^2 / 12]
+    if qx isa Real && qy isa Real
+        px, py = Float64(qx), Float64(qy)
+        (isfinite(px) && isfinite(py)) || throw(ArgumentError("qx y qy deben ser finitas"))
+        fl = [px * L / 2, py * L / 2, py * L^2 / 12, px * L / 2, py * L / 2, -py * L^2 / 12]
+        return transpose(transformacion_viga2d(ex, ey)) * fl
+    end
+    cx(x) = qx isa Real ? Float64(qx) : _carga("qx", qx, x)
+    cy(x) = qy isa Real ? Float64(qy) : _carga("qy", qy, x)
+    fa = integrar_gauss(x -> vec(funciones_forma_barra(x, L)) .* cx(x), 0.0, L; n = n_gauss)
+    ft = integrar_gauss(x -> vec(funciones_forma_hermite(x, L)) .* cy(x), 0.0, L; n = n_gauss)
+    fl = [fa[1], ft[1], ft[2], fa[2], ft[3], ft[4]]
     return transpose(transformacion_viga2d(ex, ey)) * fl
 end
