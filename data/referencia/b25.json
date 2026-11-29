@@ -17,7 +17,7 @@
       "code/julia/FIM.jl/ejemplos/benchmarks_porticos.jl": "sha256:9c822091d3ab6c0343d46f46c504a0d7dae9316f629c7e97643538a8ecfb88fe",
       "code/julia/FIM.jl/ejemplos/benchmarks_basicos.jl": "sha256:c422852db8a9df9bda9c60f5cfaffc41f73bfa6ae209e470404b5517743b4680",
       "code/julia/FIM.jl/src/FIM.jl": "sha256:724e759f1111d894186b65e35730066b2ed2a4f32ca755fa71a7f97b70234d2a",
-      "code/julia/FIM.jl/src/colector.jl": "sha256:337505ff472dbd23364af7a282930f6e7ffce19415e9481323edfe02e9803d6e",
+      "code/julia/FIM.jl/src/colector.jl": "sha256:0c7e9a274a6648e1667464144aa2750177b923ec227c8e9964a2240ebf3deab5",
       "code/julia/FIM.jl/src/elementos.jl": "sha256:0d49109c95e91ee7c1f2241ec691d3a1b861167e5651e81e3f99f71ac2bdf4af",
       "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:dfa01b2f194c8487c5f421fff6a8cbd5e97114b8b273ab9bf7425a983f079c32",
       "code/julia/FIM.jl/src/referencia.jl": "sha256:85f5ed1c0ca7c635adb02abc5cbaaf0e96665045c7f194f6ca6157290037a9f5",

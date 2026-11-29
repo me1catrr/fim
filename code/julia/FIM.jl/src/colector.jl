@@ -48,7 +48,10 @@ antihorario, alrededor de +x (ADR-012):
     M_g(θ) = −m g X_G(θ),   X_G(θ) = ξ_G cos θ − (η_G − e_g) sen θ,
 
 y, con G sobre el eje óptico (ξ_G = 0) y d = η_G − e_g,
-M_g(θ) = m g d sen θ (especificación §3.2). Es una acción exterior sobre el
+M_g(θ) = m g d sen θ (especificación §3.2). Con d > 0 (G por encima del
+eje, entre el eje y el foco, como con e_g < 0) el par tiene el signo de θ:
+es **desestabilizador**, como un péndulo invertido, y lo equilibra el
+accionamiento. Es una acción exterior sobre el
 conjunto giratorio; no es la rigidez k_φ del modelo ni el par del
 accionamiento, que la equilibra junto con el resto de cargas.
 

@@ -274,7 +274,9 @@ const AC = AnaliticaColector
                            atol = 10eps() * escala)
         end
         @test par_gravitatorio(0.0; m = mt, eta_G = ηG, e_g) == 0                # apertura al cénit
-        @test par_gravitatorio(0.4; m = mt, eta_G = ηG, e_g) > 0                 # G delante del eje: antihorario
+        # G por encima del eje (d > 0): M_g tiene el signo de θ (desestabilizador).
+        @test par_gravitatorio(0.4; m = mt, eta_G = ηG, e_g) > 0
+        @test par_gravitatorio(-0.4; m = mt, eta_G = ηG, e_g) < 0
         @test_throws ArgumentError par_gravitatorio(0.1; m = -1.0, eta_G = ηG, e_g)
         @test_throws ArgumentError par_gravitatorio(NaN; m = mt, eta_G = ηG, e_g)
         @test_throws ArgumentError centro_gravedad(NamedTuple[])

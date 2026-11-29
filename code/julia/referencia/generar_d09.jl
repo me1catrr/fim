@@ -32,7 +32,7 @@ const FUENTE = (
     norma_dimensiones = "EN 10365:2017, según indica el propio catálogo para los IPE. Existe EN 10365:2026, que la sustituye; no se ha consultado y queda pendiente comprobar que las dimensiones de estos IPE no cambian",
     norma_tolerancias = "EN 10034:1993, según el catálogo",
     derechos = "Dimensiones nominales normalizadas citadas como datos técnicos, con atribución. No se reproduce ni se versiona el catálogo ni sus tablas de propiedades (sin licencia abierta; términos de uso del sitio). Que un dato normativo sea accesible no significa que sea libre",
-    registro = "Pendiente del alta de D-09 por la coordinadora en planificacion/fuentes-historia-datos.md y procedencia.md")
+    registro = "D-09 en planificacion/fuentes-historia-datos.md y RT-01 en planificacion/procedencia.md (alta de la coordinadora, PR #39)")
 
 #  denominación  h      b      t_w   t_f    r      (mm)
 const IPE = [("IPE 120", 120.0, 64.0, 4.4, 6.3, 7.0),
