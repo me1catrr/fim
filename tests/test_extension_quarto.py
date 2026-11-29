@@ -157,7 +157,7 @@ class RenderProyectoTests(unittest.TestCase):
     def test_el_libro_no_publica_pruebas_plantillas_tests_ni_fotos(self):
         libro = RAIZ / "_book"
         prohibidos = [p for p in libro.rglob("*") if p.is_file() and (
-            p.relative_to(libro).parts[0] in {"pruebas", "plantillas", "tests"}
+            p.relative_to(libro).parts[0] in {"pruebas", "plantillas", "tests", "proyecto"}
             or p.name.endswith(".test.js") or "test" in p.relative_to(libro).parts[:-1]
             or "fotos-privadas" in p.relative_to(libro).parts)]
         self.assertEqual(prohibidos, [])

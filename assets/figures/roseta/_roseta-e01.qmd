@@ -1,0 +1,69 @@
+<!-- Roseta extensométrica de E01, figura interactiva (ADR-014). Código
+original de FIM (MIT); propietario: línea Visual. Se incluye, una vez por
+página, dentro de un div de figura de Quarto (::: {#fig-…}), con el
+shortcode include; el pie lo escribe el capítulo. Uso en _extensions/fim/README.md.
+
+Datos: data/referencia/f01.json, clave e01 (ADR-002). Ejes y signos: ADR-010,
+ADR-012 y F01, problema resuelto 2. Contrato: _extensions/fim/README.md. -->
+
+```{=html}
+<svg class="fim-fig" id="roseta-e01" viewBox="0 0 400 438" data-niveles="tecnica"
+     data-fim-datos="f01 e01" data-fim-interactivo="roseta"
+     data-roseta-cx="200" data-roseta-cy="165" data-roseta-r-etiqueta="145">
+  <title>Roseta extensométrica rectangular de E01 en el alma del brazo</title>
+  <desc>Chapa del alma del brazo con una roseta rectangular de tres galgas que
+    parten de un punto común: a según x̄ (0°), b a 45° medidos de x̄ hacia +ȳ y
+    c según ȳ (90°). Abajo a la izquierda, los ejes x̄ (a lo largo del brazo,
+    alejándose del eje de seguimiento), ȳ hacia arriba y x, el eje de
+    seguimiento, hacia el lector. Bajo la chapa, las lecturas de las tres galgas
+    en microdeformaciones y el giro ψ de la roseta, que vale 0 en la
+    configuración de E01.</desc>
+  <rect class="fim-fig-cuerpo" x="10" y="10" width="380" height="316" rx="6"/>
+  <text class="fim-fig-nota" x="22" y="36">Alma (cara libre)</text>
+
+  <!-- Vista técnica: referencia x̄, giro ψ y ejes (ADR-012) -->
+  <g class="fim-fig-tecnica">
+    <path class="fim-fig-guia" d="M200,165 H342"/>
+    <path class="fim-fig-eje" data-roseta="arco-psi" d=""/>
+    <text class="fim-fig-eje fim-fig-mat" data-roseta="etiqueta-psi" x="276" y="172" text-anchor="middle" visibility="hidden">ψ</text>
+    <use href="#fim-s-ejes-locales" class="fim-fig-eje" transform="translate(40,300)"/>
+    <use href="#fim-s-hacia-lector" class="fim-fig-eje" transform="translate(40,300)"/>
+    <text class="fim-fig-eje fim-fig-mat" x="100" y="307">x̄</text>
+    <text class="fim-fig-eje fim-fig-mat" x="48" y="242">ȳ</text>
+    <text class="fim-fig-eje fim-fig-mat" x="18" y="316">x</text>
+    <text class="fim-fig-nota" x="12" y="346">← eje de seguimiento (empotramiento del brazo)</text>
+  </g>
+
+  <!-- Dirección principal ε1 (la muestra el interactivo a petición) -->
+  <g data-roseta="principal" visibility="hidden">
+    <path class="fim-fig-deformada" d="M78,165 H322"/>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="72" y="160" text-anchor="end">ε₁</text>
+  </g>
+
+  <!-- Roseta: centro común C = (200, 165); el grupo gira ψ alrededor de C -->
+  <g data-roseta="giro" transform="rotate(0 200 165)">
+    <path class="fim-fig-guia" d="M200,165 H255 M200,165 L238.89,126.11 M200,165 V110"/>
+    <use href="#fim-s-galga" class="fim-fig-trazo" transform="translate(200,165) translate(95,0)"/>
+    <use href="#fim-s-galga" class="fim-fig-trazo" transform="translate(200,165) rotate(-45) translate(95,0)"/>
+    <use href="#fim-s-galga" class="fim-fig-trazo" transform="translate(200,165) rotate(-90) translate(95,0)"/>
+    <path class="fim-fig-tecnica fim-fig-eje" d="M230,165 A30,30 0 0 0 221.21,143.79"/>
+  </g>
+  <circle class="fim-fig-punto" cx="200" cy="165" r="3.5"/>
+  <text class="fim-fig-tecnica fim-fig-eje fim-fig-halo" data-roseta="etiqueta-45" x="242.5" y="153.4" text-anchor="middle">45°</text>
+  <text class="fim-fig-mat fim-fig-halo" data-roseta="etiqueta-a" x="345" y="172" text-anchor="middle">a</text>
+  <text class="fim-fig-mat fim-fig-halo" data-roseta="etiqueta-b" x="302.5" y="69.5" text-anchor="middle">b</text>
+  <text class="fim-fig-mat fim-fig-halo" data-roseta="etiqueta-c" x="200" y="27" text-anchor="middle">c</text>
+
+  <!-- Vista conceptual: rótulo en palabras -->
+  <text class="fim-fig-solo-conceptual fim-fig-nota" x="22" y="312">tres galgas a 0°, 45° y 90°</text>
+
+  <!-- Lecturas (ψ = 0 sin JavaScript: valores de f01.json) -->
+  <g class="fim-fig-tecnica">
+    <text x="20" y="371"><tspan class="fim-fig-mat">ε</tspan><tspan dy="5">a</tspan><tspan dy="-5"> = </tspan><tspan data-roseta="lectura-a">{{< num f01 e01.eps_a_me dec=0 >}}</tspan> με</text>
+    <text x="20" y="398"><tspan class="fim-fig-mat">ε</tspan><tspan dy="5">b</tspan><tspan dy="-5"> = </tspan><tspan data-roseta="lectura-b">{{< num f01 e01.eps_b_me dec=0 >}}</tspan> με</text>
+    <text x="20" y="425"><tspan class="fim-fig-mat">ε</tspan><tspan dy="5">c</tspan><tspan dy="-5"> = </tspan><tspan data-roseta="lectura-c">{{< num f01 e01.eps_c_me dec=0 >}}</tspan> με</text>
+    <text x="215" y="371"><tspan class="fim-fig-mat">ψ</tspan> = <tspan data-roseta="psi">0</tspan>°</text>
+    <text x="215" y="398" class="fim-roseta-solo-js"><tspan class="fim-fig-mat">ε</tspan><tspan dy="5">a</tspan><tspan dy="-5"> + </tspan><tspan class="fim-fig-mat">ε</tspan><tspan dy="5">c</tspan><tspan dy="-5"> = </tspan><tspan data-roseta="suma"></tspan> με</text>
+  </g>
+</svg>
+```
