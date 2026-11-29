@@ -1,0 +1,53 @@
+::: {#fig-f04-costilla}
+```{=html}
+<svg class="fim-fig" id="svg-f04-costilla" viewBox="0 0 400 345" data-niveles="tecnica">
+  <title>E04: costilla transversal sintética del colector</title>
+  <desc>Estructura en V simétrica en el plano de la sección. El nudo 1, O, está en el eje de seguimiento, que apunta hacia el lector; allí hay una articulación fija y un muelle de giro k φ que representa la estructura central hasta el accionamiento. Del nudo 1 salen dos brazos rectos que suben hacia fuera con un ángulo α sobre la horizontal: el derecho con los nudos 2 (mitad) y 3 (punta) y el izquierdo con los nudos 4 y 5. En los nudos 2 a 5, apoyos de espejo, actúan cargas P verticales hacia abajo. Vista técnica: elementos 1 (de 1 a 2), 2 (de 2 a 3), 3 (de 1 a 4) y 4 (de 4 a 5), orientados desde el eje hacia fuera; abajo a la izquierda, los ejes globales físicos de la sección (y hacia arriba, z hacia la izquierda, x hacia el lector); abajo a la derecha, el sistema computacional 2D (X2D hacia la derecha, igual a menos z, e Y2D hacia arriba).</desc>
+  <path class="fim-fig-trazo" d="M200,200 L278.7,163.3" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M278.7,163.3 L357.3,126.6" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M200,200 L121.3,163.3" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M121.3,163.3 L42.7,126.6" style="stroke-width:6"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(200,200)"/>
+  <path class="fim-fig-apoyo" d="M200,200 m-30,0 a10,10 0 0 1 20,-6" fill="none"/>
+  <circle class="fim-fig-punto" cx="200" cy="200" r="4.5"/>
+  <circle class="fim-fig-punto" cx="278.7" cy="163.3" r="4.5"/>
+  <circle class="fim-fig-punto" cx="357.3" cy="126.6" r="4.5"/>
+  <circle class="fim-fig-punto" cx="121.3" cy="163.3" r="4.5"/>
+  <circle class="fim-fig-punto" cx="42.7" cy="126.6" r="4.5"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(278.7,157.3)"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(357.3,120.6)"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(121.3,157.3)"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(42.7,120.6)"/>
+  <use href="#fim-s-hacia-lector" class="fim-fig-eje" transform="translate(200,200)"/>
+  <text x="214" y="188" font-weight="700">1</text>
+  <text x="282.7" y="189.3" font-weight="700">2</text>
+  <text x="361.3" y="154.6" font-weight="700">3</text>
+  <text x="105.3" y="189.3" font-weight="700">4</text>
+  <text x="26.7" y="154.6" font-weight="700">5</text>
+  <text class="fim-fig-carga fim-fig-mat" x="365.3" y="86.6">P</text>
+  <text class="fim-fig-carga fim-fig-mat" x="18.7" y="86.6">P</text>
+  <g class="fim-fig-tecnica">
+    <use href="#fim-s-ejes-seccion" class="fim-fig-eje" transform="translate(100,318)"/>
+    <use href="#fim-s-ejes-2d" class="fim-fig-eje" transform="translate(262,318)"/>
+    <path class="fim-fig-guia" d="M200,200 H320"/>
+    <path class="fim-fig-trazo" d="M270,200 A70,70 0 0 0 263.4,170.4" fill="none" style="stroke-width:1.6"/>
+    <text class="fim-fig-mat fim-fig-halo" x="276" y="194">α</text>
+    <rect class="fim-fig-trazo" x="236.3" y="152.7" width="26" height="24" rx="3" fill="none" style="stroke-width:1.5"/>
+    <text x="249.3" y="170.7" text-anchor="middle">1</text>
+    <rect class="fim-fig-trazo" x="315" y="116" width="26" height="24" rx="3" fill="none" style="stroke-width:1.5"/>
+    <text x="328" y="134" text-anchor="middle">2</text>
+    <rect class="fim-fig-trazo" x="137.7" y="152.7" width="26" height="24" rx="3" fill="none" style="stroke-width:1.5"/>
+    <text x="150.7" y="170.7" text-anchor="middle">3</text>
+    <rect class="fim-fig-trazo" x="59" y="116" width="26" height="24" rx="3" fill="none" style="stroke-width:1.5"/>
+    <text x="72" y="134" text-anchor="middle">4</text>
+    <text class="fim-fig-apoyo fim-fig-mat fim-fig-halo" x="138" y="216">k<tspan class="fim-fig-sub" dy="5">φ</tspan><tspan dy="-5"></tspan></text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="200" y="300" text-anchor="middle">eje de seguimiento en O</text>
+    <text class="fim-fig-tenue" x="200" y="60" text-anchor="middle">brazos desde el eje hacia fuera</text>
+  </g>
+</svg>
+```
+
+Costilla sintética de E04 (clases SIN e IDE): dos brazos como el de B-22, unidos en el eje de seguimiento $O$ y orientados desde el eje hacia fuera (ADR-012 §4). Se calcula en el sistema computacional 2D: $X_{2D} = -z$, $Y_{2D} = y$ y $\varphi = \theta_x$. No reproduce la geometría del colector real.
+:::

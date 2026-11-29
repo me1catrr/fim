@@ -1,0 +1,24 @@
+% F04 · Flujo de un programa de cálculo matricial (metodología CALFEM adaptada
+% a FIM.jl). Código original de FIM (MIT). Diagrama de proceso (ADR-014,
+% familia TikZ): cada caja nombra el paso y la función de FIM.jl; el bucle
+% sobre los elementos se marca con una flecha de retorno y con texto.
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}[
+    caja/.style={cuerpo, rounded corners=3pt, align=center, text width=6.0cm, inner sep=4pt},
+    flecha/.style={-{Stealth[length=2.6mm]}, draw=fimtrazo, line width=0.8pt},
+    node distance=0.42cm]
+  \node[caja] (d) {1. Datos: nudos, conectividad,\\$E$, $A$, $I$ y cargas};
+  \node[caja, below=of d] (n) {2. Numeración de los gdl};
+  \node[caja, below=of n, draw=fimesfuerzo] (e) {3. Para cada elemento:\\$\mathbf K_e$, $\mathbf f_e$ y \texttt{ensamblar!}};
+  \node[caja, below=of e] (c) {4. Contorno: gdl prescritos y muelles};
+  \node[caja, below=of c, draw=fimcarga] (m) {5. ¿Mecanismo? Rango de $\mathbf K_{LL}$};
+  \node[caja, below=of m] (r) {6. \texttt{resolver}: $\mathbf u_L$ y\\reacciones $\mathbf r = \mathbf K\mathbf u - \mathbf f$};
+  \node[caja, below=of r] (s) {7. Esfuerzos $N$, $V$, $M$\\(ADR-010)};
+  \node[caja, below=of s, draw=fimdesplazamiento] (v) {8. Verificar: equilibrio, energía,\\simetría y referencias};
+  \foreach \a/\b in {d/n, n/e, e/c, c/m, m/r, r/s, s/v} \draw[flecha] (\a) -- (\b);
+  \draw[flecha] (e.east) -- ++(0.35,0) |- ([yshift=4pt]e.north east) node[pos=0.25, right, text=fimesfuerzo] {bucle};
+  \draw[flecha, draw=fimcarga] (m.west) -- ++(-0.35,0) |- (c.west) node[pos=0.25, left, text=fimcarga] {sí};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,54 @@
+::: {#fig-f04-viga-gdl}
+```{=html}
+<svg class="fim-fig" id="svg-f04-viga-gdl" viewBox="0 0 400 370" data-niveles="tecnica">
+  <title>Elemento viga-pórtico: grados de libertad locales y esfuerzos positivos</title>
+  <desc>Arriba, un elemento viga-pórtico horizontal del nudo i (izquierda) al j (derecha), con el eje local x barra hacia la derecha. En cada extremo, tres grados de libertad locales positivos: u barra según x barra, v barra según y barra (hacia arriba) y el giro φ antihorario. Abajo, una rebanada del elemento con los esfuerzos internos positivos según ADR-010: N hacia fuera en las dos caras (tracción), dibujado debajo; V a lo largo de cada cara, hacia arriba en la derecha, de normal +x barra, y hacia abajo en la izquierda; M como arco antihorario junto a la cara derecha y horario junto a la izquierda, que traccionan la fibra inferior, ȳ negativa, marcada con un trazo grueso.</desc>
+  <rect class="fim-fig-cuerpo" x="80" y="102" width="240" height="16"/>
+  <circle class="fim-fig-punto" cx="80" cy="110" r="5"/>
+  <circle class="fim-fig-punto" cx="320" cy="110" r="5"/>
+  <text class="fim-fig-mat" x="74" y="144">i</text>
+  <text class="fim-fig-mat" x="314" y="144">j</text>
+  <rect class="fim-fig-cuerpo" x="150" y="238" width="100" height="48"/>
+  <path class="fim-fig-guia" d="M150,286 H250" style="stroke-dasharray:none;stroke-width:5"/>
+  <path class="fim-fig-esfuerzo" d="M254,314 H300" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M146,314 H100" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-guia" d="M250,286 V314 M150,286 V314"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="304" y="320">N</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="78" y="320">N</text>
+  <path class="fim-fig-esfuerzo" d="M256,282 V232" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M144,242 V292" marker-end="url(#fim-m-esfuerzo)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="226" y="256">V</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="158" y="278">V</text>
+  <path class="fim-fig-esfuerzo" d="M284,298 A54,54 0 0 0 284,226" fill="none" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M116,298 A54,54 0 0 1 116,226" fill="none" marker-end="url(#fim-m-esfuerzo)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="310" y="268">M</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="70" y="268">M</text>
+  <g class="fim-fig-tecnica">
+    <path class="fim-fig-desplazamiento" d="M88,110 H132" marker-end="url(#fim-m-desplazamiento)"/>
+    <path class="fim-fig-desplazamiento" d="M80,100 V56" marker-end="url(#fim-m-desplazamiento)"/>
+    <use href="#fim-s-momento" class="fim-fig-desplazamiento" transform="translate(80,110)"/>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="114" y="140">ū<tspan class="fim-fig-sub" dy="5">i</tspan><tspan dy="-5"></tspan></text>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="86" y="60">v̄<tspan class="fim-fig-sub" dy="5">i</tspan><tspan dy="-5"></tspan></text>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="36" y="88">φ<tspan class="fim-fig-sub" dy="5">i</tspan><tspan dy="-5"></tspan></text>
+    <path class="fim-fig-desplazamiento" d="M328,110 H372" marker-end="url(#fim-m-desplazamiento)"/>
+    <path class="fim-fig-desplazamiento" d="M320,100 V56" marker-end="url(#fim-m-desplazamiento)"/>
+    <use href="#fim-s-momento" class="fim-fig-desplazamiento" transform="translate(320,110)"/>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="354" y="140">ū<tspan class="fim-fig-sub" dy="5">j</tspan><tspan dy="-5"></tspan></text>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="326" y="60">v̄<tspan class="fim-fig-sub" dy="5">j</tspan><tspan dy="-5"></tspan></text>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="276" y="88">φ<tspan class="fim-fig-sub" dy="5">j</tspan><tspan dy="-5"></tspan></text>
+    <path class="fim-fig-eje" d="M170,150 H222" marker-end="url(#fim-m-eje)"/>
+    <path class="fim-fig-eje" d="M170,150 V108" marker-end="url(#fim-m-eje)" style="display:none"/>
+    <text class="fim-fig-eje fim-fig-mat" x="228" y="156">x̄</text>
+    <text class="fim-fig-tenue" x="200" y="354" text-anchor="middle">trazo grueso: fibra ȳ &lt; 0, traccionada si M &gt; 0</text>
+    <text class="fim-fig-tenue" x="200" y="212" text-anchor="middle">esfuerzos positivos (ADR-010)</text>
+    <text class="fim-fig-tenue" x="200" y="46" text-anchor="middle">gdl locales positivos</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="200" y="46" text-anchor="middle">3 movimientos por extremo</text>
+    <text class="fim-fig-tenue" x="200" y="212" text-anchor="middle">esfuerzos internos positivos</text>
+  </g>
+</svg>
+```
+
+Arriba, los seis gdl locales del elemento viga-pórtico, que son **acciones nodales** positivas según $\bar x$, $\bar y$ y el giro antihorario. Abajo, los **esfuerzos internos** positivos de ADR-010: $N$ a tracción, $V$ según $+\bar y$ en la cara de normal $+\bar x$ y $M$ que tracciona la fibra $\bar y < 0$, con $\mathrm dM/\mathrm d\bar x = -V$. En el extremo $i$, acción y esfuerzo tienen signos opuestos: $\bar f_1 = -N$, $\bar f_2 = -V$, $\bar f_3 = -M$; en $j$ coinciden.
+:::

@@ -1,0 +1,28 @@
+::: {#fig-f04-celosia-deformada}
+```{=html}
+<svg class="fim-fig" id="svg-f04-celosia-deformada" viewBox="0 0 400 352" data-niveles="tecnica">
+  <title>Celosía resuelta: deformada y tipo de esfuerzo de cada barra</title>
+  <desc>La celosía del problema resuelto 1 con su deformada exagerada 200 veces en discontinuo: el nudo 3 baja y se desplaza un poco hacia la izquierda; los nudos 1, 2 y 4 no se mueven. La barra 1, horizontal, se acorta: compresión. La barra 2, vertical, y la barra 3, diagonal, se alargan: tracción.</desc>
+  <path class="fim-fig-trazo" d="M95,250 L335,250" style="stroke-width:5"/>
+  <path class="fim-fig-trazo" d="M335,250 L335,70" style="stroke-width:5"/>
+  <path class="fim-fig-trazo" d="M95,70 L335,250" style="stroke-width:5"/>
+  <path class="fim-fig-deformada" d="M95,250 L323.1,284.6" style="stroke-width:2.6"/>
+  <path class="fim-fig-deformada" d="M323.1,284.6 L335,70" style="stroke-width:2.6"/>
+  <path class="fim-fig-deformada" d="M95,70 L323.1,284.6" style="stroke-width:2.6"/>
+  <circle class="fim-fig-punto" cx="95" cy="250" r="4.5"/>
+  <circle class="fim-fig-punto" cx="95" cy="70" r="4.5"/>
+  <circle class="fim-fig-punto" cx="335" cy="250" r="4.5"/>
+  <circle class="fim-fig-punto" cx="335" cy="70" r="4.5"/>
+  <path class="fim-fig-carga" d="M335,292 V342" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="345" y="336">P</text>
+  <text x="200" y="285" text-anchor="middle">1: compresión</text>
+  <text x="326" y="112" text-anchor="end">2: tracción</text>
+  <text x="165" y="105" transform="rotate(36.87 165 105)">3: tracción</text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-tenue" x="10" y="320">discontinua: deformada (×200)</text>
+  </g>
+</svg>
+```
+
+Celosía resuelta, con la deformada exagerada (×200). La barra 1 se acorta (compresión, $N_1 < 0$) y las barras 2 y 3 se alargan (tracción). Los valores de los desplazamientos y axiles están en el problema resuelto 1.
+:::

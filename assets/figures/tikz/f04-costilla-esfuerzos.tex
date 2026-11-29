@@ -1,0 +1,41 @@
+% F04 · E04: momentos flectores de la costilla sintética (caso base, θ = 0).
+% Código original de FIM (MIT). Valores de data/referencia/f04.json (ADR-002),
+% calculados con esfuerzos_viga2d. M(x̄) se lleva según −ȳ de cada brazo
+% (ADR-012 §4): en el derecho, ȳ = (−sen α, cos α); en el izquierdo,
+% ȳ = (−sen α, −cos α). Los dos M tienen signo opuesto, pero ambos traccionan
+% la fibra superior. Escala: 0,17 cm por kN·m. Cerca de O los dos diagramas
+% apuntan hacia el interior de la V (la fibra superior de cada brazo): sus
+% valores en O se rotulan debajo, con su signo.
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\pgfkeys{/pgf/number format/.cd, fixed, precision=2, use comma}
+\begin{document}
+\begin{tikzpicture}[x=1.6cm, y=1.6cm]
+  \pgfmathsetmacro{\L}{\fimdato{f04.e04.L}}
+  \pgfmathsetmacro{\a}{\fimdato{f04.e04.alpha_grados}}
+  \pgfmathsetmacro{\es}{0.17/1.6}
+  \pgfmathsetmacro{\Md}{\fimdato{f04.e04.esfuerzos.1.M_kNm.1}}   % brazo derecho, en O
+  \pgfmathsetmacro{\Mdm}{\fimdato{f04.e04.esfuerzos.2.M_kNm.1}}  % brazo derecho, mitad
+  \pgfmathsetmacro{\Mi}{\fimdato{f04.e04.esfuerzos.3.M_kNm.1}}   % brazo izquierdo, en O
+  \pgfmathsetmacro{\Mim}{\fimdato{f04.e04.esfuerzos.4.M_kNm.1}}  % brazo izquierdo, mitad
+  \pgfmathsetmacro{\c}{cos(\a)} \pgfmathsetmacro{\s}{sin(\a)}
+  % brazos
+  \coordinate (O) at (0,0);
+  \coordinate (D2) at ({\L/2*\c},{\L/2*\s}); \coordinate (D3) at ({\L*\c},{\L*\s});
+  \coordinate (I2) at ({-\L/2*\c},{\L/2*\s}); \coordinate (I3) at ({-\L*\c},{\L*\s});
+  % diagrama: punto + M·(−ȳ)·escala
+  \filldraw[esfuerzo, -, fill=fimesfuerzo, fill opacity=0.16]
+    (O) -- ($(O)+({\s*\Md*\es},{-\c*\Md*\es})$) -- ($(D2)+({\s*\Mdm*\es},{-\c*\Mdm*\es})$) -- (D3) -- cycle;
+  \filldraw[esfuerzo, -, fill=fimesfuerzo, fill opacity=0.16]
+    (O) -- ($(O)+({\s*\Mi*\es},{\c*\Mi*\es})$) -- ($(I2)+({\s*\Mim*\es},{\c*\Mim*\es})$) -- (I3) -- cycle;
+  \draw[trazo, line width=1.6pt] (I3) -- (O) -- (D3);
+  \fill[fimtrazo] (O) circle (2pt) (D2) circle (2pt) (D3) circle (2pt) (I2) circle (2pt) (I3) circle (2pt);
+  % valores
+  \node[anchor=south east, text=fimesfuerzo] at ($(D2)+({\s*\Mdm*\es},{-\c*\Mdm*\es})+(-0.02,0.02)$) {$\pgfmathprintnumber{\Mdm}$};
+  \node[anchor=south west, text=fimesfuerzo] at ($(I2)+({\s*\Mim*\es},{\c*\Mim*\es})+(0.02,0.02)$) {$+\pgfmathprintnumber{\Mim}$};
+  \node[anchor=north] at (0,-0.08) {$O$};
+  \node[anchor=north, align=center, text=fimesfuerzo] at (0,-0.35)
+    {en $O$: brazo derecho $\pgfmathprintnumber{\Md}$; brazo izquierdo $+\pgfmathprintnumber{\Mi}$};
+  \node[anchor=north, text=fimtenue, align=center] at (0,-0.75) {$M$ en kN$\cdot$m (ADR-010), del lado traccionado:\\la fibra superior en los dos brazos};
+\end{tikzpicture}
+\end{document}

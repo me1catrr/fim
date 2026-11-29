@@ -1,0 +1,29 @@
+% F01 · 6.4: secuencia de un laboratorio con IA, con el criterio del profesor
+% (2026-11-29): la IA puede proponer código, tests y explicaciones (caja
+% discontinua); al estudiante le corresponden la especificación, la
+% predicción, el prompt, la validación de los tests con referencias
+% independientes, la interpretación y el registro (caja continua).
+% Código original de FIM (código MIT; figura CC BY-SA 4.0). Diagrama
+% (familia TikZ, ADR-014): la distinción va en el trazo de la caja y en la
+% leyenda, no en el color.
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}[
+  tuyo/.style={cuerpo, rounded corners=3pt, minimum width=7.0cm, minimum height=0.78cm, align=center},
+  ia/.style={tuyo, dashed, fill=fimfondo},
+  f/.style={trazo, -{Stealth[length=2.6mm,width=2.2mm]}}]
+\node[tuyo] (a) at (0,0)     {1 · especificación física y matemática};
+\node[tuyo] (b) at (0,-1.05) {2 · predicción};
+\node[tuyo] (c) at (0,-2.1)  {3 · prompt razonado};
+\node[ia]   (d) at (0,-3.15) {4 · código: propuesta de la IA};
+\node[ia]   (e) at (0,-4.2)  {5 · tests: propuesta de la IA};
+\node[tuyo] (v) at (0,-5.35) {6 · validación con tus\\referencias independientes};
+\node[ia]   (g) at (0,-6.55)  {7 · depuración y explicaciones};
+\node[tuyo] (h) at (0,-7.6) {8 · interpretación};
+\node[tuyo] (i) at (0,-8.65)  {9 · registro del uso de IA};
+\foreach \u/\v in {a/b,b/c,c/d,d/e,e/v,v/g,g/h,h/i}{\draw[f] (\u) -- (\v);}
+\draw[f, guia] (g.east) -- ++(0.55,0) |- (d.east) node[pos=0.25, right, nota, align=left]{si falla\\un test};
+\node[anchor=north west, align=left] at (-3.5,-9.3) {caja continua: lo haces tú\\caja discontinua: la IA puede proponer;\\tú lo compruebas};
+\end{tikzpicture}
+\end{document}

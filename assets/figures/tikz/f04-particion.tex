@@ -1,0 +1,36 @@
+% F04 · Partición del sistema K u = f en gdl libres (L) y prescritos (P).
+% Código original de FIM (MIT). Diagrama matemático (ADR-014, familia TikZ):
+% bloques de la matriz con su color y su rótulo (el color no es la única señal).
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}
+  % matriz por bloques
+  \fill[fimdesplazamiento, opacity=0.18] (0,0) rectangle (1.6,-1.6);
+  \fill[fimtenue, opacity=0.18] (1.6,0) rectangle (2.6,-1.6);
+  \fill[fimtenue, opacity=0.18] (0,-1.6) rectangle (1.6,-2.6);
+  \fill[fimreaccion, opacity=0.18] (1.6,-1.6) rectangle (2.6,-2.6);
+  \draw[trazo] (0,0) rectangle (2.6,-2.6);
+  \draw[trazo] (1.6,0) -- (1.6,-2.6) (0,-1.6) -- (2.6,-1.6);
+  \node at (0.8,-0.8) {$\mathbf K_{LL}$};
+  \node at (2.1,-0.8) {$\mathbf K_{LP}$};
+  \node at (0.8,-2.1) {$\mathbf K_{PL}$};
+  \node at (2.1,-2.1) {$\mathbf K_{PP}$};
+  % vector de desplazamientos
+  \draw[trazo] (2.9,0) rectangle (3.6,-2.6); \draw[trazo] (2.9,-1.6) -- (3.6,-1.6);
+  \node[text=fimdesplazamiento] at (3.25,-0.8) {$\mathbf u_L$};
+  \node at (3.25,-2.1) {$\bar{\mathbf u}_P$};
+  \node at (4.0,-1.3) {$=$};
+  % vector de fuerzas
+  \draw[trazo] (4.4,0) rectangle (6.5,-2.6); \draw[trazo] (4.4,-1.6) -- (6.5,-1.6);
+  \node at (5.45,-0.8) {$\mathbf f_L$};
+  \node at (5.45,-2.1) {$\mathbf f_P + \textcolor{fimreaccion}{\mathbf r_P}$};
+  % rótulos
+  \node[text=fimtenue, anchor=east] at (-0.1,-0.8) {libres};
+  \node[text=fimtenue, anchor=east] at (-0.1,-2.1) {prescritos};
+  % pasos
+  \node[anchor=north west, align=left] at (-1.9,-3.0)
+    {1. incógnitas: $\mathbf K_{LL}\,\textcolor{fimdesplazamiento}{\mathbf u_L} = \mathbf f_L - \mathbf K_{LP}\,\bar{\mathbf u}_P$\\[2pt]
+     2. reacciones: $\textcolor{fimreaccion}{\mathbf r_P} = \mathbf K_{PL}\,\mathbf u_L + \mathbf K_{PP}\,\bar{\mathbf u}_P - \mathbf f_P$};
+\end{tikzpicture}
+\end{document}

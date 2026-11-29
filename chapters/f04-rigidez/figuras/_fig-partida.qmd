@@ -1,0 +1,29 @@
+::: {#fig-f04-partida}
+```{=html}
+<svg class="fim-fig" id="svg-f04-partida" viewBox="0 0 400 250" data-niveles="tecnica">
+  <title>Barra con un alargamiento impuesto en su extremo</title>
+  <desc>Arriba, una barra horizontal empotrada en su extremo izquierdo i y libre en el derecho j. Abajo, la misma barra alargada una cantidad δ, con el extremo j desplazado hacia la derecha. En j actúa la fuerza F j = k δ hacia la derecha, necesaria para producir el alargamiento; en i aparece la reacción F i = −k δ hacia la izquierda. Vista técnica: con δ = 1, esas dos fuerzas son una columna de la matriz de rigidez de la barra.</desc>
+  <rect class="fim-fig-cuerpo" x="90" y="82" width="200" height="16"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(90,90)"/>
+  <rect class="fim-fig-guia" x="90" y="142" width="240" height="16" fill="none"/>
+  <rect class="fim-fig-cuerpo" x="90" y="142" width="240" height="16" style="fill-opacity:0.5"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(90,150)"/>
+  <path class="fim-fig-reaccion" d="M140,180 H96" marker-end="url(#fim-m-reaccion)"/>
+  <path class="fim-fig-carga" d="M330,180 H376" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-desplazamiento" d="M290,120 H330" marker-end="url(#fim-m-desplazamiento)"/>
+  <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="296" y="114">δ</text>
+  <text class="fim-fig-carga fim-fig-mat fim-fig-halo" x="328" y="208">F<tspan class="fim-fig-sub" dy="5">j</tspan><tspan dy="-5"></tspan> = kδ</text>
+  <text class="fim-fig-reaccion fim-fig-mat fim-fig-halo" x="96" y="208">F<tspan class="fim-fig-sub" dy="5">i</tspan><tspan dy="-5"></tspan> = −kδ</text>
+  <text class="fim-fig-mat" x="98" y="74">i</text>
+  <text class="fim-fig-mat" x="280" y="74">j</text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-tenue" x="200" y="240" text-anchor="middle">con δ = 1: una columna de la matriz de rigidez</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="200" y="240" text-anchor="middle">fuerzas necesarias para un alargamiento</text>
+  </g>
+</svg>
+```
+
+Si se impone un alargamiento $\delta$ al extremo $j$, hace falta $F_j = k\,\delta$ en $j$ y aparece $F_i = -k\,\delta$ en $i$, con $k = EA/L$. Alargamiento exagerado.
+:::

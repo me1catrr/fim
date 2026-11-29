@@ -1,0 +1,34 @@
+::: {#fig-f04-barra-local}
+```{=html}
+<svg class="fim-fig" id="svg-f04-barra-local" viewBox="0 0 400 300" data-niveles="tecnica">
+  <title>Barra inclinada: ejes globales del sistema 2D y ejes locales</title>
+  <desc>Barra recta del nudo i, abajo a la izquierda, al nudo j, arriba a la derecha. Arriba a la izquierda, los ejes globales del sistema computacional 2D: X2D hacia la derecha, Y2D hacia arriba y el giro φ antihorario. Vista técnica: en j, el eje local x barra prolonga la barra de i a j y forma el ángulo β con la horizontal; el eje y barra es x barra girado 90 grados en sentido antihorario. En i, los desplazamientos globales u Xi hacia la derecha y u Yi hacia arriba. Junto a la barra, el desplazamiento axil u barra, proyección del desplazamiento global sobre x barra: u barra = c u X + s u Y, con c = cos β y s = sen β.</desc>
+  <rect class="fim-fig-cuerpo" x="0" y="-7" width="266.7" height="14" transform="translate(70,250) rotate(-30.4)"/>
+  <circle class="fim-fig-punto" cx="70" cy="250" r="5"/>
+  <circle class="fim-fig-punto" cx="300" cy="115" r="5"/>
+  <text class="fim-fig-mat" x="64" y="280">i</text>
+  <text class="fim-fig-mat" x="304" y="145">j</text>
+  <use href="#fim-s-ejes-2d" class="fim-fig-eje" transform="translate(40,160)"/>
+  <g class="fim-fig-tecnica">
+    <path class="fim-fig-guia" d="M300,115 H390"/>
+    <path class="fim-fig-eje" d="M300,115 L360.4,79.6" marker-end="url(#fim-m-eje)"/>
+    <path class="fim-fig-eje" d="M300,115 L264.6,54.6" marker-end="url(#fim-m-eje)"/>
+    <text class="fim-fig-eje fim-fig-mat" x="364.4" y="75.6">x̄</text>
+    <text class="fim-fig-eje fim-fig-mat" x="244.6" y="52.6">ȳ</text>
+    <path class="fim-fig-trazo" d="M348,115 A48,48 0 0 0 341.4,90.7" fill="none" style="stroke-width:1.6"/>
+    <text class="fim-fig-mat fim-fig-halo" x="354" y="107">β</text>
+    <path class="fim-fig-desplazamiento" d="M78,250 H126" marker-end="url(#fim-m-desplazamiento)"/>
+    <path class="fim-fig-desplazamiento" d="M70,242 V194" marker-end="url(#fim-m-desplazamiento)"/>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="110" y="278">u<tspan class="fim-fig-sub" dy="5">Xi</tspan><tspan dy="-5"></tspan></text>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="12" y="210">u<tspan class="fim-fig-sub" dy="5">Yi</tspan><tspan dy="-5"></tspan></text>
+    <path class="fim-fig-desplazamiento" d="M163.7,225.2 L224,189.7" marker-end="url(#fim-m-desplazamiento)"/>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="230" y="211.7">ū = <tspan class="fim-fig-mat">c</tspan>·u<tspan class="fim-fig-sub" dy="5">X</tspan><tspan dy="-5"></tspan> + <tspan class="fim-fig-mat">s</tspan>·u<tspan class="fim-fig-sub" dy="5">Y</tspan><tspan dy="-5"></tspan></text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="205" y="232.5">eje de la barra, de i a j</text>
+  </g>
+</svg>
+```
+
+Una barra en el plano tiene dos gdl por nudo en globales $(u_X, u_Y)$, pero solo trabaja según su eje: el desplazamiento axil local es la proyección $\bar u = c\,u_X + s\,u_Y$, con $c = \cos\beta$ y $s = \sin\beta$. Ejes locales de ADR-012: $\bar x$ de $i$ a $j$ e $\bar y$ = $\bar x$ girado $+90°$.
+:::
