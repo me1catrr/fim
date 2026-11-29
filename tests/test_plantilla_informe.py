@@ -45,15 +45,16 @@ class PlantillaInformeTests(unittest.TestCase):
         quarto = (RAIZ / "_quarto.yml").read_text(encoding="utf-8")
         self.assertIn('"!proyecto/"', quarto)
 
-    # Los bloques {julia} hacen que Quarto use el motor de Julia aunque estén
-    # desactivados (eval: false); el alumnado lo tiene instalado desde F00. En la
-    # CI, el trabajo «pruebas» no tiene Julia: allí se omite.
-    @unittest.skipUnless(shutil.which("quarto") and shutil.which("julia"),
-                         "Quarto o Julia no están instalados")
+    # Se comprueba que la plantilla renderiza por sí sola (YAML, Markdown, tablas,
+    # avisos) sin depender del motor de Julia de Quarto, que en una carpeta sin
+    # proyecto falla por causas ajenas a la plantilla. Para ello los bloques
+    # {julia} se copian como código no ejecutable; la plantilla entregada sigue
+    # siendo ejecutable para el alumnado.
+    @unittest.skipUnless(shutil.which("quarto"), "Quarto no está instalado")
     def test_renderiza_por_si_sola_en_html(self):
         with tempfile.TemporaryDirectory() as d:
             destino = Path(d) / "informe.qmd"
-            shutil.copy(PLANTILLA, destino)
+            destino.write_text(self.texto.replace("```{julia}", "```julia"), encoding="utf-8")
             r = subprocess.run(["quarto", "render", str(destino), "--to", "html"],
                                capture_output=True, text=True, cwd=d)
             self.assertEqual(r.returncode, 0, r.stderr[-800:])

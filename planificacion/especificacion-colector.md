@@ -97,17 +97,39 @@ La gravedad en 2D es (0, −g).
   alrededor de +x equivale a girar θ antihorario en el plano X₂D–Y₂D
   (ADR-012). Por ejemplo, el foco está en r_F = (−(f − e_g) sen θ, (f − e_g)
   cos θ): con θ > 0 el eje óptico se inclina hacia −X₂D, es decir, hacia +z.
-- **Elección de e_g.** e_g no cambia la geometría del reflector, pero sí:
-  (i) el punto de apoyo de la estructura transversal en los modelos E04–E05,
-  (ii) el par gravitatorio respecto del eje (+x), M_g(θ) = −m g X_G(θ) con
-  X_G = −z_G, que debe
-  equilibrar el accionamiento. El centro de gravedad (ξ_G, η_G) del
-  conjunto giratorio se calcula en **F02** (tareas 3 y 4 de E00, véase §9) y
-  se adopta **e_g = η_G (HIP)**, que
-  anula el par gravitatorio para cualquier θ. Situar el eje cerca del centro
-  de gravedad es una práctica habitual para reducir el par de accionamiento
-  (afirmación pendiente de fuente). Una rotación alrededor del vértice
-  (e_g = 0) solo vale como ilustración geométrica.
+- **Eje de giro y centro de gravedad** (decisión del profesor del
+  2026-11-28, que sustituye a la hipótesis anterior e_g = η_G).
+  - **El eje de seguimiento coincide con el eje del tubo de torsión**, detrás
+    del vértice del reflector (e_g < 0, HIP; su valor sale de la geometría
+    de N3). Ya no se impone e_g = η_G: con el tubo en el eje y detrás del
+    vértice, todas las demás masas (reflector, receptor, brazos) quedan por
+    encima del eje, y el par gravitatorio no puede anularse para todo θ sean
+    cuales sean las masas.
+  - **El centro de gravedad (ξ_G, η_G)** del conjunto giratorio se calcula
+    en **F02** (tareas 3 y 4 de E00, véase §9) a partir de masas, secciones y
+    posiciones justificadas (N3). No se inventan masas.
+  - **Par gravitatorio respecto de +x** (caso general, producto vectorial en
+    el sistema 2D): M_g(θ) = X_G(θ)·(−m g) = −m g X_G(θ), con r_G(θ) =
+    R(θ)·((ξ_G, η_G) − (0, e_g)). Con G sobre el eje óptico (ξ_G = 0) y
+    d = η_G − e_g > 0:
+
+    M_g(θ) = m g d sen θ  (positivo antihorario, ADR-012), |M_g| = m g |d sen θ|.
+
+    Es nulo en θ = 0 (apertura al cénit) y cambia de signo con θ: **la
+    estructura está equilibrada en una orientación y necesita par en otra**,
+    sin cambiar su masa ni su geometría.
+  - **Tres magnitudes distintas:** el momento gravitatorio M_g (acción
+    exterior), la rigidez elástica de giro k_φ (relación entre el giro
+    relativo y el momento resistente del apoyo en el modelo elástico, §7) y
+    el par del accionamiento M_acc (lo que el motor aporta para mantener o
+    cambiar la orientación). En equilibrio estático, la suma de momentos
+    respecto del eje, incluidas otras cargas, es nula. **No se supone que
+    k_φ compense el peso**: en el modelo elástico, la parte de M_g que no
+    equilibra el accionamiento produce un giro φ = M/k_φ (error de
+    seguimiento).
+  - Situar el eje cerca del centro de gravedad reduce el par de
+    accionamiento (afirmación pendiente de fuente). Una rotación alrededor
+    del vértice (e_g = 0) solo vale como ilustración geométrica.
 
 ### 3.3 Ejes locales de barra y signos
 
@@ -167,7 +189,7 @@ indica «derivada de…».
 | Módulos por colector (SCA) | n_m | 12 | **DOC-LA**: La Africana, 12 módulos por SCA de 150 m (T-10). La longitud de módulo de La Africana (≈ 12,5 m = 150/12) es una inferencia, no un dato publicado |
 | Tipología estructural de referencia | — | Tubo de torsión con brazos de chapa estampada (SENERtrough) | **DOC-LA** (fuente secundaria, T-07, G-05). Sus cotas no son públicas |
 | Separación entre costillas (brazos) | s_c | — | HIP |
-| Posición del eje de giro respecto al vértice | e_g | — | HIP |
+| Posición del eje de giro respecto al vértice | e_g | — (< 0: eje del tubo de torsión, detrás del vértice) | HIP (decisión del 2026-11-28; valor desde la geometría de N3) |
 
 **No documentado para La Africana** (no se ha encontrado fuente pública):
 apertura, focal, ángulo de borde, secciones y materiales del tubo de torsión,
@@ -201,9 +223,18 @@ atribuirle ningún dimensionado.
 | Límite elástico f_y | S275: 275 MPa (t ≤ 16 mm); S355: 355 MPa (t ≤ 16 mm) | NOR | Ídem; disminuye con el espesor |
 | Masa superficial de los espejos | m_e (kg/m²) | SIN | Pendiente de fuente (vidrio + soporte) |
 
-Secciones (HIP): brazo y costilla con perfiles tubulares o abiertos de
-catálogo; A, I y, si procede, W de catálogo comercial con fuente, fijados en
-la Fase 2. La estructura de torsión central se idealiza en el plano como
+Secciones (HIP): brazo y costilla con perfiles tubulares o abiertos. Los
+perfiles son una **hipótesis de diseño o de estudio paramétrico**, no la
+sección real del colector. Decisión del profesor del 2026-11-28 («solo
+dimensiones»):
+
+- de cada perfil solo se toman las **dimensiones nominales** con fuente
+  registrada (NOR; para los IPE, h, b, t_w, t_f y r, ficha D-09);
+- A, I, W, masa lineal e I_t las **calcula FIM.jl** (NUM), con dos modelos
+  declarados: tres rectángulos y sección con acuerdos;
+- las propiedades del catálogo comercial solo sirven de **contraste local**:
+  no se versionan ni se publican, y no se exige coincidencia exacta (I_t por
+  suma de rectángulos es una cota inferior). La estructura de torsión central se idealiza en el plano como
 **nudo rígido** o como barra de gran rigidez (HIP declarada).
 
 ## 6. Hipótesis de cálculo (comunes a todos los modelos)
@@ -237,7 +268,7 @@ matriz reducida) y que las reacciones equilibran las cargas.
 **Caso límite docente:** con k_φ = 0 la estructura transversal es un
 mecanismo de giro alrededor del eje. La matriz reducida es singular y
 `resolver` debe detectarlo y explicarlo antes de intentar la resolución. Con
-cargas simétricas y e_g = η_G el sistema sigue siendo singular: la carga no
+cargas simétricas (θ = 0, M_g = 0) el sistema sigue siendo singular: la carga no
 activa el mecanismo, pero la matriz no puede factorizarse. Es una buena
 ocasión para distinguir mecanismo y carga compatible.
 
@@ -246,7 +277,7 @@ ocasión para distinguir mecanismo y carga compatible.
 | Caso | Expresión | Clase | Modelos |
 |:--|:--|:--|:--|
 | Peso propio | ρ g A por unidad de longitud de barra | NOR + HIP | E02–E05 |
-| Peso de los espejos | m_e g × ancho tributario, aplicado en los nudos de apoyo de los espejos | SIN | E02–E05 |
+| Peso de los espejos | P_k = m_e g b_k s_c (masa superficial × gravedad × ancho tributario × separación entre costillas); b_k es el ancho de espejo que corresponde al nudo k, medido **a lo largo del reflector (longitud de arco de la parábola)** y no en planta, porque m_e es masa por unidad de superficie de espejo. Se aplica en los nudos de apoyo de los espejos; en N por costilla | SIN | E02–E05 |
 | Orientación | Componentes de la gravedad en ejes propios (ξ, η): (−g sen θ, −g cos θ), con e_ξ = (cos θ, sen θ) y e_η = (−sen θ, cos θ) en el sistema computacional 2D (X₂D, Y₂D) | derivado | E02–E05 |
 | Viento idealizado | Dirección horizontal en la sección (±z en globales, ∓X₂D en 2D); los coeficientes dependen del ángulo relativo entre viento y apertura, que se obtiene de θ. q = ½ ρ_a v²; fuerzas y momentos mediante coeficientes adimensionales de ensayos en túnel (Hosoya et al., 2008, D-04). Contraste de órdenes de magnitud con las medidas de Nevada Solar One (D-01, D-02; colector distinto, W = 5 m). Referencia normativa de presión dinámica: CTE DB SE-AE (D-08; densidad del aire 1,25 kg/m³; zona de Posadas pendiente) | DOC-OP + MED + NOR + HIP | E05 (E04 opcional) |
 | Temperatura | ΔT uniforme en barras | HIP | Itinerario C |
@@ -289,11 +320,14 @@ Reglas de continuidad:
 
 1. Cotas oficiales de SENERtrough (apertura y focal) en la ficha técnica de
    Sener; si se publican, decidir si sustituyen a las de LS-3/EuroTrough.
-2. Masa superficial de espejos y propiedades de secciones con fuente.
+2. Masa superficial de espejos con fuente. Secciones: dimensiones IPE
+   registradas (D-09; falta comprobar que EN 10365:2026 no las cambia);
+   perfiles tubulares, pendientes de fuente.
 3. Selección de coeficientes aerodinámicos concretos de D-04 (casos, ángulos)
    y zona eólica de Posadas en el CTE (D-08).
 4. Rango de θ y posición de abrigo (el colector de Nevada Solar One se pone
    en defensa 30° por debajo del horizonte; no extrapolar a SENERtrough).
 5. Aprobación del convenio de signos de esfuerzos (§3.3, ADR-010).
-6. Fuente para la práctica de situar el eje de seguimiento cerca del centro de gravedad (§3.2) y valor de k_φ (§7).
+6. Valor base de e_g, a partir de la geometría del tubo de torsión (propuesta
+   de N3, HIP; §3.2), y valor de k_φ (§7).
 7. Revisión científica y aprobación docente del profesor.
