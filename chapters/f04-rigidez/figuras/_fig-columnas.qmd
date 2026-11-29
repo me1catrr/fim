@@ -1,0 +1,36 @@
+::: {#fig-f04-columnas}
+```{=html}
+<svg class="fim-fig" id="svg-f04-columnas" viewBox="0 0 400 285" data-niveles="tecnica">
+  <title>Significado de dos columnas de la matriz local de la barra</title>
+  <desc>Dos casos con una barra horizontal y su posición inicial en discontinuo. (a) El extremo i avanza un desplazamiento unidad según el eje de la barra con el extremo j fijo: la barra se acorta y hacen falta una fuerza EA/L en i, hacia la derecha, y otra −EA/L en j, hacia la izquierda; son la columna 1 de la matriz, (EA/L)(1, 0, −1, 0). (b) El extremo i sube un desplazamiento unidad perpendicular a la barra: en pequeños desplazamientos la barra gira sin cambiar de longitud y no hace falta ninguna fuerza; la columna 2 es nula.</desc>
+  <rect class="fim-fig-guia" x="90" y="74" width="220" height="12" fill="none"/>
+  <text x="20" y="86">(a)</text>
+  <rect class="fim-fig-guia" x="90" y="214" width="220" height="12" fill="none"/>
+  <text x="20" y="226">(b)</text>
+  <rect class="fim-fig-cuerpo" x="120" y="74" width="190" height="12"/>
+  <circle class="fim-fig-punto" cx="120" cy="80" r="4.5"/>
+  <circle class="fim-fig-punto" cx="310" cy="80" r="4.5"/>
+  <path class="fim-fig-desplazamiento" d="M90,112 H118" marker-end="url(#fim-m-desplazamiento)"/>
+  <path class="fim-fig-carga" d="M64,80 H112" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-carga" d="M372,80 H318" marker-end="url(#fim-m-carga)"/>
+  <path class="fim-fig-cuerpo" d="M90,186 L310,214 L310,226 L90,198 Z"/>
+  <circle class="fim-fig-punto" cx="90" cy="192" r="4.5"/>
+  <circle class="fim-fig-punto" cx="310" cy="220" r="4.5"/>
+  <path class="fim-fig-desplazamiento" d="M70,220 V196" marker-end="url(#fim-m-desplazamiento)"/>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="80" y="134">ū<tspan class="fim-fig-sub" dy="5">i</tspan><tspan dy="-5"></tspan> = 1</text>
+    <text class="fim-fig-carga fim-fig-mat fim-fig-halo" x="30" y="60">EA/L</text>
+    <text class="fim-fig-carga fim-fig-mat fim-fig-halo" x="320" y="60">−EA/L</text>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="20" y="250">v̄<tspan class="fim-fig-sub" dy="5">i</tspan><tspan dy="-5"></tspan> = 1</text>
+    <text class="fim-fig-mat" x="150" y="270">columna 2 = 0</text>
+    <text class="fim-fig-mat" x="200" y="160" text-anchor="middle">columna 1 = (EA/L)(1, 0, −1, 0)</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="200" y="160" text-anchor="middle">se acorta: hacen falta fuerzas</text>
+    <text class="fim-fig-tenue" x="150" y="270">gira sin acortarse: sin fuerzas</text>
+  </g>
+</svg>
+```
+
+Cada columna de $\bar{\mathbf K}_e$ son las fuerzas en los extremos para un desplazamiento unidad en un gdl, con los demás impedidos. (a) $\bar u_i = 1$ acorta la barra. (b) $\bar v_i = 1$ solo la gira (en pequeños desplazamientos): la columna es nula y por eso la barra articulada no aporta rigidez transversal. Desplazamientos exagerados.
+:::

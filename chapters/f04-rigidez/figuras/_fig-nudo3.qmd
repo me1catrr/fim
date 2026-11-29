@@ -1,0 +1,27 @@
+::: {#fig-f04-nudo3}
+```{=html}
+<svg class="fim-fig" id="svg-f04-nudo3" viewBox="0 0 400 290" data-niveles="tecnica">
+  <title>Equilibrio del nudo 3 de la celosía</title>
+  <desc>Diagrama de sólido libre del nudo 3. Las tres barras se sustituyen por sus axiles, dibujados como tracciones, es decir, tirando del nudo hacia el otro extremo de cada barra: N1 hacia la izquierda, N2 hacia arriba y N3 hacia arriba a la izquierda, con la inclinación de la barra 3 (componentes −0,8 y 0,6). La carga P actúa hacia abajo. Vista técnica: las dos ecuaciones de equilibrio, suma de X: −N1 − 0,8 N3 = 0; suma de Y: N2 + 0,6 N3 − P = 0.</desc>
+  <path class="fim-fig-guia" d="M200,150 L90,150"/>
+  <path class="fim-fig-esfuerzo" d="M188,150 L120,150" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-guia" d="M200,150 L200,40"/>
+  <path class="fim-fig-esfuerzo" d="M200,138 L200,70" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-guia" d="M200,150 L112,84"/>
+  <path class="fim-fig-esfuerzo" d="M190.4,142.8 L136,102" marker-end="url(#fim-m-esfuerzo)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="96" y="176">N<tspan class="fim-fig-sub" dy="5">1</tspan><tspan dy="-5"></tspan></text>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="210" y="76">N<tspan class="fim-fig-sub" dy="5">2</tspan><tspan dy="-5"></tspan></text>
+  <text class="fim-fig-esfuerzo fim-fig-mat fim-fig-halo" x="106" y="84">N<tspan class="fim-fig-sub" dy="5">3</tspan><tspan dy="-5"></tspan></text>
+  <circle class="fim-fig-punto" cx="200" cy="150" r="6"/>
+  <path class="fim-fig-carga" d="M200,162 V230" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga fim-fig-mat fim-fig-halo" x="210" y="224">P</text>
+  <text x="214" y="138" font-weight="700">3</text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-mat" x="200" y="256" text-anchor="middle">ΣX: −N<tspan class="fim-fig-sub" dy="5">1</tspan><tspan dy="-5"></tspan> − 0,8 N<tspan class="fim-fig-sub" dy="5">3</tspan><tspan dy="-5"></tspan> = 0</text>
+    <text class="fim-fig-mat" x="200" y="282" text-anchor="middle">ΣY: N<tspan class="fim-fig-sub" dy="5">2</tspan><tspan dy="-5"></tspan> + 0,6 N<tspan class="fim-fig-sub" dy="5">3</tspan><tspan dy="-5"></tspan> − P = 0</text>
+  </g>
+</svg>
+```
+
+Comprobación independiente de $\mathbf K$: el equilibrio del nudo 3 con los axiles obtenidos. Los axiles se dibujan como tracciones; un resultado negativo ($N_1$) indica compresión.
+:::

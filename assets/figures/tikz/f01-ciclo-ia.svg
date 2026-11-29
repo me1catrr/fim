@@ -1,5 +1,5 @@
 <!-- Generado por scripts/compilar_tikz.py desde f01-ciclo-ia.tex (ADR-014). No editar a mano. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264.826 319.428">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264.826 326.515">
 <defs>
 <g>
 <g id="fimtk-f01-ciclo-ia-glyph-0-0">
@@ -130,474 +130,494 @@
 </g>
 </g>
 </defs>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 98.367778 11.055007 L -98.366697 11.055007 C -100.018086 11.055007 -101.356416 9.716678 -101.356416 8.065288 L -101.356416 -8.065107 C -101.356416 -9.716497 -100.018086 -11.054826 -98.366697 -11.054826 L 98.367778 -11.054826 C 100.019168 -11.054826 101.357498 -9.716497 101.357498 -8.065107 L 101.357498 8.065288 C 101.357498 9.716678 100.019168 11.055007 98.367778 11.055007 Z M 98.367778 11.055007 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="fill:var(--fim-fig-relleno,#EAF0F4);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 98.366122 11.055736 L -98.367075 11.055736 C -100.017961 11.055736 -101.355883 9.717814 -101.355883 8.066928 L -101.355883 -8.066375 C -101.355883 -9.717262 -100.017961 -11.055183 -98.367075 -11.055183 L 98.366122 -11.055183 C 100.017008 -11.055183 101.35493 -9.717262 101.35493 -8.066375 L 101.35493 8.066928 C 101.35493 9.717814 100.017008 11.055736 98.366122 11.055736 Z M 98.366122 11.055736 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="fill:var(--fim-fig-relleno,#EAF0F4);stroke:var(--fim-fig-trazo,#0F2233)"/>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-0" x="6.431595" y="16.371683"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-0" x="6.393188" y="16.377673"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="16.164827" y="16.371683"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="16.129387" y="16.377673"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="29.155994" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="34.349597" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="38.958442" y="16.371683"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="29.124515" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="34.319701" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="38.929951" y="16.377673"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="45.772659" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="50.966262" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="56.159865" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-6" x="59.405867" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="65.89787" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="71.091473" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="76.934276" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="82.127879" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-8" x="85.373881" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="91.216684" y="16.371683"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="45.746246" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="50.941432" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="56.136618" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-6" x="59.383609" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="65.877592" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="71.072778" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="76.917363" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="82.112549" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-8" x="85.35954" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="91.204125" y="16.377673"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-10" x="101.599116" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-11" x="105.169718" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="108.41572" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="113.024565" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="116.270567" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="121.46417" y="16.371683"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-10" x="101.589722" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-11" x="105.161413" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="108.408404" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="113.018654" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="116.265646" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="121.460832" y="16.377673"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-12" x="131.197402" y="16.371683"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-12" x="131.197031" y="16.377673"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-13" x="141.267168" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="151.005173" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="156.847976" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="161.392379" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-13" x="166.585981" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-15" x="176.323987" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="182.16679" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="186.711192" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="189.957194" y="16.371683"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="195.150797" y="16.371683"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-13" x="141.269867" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="151.010841" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="156.855425" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="161.401213" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-13" x="166.5964" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-15" x="176.337374" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="182.181958" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="186.727746" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="189.974737" y="16.377673"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="195.169924" y="16.377673"/>
 </g>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 96.22332 -18.709134 L -96.226152 -18.709134 C -97.877541 -18.709134 -99.211958 -20.047463 -99.211958 -21.698853 L -99.211958 -37.829248 C -99.211958 -39.480638 -97.877541 -40.818967 -96.226152 -40.818967 L 96.22332 -40.818967 C 97.87471 -40.818967 99.213039 -39.480638 99.213039 -37.829248 L 99.213039 -21.698853 C 99.213039 -20.047463 97.87471 -18.709134 96.22332 -18.709134 Z M 96.22332 -18.709134 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="fill:var(--fim-fig-relleno,#EAF0F4);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 96.22623 -18.707158 L -96.22327 -18.707158 C -97.874156 -18.707158 -99.212078 -20.048992 -99.212078 -21.695966 L -99.212078 -37.829269 C -99.212078 -39.480155 -97.874156 -40.818077 -96.22327 -40.818077 L 96.22623 -40.818077 C 97.877116 -40.818077 99.215038 -39.480155 99.215038 -37.829269 L 99.215038 -21.695966 C 99.215038 -20.048992 97.877116 -18.707158 96.22623 -18.707158 Z M 96.22623 -18.707158 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="fill:var(--fim-fig-relleno,#EAF0F4);stroke:var(--fim-fig-trazo,#0F2233)"/>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-16" x="66.382241" y="46.08248"/>
-</g>
-<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="76.115473" y="46.08248"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-16" x="66.362111" y="46.097527"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="89.106641" y="46.08248"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="95.598644" y="46.08248"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="100.143047" y="46.08248"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="105.336649" y="46.08248"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="111.828653" y="46.08248"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="115.074655" y="46.08248"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="120.268258" y="46.08248"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="125.461861" y="46.08248"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-8" x="128.707862" y="46.08248"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="134.550666" y="46.08248"/>
-</g>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 96.22332 -48.473274 L -96.226152 -48.473274 C -97.877541 -48.473274 -99.211958 -49.811604 -99.211958 -51.462994 L -99.211958 -67.593389 C -99.211958 -69.244779 -97.877541 -70.583108 -96.226152 -70.583108 L 96.22332 -70.583108 C 97.87471 -70.583108 99.213039 -69.244779 99.213039 -67.593389 L 99.213039 -51.462994 C 99.213039 -49.811604 97.87471 -48.473274 96.22332 -48.473274 Z M 96.22332 -48.473274 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="fill:var(--fim-fig-relleno,#EAF0F4);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-19" x="48.530209" y="75.793277"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="76.09831" y="46.097527"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="58.263441" y="75.793277"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="89.093438" y="46.097527"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="95.587421" y="46.097527"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="100.133209" y="46.097527"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="105.328395" y="46.097527"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="111.822378" y="46.097527"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="115.069369" y="46.097527"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="120.264555" y="46.097527"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="125.459741" y="46.097527"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-8" x="128.706733" y="46.097527"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="134.551317" y="46.097527"/>
+</g>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 96.22623 -48.473963 L -96.22327 -48.473963 C -97.874156 -48.473963 -99.212078 -49.811885 -99.212078 -51.462771 L -99.212078 -67.596075 C -99.212078 -69.246961 -97.874156 -70.584883 -96.22327 -70.584883 L 96.22623 -70.584883 C 97.877116 -70.584883 99.215038 -69.246961 99.215038 -67.596075 L 99.215038 -51.462771 C 99.215038 -49.811885 97.877116 -48.473963 96.22623 -48.473963 Z M 96.22623 -48.473963 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="fill:var(--fim-fig-relleno,#EAF0F4);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
+<use href="#fimtk-f01-ciclo-ia-glyph-0-19" x="48.504636" y="75.816384"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="71.254608" y="75.793277"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="77.746612" y="75.793277"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="82.291014" y="75.793277"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-13" x="88.133817" y="75.793277"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="97.871823" y="75.793277"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="104.363826" y="75.793277"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="58.240835" y="75.816384"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="112.798658" y="75.793277"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="117.34306" y="75.793277"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-21" x="123.185863" y="75.793277"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="128.379466" y="75.793277"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="134.222269" y="75.793277"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="140.714273" y="75.793277"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="146.557076" y="75.793277"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="153.04908" y="75.793277"/>
-</g>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="2.98883 2.98883" stroke-miterlimit="10" d="M 96.22332 -78.237415 L -96.226152 -78.237415 C -97.877541 -78.237415 -99.211958 -79.575745 -99.211958 -81.227134 L -99.211958 -97.35753 C -99.211958 -99.008919 -97.877541 -100.347249 -96.226152 -100.347249 L 96.22332 -100.347249 C 97.87471 -100.347249 99.213039 -99.008919 99.213039 -97.35753 L 99.213039 -81.227134 C 99.213039 -79.575745 97.87471 -78.237415 96.22332 -78.237415 Z M 96.22332 -78.237415 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="fill:var(--fim-fig-fondo,#FFFFFF);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-22" x="23.995144" y="105.503076"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="71.235963" y="75.816384"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="77.729946" y="75.816384"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="82.275734" y="75.816384"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-13" x="88.120318" y="75.816384"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="97.861292" y="75.816384"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="104.355275" y="75.816384"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="33.728376" y="105.503076"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="112.792678" y="75.816384"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="117.338466" y="75.816384"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-21" x="123.18305" y="75.816384"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="128.378236" y="75.816384"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="134.222821" y="75.816384"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="140.716804" y="75.816384"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="146.561388" y="75.816384"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="153.055371" y="75.816384"/>
+</g>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="2.98883 2.98883" stroke-miterlimit="10" d="M 96.22623 -78.236857 L -96.22327 -78.236857 C -97.874156 -78.236857 -99.212078 -79.574779 -99.212078 -81.225665 L -99.212078 -97.358969 C -99.212078 -99.009855 -97.874156 -100.347777 -96.22327 -100.347777 L 96.22623 -100.347777 C 97.877116 -100.347777 99.215038 -99.009855 99.215038 -97.358969 L 99.215038 -81.225665 C 99.215038 -79.574779 97.877116 -78.236857 96.22623 -78.236857 Z M 96.22623 -78.236857 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="fill:var(--fim-fig-fondo,#FFFFFF);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
+<use href="#fimtk-f01-ciclo-ia-glyph-0-22" x="23.962091" y="105.536238"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="46.719543" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-8" x="51.913146" y="105.503076"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="33.69829" y="105.536238"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="58.078163" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="64.570166" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-23" x="67.816168" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="73.658971" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-24" x="79.501774" y="105.503076"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="46.693418" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-8" x="51.888604" y="105.536238"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="87.938992" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="94.430996" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="98.975398" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="104.818202" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="111.310205" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="117.802209" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="122.995812" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="127.604657" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="132.149059" y="105.503076"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="58.055501" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="64.549483" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-23" x="67.796475" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="73.641059" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-24" x="79.485644" y="105.536238"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="141.882291" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="148.374295" y="105.503076"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="87.925434" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="94.419416" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="98.965204" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="104.809789" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="111.303772" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="117.797754" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="122.992941" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="127.603191" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="132.148979" y="105.536238"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="157.47026" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="160.716262" y="105.503076"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="141.885178" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="148.379161" y="105.536238"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-27" x="170.449493" y="105.503076"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-28" x="174.664522" y="105.503076"/>
-</g>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="2.98883 2.98883" stroke-miterlimit="10" d="M 96.22332 -108.001556 L -96.226152 -108.001556 C -97.877541 -108.001556 -99.211958 -109.339886 -99.211958 -110.991275 L -99.211958 -127.121671 C -99.211958 -128.77306 -97.877541 -130.11139 -96.226152 -130.11139 L 96.22332 -130.11139 C 97.87471 -130.11139 99.213039 -128.77306 99.213039 -127.121671 L 99.213039 -110.991275 C 99.213039 -109.339886 97.87471 -108.001556 96.22332 -108.001556 Z M 96.22332 -108.001556 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="fill:var(--fim-fig-fondo,#FFFFFF);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-29" x="28.636832" y="135.213872"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="157.477899" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="160.72489" y="105.536238"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="38.370064" y="135.213872"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-27" x="170.461089" y="105.536238"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-28" x="174.677403" y="105.536238"/>
+</g>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="2.98883 2.98883" stroke-miterlimit="10" d="M 96.22623 -107.999751 L -96.22327 -107.999751 C -97.874156 -107.999751 -99.212078 -109.337673 -99.212078 -110.988559 L -99.212078 -127.121863 C -99.212078 -128.772749 -97.874156 -130.11067 -96.22327 -130.11067 L 96.22623 -130.11067 C 97.877116 -130.11067 99.215038 -128.772749 99.215038 -127.121863 L 99.215038 -110.988559 C 99.215038 -109.337673 97.877116 -107.999751 96.22623 -107.999751 Z M 96.22623 -107.999751 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="fill:var(--fim-fig-fondo,#FFFFFF);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
+<use href="#fimtk-f01-ciclo-ia-glyph-0-29" x="28.605194" y="135.256093"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="51.361231" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="55.905634" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="61.099237" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="65.708082" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="70.252484" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-24" x="74.86133" y="135.213872"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="38.341394" y="135.256093"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="83.298547" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="89.790551" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="94.334953" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="100.177757" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="106.66976" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="113.161764" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="118.355367" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="122.964212" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="127.508614" y="135.213872"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="51.336522" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="55.882309" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="61.077496" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="65.687746" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="70.233534" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-24" x="74.843784" y="135.256093"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="137.241846" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="143.73385" y="135.213872"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="83.283574" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="89.777557" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="94.323345" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="100.167929" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="106.661912" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="113.155895" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="118.351081" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="122.961331" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="127.507119" y="135.256093"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="152.829815" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="156.075817" y="135.213872"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="137.243318" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="143.737301" y="135.256093"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-27" x="165.809049" y="135.213872"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-28" x="170.024077" y="135.213872"/>
-</g>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 96.22332 -137.765697 L -96.226152 -137.765697 C -97.877541 -137.765697 -99.211958 -139.104027 -99.211958 -140.755416 L -99.211958 -156.885812 C -99.211958 -158.537201 -97.877541 -159.875531 -96.226152 -159.875531 L 96.22332 -159.875531 C 97.87471 -159.875531 99.213039 -158.537201 99.213039 -156.885812 L 99.213039 -140.755416 C 99.213039 -139.104027 97.87471 -137.765697 96.22332 -137.765697 Z M 96.22332 -137.765697 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="fill:var(--fim-fig-relleno,#EAF0F4);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-30" x="17.629543" y="166.084592"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="152.836039" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="156.083031" y="135.256093"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="27.362775" y="166.084592"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-27" x="165.81923" y="135.256093"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-28" x="170.035544" y="135.256093"/>
+</g>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 96.22623 -135.251107 L -96.22327 -135.251107 C -97.874156 -135.251107 -99.212078 -136.589029 -99.212078 -138.239915 L -99.212078 -165.072682 C -99.212078 -166.723568 -97.874156 -168.06149 -96.22327 -168.06149 L 96.22623 -168.06149 C 97.877116 -168.06149 99.215038 -166.723568 99.215038 -165.072682 L 99.215038 -138.239915 C 99.215038 -136.589029 97.877116 -135.251107 96.22623 -135.251107 Z M 96.22623 -135.251107 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="fill:var(--fim-fig-relleno,#EAF0F4);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
+<use href="#fimtk-f01-ciclo-ia-glyph-0-30" x="46.36082" y="160.593457"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-31" x="40.353942" y="166.084592"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="56.09702" y="160.593457"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="45.864985" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="51.707788" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="54.95379" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="58.199792" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="64.691795" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="70.534598" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="75.728201" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-8" x="78.974203" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="84.817006" y="166.084592"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-31" x="69.092148" y="160.593457"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="95.211372" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="100.404975" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="106.247778" y="166.084592"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="74.60487" y="160.593457"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="80.449455" y="160.593457"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="83.696446" y="160.593457"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="86.943438" y="160.593457"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="93.43742" y="160.593457"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="99.282005" y="160.593457"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="104.477191" y="160.593457"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-8" x="107.724182" y="160.593457"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="113.568767" y="160.593457"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="116.63021" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="121.174613" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="127.666616" y="166.084592"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="123.966302" y="160.593457"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="129.161488" y="160.593457"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="135.006072" y="160.593457"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="136.16589" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="140.710293" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-10" x="145.903896" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="149.474498" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="154.6681" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="159.212503" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="164.406106" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="170.898109" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="176.091712" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="179.337714" y="166.084592"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="185.180517" y="166.084592"/>
-</g>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="2.98883 2.98883" stroke-miterlimit="10" d="M 96.22332 -167.529838 L -96.226152 -167.529838 C -97.877541 -167.529838 -99.211958 -168.868168 -99.211958 -170.519557 L -99.211958 -186.649953 C -99.211958 -188.301342 -97.877541 -189.639672 -96.226152 -189.639672 L 96.22332 -189.639672 C 97.87471 -189.639672 99.213039 -188.301342 99.213039 -186.649953 L 99.213039 -170.519557 C 99.213039 -168.868168 97.87471 -167.529838 96.22332 -167.529838 Z M 96.22332 -167.529838 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="fill:var(--fim-fig-fondo,#FFFFFF);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-32" x="24.478279" y="194.635466"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="145.39167" y="160.593457"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="149.937458" y="160.593457"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="156.431441" y="160.593457"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="34.211511" y="194.635466"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="37.238371" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="41.784159" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-10" x="46.979345" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="50.551035" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="55.746222" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="60.29201" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="65.487196" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="71.981179" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="77.176365" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="80.423356" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="86.267941" y="175.018031"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="47.202678" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="53.694682" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="58.888284" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="65.380288" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="71.872292" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="76.416694" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="82.259497" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="87.4531" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-8" x="90.699102" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="96.541905" y="194.635466"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="94.769805" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="98.016797" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="104.51078" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="111.004762" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="116.199949" y="175.018031"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-12" x="106.924337" y="194.635466"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="123.016243" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="128.211429" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="134.705412" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="141.199395" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="144.446386" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="149.641572" y="175.018031"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="116.982169" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-33" x="122.175772" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="128.343176" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="134.835179" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="138.081181" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="141.327183" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="146.520785" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="152.363589" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="157.557192" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="160.803193" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="166.645997" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="173.138" y="194.635466"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="178.331603" y="194.635466"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="155.813243" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="160.359031" y="175.018031"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="165.554217" y="175.018031"/>
 </g>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 96.22332 -197.293979 L -96.226152 -197.293979 C -97.877541 -197.293979 -99.211958 -198.632309 -99.211958 -200.283698 L -99.211958 -216.414094 C -99.211958 -218.065483 -97.877541 -219.403813 -96.226152 -219.403813 L 96.22332 -219.403813 C 97.87471 -219.403813 99.213039 -218.065483 99.213039 -216.414094 L 99.213039 -200.283698 C 99.213039 -198.632309 97.87471 -197.293979 96.22332 -197.293979 Z M 96.22332 -197.293979 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="fill:var(--fim-fig-relleno,#EAF0F4);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="2.98883 2.98883" stroke-miterlimit="10" d="M 96.22623 -174.618089 L -96.22327 -174.618089 C -97.874156 -174.618089 -99.212078 -175.956011 -99.212078 -177.606897 L -99.212078 -193.736289 C -99.212078 -195.387175 -97.874156 -196.725097 -96.22327 -196.725097 L 96.22623 -196.725097 C 97.877116 -196.725097 99.215038 -195.387175 99.215038 -193.736289 L 99.215038 -177.606897 C 99.215038 -175.956011 97.877116 -174.618089 96.22623 -174.618089 Z M 96.22623 -174.618089 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="fill:var(--fim-fig-fondo,#FFFFFF);stroke:var(--fim-fig-trazo,#0F2233)"/>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-34" x="56.807387" y="224.346263"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-32" x="24.445373" y="201.771292"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="66.540619" y="224.346263"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="34.181572" y="201.771292"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="79.531786" y="224.346263"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="82.777788" y="224.346263"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="47.1767" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="53.670683" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="58.865869" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="65.359852" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="71.853835" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="76.399623" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="82.244207" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="87.439393" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-8" x="90.686385" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="96.530969" y="201.771292"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="88.947578" y="224.346263"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-12" x="106.916567" y="201.771292"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="93.480047" y="224.346263"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="98.67365" y="224.346263"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="103.218052" y="224.346263"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="109.710056" y="224.346263"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="114.254458" y="224.346263"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="119.448061" y="224.346263"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="123.992464" y="224.346263"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="129.835267" y="224.346263"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="135.02887" y="224.346263"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-8" x="138.274871" y="224.346263"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="144.117675" y="224.346263"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="116.977465" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-33" x="122.172651" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="128.341935" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="134.835918" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="138.082909" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="141.3299" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="146.525086" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="152.369671" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="157.564857" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="160.811848" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="166.656433" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="173.150416" y="201.771292"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="178.345602" y="201.771292"/>
 </g>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 96.22332 -227.05812 L -96.226152 -227.05812 C -97.877541 -227.05812 -99.211958 -228.39645 -99.211958 -230.047839 L -99.211958 -246.178235 C -99.211958 -247.829624 -97.877541 -249.167954 -96.226152 -249.167954 L 96.22332 -249.167954 C 97.87471 -249.167954 99.213039 -247.829624 99.213039 -246.178235 L 99.213039 -230.047839 C 99.213039 -228.39645 97.87471 -227.05812 96.22332 -227.05812 Z M 96.22332 -227.05812 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="fill:var(--fim-fig-relleno,#EAF0F4);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 96.22623 -204.380983 L -96.22327 -204.380983 C -97.874156 -204.380983 -99.212078 -205.718905 -99.212078 -207.369791 L -99.212078 -223.503095 C -99.212078 -225.153981 -97.874156 -226.491902 -96.22327 -226.491902 L 96.22623 -226.491902 C 97.877116 -226.491902 99.215038 -225.153981 99.215038 -223.503095 L 99.215038 -207.369791 C 99.215038 -205.718905 97.877116 -204.380983 96.22623 -204.380983 Z M 96.22623 -204.380983 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="fill:var(--fim-fig-relleno,#EAF0F4);stroke:var(--fim-fig-trazo,#0F2233)"/>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-35" x="37.108662" y="254.056062"/>
-</g>
-<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="46.841893" y="254.056062"/>
-</g>
-<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="59.833061" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="64.377463" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-23" x="69.571066" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="75.413869" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="78.659871" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="83.268716" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="87.813119" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="92.357521" y="254.056062"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-34" x="56.784338" y="231.491147"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="102.090753" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="108.582757" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="113.77636" y="254.056062"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="66.520537" y="231.491147"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="120.91279" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="127.404793" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="132.013639" y="254.056062"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="79.515665" y="231.491147"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="82.762656" y="231.491147"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="141.758804" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="148.250808" y="254.056062"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="88.934327" y="231.491147"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-27" x="157.334839" y="254.056062"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-28" x="161.549868" y="254.056062"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="93.468178" y="231.491147"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="98.663364" y="231.491147"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="103.209152" y="231.491147"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="109.703134" y="231.491147"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="114.248922" y="231.491147"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="119.444109" y="231.491147"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="123.989896" y="231.491147"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="129.834481" y="231.491147"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="135.029667" y="231.491147"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-8" x="138.276659" y="231.491147"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="144.121243" y="231.491147"/>
 </g>
-<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000540691 -11.453977 L 0.000540691 -13.676701 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.219189 0.000540691 L 1.347199 2.078474 L 2.959456 0.000540691 L 1.347199 -2.077392 Z M 6.219189 0.000540691 " transform="matrix(0, 0.998212, 0.998212, 0, 103.710398, 24.342709)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000540691 -41.218118 L 0.000540691 -43.440841 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.219089 0.000540691 L 1.3471 2.078474 L 2.959356 0.000540691 L 1.3471 -2.077392 Z M 6.219089 0.000540691 " transform="matrix(0, 0.998212, 0.998212, 0, 103.710398, 54.053746)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000540691 -70.982259 L 0.000540691 -73.204982 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.21942 0.000540691 L 1.34743 2.078474 L 2.959687 0.000540691 L 1.34743 -2.077392 Z M 6.21942 0.000540691 " transform="matrix(0, 0.998212, 0.998212, 0, 103.710398, 83.764353)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000540691 -100.7464 L 0.000540691 -102.969123 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.219321 0.000540691 L 1.347331 2.078474 L 2.959588 0.000540691 L 1.347331 -2.077392 Z M 6.219321 0.000540691 " transform="matrix(0, 0.998212, 0.998212, 0, 103.710398, 113.47539)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000540691 -130.510541 L 0.000540691 -132.733264 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.219222 0.000540691 L 1.347232 2.078474 L 2.959489 0.000540691 L 1.347232 -2.077392 Z M 6.219222 0.000540691 " transform="matrix(0, 0.998212, 0.998212, 0, 103.710398, 143.186426)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000540691 -160.274682 L 0.000540691 -162.497405 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.219133 0.000540691 L 1.347143 2.078474 L 2.9594 0.000540691 L 1.347143 -2.077392 Z M 6.219133 0.000540691 " transform="matrix(0, 0.998212, 0.998212, 0, 103.710398, 172.897452)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000540691 -190.038823 L 0.000540691 -192.261546 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.219024 0.000540691 L 1.347034 2.078474 L 2.959291 0.000540691 L 1.347034 -2.077392 Z M 6.219024 0.000540691 " transform="matrix(0, 0.998212, 0.998212, 0, 103.710398, 202.608499)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000540691 -219.802964 L 0.000540691 -222.025687 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.219365 0.000540691 L 1.347375 2.078474 L 2.959632 0.000540691 L 1.347375 -2.077392 Z M 6.219365 0.000540691 " transform="matrix(0, 0.998212, 0.998212, 0, 103.710398, 232.319096)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill="none" stroke-width="0.49814" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="1.99255 1.99255" stroke-miterlimit="10" d="M 99.61219 -178.584755 L 115.202558 -178.584755 L 115.202558 -89.292332 L 104.398089 -89.292332 " transform="matrix(0.998212, 0, 0, -0.998212, 103.710398, 13.421965)" style="stroke:var(--fim-fig-tenue,#546673)"/>
-<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.49814" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.732491 0.0000622689 L 0.749139 2.539758 L 2.709675 0.0000622689 L 0.749139 -2.539634 Z M 6.732491 0.0000622689 " transform="matrix(-0.998212, 0, 0, 0.998212, 210.501706, 102.554625)" style="fill:var(--fim-fig-tenue,#546673);stroke:var(--fim-fig-tenue,#546673)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.79701" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 96.22623 -234.143877 L -96.22327 -234.143877 C -97.874156 -234.143877 -99.212078 -235.481799 -99.212078 -237.132685 L -99.212078 -253.265988 C -99.212078 -254.916874 -97.874156 -256.254796 -96.22327 -256.254796 L 96.22623 -256.254796 C 97.877116 -256.254796 99.215038 -254.916874 99.215038 -253.265988 L 99.215038 -237.132685 C 99.215038 -235.481799 97.877116 -234.143877 96.22623 -234.143877 Z M 96.22623 -234.143877 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="fill:var(--fim-fig-relleno,#EAF0F4);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
+<use href="#fimtk-f01-ciclo-ia-glyph-0-35" x="37.079607" y="261.210003"/>
+</g>
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
+<use href="#fimtk-f01-ciclo-ia-glyph-1-0" x="46.815806" y="261.210003"/>
+</g>
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="59.810934" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="64.356722" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-23" x="69.551908" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="75.396492" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="78.643484" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="83.253734" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="87.799522" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="92.34531" y="261.210003"/>
+</g>
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="102.081509" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="108.575492" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="113.770678" y="261.210003"/>
+</g>
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
+<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="120.909284" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="127.403267" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="132.013517" y="261.210003"/>
+</g>
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="141.761654" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="148.255636" y="261.210003"/>
+</g>
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
+<use href="#fimtk-f01-ciclo-ia-glyph-0-27" x="157.342437" y="261.210003"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-28" x="161.558751" y="261.210003"/>
+</g>
+<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00147982 -11.454213 L 0.00147982 -13.676258 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.217685 0.00147982 L 1.34718 2.07878 L 2.958945 0.00147982 L 1.34718 -2.079732 Z M 6.217685 0.00147982 " transform="matrix(0, 0.998517, 0.998517, 0, 103.701647, 24.350131)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00147982 -41.217106 L 0.00147982 -43.439152 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.220251 0.00147982 L 1.345834 2.07878 L 2.961511 0.00147982 L 1.345834 -2.079732 Z M 6.220251 0.00147982 " transform="matrix(0, 0.998517, 0.998517, 0, 103.701647, 54.070225)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00147982 -70.983912 L 0.00147982 -73.205958 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.219335 0.00147982 L 1.344917 2.07878 L 2.960595 0.00147982 L 1.344917 -2.079732 Z M 6.219335 0.00147982 " transform="matrix(0, 0.998517, 0.998517, 0, 103.701647, 83.78989)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00147982 -100.746806 L 0.00147982 -102.968852 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.217988 0.00147982 L 1.347483 2.07878 L 2.959249 0.00147982 L 1.347483 -2.079732 Z M 6.217988 0.00147982 " transform="matrix(0, 0.998517, 0.998517, 0, 103.701647, 113.509984)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00147982 -130.5097 L 0.00147982 -130.220208 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.219784 0.00147982 L 1.345367 2.07878 L 2.961045 0.00147982 L 1.345367 -2.079732 Z M 6.219784 0.00147982 " transform="matrix(0, 0.998517, 0.998517, 0, 103.701647, 140.719128)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00147982 -168.460519 L 0.00147982 -169.583278 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.221137 0.00147982 L 1.346719 2.07878 L 2.962397 0.00147982 L 1.346719 -2.079732 Z M 6.221137 0.00147982 " transform="matrix(0, 0.998517, 0.998517, 0, 103.701647, 180.026372)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00147982 -197.124126 L 0.00147982 -199.350084 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.21981 0.00147982 L 1.345393 2.07878 L 2.961071 0.00147982 L 1.345393 -2.079732 Z M 6.21981 0.00147982 " transform="matrix(0, 0.998517, 0.998517, 0, 103.701647, 209.746446)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00147982 -226.890932 L 0.00147982 -229.112977 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.218904 0.00147982 L 1.344487 2.07878 L 2.960164 0.00147982 L 1.344487 -2.079732 Z M 6.218904 0.00147982 " transform="matrix(0, 0.998517, 0.998517, 0, 103.701647, 239.466101)" style="fill:var(--fim-fig-trazo,#0F2233);stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill="none" stroke-width="0.49814" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-dasharray="1.99255 1.99255" stroke-miterlimit="10" d="M 99.614067 -185.673549 L 115.203595 -185.673549 L 115.203595 -89.292317 L 104.398507 -89.292317 " transform="matrix(0.998517, 0, 0, -0.998517, 103.701647, 13.426057)" style="stroke:var(--fim-fig-tenue,#546673)"/>
+<path fill-rule="nonzero" fill-opacity="1" stroke-width="0.49814" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 6.730808 0.0000469609 L 0.749281 2.538969 L 2.709219 0.0000469609 L 0.749281 -2.538875 Z M 6.730808 0.0000469609 " transform="matrix(-0.998517, 0, 0, 0.998517, 210.525513, 102.585891)" style="fill:var(--fim-fig-tenue,#546673);stroke:var(--fim-fig-tenue,#546673)"/>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="222.849056" y="144.020103"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="227.457901" y="144.020103"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="222.876627" y="147.601755"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="227.486877" y="147.601755"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-10" x="234.594332" y="144.020103"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="238.164934" y="144.020103"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="244.007737" y="144.020103"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="247.253739" y="144.020103"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="250.49974" y="144.020103"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-10" x="234.625483" y="147.601755"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="238.197174" y="147.601755"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="244.041758" y="147.601755"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="247.288749" y="147.601755"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="250.535741" y="147.601755"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="222.849056" y="158.439283"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="229.34106" y="158.439283"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="222.876627" y="162.026329"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="229.37061" y="162.026329"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="239.723492" y="158.439283"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="244.267894" y="158.439283"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="249.461497" y="158.439283"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="254.070342" y="158.439283"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="239.756207" y="162.026329"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="244.301995" y="162.026329"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="249.497181" y="162.026329"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="254.107431" y="162.026329"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="8.76841" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="13.962013" y="281.813357"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="8.730716" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="13.925902" y="288.97576"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-36" x="20.12703" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="23.697632" y="281.813357"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-36" x="20.092798" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="23.664488" y="288.97576"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="33.430864" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="38.624467" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="44.46727" y="281.813357"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="33.400688" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="38.595874" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="44.440458" y="288.97576"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="50.63706" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="55.181462" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="58.427464" y="281.813357"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="50.612129" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="55.157917" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="58.404909" y="288.97576"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="64.597254" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="71.089258" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-24" x="76.932061" y="281.813357"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="64.57658" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="71.070562" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-24" x="76.915147" y="288.97576"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="85.369279" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="88.615281" y="281.813357"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="85.354937" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="88.601928" y="288.97576"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-37" x="98.360446" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="104.85245" y="281.813357"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-37" x="98.350065" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="104.844048" y="288.97576"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="110.683319" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="115.876922" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="121.070525" y="281.813357"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="110.676695" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="115.871881" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="121.067067" y="288.97576"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="129.581733" y="281.813357"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-38" x="134.126135" y="281.813357"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="129.58087" y="288.97576"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-38" x="134.126657" y="288.97576"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="8.76841" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="13.962013" y="296.232536"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="8.730716" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="13.925902" y="303.399336"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-36" x="20.12703" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="23.697632" y="296.232536"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-36" x="20.092798" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="23.664488" y="303.399336"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="33.430864" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="39.922867" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="43.168869" y="296.232536"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="33.400688" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="39.89467" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="43.141662" y="303.399336"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="47.789648" y="296.232536"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="47.763849" y="303.399336"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="52.971317" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="58.81412" y="296.232536"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="52.947098" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="58.791683" y="303.399336"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="64.98391" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="69.528313" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="72.774315" y="296.232536"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="64.963354" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-5" x="69.509142" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="72.756133" y="303.399336"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="78.944105" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="85.436108" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-24" x="91.278912" y="296.232536"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="78.927804" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="85.421787" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-24" x="91.266371" y="303.399336"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="99.71613" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="102.962131" y="296.232536"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="99.706161" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="102.953153" y="303.399336"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-27" x="112.707297" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-28" x="116.922326" y="296.232536"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-27" x="112.701289" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-28" x="116.917603" y="303.399336"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="129.572186" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="136.064189" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="142.556193" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="147.749796" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="154.241799" y="296.232536"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="129.57132" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="136.065302" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="142.559285" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-18" x="147.754471" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="154.248454" y="303.399336"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="163.325831" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="169.817834" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="174.362237" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="180.20504" y="296.232536"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="163.335255" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="169.829238" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="174.375025" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="180.21961" y="303.399336"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="187.019257" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="192.86206" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="199.354064" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="204.547666" y="296.232536"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-39" x="209.092069" y="296.232536"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="187.035904" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-9" x="192.880489" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="199.374472" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="204.569658" y="303.399336"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-39" x="209.115446" y="303.399336"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="8.76841" y="310.652714"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-38" x="13.312813" y="310.652714"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-14" x="8.730716" y="317.82391"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-38" x="13.276504" y="317.82391"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="23.695245" y="310.652714"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="26.941247" y="310.652714"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-26" x="23.662101" y="317.82391"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="26.909092" y="317.82391"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="36.686413" y="310.652714"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="41.880015" y="310.652714"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-13" x="47.722819" y="310.652714"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="57.460824" y="310.652714"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="63.952828" y="310.652714"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="68.49723" y="310.652714"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="74.989234" y="310.652714"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-40" x="80.182836" y="310.652714"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="86.67484" y="310.652714"/>
-<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="92.517643" y="310.652714"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-4" x="36.657229" y="317.82391"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-20" x="41.852415" y="317.82391"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-13" x="47.697" y="317.82391"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-3" x="57.437974" y="317.82391"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-17" x="63.931956" y="317.82391"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-25" x="68.477744" y="317.82391"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-1" x="74.971727" y="317.82391"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-40" x="80.166913" y="317.82391"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-7" x="86.660896" y="317.82391"/>
+<use href="#fimtk-f01-ciclo-ia-glyph-0-2" x="92.505481" y="317.82391"/>
 </g>
 </svg>

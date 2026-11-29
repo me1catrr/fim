@@ -1,0 +1,45 @@
+::: {#fig-f04-portico}
+```{=html}
+<svg class="fim-fig" id="svg-f04-portico" viewBox="0 0 400 330" data-niveles="tecnica">
+  <title>Pórtico plano del problema resuelto 2</title>
+  <desc>Pórtico rectangular de luz b y altura h, más ancho que alto. Nudo 1 en la base del pilar izquierdo, empotrado; nudo 2 en su cabeza; nudo 3 en la cabeza del pilar derecho; nudo 4 en su base, con una articulación fija. Elemento 1: pilar izquierdo; elemento 2: pilar derecho; elemento 3: dintel. Sobre el dintel, una carga uniforme q hacia abajo; en el nudo 2, una carga horizontal H hacia la derecha. Vista técnica: flechas del sentido i a j de cada elemento: los pilares van de la cabeza a la base (hacia abajo) y el dintel, del nudo 2 al 3 (hacia la derecha); cotas de la luz b y la altura h.</desc>
+  <path class="fim-fig-trazo" d="M80,120 L80,280" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M320,120 L320,280" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M80,120 L320,120" style="stroke-width:6"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(80,280) rotate(-90)"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(320,280)"/>
+  <circle class="fim-fig-punto" cx="80" cy="280" r="4.5"/>
+  <circle class="fim-fig-punto" cx="80" cy="120" r="4.5"/>
+  <circle class="fim-fig-punto" cx="320" cy="120" r="4.5"/>
+  <circle class="fim-fig-punto" cx="320" cy="280" r="4.5"/>
+  <g transform="translate(80,70)"><rect width="240" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H240"/></g>
+  <text class="fim-fig-carga fim-fig-mat" x="328" y="90">q</text>
+  <path class="fim-fig-carga" d="M22,120 H72" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="24" y="110">H</text>
+  <text x="90" y="270" font-weight="700">1</text>
+  <text x="90" y="144" font-weight="700">2</text>
+  <text x="298" y="144" font-weight="700">3</text>
+  <text x="296" y="270" font-weight="700">4</text>
+  <rect class="fim-fig-trazo" x="95" y="188" width="26" height="24" rx="3" fill="none" style="stroke-width:1.5"/>
+  <text x="108" y="206" text-anchor="middle">1</text>
+  <rect class="fim-fig-trazo" x="279" y="188" width="26" height="24" rx="3" fill="none" style="stroke-width:1.5"/>
+  <text x="292" y="206" text-anchor="middle">2</text>
+  <rect class="fim-fig-trazo" x="187" y="133" width="26" height="24" rx="3" fill="none" style="stroke-width:1.5"/>
+  <text x="200" y="151" text-anchor="middle">3</text>
+  <g class="fim-fig-tecnica">
+    <path class="fim-fig-tenue" d="M58,150 V230" marker-end="url(#fim-m-trazo)"/>
+    <path class="fim-fig-tenue" d="M342,150 V230" marker-end="url(#fim-m-trazo)"/>
+    <path class="fim-fig-tenue" d="M160,166 H240" marker-end="url(#fim-m-trazo)"/>
+    <text class="fim-fig-eje fim-fig-mat" x="34" y="196">x̄</text>
+    <text class="fim-fig-eje fim-fig-mat" x="350" y="196">x̄</text>
+    <text class="fim-fig-eje fim-fig-mat" x="248" y="172">x̄</text>
+    <path class="fim-fig-cota" d="M80,318 H320" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+    <text class="fim-fig-cota fim-fig-halo" x="200" y="314" text-anchor="middle"><tspan class="fim-fig-mat">b</tspan></text>
+    <path class="fim-fig-cota" d="M380,120 V280" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+    <text class="fim-fig-cota fim-fig-halo" x="384" y="205" transform="rotate(-90 384 205)" text-anchor="middle"><tspan class="fim-fig-mat">h</tspan></text>
+  </g>
+</svg>
+```
+
+Pórtico del problema resuelto 2 (adaptado de `exs_beam2` de CALFEM). Las flechas finas indican el sentido $i \to j$ de cada elemento, que fija el eje $\bar y$ y, con él, el signo de $M$ (ADR-012 §4): los pilares van de la cabeza a la base, como en el original.
+:::
