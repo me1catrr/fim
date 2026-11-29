@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f04-costilla-giro" viewBox="0 0 400 330" data-niveles="tecnica">
   <title>Costilla girada el ángulo de seguimiento</title>
-  <desc>La costilla en V de E04 girada un ángulo θ antihorario alrededor de O, medido desde la vertical (eje óptico) hasta el eje de simetría girado. El brazo derecho queda más empinado y el izquierdo casi horizontal y más alejado del eje. En los nudos 2 a 5 siguen actuando cargas P verticales hacia abajo. En O, el momento de reacción M O del accionamiento, dibujado horario. Vista técnica: ejes del sistema computacional 2D.</desc>
+  <desc>La costilla en V de E04 girada un ángulo θ antihorario alrededor de O, medido desde la vertical (eje óptico) hasta el eje de simetría girado. El brazo derecho queda más empinado y el izquierdo casi horizontal: sus cargas tienen una abscisa |X|, es decir, un brazo de palanca respecto de O, mayor que las del derecho. En los nudos 2 a 5 siguen actuando cargas P verticales hacia abajo. En O, el momento de reacción M O del accionamiento, dibujado horario. Vista técnica: ejes del sistema computacional 2D.</desc>
   <path class="fim-fig-trazo" d="M200,190 L246.6,123.5" style="stroke-width:6"/>
   <path class="fim-fig-trazo" d="M246.6,123.5 L293.1,57" style="stroke-width:6"/>
   <path class="fim-fig-trazo" d="M200,190 L119.1,197.1" style="stroke-width:6"/>

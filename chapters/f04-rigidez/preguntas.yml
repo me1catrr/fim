@@ -185,9 +185,9 @@ preguntas:
     duracion: 2
     enunciado: >-
       Con la costilla girada el ángulo de seguimiento de arriba y el giro de
-      $O$ impedido, el momento de reacción en $O$ es el dado en el texto.
-      Compruébalo con el equilibrio de momentos alrededor de $O$ (en kN·m,
-      positivo antihorario).
+      $O$ impedido, calcula el momento de reacción en $O$ con el equilibrio
+      de momentos alrededor de $O$ (en kN·m, positivo antihorario). Los datos
+      de la costilla están en 6.1.
     fuente: "f04 e04.orientacion.M_reaccion_kNm"
     tolrel: 0.005
     unidad: "kN·m"
@@ -196,14 +196,17 @@ preguntas:
     diagnosticos:
       - caso: signo
         texto: >-
-          Has dado $M_g$, el momento gravitatorio **de las cargas** respecto de $O$. La reacción
-          es el opuesto, y con $\theta > 0$ el brazo izquierdo queda más
-          lejos del eje que el derecho.
+          Has dado $M_g$, el momento gravitatorio **de las cargas** respecto
+          de $O$. La reacción es el opuesto. Con $\theta > 0$, la abscisa
+          $|X|$ (el brazo de palanca respecto de $O$) de las cargas del
+          brazo izquierdo es mayor que la de las del derecho.
       - caso: unidades
         texto: "Revisa las unidades: N·m frente a kN·m."
     solucion: >-
-      $M_O = P\sum_i X_i$ (en N·m), que coincide con la reacción que
-      calcula `resolver`. Repasa 3.7 y 3.8.
+      $M_O = -M_g = P\sum_i X_i$ (en N·m), con
+      $M_g = 3PL\sin\alpha\sin\theta$: coincide con la reacción que calcula
+      `resolver` (los valores están en el trabajo posterior, tarea 3).
+      Repasa 3.7 y 3.8.
 
   - id: f04-a05
     tipo: vf

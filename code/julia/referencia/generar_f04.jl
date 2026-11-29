@@ -20,7 +20,7 @@
 #    (MIT). Es el caso B-07b. Los pilares van de la cabeza a la base, como en
 #    el original, lo que fija el signo de M (ADR-012 §4).
 # 3. E04 · costilla transversal SINTÉTICA del colector: dos brazos como el de
-#    B-22 (ADR-012 §4: L = 2,8 m, α = 25°, P = 1200 N en L/2 y L; E = 210 GPa,
+#    B-22 (datos de la verificación de ADR-012: L = 2,8 m, α = 25°, P = 1200 N en L/2 y L; E = 210 GPa,
 #    A = 4·10⁻³ m², I = 2·10⁻⁵ m⁴), simétricos respecto del eje vertical y
 #    unidos en el nudo O del eje de seguimiento. Clase SIN/IDE (ADR-007): no es
 #    la geometría del colector real (geometria_colector llegará en N3).
@@ -317,7 +317,7 @@ representa la estructura central hasta el accionamiento (especificación §7);
 """
 function resolver_costilla(; θ = 0.0, kφ = Inf)
     #region costilla_datos
-    L, α, P = 2.8, deg2rad(25), 1200.0       # m, rad, N (SIN, ADR-012 §4)
+    L, α, P = 2.8, deg2rad(25), 1200.0       # m, rad, N (SIN, datos de la verificación de ADR-012)
     E, A, I = 210e9, 4e-3, 2e-5              # Pa (NOR), m², m⁴ (SIN)
     R = [cos(θ) -sin(θ); sin(θ) cos(θ)]      # giro de seguimiento θ alrededor de +x
     der = [cos(α), sin(α)]                   # brazo derecho, alejándose del eje
@@ -384,7 +384,7 @@ amp_e04 = maximum(1:4) do e
     amplificacion_hermite(ex, ey, ue; E = E, I = I, Mmax = maximum(abs, e04.esf[e].M))
 end
 
-# ---- contraste con la solución analítica de B-22 (ADR-012 §4) ----
+# ---- contraste con la solución analítica de B-22 (verificación de ADR-012) ----
 # Flecha normal de la punta (según −ȳ del brazo derecho), por superposición del voladizo:
 δ_ana = P * c * (L^3 / 3 + (L / 2)^2 * (3L - L / 2) / 6) / (E * I)
 ybar_der = [-s, c]                                       # ȳ del brazo derecho
@@ -480,6 +480,13 @@ Mφ_t = e04_t.r[gdl[1, 3]]
 Mg_t = sum(e04_t.coord[n, 1] * (-P) for n in 2:5)        # M_g = Σ X_i·(−P): momento de las cargas respecto de O
 @assert isapprox(Mg_t, 3P * L * s * sin(θ30); rtol = 1e-12) # = 3PL sen α sen θ > 0 con θ > 0
 Mφ_t_ana = -Mg_t                                         # reacción con el giro impedido
+# Forma de la especificación §3.2: M_g = m g (η_G − e_g) sen θ, con m g = 4P y
+# η_G − e_g la altura del centro de gravedad de las cargas sobre O con θ = 0
+# (aquí ξ_G = 0 por simetría): η_G − e_g = 3L sen α / 4.
+mg = 4P
+d_G = sum(e04.coord[n, 2] for n in 2:5) / 4                 # altura de G sobre O (θ = 0)
+@assert isapprox(d_G, 3L * s / 4; rtol = 1e-14)
+@assert isapprox(Mg_t, mg * d_G * sin(θ30); rtol = 1e-12)
 @assert isapprox(Mφ_t, Mφ_t_ana; rtol = 1e-10)
 @assert isapprox(Mφ_t, sum(e04_t.coord[n, 1] * P for n in 2:5); rtol = 1e-10)
 e04_tk = resolver_costilla(; θ = θ30, kφ = kφ_sin)
@@ -503,7 +510,19 @@ d24 = c24["modelo"]["datos"]
 u24 = Float64.(c24["resultados"]["desplazamientos"])
 mio = vcat(e04.u[gdl[1, :]], e04.u[gdl[2, :]], e04.u[gdl[3, :]])
 suyo = vcat(u24[1:3], u24[7:9], u24[13:15])
-tol24 = rtol_resolucion(κ_e04)
+# Tolerancia: con el mayor de los dos κ, el de E04 y el del brazo de CALFEM con
+# 4 elementos (que se estima ensamblando ese mismo modelo con FIM.jl, porque
+# b24.json no guarda κ). Los datos externos están congelados en el repositorio.
+K24 = zeros(15, 15)
+nudos24 = [[0.0, 0.0] .+ s24 .* [c, s] for s24 in Float64.(c24["modelo"]["s"])]
+coord24 = permutedims(reduce(hcat, nudos24))
+gdl24 = numerar_gdl(5, 3)
+for e in 1:4
+    ex, ey = coordenadas_elemento(coord24, [e, e + 1])
+    ensamblar!(K24, gdl_elemento(gdl24, [e, e + 1]), rigidez_viga2d(ex, ey; E = E, A = A, I = I))
+end
+κ_b24 = diagnosticar_rigidez(K24, gdl24[1, :]).condicion
+tol24 = rtol_resolucion(max(κ_e04, κ_b24))
 dif24_u = difrel(mio, suyo)
 @assert dif24_u <= tol24 "B-24: u $(dif24_u) > $(tol24)"
 e24 = c24["resultados"]["esfuerzos"]
@@ -539,7 +558,7 @@ documento = (
         coord = filas(cel.coord), conect = filas(cel.conect),
         E = cel.E, E_GPa = cel.E / 1e9, A = cel.A, A_cm2 = cel.A .* 1e4,
         L = Lb, k_MN = kb ./ MN,
-        P_kN = 80.0,
+        P_kN = -cel.f[cel.gdl[3, 2]] / kN,
         gdl = filas(cel.gdl), prescritos = cel.prescritos, libres = cel.diag.libres,
         n_gdl = 8, n_libres = length(cel.diag.libres),
         gdl_uy_nudo3 = cel.gdl[3, 2],
@@ -548,12 +567,13 @@ documento = (
             beta_grados = rad2deg(atan(s3, c3)),
             T = filas(T3), Klocal_1e8 = filas(Kl3 ./ 1e8), Ke_1e8 = filas(Ke3 ./ 1e8),
             Ke12_MN = Ke3[1, 2] / MN, Ke11_MN = Ke3[1, 1] / MN, Ke22_MN = Ke3[2, 2] / MN,
+            c2 = c3^2, cs = c3 * s3, s2 = s3^2,
             gdl = gdl_elemento(cel.gdl, cel.conect[3, :]),
         ),
         K_MN = filas(cel.K ./ MN),
         KLL_MN = filas(cel.K[5:6, 5:6] ./ MN),
         K55_MN = cel.K[5, 5] / MN, K56_MN = cel.K[5, 6] / MN, K66_MN = cel.K[6, 6] / MN,
-        det_KLL = detK,
+        det_KLL = detK, det_KLL_MN2 = detK / MN^2, producto_diagonal_MN2 = K55 * K66 / MN^2,
         u = cel.u, u_mm = cel.u .* 1e3,
         uX3_mm = cel.u[5] * 1e3, uY3_mm = cel.u[6] * 1e3,
         r_kN = anular_vec(cel.r, 80e3) ./ kN,
@@ -573,7 +593,7 @@ documento = (
         coord = filas(coord_p), conect = filas(conect_p),
         luz = coord_p[3, 1] - coord_p[2, 1], altura = coord_p[2, 2] - coord_p[1, 2],
         E = E_p, E_GPa = E_p / 1e9, A = A_p, I = I_p, A_cm2 = A_p .* 1e4, I_cm4 = I_p .* 1e8,
-        q = q_p, q_kN_m = -q_p[3] / kN, H_kN = 2.0, carga_dintel_kN = -q_p[3] * (coord_p[3, 1] - coord_p[2, 1]) / kN,
+        q = q_p, q_kN_m = -q_p[3] / kN, H_kN = f_p_aplicadas[gdl_p[2, 1]] / kN, carga_dintel_kN = -q_p[3] * (coord_p[3, 1] - coord_p[2, 1]) / kN,
         prescritos = prescritos_p,
         fe_dintel = fe_dintel, fe_dintel_kN = fe_dintel[[2, 5]] ./ kN,
         fe_dintel_kNm = fe_dintel[[3, 6]] ./ kN,
@@ -587,7 +607,7 @@ documento = (
         condicion = κ_p, amplificacion_hermite = amp_p,
     ),
     e04 = (
-        clase = "SIN/IDE: costilla sintética con dos brazos de B-22 (ADR-012 §4); E NOR; resultados NUM. No es la geometría del colector real (geometria_colector, N3)",
+        clase = "SIN/IDE: costilla sintética con dos brazos de B-22 (datos de la verificación de ADR-012); E NOR; resultados NUM. No es la geometría del colector real (geometria_colector, N3)",
         aviso = "Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles.",
         L = L, alpha_grados = rad2deg(α), P = P, E = E, E_GPa = E / 1e9, A = A, I = I,
         A_cm2 = A * 1e4, I_cm4 = I * 1e8,
@@ -612,6 +632,7 @@ documento = (
         muelle = (kphi = kφ_sin, kphi_kNm_rad = kφ_sin / kN, phiO = φO_k),
         error_transformacion = (
             RY_kN = RY_mal / kN, RX_kN = RX_mal,
+            punta_der_mm = anular_vec(u_mal[gdl[3, 1:2]], abs(δ_ana)) .* 1e3,   # u_X nulo por construcción
             M_reaccion_kNm = Mφ_mal / kN,
         ),
         mecanismo = (
@@ -622,9 +643,9 @@ documento = (
             mensaje = e04_0.mensaje,
         ),
         orientacion = (
-            theta_grados = 30.0,
+            theta_grados = rad2deg(θ30),
             coord = filas(e04_t.coord),
-            M_g_kNm = Mg_t / kN,
+            M_g_kNm = Mg_t / kN, mg_kN = mg / kN, d_G = d_G,
             M_reaccion_kNm = Mφ_t / kN, M_reaccion_ana_kNm = Mφ_t_ana / kN,
             punta_der_mm = e04_t.u[gdl[3, 1:2]] .* 1e3, punta_izq_mm = e04_t.u[gdl[5, 1:2]] .* 1e3,
             M_emp_der_kNm = e04_t.esf[1].M[1] / kN, M_emp_izq_kNm = e04_t.esf[3].M[1] / kN,
@@ -642,6 +663,8 @@ documento = (
         ),
         b24 = (
             fuente = "data/externos/calfem/b24.json (brazo_b22, 4 elementos)",
+            condicion_modelo_externo = κ_b24,
+            tolerancia_u = "rtol_resolucion(max(κ_e04, κ_b24))",
             e04 = "brazo derecho de E04: u en O, L/2 y la punta ≤ rtol_resolucion(κ); N, V y M en los extremos de los tramos ≤ rtol_resolucion(κ)·amplificación de Hermite",
             superado = true,
         ),

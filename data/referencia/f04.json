@@ -8,7 +8,7 @@
     "julia": "1.12.3",
     "condicion": 1.2736185683787845e6,
     "huellas": {
-      "code/julia/referencia/generar_f04.jl": "sha256:61f7c9551e1e2817984345307ada48d73bfa9b3903bdd3debbe034a72ca665f9",
+      "code/julia/referencia/generar_f04.jl": "sha256:7a014613d6b75521fd8eb9d8b87a5416ba25021db363abd7b2a0d6b593a0c1eb",
       "data/externos/calfem/b07.json": "sha256:fe297f64c87f1d8f8852662171298b77f51f00d5d49e70a21cee63b12ad08fad",
       "data/externos/calfem/b24.json": "sha256:bdb33a6cbc5b9e5b2671793957e6fccb58f88acebbd33ef898c2b70c78c158ee",
       "code/julia/FIM.jl/src/FIM.jl": "sha256:5ba65edd634a29dca6d21beb8dc0eff7a685f781ce6a5d0114d46c2a69c7c43c",
@@ -138,6 +138,9 @@
       "Ke12_MN": -48.0,
       "Ke11_MN": 64.0,
       "Ke22_MN": 36.0,
+      "c2": 0.6400000000000001,
+      "cs": -0.48,
+      "s2": 0.36,
       "gdl": [3, 4, 5, 6]
     },
     "K_MN": [
@@ -158,6 +161,8 @@
     "K56_MN": -48.0,
     "K66_MN": 86.0,
     "det_KLL": 9.65e15,
+    "det_KLL_MN2": 9650.0,
+    "producto_diagonal_MN2": 11954.0,
     "u": [0.0, 0.0, 0.0, 0.0, -0.0003979274611398962, -0.0011523316062176162, 0.0, 0.0],
     "u_mm": [0.0, 0.0, 0.0, 0.0, -0.3979274611398962, -1.152331606217616, 0.0, 0.0],
     "uX3_mm": -0.3979274611398962,
@@ -327,7 +332,7 @@
     "amplificacion_hermite": 3.2184754530048263
   },
   "e04": {
-    "clase": "SIN/IDE: costilla sintética con dos brazos de B-22 (ADR-012 §4); E NOR; resultados NUM. No es la geometría del colector real (geometria_colector, N3)",
+    "clase": "SIN/IDE: costilla sintética con dos brazos de B-22 (datos de la verificación de ADR-012); E NOR; resultados NUM. No es la geometría del colector real (geometria_colector, N3)",
     "aviso": "Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles.",
     "L": 2.8,
     "alpha_grados": 25.0,
@@ -412,6 +417,7 @@
     "error_transformacion": {
       "RY_kN": 4.800000000000005,
       "RX_kN": 0.0,
+      "punta_der_mm": [0.0, -2.744000000000007],
       "M_reaccion_kNm": 10.080000000000023
     },
     "mecanismo": {
@@ -425,7 +431,7 @@
       "mensaje": "MecanismoError: la estructura es un mecanismo: la rigidez reducida K_LL (13×13) tiene rango 12, con 1 modo(s) que no deforman ningún elemento. Modo 1: giro rígido de los nudos 1, 2, 3, 4, 5 alrededor del nudo 1 (0.0, 0.0). Componentes (máximo 1): (nudo 1, φ): 0.3941; (nudo 2, u_X): -0.2332; (nudo 2, u_Y): 0.5; (nudo 2, φ): 0.3941; (nudo 3, u_X): -0.4663; (nudo 3, u_Y): 1.0; (nudo 3, φ): 0.3941; (nudo 4, u_X): -0.2332; (nudo 4, u_Y): -0.5; (nudo 4, φ): 0.3941; (nudo 5, u_X): -0.4663; (nudo 5, u_Y): -1.0; (nudo 5, φ): 0.3941. Falta impedir el giro alrededor del nudo 1: un empotramiento, un muelle de giro con rigidez positiva o un elemento o apoyo que triangule la estructura."
     },
     "orientacion": {
-      "theta_grados": 30.0,
+      "theta_grados": 29.999999999999996,
       "coord": [
         [0.0, 0.0],
         [0.8030070108914645, 1.1468128620045883],
@@ -434,6 +440,8 @@
         [-2.7893451546568873, -0.2440360796934424]
       ],
       "M_g_kNm": 2.129996039173124,
+      "mg_kN": 4.8,
+      "d_G": 0.8874983496554688,
       "M_reaccion_kNm": -2.129996039173367,
       "M_reaccion_ana_kNm": -2.129996039173124,
       "punta_der_mm": [1.2864391978557834, -0.9067744237870721],
@@ -454,6 +462,8 @@
     },
     "b24": {
       "fuente": "data/externos/calfem/b24.json (brazo_b22, 4 elementos)",
+      "condicion_modelo_externo": 5539.848172671701,
+      "tolerancia_u": "rtol_resolucion(max(κ_e04, κ_b24))",
       "e04": "brazo derecho de E04: u en O, L/2 y la punta ≤ rtol_resolucion(κ); N, V y M en los extremos de los tramos ≤ rtol_resolucion(κ)·amplificación de Hermite",
       "superado": true
     },

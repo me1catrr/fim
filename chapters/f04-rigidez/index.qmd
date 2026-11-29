@@ -186,7 +186,7 @@ $$ {#eq-barra-global}
 
 {{< include figuras/_fig-barra-local.qmd >}}
 
-**Ejemplo: la barra 3 de la celosía**, del nudo 2 al 3. Sus nudos están en $(0;$ {{< num f04 celosia.coord.2.2 dec=1 >}}$)$ y $($ {{< num f04 celosia.coord.3.1 dec=1 >}}$;\ 0)$ m: $L =$ {{< num f04 celosia.e3.L dec=1 unidad=m >}}, $c =$ {{< num f04 celosia.e3.c dec=1 >}} y $s =$ {{< num f04 celosia.e3.s dec=1 >}} (el triángulo 3-4-5; $\beta =$ {{< num f04 celosia.e3.beta_grados dec=2 >}}°, porque baja de $i$ a $j$). Con $EA/L =$ {{< num f04 celosia.e3.k_MN dec=0 >}}&nbsp;MN/m, la primera fila de $\mathbf K_e$ es $(EA/L)\,(0{,}64;\ -0{,}48;\ -0{,}64;\ 0{,}48)$.
+**Ejemplo: la barra 3 de la celosía**, del nudo 2 al 3. Sus nudos están en $(0;$ {{< num f04 celosia.coord.2.2 dec=1 >}}$)$ y $($ {{< num f04 celosia.coord.3.1 dec=1 >}}$;\ 0)$ m: $L =$ {{< num f04 celosia.e3.L dec=1 unidad=m >}}, $c =$ {{< num f04 celosia.e3.c dec=1 >}} y $s =$ {{< num f04 celosia.e3.s dec=1 >}} (el triángulo 3-4-5; $\beta =$ {{< num f04 celosia.e3.beta_grados dec=2 >}}°, porque baja de $i$ a $j$). Con $EA/L =$ {{< num f04 celosia.e3.k_MN dec=0 >}}&nbsp;MN/m, la primera fila de $\mathbf K_e$ es $(EA/L)\,(c^2,\ cs,\ -c^2,\ -cs)$, con $c^2 =$ {{< num f04 celosia.e3.c2 dec=2 >}} y $cs =$ {{< num f04 celosia.e3.cs dec=2 >}}.
 
 ::: {#f04-ke12 .ejercicio tipo="numerico" nivel="2" clase="si" duracion="3" fuente="f04 celosia.e3.Ke12_MN" tolrel="0.005"}
 Calcula el término $K_{e,12}$ de la matriz global de la barra 3, en MN/m (escribe solo el número, con su signo).
@@ -288,11 +288,11 @@ Solo has sumado la barra 1. Al nudo 3 llegan las **tres** barras: suma la contri
 :::
 
 ::: {.diagnostico caso="otro"}
-No coincide con ningún error típico. Recuerda que el término diagonal de $u_X$ es $k\,c^2$ en cada barra: la barra 2 es vertical ($c = 0$) y la 3 tiene $c^2 = 0{,}64$.
+No coincide con ningún error típico. Recuerda que el término diagonal de $u_X$ es $k\,c^2$ en cada barra: la barra 2 es vertical ($c = 0$) y la 3 tiene $c^2 =$ {{< num f04 celosia.e3.c2 dec=2 >}}.
 :::
 
 ::: solucion
-$K_{55} = k_1\cdot 1 + k_2\cdot 0 + k_3\cdot 0{,}64 =$ {{< num f04 celosia.K55_MN dec=0 >}}&nbsp;MN/m: la rigidez horizontal del nudo 3 es la suma de las rigideces horizontales de las barras que llegan a él, como muelles en paralelo.
+$K_{55} = k_1\cdot 1 + k_2\cdot 0 + k_3\,c_3^2 =$ {{< num f04 celosia.K55_MN dec=0 >}}&nbsp;MN/m: la rigidez horizontal del nudo 3 es la suma de las rigideces horizontales de las barras que llegan a él, como muelles en paralelo.
 :::
 :::
 
@@ -571,7 +571,7 @@ html`<div>${p04_tabla}</div>`
 :::
 
 ::: solucion
-La 3. En el modo de las barras 1 y 2, $(u_5, u_6)$ es proporcional a $(0{,}6;\ 0{,}8)$: perpendicular a la barra 3, que no se alarga.
+La 3. En el modo de las barras 1 y 2, $(u_5, u_6)$ es proporcional a ({{< num f04 p04.configuraciones.4.modo.5 dec=2 >}}; {{< num f04 p04.configuraciones.4.modo.6 dec=2 >}}): perpendicular a la barra 3, que no se alarga.
 :::
 :::
 
@@ -583,6 +583,22 @@ La 3. En el modo de las barras 1 y 2, $(u_5, u_6)$ es proporcional a $(0{,}6;\ 0
 
 ::: {.clase-dato clase="SIN"}
 **Datos adaptados de CALFEM** (ejemplo `exs_bar2` de CALFEM Python 3.6.16, © 2018-2026 Division of Structural Mechanics, Lund University, licencia MIT): nudos en las esquinas de un rectángulo de {{< num f04 celosia.coord.3.1 dec=1 >}} × {{< num f04 celosia.coord.2.2 dec=1 >}}&nbsp;m (@fig-f04-celosia); $E =$ {{< num f04 celosia.E_GPa dec=0 unidad=GPa >}}; $A =$ {{< num f04 celosia.A_cm2.1 dec=0 >}}, {{< num f04 celosia.A_cm2.2 dec=0 >}} y {{< num f04 celosia.A_cm2.3 dec=0 >}}&nbsp;cm² en las barras 1, 2 y 3; $P =$ {{< num f04 celosia.P_kN dec=0 unidad=kN >}} hacia abajo en el nudo 3. No es una pieza del colector: es el caso B-07 de contraste con CALFEM.
+:::
+
+::: {#f04-pr1-det .ejercicio tipo="numerico" nivel="2" clase="si" duracion="3" fuente="f04 celosia.det_KLL_MN2" tolrel="0.002"}
+Antes de abrir la resolución: con $K_{55}$, $K_{56}$ y $K_{66}$ en MN/m, calcula $\det\mathbf K_{LL}$ en (MN/m)² (escribe solo el número). Es el denominador de la regla de Cramer.
+
+::: {.diagnostico caso="valor" fuente="f04 celosia.producto_diagonal_MN2"}
+Has multiplicado solo la diagonal. El determinante de una matriz 2×2 es $K_{55}K_{66} - K_{56}^2$: falta restar el término de acoplamiento.
+:::
+
+::: {.diagnostico caso="unidades"}
+Se pide en (MN/m)²: si has trabajado en N/m, divide entre $10^{12}$.
+:::
+
+::: solucion
+$\det\mathbf K_{LL} = K_{55}K_{66} - K_{56}^2 =$ {{< num f04 celosia.det_KLL_MN2 dec=0 >}}&nbsp;(MN/m)². Es positivo, como corresponde a una matriz definida positiva: no hay mecanismo.
+:::
 :::
 
 ::: {.resolucion titulo="Resolución"}
@@ -610,7 +626,7 @@ K_{56} & K_{66}
 \end{pmatrix},
 $$
 
-con $K_{55} = k_1 + 0{,}64\,k_3$, $K_{56} = -0{,}48\,k_3$ y $K_{66} = k_2 + 0{,}36\,k_3$; es decir, $K_{55} =$ {{< num f04 celosia.K55_MN dec=0 >}}, $K_{56} =$ {{< num f04 celosia.K56_MN dec=0 >}} y $K_{66} =$ {{< num f04 celosia.K66_MN dec=0 >}}&nbsp;MN/m.
+con $K_{55} = k_1 + c_3^2\,k_3$, $K_{56} = c_3 s_3\,k_3$ y $K_{66} = k_2 + s_3^2\,k_3$ ($c_3^2 =$ {{< num f04 celosia.e3.c2 dec=2 >}}, $c_3 s_3 =$ {{< num f04 celosia.e3.cs dec=2 >}}, $s_3^2 =$ {{< num f04 celosia.e3.s2 dec=2 >}}); es decir, $K_{55} =$ {{< num f04 celosia.K55_MN dec=0 >}}, $K_{56} =$ {{< num f04 celosia.K56_MN dec=0 >}} y $K_{66} =$ {{< num f04 celosia.K66_MN dec=0 >}}&nbsp;MN/m.
 
 **4. Resolución** ($\mathbf u_P = \mathbf 0$, $\mathbf f_L = (0, -P)$). Por la regla de Cramer (con 2×2 es lo más rápido a mano; el programa usa Cholesky): $u_{X3} =$ {{< num f04 celosia.uX3_mm dec=4 unidad=mm >}} y $u_{Y3} =$ {{< num f04 celosia.uY3_mm dec=4 unidad=mm >}}. El nudo baja y se desplaza hacia la izquierda.
 
@@ -640,30 +656,6 @@ con $K_{55} = k_1 + 0{,}64\,k_3$, $K_{56} = -0{,}48\,k_3$ y $K_{66} = k_2 + 0{,}
 
 
 {{< include figuras/_fig-nudo3.qmd >}}
-
-::: {#f04-pr1-uy .ejercicio tipo="numerico" nivel="2" clase="si" duracion="4" fuente="f04 celosia.uY3_mm" tolrel="0.005" unidad="mm"}
-Antes de abrir la resolución, resuelve el sistema 2×2 y da $u_{Y3}$ en mm.
-
-::: pista
-$\det\mathbf K_{LL} = K_{55}K_{66} - K_{56}^2$ y, por Cramer, $u_{Y3} = K_{55}\,(-P)/\det\mathbf K_{LL}$.
-:::
-
-::: {.diagnostico caso="signo"}
-La carga es hacia abajo ($-Y_{2D}$): el nudo baja y $u_{Y3} < 0$.
-:::
-
-::: {.diagnostico caso="unidades"}
-Revisa unidades: con $\mathbf K$ en MN/m y $P$ en MN, $u$ sale en m.
-:::
-
-::: {.diagnostico caso="otro"}
-No coincide con ningún error típico. Posibles causas: olvidar el acoplamiento $K_{56}$ (resolver $u_{Y3} = -P/K_{66}$) o el signo de $s$ en la barra 3.
-:::
-
-::: solucion
-$u_{Y3} =$ {{< num f04 celosia.uY3_mm dec=4 unidad=mm >}}.
-:::
-:::
 
 ### Problema resuelto 2 · Pórtico con carga repartida
 
@@ -698,7 +690,7 @@ Momentos flectores del pórtico (kN·m), dibujados del lado traccionado. Cada va
 :::
 
 ::: {#f04-pr2-mmax .ejercicio tipo="numerico" nivel="3" clase="si" duracion="4" fuente="f04 portico.M_max_dintel_kNm" tolrel="0.001" unidad="kN·m"}
-Con los momentos de extremo del dintel, $M(0) =$ {{< num f04 portico.esfuerzos.3.M_kNm.1 dec=4 >}} y $M(6) =$ {{< num f04 portico.esfuerzos.3.M_kNm.2 dec=4 >}}&nbsp;kN·m, y $q =$ {{< num f04 portico.q_kN_m dec=0 >}}&nbsp;kN/m, calcula el **máximo** flector positivo del dintel, en kN·m.
+Con los momentos de extremo del dintel, $M(0) =$ {{< num f04 portico.esfuerzos.3.M_kNm.1 dec=4 >}} y $M(b) =$ {{< num f04 portico.esfuerzos.3.M_kNm.2 dec=4 >}}&nbsp;kN·m, y $q =$ {{< num f04 portico.q_kN_m dec=0 >}}&nbsp;kN/m, calcula el **máximo** flector positivo del dintel, en kN·m.
 
 ::: pista
 $M(x) = M(0)\,(1 - x/L) + M(L)\,x/L + q\,x(L - x)/2$. El máximo está donde $\mathrm dM/\mathrm dx = 0$, es decir, donde $V = 0$.
@@ -852,10 +844,10 @@ El generador `generar_f04.jl` se detiene sin escribir nada si alguna de estas co
 - **Muelle y mecanismo**: con $k_\varphi =$ {{< num f04 e04.muelle.kphi_kNm_rad dec=0 >}}&nbsp;kN·m/rad (SIN) y carga simétrica, $\varphi_O = 0$; con $k_\varphi = 0$, `resolver` detecta el mecanismo (abajo).
 - **Contraste con CALFEM** (preliminar hasta que se cierre el hito N2d de `FIM.jl`): la celosía y el pórtico reproducen las salidas de `exs_bar2` y `exs_beam2` (B-07, `data/externos/calfem/b07.json`), y el brazo derecho de la costilla, las del brazo de B-22 resuelto con cuatro elementos (B-24, `b24.json`); todas generadas con CALFEM Python 3.6.16 fuera de FIM. Las diferencias quedan por debajo de la tolerancia de cada resolución (abajo); el generador se detiene si no.
 
-Tolerancias: $10\,\kappa\,\varepsilon$ en desplazamientos, con $\kappa$ el número de condición escalado de cada resolución (en el caso base de E04, $\kappa =$ {{< num f04 e04.condicion dec=0 >}}), multiplicada por el factor de amplificación del redondeo en $M$ y $V$, que se recuperan con cancelación.
+Tolerancias: $10\,\kappa\,\varepsilon + 50\,\varepsilon$ en desplazamientos, con $\kappa$ el número de condición escalado de cada resolución (en el caso base de E04, $\kappa =$ {{< num f04 e04.condicion dec=0 >}}), multiplicada por el factor de amplificación del redondeo en $M$ y $V$, que se recuperan con cancelación.
 :::
 
-**El mecanismo de $k_\varphi = 0$.** Sin muelle de giro, la costilla puede girar alrededor de $O$ (@fig-f04-costilla-mecanismo). La matriz reducida, de {{< num f04 e04.mecanismo.n_libres dec=0 >}}×{{< num f04 e04.mecanismo.n_libres dec=0 >}}, tiene rango {{< num f04 e04.mecanismo.rango dec=0 >}}, y `resolver` lo explica antes de intentar factorizar. Su diagnóstico reconoce el modo como un *giro rígido de los nudos 1, 2, 3, 4, 5 alrededor del nudo 1 (0.0, 0.0)* y propone la solución: un empotramiento, un muelle de giro con rigidez positiva o un elemento que triangule la estructura. Con carga simétrica, el momento de las cargas respecto de $O$ es nulo: la carga no activa el mecanismo, pero la matriz sigue sin poder factorizarse (especificación §7). **Mecanismo y carga compatible son cosas distintas.**
+**El mecanismo de $k_\varphi = 0$.** Sin muelle de giro, la costilla puede girar alrededor de $O$ (@fig-f04-costilla-mecanismo). La matriz reducida, de {{< num f04 e04.mecanismo.n_libres dec=0 >}}×{{< num f04 e04.mecanismo.n_libres dec=0 >}}, tiene rango {{< num f04 e04.mecanismo.rango dec=0 >}}, y `resolver` lo explica antes de intentar factorizar. Su diagnóstico reconoce el modo como un *giro rígido de los nudos 1, 2, 3, 4, 5 alrededor del nudo 1 (0.0, 0.0)* y propone la solución: un empotramiento, un muelle de giro con rigidez positiva o un elemento que triangule la estructura. Con carga simétrica, el momento de las cargas respecto de $O$ es nulo: la carga no activa el mecanismo, pero la matriz sigue sin poder factorizarse (especificación §7). **Mecanismo y carga compatible son cosas distintas.** Si la costilla se gira ($\theta \neq 0$), las cargas tienen momento respecto de $O$ y, sin muelle, sí activan el mecanismo.
 
 {{< include figuras/_fig-costilla-mecanismo.qmd >}}
 
@@ -874,7 +866,7 @@ Tolerancias: $10\,\kappa\,\varepsilon$ en desplazamientos, con $\kappa$ el núme
 :::
 
 ::: solucion
-Paso 2. Dos lecciones. (1) El **equilibrio de momentos con la geometría real** detecta el error; el de fuerzas, no. (2) Una sola cifra puede coincidir por casualidad: en este modelo erróneo cada brazo se comporta como un voladizo horizontal con toda la carga transversal, y su flecha proyectada sobre $\bar y$ es la correcta. Por eso se verifican varias magnitudes independientes. El error solo pasa inadvertido en elementos con $\beta = 0$ (orientados según $+X_{2D}$): el brazo izquierdo, con $\beta = 180° - \alpha$, lo delataría incluso con $\alpha = 0$. Conviene probar con elementos inclinados (benchmark B-16, invariancia ante rotación).
+Paso 2. Dos lecciones. (1) El **equilibrio de momentos con la geometría real** detecta el error; el de fuerzas, no. (2) Una cifra puede coincidir por una razón ajena a que el modelo sea correcto: en este modelo erróneo cada brazo se comporta como un voladizo horizontal con toda la carga transversal, y su flecha proyectada sobre $\bar y$ es **exactamente** la correcta, por la propia estructura del error. Los componentes por separado sí difieren: la punta derecha queda en ({{< num f04 e04.error_transformacion.punta_der_mm.1 dec=3 >}}; {{< num f04 e04.error_transformacion.punta_der_mm.2 dec=3 >}}) mm, frente a ({{< num f04 e04.punta.uX_mm dec=3 >}}; {{< num f04 e04.punta.uY_mm dec=3 >}}) mm en el modelo correcto. Por eso se verifican varias magnitudes independientes. El error solo pasa inadvertido en elementos con $\beta = 0$ (orientados según $+X_{2D}$): el brazo izquierdo, con $\beta = 180° - \alpha$, lo delataría incluso con $\alpha = 0$. Conviene probar con elementos inclinados (benchmark B-16, invariancia ante rotación).
 :::
 :::
 
@@ -910,13 +902,15 @@ Como mínimo: (1) el **sistema de referencia** (computacional 2D de ADR-012) y e
 : Trabajo posterior de F04 (minutos orientativos; total de `temario.toml`). {.striped}
 :::
 
+**Valores para comprobar la tarea 3** (θ = {{< num f04 e04.orientacion.theta_grados dec=0 >}}°, SIN). Las cuatro cargas, de peso total $mg = 4P$, tienen su centro de gravedad a una altura $\eta_G - e_g = 3L\sin\alpha/4 =$ {{< num f04 e04.orientacion.d_G dec=3 unidad=m >}} sobre $O$ (con $\theta = 0$). Su momento gravitatorio respecto del eje es $M_g = mg\,(\eta_G - e_g)\sin\theta =$ {{< num f04 e04.orientacion.M_g_kNm dec=3 unidad=kN·m >}} (especificación §3.2): una **acción**, distinta de la rigidez $k_\varphi$ y del par del accionamiento. Con el giro impedido, la reacción es $-M_g$; con $k_\varphi =$ {{< num f04 e04.muelle.kphi_kNm_rad dec=0 >}}&nbsp;kN·m/rad, la sección gira $\varphi_O = M_g/k_\varphi =$ {{< num f04 e04.orientacion.phiO_muelle_mrad dec=2 >}}&nbsp;mrad. Y con $\theta \neq 0$ y $k_\varphi = 0$, la carga **sí** activa el mecanismo de giro: no hay equilibrio posible sin un apoyo que resista $M_g$.
+
 {{< include figuras/_fig-costilla-tirantes.qmd >}}
 
 Criterio de calidad del informe: cada número sale de código ejecutado (no tecleado), cada valor lleva su clase de dato, cada resultado tiene al menos una verificación independiente y las hipótesis están declaradas. Cuando exista `geometria_colector` (hito N3), E04 se rehará con la geometría común de E00, sin cambiar el resto del programa: es la prueba de que el código es general.
 
 ## 08 · Autoevaluación
 
-Al final de la sesión (≈ 8 min, sin nota, intentos ilimitados). Si fallas alguna, la solución indica el apartado que conviene repasar. Para la cuarta pregunta: la costilla se gira $\theta =$ {{< num f04 e04.orientacion.theta_grados dec=0 >}}° alrededor de $O$ y, con el giro impedido, `resolver` da un momento de reacción de {{< num f04 e04.orientacion.M_reaccion_kNm dec=3 unidad=kN·m >}} (@fig-f04-costilla-giro). Las cargas, que ya no son simétricas respecto de $O$, tienen un momento gravitatorio $M_g =$ {{< num f04 e04.orientacion.M_g_kNm dec=3 unidad=kN·m >}}: es una acción, distinta de la rigidez $k_\varphi$ y del par del accionamiento (especificación §3.2). Con el muelle de {{< num f04 e04.muelle.kphi_kNm_rad dec=0 >}}&nbsp;kN·m/rad, la sección giraría $\varphi_O = M_g/k_\varphi =$ {{< num f04 e04.orientacion.phiO_muelle_mrad dec=2 >}}&nbsp;mrad.
+Al final de la sesión (≈ 8 min, sin nota, intentos ilimitados). Si fallas alguna, la solución indica el apartado que conviene repasar. Para la cuarta pregunta: la costilla del caso base se gira $\theta =$ {{< num f04 e04.orientacion.theta_grados dec=0 >}}° alrededor de $O$, con el giro impedido (@fig-f04-costilla-giro). Usa los datos de 6.1.
 
 {{< include figuras/_fig-costilla-giro.qmd >}}
 
@@ -971,7 +965,7 @@ El nombre CALFEM es el acrónimo de *Computer Aided Learning of the Finite Eleme
 
 **Datos** (clase de dato entre paréntesis):
 
-- Acero: $E = 210$ GPa (NOR; especificación del colector §5, CTE DB SE-A, registro D-07).
+- Acero: $E =$ {{< num f04 e04.E_GPa dec=0 unidad=GPa >}} (NOR; especificación del colector §5, CTE DB SE-A, registro D-07).
 - Celosía y pórtico (SIN): adaptados de CALFEM, como se indica arriba.
 - Costilla de E04 (SIN/IDE): dos brazos de B-22 (datos de la verificación de ADR-012); $k_\varphi$ y $\theta$ sintéticos.
 
