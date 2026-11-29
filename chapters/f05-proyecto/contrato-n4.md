@@ -24,8 +24,11 @@ convergencia aplicada) y del modelo E05.
 - **Unidades:** SI coherente (N, m, Pa, rad). Ninguna función mezcla
   unidades.
 - **Ejes:** local de barra x̄ de i a j, ȳ = x̄ girado +90° (ADR-012);
-  coordenada natural ξ ∈ [−1, 1] con x̄ = L(1 + ξ)/2 y jacobiano
-  dx̄/dξ = L/2; para Hermite también s = x̄/L ∈ [0, 1].
+  todas las funciones de forma reciben la **coordenada local x̄ ∈ [0, L]**
+  y L, y se integran con `integrar_gauss(g, 0, L; n)`. La coordenada
+  natural ξ ∈ [−1, 1] (x̄ = L(1 + ξ)/2, jacobiano L/2) solo aparece dentro
+  de `puntos_gauss_legendre` e `integrar_gauss` (propuesta de Núcleo,
+  2026-11-29). En el texto se usa s = x̄/L para escribir Hermite.
 - **Grados de libertad locales:** barra (ū_i, ū_j); viga (v̄_i, φ_i, v̄_j,
   φ_j) con φ = dv̄/dx̄ (giro antihorario positivo); pórtico 2D
   (ū_i, v̄_i, φ_i, ū_j, v̄_j, φ_j), el orden de `rigidez_local_viga2d`.
@@ -41,15 +44,15 @@ puras; el alumnado completa versiones de clase de 3.2–3.4.
 
 | # | Función propuesta | Devuelve | Notas |
 |:--|:--|:--|:--|
-| 3.1 | `puntos_gauss_legendre(n)` | `(ξ, w)` en [−1, 1] | n = 1–5 con valores cerrados o tabulados con fuente; error razonado si n fuera de rango. Exacta para grado ≤ 2n − 1 |
-| 3.2 | `integrar_gauss(g, a, b; n)` | ∫ₐᵇ g dx | Cambio de variable con jacobiano (b − a)/2; admite g escalar o matricial |
-| 3.3 | `funciones_forma_barra(ξ)` y `derivadas_forma_barra(ξ, L)` | **N** (1×2), **B** = d**N**/dx̄ (1×2) | N₁ = (1 − ξ)/2, N₂ = (1 + ξ)/2; **B** = [−1, 1]/L |
-| 3.4 | `funciones_forma_hermite(s, L)` y `curvatura_forma_hermite(s, L)` | **H** (1×4), **B** = d²**H**/dx̄² (1×4) | H₁ = 1 − 3s² + 2s³, H₂ = L(s − 2s² + s³), H₃ = 3s² − 2s³, H₄ = L(−s² + s³) |
-| 3.5 | `rigidez_local_barra2d_integrada(E, A, L; n_gauss)` | K̄ (4×4), como `rigidez_local_barra2d` | A número o función A(x̄); ∫ **B**ᵀ E A **B** dx̄ (bloque axil 2×2) expandido a los 4 gdl locales de N2; se pasa a globales con `transformacion_barra2d` |
+| 3.1 | `puntos_gauss_legendre(n)` | `(ξ, w)` en [−1, 1] | n = 1–5, todos con **forma cerrada** (sin tablas): n = 4, ξ = ±√(3/7 ∓ (2/7)√(6/5)) con w = (18 ± √30)/36; n = 5, ξ = 0 (w = 128/225) y ±(1/3)√(5 ∓ 2√(10/7)) con w = (322 ± 13√70)/900. Error razonado si n está fuera de rango. Exacta para grado ≤ 2n − 1 |
+| 3.2 | `integrar_gauss(g, a, b; n)` | ∫ₐᵇ g dx | Único integrador; lo usan por dentro 3.5–3.7. Cambio de variable con jacobiano (b − a)/2; admite g escalar o matricial |
+| 3.3 | `funciones_forma_barra(x̄, L)` y `derivadas_forma_barra(x̄, L)` | **N** (1×2), **B** = d**N**/dx̄ (1×2) | N₁ = 1 − x̄/L, N₂ = x̄/L; **B** = [−1, 1]/L |
+| 3.4 | `funciones_forma_hermite(x̄, L)` y `curvatura_forma_hermite(x̄, L)` | **H** (1×4), **B** = d²**H**/dx̄² (1×4) | H₁ = 1 − 3s² + 2s³, H₂ = L(s − 2s² + s³), H₃ = 3s² − 2s³, H₄ = L(−s² + s³) |
+| 3.5 | `rigidez_local_barra2d_integrada(E, A, L; n_gauss)` | K̄ (4×4), como `rigidez_local_barra2d` | A número o función A(x̄), distinguidos por tipo (el caso lineal es solo un ejemplo con una clausura en la documentación); ∫ **B**ᵀ E A **B** dx̄ (bloque axil 2×2) expandido a los 4 gdl locales de N2; se pasa a globales con `transformacion_barra2d` |
 | 3.6 | `rigidez_local_viga2d_integrada(E, A, I, L; n_gauss)` | K̄ (6×6), como `rigidez_local_viga2d` | A e I número o función; parte axil (3.5) y de flexión ∫ **B**ᵀ E I **B** dx̄ |
 | 3.7 | Extensión de `cargas_nodales_equivalentes_barra2d` y `cargas_nodales_equivalentes_viga2d` (N2) para que `qx`, `qy` admitan una función de x̄, con `n_gauss` | f̄ en el mismo formato que hoy (4 y 6, devueltos en el sistema computacional 2D) | Una sola implementación (ADR-011), sin funciones paralelas. Grado del integrando: barra N lineal × q lineal = 2 (n_gauss ≥ 2); Hermite × q lineal = 4 (n_gauss ≥ 3) |
-| 3.8 | `energia_deformacion(K, u)` y `error_energia(U_ref, U_h)` | ½ uᵀ K u; U_ref − U_h | Para I2, B-17 y la convergencia aplicada |
-| 3.9 | `pendiente_convergencia(h, e)` | pendiente por mínimos cuadrados en log–log | Sobre los refinamientos de la rama asintótica que indique el llamante |
+| 3.8 | `energia_deformacion(K, u)` | ½ uᵀ K u | Para I2, B-17 y la convergencia aplicada. El error U_ref − U_h es una resta y no necesita función propia |
+| 3.9 | `pendiente_convergencia(h, e)` | `(pendiente, residuo)` del ajuste por mínimos cuadrados en log–log | En `src/verificacion.jl`, exportada. Exige ≥ 3 puntos y h, e > 0; se aplica a los refinamientos de la rama asintótica que indique el llamante |
 
 Notación: `n_el` es el número de elementos de la malla y `n_gauss` el de
 puntos de Gauss. Correspondencia con CALFEM (ADR-011): no hay equivalente
@@ -72,7 +75,7 @@ analíticas se implementan sin usar las funciones que verifican.
 
 | ID | Caso | Referencia | Magnitudes de control | Tipo |
 |:--|:--|:--|:--|:--|
-| G-1 | Gauss–Legendre: ∫₋₁¹ ξᵏ dξ = 2/(k + 1) (k par), 0 (k impar) | Analítica | Exacta para k ≤ 2n − 1 con n = 1–5; **no** exacta para k = 2n (error conocido, prueba de que el test discrimina); simetría exacta de nodos y pesos; Σwᵢ = 2. Nodos y pesos de n = 4–5 tabulados con fuente citada (p. ej., Abramowitz y Stegun, tabla 25.4, **por verificar**) | VI |
+| G-1 | Gauss–Legendre: ∫₋₁¹ ξᵏ dξ = 2/(k + 1) (k par), 0 (k impar) | Analítica | Exacta para k ≤ 2n − 1 con n = 1–5; **no** exacta para k = 2n (error conocido, prueba de que el test discrimina); simetría exacta de nodos y pesos; Σwᵢ = 2. Las formas cerradas de 3.1 quedan verificadas por el propio G-1, sin fuente tabulada | VI |
 | G-2 | Funciones de forma | Analítica | Nᵢ(ξⱼ) = δᵢⱼ; ΣNᵢ = 1; H₁ + H₃ = 1; H₂ = H₄ = 0 en s = 0 y s = 1; dH₂/dx̄ = 1 en s = 0 y dH₄/dx̄ = 1 en s = 1 (las demás derivadas nodales, nulas); giro rígido: L·H₃ + H₂ + H₄ = x̄; modos rígidos en el núcleo de K̄ | VI |
 | G-3 | **K**ₑ y **f**ₑ integrados con sección y carga constantes | N2 (`rigidez_local_*`, `cargas_nodales_equivalentes_*`) | Igualdad componente a componente; además, viga con carga triangular q₀x̄/L según +ȳ: f̄ = q₀L(3/20, L/30, 7/20, −L/20) en (v̄_i, φ_i, v̄_j, φ_j), con n_gauss = 3 (integrando de grado 4); con n_gauss = 2 debe **fallar** con el error conocido | CI (N2) + VI (carga triangular) |
 | B-17 | Barra empotrada–libre, EA constante, q(x) = q₀x/L, n_el elementos lineales, vector consistente con n_gauss ≥ 2 | Analítica: u(x) = q₀(L²x/2 − x³/6)/(EA L); U = q₀²L³/(15EA) | Desplazamientos nodales exactos (todo n_el); U − U_h ∝ h², pendiente 2 ± 0,1 | VI |
@@ -101,10 +104,10 @@ lineal: 3 puntos).
 |:--|:--|:--|
 | Gauss sobre monomios (G-1), funciones de forma (G-2) | rtol = 64·eps, atol = 64·eps | Magnitudes O(1); la potencia ξᵏ amplifica el error de los nodos ≈ k veces (k ≤ 10 con n = 5) y se suman ≤ 5 términos: cota ≈ k·eps·Σwᵢ ≤ 20·eps, con margen |
 | **K**ₑ, **f**ₑ integrados frente a N2 (G-3) | rtol = 64·eps; atol escalado por componente, 64·eps·√(K̄ᵢᵢ K̄ⱼⱼ) | Integrando polinómico exacto; los bloques tienen unidades distintas (N/m, N, N·m), por eso no se usa una escala única |
-| Desplazamientos nodales exactos (B-17) | `rtol_resolucion(κ)` de N2, atol = 1e-12·q₀L²/EA | Error de una resolución estable ≲ κ·eps (criterio de `benchmarks.md`) |
+| Desplazamientos nodales exactos (B-17) | rtol = `rtol_resolucion(κ)` de N2; atol = `rtol_resolucion(κ)`·q₀L²/EA | Error de una resolución estable ≲ κ·eps (criterio de `benchmarks.md`) |
 | Referencias analíticas con logaritmo (B-26, B-27) | Usar `log1p(-c)` y fijar c = 0,5 en el test | En B-27 el corchete es O(c²) y la cancelación amplifica el redondeo ≈ 3/c² veces (≈ 75·eps con c = 0,2; ≈ 12·eps con c = 0,5): inocuo frente a errores de convergencia ≥ 10⁻⁶. La rama asintótica solo se ha observado con c = 0,5. Para c pequeño, la serie 1/3 + c/4 + c²/5 + … |
 | Pendientes de convergencia | ± 0,1 (criterio de `benchmarks.md`) | Ajuste por mínimos cuadrados en la rama asintótica; el mayor refinamiento debe dejar el error ≥ 10³ · rtol_resolucion(κ) · \|δ\|, para no medir redondeo; al menos 3 refinamientos en la rama asintótica; κ se guarda por malla en el JSON |
-| Reproducibilidad del JSON | La de `comprobar_referencias.jl` | Otra cosa: no sustituye a las anteriores |
+| Reproducibilidad del JSON | La de `comprobar_referencias.jl`, con el κ declarado ampliado por la cancelación δ/(δ − δ_h) en las mallas finas | Otra cosa: no sustituye a las anteriores. Sin esa ampliación, los errores pequeños de las mallas finas pueden diferir entre plataformas |
 
 ## 6. JSON que produce
 
@@ -112,10 +115,10 @@ En `data/referencia/`, con el escritor de N0 (versión de Julia y de
 `FIM.jl`, huellas SHA-256, fecha declarada por el generador, convenios),
 uno por benchmark y con generador `code/julia/referencia/generar_bNN.jl`:
 
-- `b17.json`: datos, u nodales (FIM y analítica), U y U_h por n_el,
+- `b17.json`: datos, u nodales (FIM y analítica), U, U_h y κ por n_el,
   h, U − U_h y pendiente ajustada.
 - `b26.json` y `b27.json`: datos (clase SIN para c y las dimensiones),
-  δ o u(L) analítica, valores FIM por n_el y por variante (Gauss exacto,
+  δ o u(L) analítica, δ_h (o u_h), U_h y κ por n_el y por variante (Gauss exacto,
   prismático, subintegrado), errores y pendientes.
 - `g01.json` o un bloque `gauss` dentro de `b17.json` (lo decide Núcleo):
   puntos, pesos y errores sobre monomios. Sirve al interactivo I2 y a la
@@ -137,16 +140,29 @@ partir de estas funciones; no forma parte de N4.
   no dependencia (ADR-001, ADR-009).
 - Integración adaptativa o de orden arbitrario: n ≤ 5 basta.
 - Cambios de firma en las funciones de N2.
+- Esfuerzos internos con cargas repartidas que son función: `esfuerzos_viga2d`
+  y `esfuerzos_barra2d` solo suman la solución particular de la carga
+  uniforme. Con q(x̄) función, N4 da **solo valores nodales** y esas
+  funciones deben lanzar un error claro si se les pide más.
 - Código, figuras o texto del capítulo F05.
 
-## 8. Cuestiones abiertas para Núcleo y la coordinadora
+## 8. Cuestiones resueltas con Núcleo (2026-11-29)
 
-1. Numeración: B-26 y B-27 son identificadores **propuestos**; la
-   coordinadora los asigna en `benchmarks.md`.
-2. ¿Funciones de A(x̄) e I(x̄) como argumentos (más general) o solo
-   variación lineal del canto (más simple para el alumnado)?
-3. ¿Un único `integrar_gauss` genérico o cuadraturas dentro de cada
-   función de rigidez? Recomendación de F05: genérico, porque el
-   alumnado lo programa en el trabajo posterior.
-4. Si `pendiente_convergencia` debe vivir en `verificacion.jl` (junto a
-   `concuerda`) o en los ejemplos.
+1. **Numeración:** B-26 y B-27 son identificadores propuestos; los asigna
+   la coordinadora en `benchmarks.md`.
+2. **A(x̄) e I(x̄):** número o función, distinguidos por tipo; sin API
+   específica para la variación lineal.
+3. **Integrador:** un único `integrar_gauss` genérico, usado por dentro de
+   las funciones `*_integrada` y de la extensión de las cargas.
+4. **`pendiente_convergencia`:** en `src/verificacion.jl`, exportada,
+   con validación de entradas y devolución del residuo.
+5. **Nombres:** `rigidez_local_*_integrada` como función aparte, porque el
+   contraste entre la forma cerrada y la integrada es docente y lo vigila
+   G-3; las cargas extienden las funciones de N2.
+
+Núcleo ha comprobado por su cuenta B-17, B-26, la carga triangular de G-3,
+el modo espurio con 1 punto y la fórmula de B-27 frente a Simpson
+(diferencia de 1,4·10⁻¹⁵ con c = 0,5) y frente a la serie (2·10⁻¹⁰ con
+c = 10⁻³, coherente con la cancelación 3/c²). La línea F05 ha comprobado
+las formas cerradas de Gauss para n = 4 y 5: exactas hasta el grado 2n − 1
+(error ≤ 1,2·10⁻¹⁶) y con error conocido en el grado 2n.

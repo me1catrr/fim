@@ -187,11 +187,9 @@ Con e_g ≠ η_G hay un par gravitatorio residual M_g(θ) ≠ 0 para θ ≠ 0:
 - **Barrido en θ (I3):** la respuesta ya no es simétrica en θ por el
   término en sen θ; el barrido debe cubrir θ positivos y negativos.
 
-**Propuestas a Núcleo para N4** (nombres orientativos según ADR-011; Núcleo
-decide): `funciones_forma_barra`, `funciones_forma_hermite`,
-`puntos_gauss_legendre(n)`, `rigidez_barra_integrada`,
-`rigidez_viga2d_integrada` (A(x), I(x) variables), `error_energia`.
-Cargas consistentes no uniformes (q lineal, para B-17).
+**Propuesta de contrato N4:** en `contrato-n4.md`, revisada con Núcleo el
+2026-11-29 y pendiente de que la coordinadora la integre en `oleada-2.md`
+y la autorice el profesor.
 
 **Advertencia para B-17 y E05.** En barra con EA constante por elemento y
 elementos lineales, y en viga de Hermite con EI constante por elemento, los
