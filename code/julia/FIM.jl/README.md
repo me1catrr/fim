@@ -30,16 +30,17 @@ de `HEAD` (ADR-002).
 |:--|:--|
 | `src/referencia.jl` | `escribir_referencia`, `leer_referencia`, `diferencias_referencia` y `CONVENCIONES` (ADR-002) |
 | `src/tensiones.jl` | Tensor de tensiones, deformaciones, constantes elásticas, Hooke generalizada y `matriz_constitutiva` (≈ `hooke` de CALFEM: Voigt con γ ingenieril; deformación plana 3×3); integrado de la propuesta de F01 (N1b) |
-| `src/elementos.jl` | Muelle, barra articulada y viga-pórtico 2D: geometría, transformación, rigidez local y global y cargas nodales equivalentes |
+| `src/elementos.jl` | Muelle, barra articulada y viga-pórtico 2D: geometría, transformación, rigidez local y global y cargas nodales equivalentes (uniformes o, desde N4, función de x̄ con Gauss) |
 | `src/topologia.jl` | `numerar_gdl`, `gdl_elemento`, `coordenadas_elemento`, `ensamblar!`, `extraer_desplazamientos` |
 | `src/resolucion.jl` | `resolver` (partición, Cholesky, sin inversas), `diagnosticar_rigidez`, `MecanismoError` |
-| `src/esfuerzos.jl` | `esfuerzos_barra2d`, `esfuerzos_viga2d` (ADR-010), con carga uniforme en el vano |
-| `src/verificacion.jl` | `concuerda`, `cota_residuo` y `rtol_resolucion` (tolerancias justificadas) |
+| `src/esfuerzos.jl` | `esfuerzos_barra2d`, `esfuerzos_viga2d` (ADR-010), con carga uniforme en el vano (con cargas que son función, error: solo valores nodales) |
+| `src/verificacion.jl` | `concuerda`, `cota_residuo`, `rtol_resolucion` (tolerancias justificadas) y `pendiente_convergencia` (N4) |
+| `src/integracion.jl` | N4 (`planificacion/contrato-n4.md`): `puntos_gauss_legendre` (n = 1–5, forma cerrada), `integrar_gauss`, funciones de forma lineales y de Hermite y sus derivadas (en x̄), `rigidez_local_barra2d_integrada` y `rigidez_local_viga2d_integrada` (A e I número o función) y `energia_deformacion` |
 | `src/sistemas.jl` | `coordenadas_2d`, `coordenadas_fisicas`, `desplazamientos_2d`, `desplazamientos_fisicos` (ADR-012: X₂D = −z, Y₂D = y, φ = θ_x) |
 | `analiticas/` | Soluciones analíticas **independientes del motor** (no cargan `FIM`) |
 | `ejemplos/` | Casos resueltos con la API, probados y aptos para el shortcode `codigo` |
 | `scripts/comprobar_referencias.jl` | Reproducibilidad de los JSON (lo ejecuta la CI) |
-| `test/` | Infraestructura, tensiones (propuesta F01, signos y unidades), elementos, resolución, esfuerzos, B-13, benchmarks básicos (B-01, B-03, B-04, B-06, B-08) con cargas distribuidas (B-05, B-09 a B-12), pórtico (B-14) y sistemas de ADR-012 (B-21 a B-23) |
+| `test/` | Infraestructura, tensiones (propuesta F01, signos y unidades), elementos, resolución, esfuerzos, B-13, benchmarks básicos (B-01, B-03, B-04, B-06, B-08) con cargas distribuidas (B-05, B-09 a B-12), pórtico (B-14), sistemas de ADR-012 (B-21 a B-23) e integración y convergencia (G-1 a G-3, B-17, B-26 y B-27) |
 
 ## Correspondencia con CALFEM (ADR-011)
 
