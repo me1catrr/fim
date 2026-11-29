@@ -443,7 +443,7 @@
 <g clip-path="url(#fimtk-f01-programa-flujo-clip-2)">
 <path fill="none" stroke-width="0.89664" stroke-linecap="round" stroke-linejoin="miter" stroke-opacity="1" stroke-miterlimit="10" d="M 7.297452 0.000637881 L 1.392174 2.37763 L 3.342325 0.000637881 L 1.392174 -2.376354 Z M 7.297452 0.000637881 " transform="matrix(0, 0.997519, 0.997519, 0, 14.921239, 154.271437)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
 </g>
-<g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
 <use href="#fimtk-f01-programa-flujo-glyph-7-0" x="23.252565" y="41.545657"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-1" x="29.389446" y="41.545657"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-2" x="35.526326" y="41.545657"/>
@@ -477,7 +477,7 @@
 <use href="#fimtk-f01-programa-flujo-glyph-7-6" x="207.358986" y="41.545657"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-4" x="213.495867" y="41.545657"/>
 </g>
-<g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
 <use href="#fimtk-f01-programa-flujo-glyph-7-12" x="23.252565" y="88.064942"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-1" x="29.389446" y="88.064942"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-9" x="35.526326" y="88.064942"/>
@@ -498,7 +498,7 @@
 <use href="#fimtk-f01-programa-flujo-glyph-7-9" x="127.579537" y="88.064942"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-3" x="133.716418" y="88.064942"/>
 </g>
-<g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
 <use href="#fimtk-f01-programa-flujo-glyph-7-17" x="23.252565" y="102.475098"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-18" x="29.389446" y="102.475098"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-12" x="35.526326" y="102.475098"/>
@@ -516,25 +516,25 @@
 <use href="#fimtk-f01-programa-flujo-glyph-7-6" x="109.168895" y="102.475098"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-19" x="115.305775" y="102.475098"/>
 </g>
-<g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
 <use href="#fimtk-f01-programa-flujo-glyph-5-2" x="127.572382" y="102.475098"/>
 </g>
-<g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
 <use href="#fimtk-f01-programa-flujo-glyph-7-19" x="130.885295" y="102.475098"/>
 </g>
-<g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
 <use href="#fimtk-f01-programa-flujo-glyph-0-6" x="143.163827" y="102.475098"/>
 </g>
-<g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
 <use href="#fimtk-f01-programa-flujo-glyph-7-19" x="152.511062" y="102.475098"/>
 </g>
-<g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
 <use href="#fimtk-f01-programa-flujo-glyph-0-7" x="164.777668" y="102.475098"/>
 </g>
-<g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
 <use href="#fimtk-f01-programa-flujo-glyph-7-20" x="171.298551" y="102.475098"/>
 </g>
-<g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
 <use href="#fimtk-f01-programa-flujo-glyph-7-16" x="23.252565" y="141.789305"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-4" x="29.389446" y="141.789305"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-8" x="35.526326" y="141.789305"/>
@@ -548,7 +548,7 @@
 <use href="#fimtk-f01-programa-flujo-glyph-7-10" x="84.621372" y="141.789305"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-19" x="90.758253" y="141.789305"/>
 </g>
-<g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
 <use href="#fimtk-f01-programa-flujo-glyph-7-12" x="103.024859" y="141.789305"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-6" x="109.161739" y="141.789305"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-14" x="115.29862" y="141.789305"/>
@@ -558,7 +558,7 @@
 <use href="#fimtk-f01-programa-flujo-glyph-7-21" x="139.846143" y="141.789305"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-19" x="145.983024" y="141.789305"/>
 </g>
-<g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
+<g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
 <use href="#fimtk-f01-programa-flujo-glyph-7-0" x="23.252565" y="156.199461"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-1" x="29.389446" y="156.199461"/>
 <use href="#fimtk-f01-programa-flujo-glyph-7-9" x="35.526326" y="156.199461"/>

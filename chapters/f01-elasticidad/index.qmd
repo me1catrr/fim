@@ -900,7 +900,7 @@ En la práctica guiada programarás y verificarás el paso galgas → deformacio
 **Especificación.** Entradas en SI: $E$ (Pa), $\nu$, las tres lecturas de la roseta (adimensionales). Salidas: $\boldsymbol\sigma$ 3×3 (Pa), principales ordenados, $\tau_{\max}$ y $W$. Hipótesis: tensión plana. Convenio: tracción positiva, $\gamma$ ingenieril, Voigt $[\varepsilon_x, \varepsilon_y, \gamma_{xy}]$. La @fig-f01-programa-flujo resume la cadena de cálculo con las funciones de `FIM.jl`.
 
 ::: {#fig-f01-programa-flujo}
-{{< tikz f01-programa-flujo titulo="Cadena de cálculo de E01 con FIM.jl" desc="Cuatro cajas de datos unidas por flechas, de arriba abajo. Las lecturas epsilon a, b y c (sintéticas, adimensionales) pasan por deformaciones_roseta_rectangular al vector de Voigt epsilon x, epsilon y, gamma xy, con gamma ingenieril. Este pasa por tensor_estado_plano con el tipo tension_plana, E y nu (normativos) al tensor sigma de 3 por 3 en pascales, con sigma z nula. Por último, principales, tau_max y densidad_energia dan sigma 1 mayor o igual que sigma 2 mayor o igual que sigma 3, la tangencial máxima y la energía W en julios por metro cúbico." >}}
+{{< tikz f01-programa-flujo titulo="Cadena de cálculo de E01 con FIM.jl" desc="Cuatro cajas de datos unidas por flechas, de arriba abajo. Las lecturas epsilon a, b y c (sintéticas, adimensionales) pasan por deformaciones_roseta_rectangular al vector de Voigt epsilon x, epsilon y, gamma xy, con gamma ingenieril. Este pasa por tensor_estado_plano con el tipo tension_plana, E y nu al tensor sigma de 3 por 3 en pascales, con sigma z nula. Por último, principales, tau_max y densidad_energia dan sigma 1 mayor o igual que sigma 2 mayor o igual que sigma 3, la tangencial máxima y la energía W en julios por metro cúbico." >}}
 
 Especificación de la práctica: datos y unidades en cada paso, y la función de `FIM.jl` que lo realiza (nombres de ADR-011).
 :::
@@ -941,9 +941,9 @@ Y este es el cálculo de E01 que genera las cifras de este capítulo (`code/juli
 La @fig-f01-voigt-d muestra lo que devuelve `matriz_constitutiva(:tension_plana, E, nu)` para el acero, en el orden de Voigt.
 
 ::: {#fig-f01-voigt-d}
-{{< tikz f01-voigt-d titulo="Ley de Hooke en notación de Voigt con la D del acero" desc="Ecuación matricial: el vector sigma x, sigma y, tau xy es igual a la matriz D de tensión plana del acero, en gigapascales, por el vector epsilon x, epsilon y, gamma xy. Los términos de D salen de los datos del capítulo. El término D 33, recuadrado, es G; la componente gamma xy, también recuadrada, es la distorsión ingenieril, el doble de epsilon xy." >}}
+{{< tikz f01-voigt-d titulo="Ley de Hooke en notación de Voigt con la D del acero" desc="Ecuación matricial: el vector sigma x, sigma y, tau xy es igual a la matriz D de tensión plana del acero, en gigapascales, por el vector epsilon x, epsilon y, gamma xy. Los términos de D salen de los datos del capítulo. El término D 33, recuadrado, es G; la componente gamma xy, también recuadrada, es la distorsión ingenieril, el doble de epsilon xy. Los valores de D están en el pie." >}}
 
-$\boldsymbol\sigma = \mathbf D\boldsymbol\varepsilon$ en notación de Voigt con la $\mathbf D$ de tensión plana del acero (GPa, de `f01.json`). $D_{33} = G$ solo si el vector lleva $\gamma_{xy}$.
+$\boldsymbol\sigma = \mathbf D\boldsymbol\varepsilon$ en notación de Voigt con la $\mathbf D$ de tensión plana del acero (`f01.json`): $D_{11} = D_{22} =$ {{< num f01 material.D_tp_11_GPa dec=1 unidad=GPa >}}, $D_{12} =$ {{< num f01 material.D_tp_12_GPa dec=1 unidad=GPa >}} y $D_{33} =$ {{< num f01 material.D_tp_33_GPa dec=1 unidad=GPa >}}. $D_{33} = G$ solo si el vector lleva $\gamma_{xy}$.
 :::
 
 ::: {#f01-jl-d11 .ejercicio tipo="numerico" nivel="1" clase="si" duracion="3" fuente="f01 material.D_tp_11_GPa" tolrel="0.001" unidad="GPa"}
@@ -977,12 +977,12 @@ Un código que «da números» no está verificado. Los tests de `FIM.jl` (`code
 Tolerancias justificadas en la cabecera de cada fichero de pruebas (relativas de $10^{-12}$ para fórmulas directas, de $10^{-8}$ para la cúbica cerca de raíces dobles).
 :::
 
-La @fig-f01-test-cortante muestra por qué un test de cortante puro, $\tau = G\gamma$, detecta el error más frecuente al programar $\mathbf D$.
+La @fig-f01-test-cortante muestra por qué un test de la relación $\tau_{xy} = G\gamma_{xy}$ detecta el error más frecuente al programar $\mathbf D$.
 
 ::: {#fig-f01-test-cortante}
-{{< tikz f01-test-cortante titulo="Un test de cortante puro detecta el error del factor 2" desc="Diagrama de tau xy en megapascales frente a gamma xy en microdeformaciones. Recta continua: tau igual a G gamma, con la pendiente G del acero. Recta discontinua: tau igual a G epsilon xy, el resultado erróneo de pasar epsilon xy en lugar de gamma xy, con la mitad de pendiente. En el gamma del punto de E01, el punto relleno sobre la recta correcta marca la tau de referencia y el punto hueco sobre la recta errónea, la mitad." >}}
+{{< tikz f01-test-cortante titulo="El test τ = Gγ detecta el error del factor 2" desc="Diagrama de tau xy en megapascales frente a gamma xy en microdeformaciones. Recta continua: tau igual a G gamma, con la pendiente G del acero. Recta discontinua: tau igual a G epsilon xy, el resultado erróneo de pasar epsilon xy en lugar de gamma xy, con la mitad de pendiente. En el gamma del punto de E01, el punto relleno sobre la recta correcta marca la tau de referencia y el punto hueco sobre la recta errónea, la mitad." >}}
 
-Test de cortante puro con el punto de E01 (cifras de `f01.json`): la implementación con $\varepsilon_{xy}$ en lugar de $\gamma_{xy}$ da justo la mitad, y el test lo detecta.
+$\tau_{xy} = G\gamma_{xy}$ comprobado con el $\gamma_{xy}$ de E01, {{< num f01 e01.gamma_xy_me dec=0 >}}&nbsp;με (el punto no es de cortante puro, pero en un material isótropo $\tau_{xy}$ solo depende de $\gamma_{xy}$). Con $G =$ {{< num f01 material.G_GPa dec=1 unidad=GPa >}}, la referencia es $\tau_{xy} =$ {{< num f01 e01.tau_xy_MPa dec=1 unidad=MPa >}}; la implementación con $\varepsilon_{xy}$ en lugar de $\gamma_{xy}$ da justo la mitad, y el test lo detecta.
 :::
 
 ::: {#f01-jl-error .ejercicio tipo="error" nivel="3" clase="si" duracion="4" respuesta="3"}
@@ -1006,19 +1006,19 @@ Paso 3: incoherencia entre la matriz (diseñada para $\gamma$) y el vector (con 
 
 ### 6.4 · Registro del uso de IA
 
-Si usas un asistente de IA, registra en la sección E01 del informe: el **prompt razonado** (con la especificación y el convenio), qué parte del código propuso, qué **tests** escribiste tú para verificarlo y qué errores detectaste. La IA no sustituye la verificación: un código generado que no pasa los tests independientes no se entrega. La @fig-f01-ciclo-ia separa los pasos en los que puede ayudar la IA de los que son siempre tuyos.
+Si usas un asistente de IA, registra en la sección E01 del informe: el **prompt razonado** (con la especificación y el convenio), qué parte del código propuso, qué **tests** escribiste tú para verificarlo y qué errores detectaste. La IA no sustituye la verificación: un código generado que no pasa los tests independientes no se entrega. La @fig-f01-ciclo-ia muestra el reparto en F01: la IA puede proponer la plantilla y el código; el prompt, los tests de referencia y la interpretación los haces tú.
 
 ::: {#fig-f01-ciclo-ia}
-{{< tikz f01-ciclo-ia titulo="Laboratorio con IA: qué pasos son siempre tuyos" desc="Ocho pasos en dos columnas unidos por flechas: 1 especificación, 2 predicción, 3 prompt razonado, 4 plantilla y código, 5 tests independientes, 6 depuración, 7 interpretación, 8 registro del uso de IA. Los pasos 3 y 4, en caja discontinua, son aquellos en los que puede ayudar un asistente; los demás, en caja continua, son siempre del estudiante. Una flecha discontinua vuelve de la depuración al código cuando un test falla." >}}
+{{< tikz f01-ciclo-ia titulo="Laboratorio con IA: qué propone la IA y qué haces tú" desc="Ocho pasos en dos columnas unidos por flechas: 1 especificación, 2 predicción, 3 prompt razonado, 4 plantilla y código, 5 tests independientes, 6 depuración, 7 interpretación, 8 registro del uso de IA. Solo el paso 4, en caja discontinua, es aquel en el que la IA puede proponer y el estudiante revisa; los demás, en caja continua, los hace el estudiante, incluido el prompt. Una flecha discontinua vuelve de la depuración al código; la leyenda indica que se recorre si falla un test." >}}
 
-Secuencia de cada laboratorio con IA (AGENTS.md): el asistente puede intervenir en el prompt y el código, nunca en la especificación, la predicción, los tests independientes ni la interpretación.
+Secuencia de cada laboratorio con IA y reparto en F01: el asistente puede proponer la plantilla y el código, que revisas tú; la especificación, la predicción, el prompt, los tests de referencia, la depuración, la interpretación y el registro son tuyos.
 :::
 
 ::: {#f01-ia .ejercicio tipo="reflexion" nivel="2" clase="si" duracion="2"}
 Escribe el prompt que darías a un asistente para obtener `matriz_constitutiva`. ¿Qué tres datos del convenio tienes que incluir para que el resultado sea comprobable?
 
 ::: solucion
-Como mínimo: (1) el **orden de Voigt** y que la distorsión es **ingenieril** ($\gamma = 2\varepsilon_{xy}$); (2) las **unidades** (SI, Pa) y el orden de los argumentos `(tipo, E, nu)`; (3) las **hipótesis** de cada tipo ($\sigma_z = 0$ o $\varepsilon_z = 0$) y el comportamiento ante datos no válidos ($\nu \geq 1/2$). Y pedir tests con referencias independientes, no solo el código.
+Como mínimo: (1) el **orden de Voigt** y que la distorsión es **ingenieril** ($\gamma = 2\varepsilon_{xy}$); (2) las **unidades** (SI, Pa) y el orden de los argumentos `(tipo, E, nu)`; (3) las **hipótesis** de cada tipo ($\sigma_z = 0$ o $\varepsilon_z = 0$) y el comportamiento ante datos no válidos ($\nu \geq 1/2$). Y no aceptar código sin tests: las referencias independientes (formas cerradas, casos físicos) las fijas y las compruebas tú, aunque el asistente proponga tests.
 :::
 :::
 
@@ -1041,15 +1041,15 @@ Como mínimo: (1) el **orden de Voigt** y que la distorsión es **ingenieril** (
 
 ::: {.resolucion titulo="Tarea 1: comprueba tu resultado (ábrelo después de resolverla)"}
 ::: {#fig-f01-trabajo-flexion}
-{{< tikz f01-trabajo-flexion titulo="Tarea 1: malla deformada por el campo de la tarea" desc="Malla rectangular, en discontinuo antes de deformarse, con ejes x a la derecha e y hacia arriba. Después de aplicar el campo de la tarea 1 con k positivo y desplazamientos exagerados, las fibras horizontales se curvan como arcos, con la de arriba más larga y la de abajo más corta, mientras que las líneas verticales siguen rectas y giran: las secciones planas siguen planas." >}}
+{{< tikz f01-trabajo-flexion titulo="Tarea 1: malla deformada por el campo de la tarea" desc="Malla rectangular, en discontinuo antes de deformarse, con ejes x a la derecha e y hacia arriba. Después de aplicar el campo de la tarea 1 con k positivo y desplazamientos exagerados, las fibras horizontales se curvan como arcos con los extremos hacia abajo (concavidad hacia abajo), con la de arriba más larga y la de abajo más corta, mientras que las líneas verticales siguen rectas y giran: las secciones planas siguen planas." >}}
 
-Tarea 1: el campo deforma la malla como una viga en flexión pura: las secciones siguen planas y las fibras se curvan ($k > 0$ alarga la fibra superior; $\nu$ del acero de `f01.json`). Compáralo con tus deformaciones y tensiones.
+Tarea 1: el campo deforma la malla como una viga en flexión pura: las secciones siguen planas y las fibras se curvan. Con $k > 0$ se alarga la fibra superior, así que el flector es **negativo** según ADR-010 (tracciona la fibra superior). El término $\nu y^2$ ($\nu$ del acero de `f01.json`) no se aprecia a esta escala. Compáralo con tus deformaciones y tensiones.
 :::
 :::
 
 Criterio de calidad del informe: cada número sale de código ejecutado (no tecleado), cada valor lleva su clase de dato, cada resultado tiene al menos una verificación independiente y las hipótesis están declaradas.
 
-## 08 · Autoevaluación {.sin-figura motivo="Preguntas breves de repaso: cada solución remite al apartado y a su figura"}
+## 08 · Autoevaluación {.sin-figura motivo="Preguntas breves de repaso que remiten al apartado correspondiente"}
 
 Al final de la sesión (≈ 9 min, sin nota, intentos ilimitados). Si fallas alguna, la solución indica el apartado que conviene repasar.
 
@@ -1063,7 +1063,7 @@ Al final de la sesión (≈ 9 min, sin nota, intentos ilimitados). Si fallas alg
 
 {{< pregunta f01-a05 >}}
 
-## 09 · Para profundizar {.sin-figura motivo="Lecturas voluntarias de historia y ampliación, sin conceptos nuevos que dibujar"}
+## 09 · Para profundizar {.sin-figura motivo="Contenido voluntario, fuera de la carga del capítulo"}
 
 ::: {.profundizar titulo="De Hooke a Navier, Cauchy y Lamé: nacimiento de la elasticidad"}
 Contenido voluntario; no computa en la carga.

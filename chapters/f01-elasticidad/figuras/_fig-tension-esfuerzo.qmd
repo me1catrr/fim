@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f01-tension-esfuerzo" viewBox="0 0 400 262">
   <title>Tensiones en una sección y esfuerzos resultantes</title>
-  <desc>Dos vistas de la misma porción de una pieza, cortada por una sección de normal exterior +x̄, con x̄ a la derecha e ȳ hacia arriba. A la izquierda, las tensiones normales σ en varios puntos de la sección: varían linealmente con la altura, comprimen arriba (flechas hacia la cara) y traccionan abajo (flechas hacia fuera). Las tangenciales τ no se dibujan. A la derecha, sus resultantes en la sección, dibujadas en su sentido positivo (ADR-010): el axil N hacia +x̄ (tracción), el cortante V hacia +ȳ en la cara de normal +x̄ y el flector M antihorario, que tracciona la fibra inferior. Una tensión es fuerza por unidad de superficie en un punto y un plano; un esfuerzo es la resultante sobre toda la sección.</desc>
+  <desc>Dos vistas de la misma porción de una pieza, cortada por una sección de normal exterior +x̄, con x̄ a la derecha e ȳ hacia arriba. A la izquierda, las tensiones normales σ en varios puntos de la sección: varían linealmente con la altura, comprimen arriba (flechas hacia la cara) y traccionan abajo (flechas hacia fuera). Las tangenciales τ no se dibujan. A la derecha, sus resultantes en la sección, dibujadas en su sentido positivo (ADR-010): el axil N hacia +x̄ (tracción), sobre el eje de la pieza, el cortante V hacia +ȳ, apoyado en la cara de normal +x̄, y el flector M antihorario, que tracciona la fibra inferior. Una tensión es fuerza por unidad de superficie en un punto y un plano; un esfuerzo es la resultante sobre toda la sección.</desc>
   <!-- tensiones -->
   <rect class="fim-fig-cuerpo" x="20" y="70" width="130" height="100"/>
   <path class="fim-fig-esfuerzo" d="M172,75 H153" marker-end="url(#fim-m-esfuerzo)"/>
@@ -21,10 +21,10 @@
   <!-- esfuerzos -->
   <rect class="fim-fig-cuerpo" x="240" y="70" width="90" height="100"/>
   <use href="#fim-s-momento" class="fim-fig-esfuerzo" transform="translate(330,120)"/>
-  <path class="fim-fig-esfuerzo" d="M332,150 H386" marker-end="url(#fim-m-esfuerzo)"/>
-  <path class="fim-fig-esfuerzo" d="M366,138 V84" marker-end="url(#fim-m-esfuerzo)"/>
-  <text class="fim-fig-esfuerzo fim-fig-mat" x="380" y="142">N</text>
-  <text class="fim-fig-esfuerzo fim-fig-mat" x="374" y="94">V</text>
+  <path class="fim-fig-esfuerzo" d="M332,120 H388" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M338,166 V76" marker-end="url(#fim-m-esfuerzo)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="374" y="110">N</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="346" y="80">V</text>
   <text class="fim-fig-esfuerzo fim-fig-mat" x="300" y="94">M</text>
   <text x="295" y="202" text-anchor="middle">esfuerzos N, V, M</text>
   <text class="fim-fig-tenue" x="295" y="226" text-anchor="middle">(resultantes)</text>

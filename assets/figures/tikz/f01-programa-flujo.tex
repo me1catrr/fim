@@ -2,14 +2,14 @@
 % funciones de FIM.jl (nombres de ADR-011), con las unidades de cada paso.
 % Código original de FIM (código MIT; figura CC BY-SA 4.0). Diagrama
 % matemático (familia TikZ, ADR-014): los datos en cajas; las funciones, en
-% monoespaciada sobre las flechas.
+% monoespaciada junto a las flechas.
 \documentclass[12pt,border=2pt]{standalone}
 \usepackage{fim}
 \begin{document}
 \begin{tikzpicture}[
   dato/.style={cuerpo, rounded corners=3pt, align=center, minimum width=5.2cm, inner sep=4pt},
   paso/.style={trazo, -{Stealth[length=3mm,width=2.4mm]}},
-  fn/.style={anchor=west, font=\ttfamily, text=fimesfuerzo}]
+  fn/.style={anchor=west, font=\ttfamily, text=fimtexto}]
 \node[dato, anchor=west] (g) at (0,0) {$\varepsilon_a,\ \varepsilon_b,\ \varepsilon_c$ (SIN, adimensionales)};
 \node[dato, anchor=west] (p) at (0,-1.9) {$[\varepsilon_x,\ \varepsilon_y,\ \gamma_{xy}]$ (Voigt, $\gamma$ ingenieril)};
 \node[dato, anchor=west] (s) at (0,-3.8) {$\boldsymbol\sigma$ 3\,$\times$\,3 (Pa), $\sigma_z = 0$};
