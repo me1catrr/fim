@@ -65,9 +65,14 @@ function integrar_gauss(g, a, b; n::Integer)
     return j * s
 end
 
+# Coordenada local comprobada: x̄ ∈ [0, L] salvo un margen de redondeo
+# relativo de 8·eps (pasar la coordenada global en lugar de la local es un
+# error frecuente y extrapolaría sin avisar; H6 de la revisión de N4).
 function _abscisa(x, L)
     L = _positivo("L", L)
     isfinite(x) || throw(ArgumentError("x̄ debe ser finita"))
+    -8eps() * L <= x <= L * (1 + 8eps()) ||
+        throw(ArgumentError("x̄ = $x fuera del elemento [0, L] con L = $L: las funciones de forma reciben la coordenada LOCAL (use x -> f(x0 + x) para una función de la coordenada global)"))
     return Float64(x), L
 end
 

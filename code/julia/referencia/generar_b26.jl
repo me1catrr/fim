@@ -17,10 +17,11 @@ include(joinpath(pkgdir(FIM), "ejemplos", "integracion.jl"))
 
 d = DATOS_B26
 c, se, ref = comprobar_b26(; d...)
-bloque(s) = (n_el = s.n_el, h = s.h, u_h = s.valor, error = s.error, U_h = s.U_h, kappa = s.kappa,
-             pendiente = pendiente_convergencia(s.h, abs.(s.error))[1])
+bloque(s) = (a = _sub(s, ASINTOTICA_B26);
+             (n_el = s.n_el, h = s.h, u_h = s.valor, error = s.error, U_h = s.U_h, kappa = s.kappa,
+              rama_asintotica = ASINTOTICA_B26, pendiente = pendiente_convergencia(a.h, abs.(a.error))[1]))
 κ = maximum(maximum(s.kappa) for s in se)
-amp = amplificacion_errores(collect(se), fill(ref.u_L, 3))
+amp = amplificacion_errores(collect(se), fill(ref.u_L, 3))   # ref/mín|error| (malla más fina; H1)
 destino = escribir_benchmark("b26", "Barra de sección variable A(x) = A₀(1 − c x/L) (B-26)";
     hipotesis = HIPOTESIS_N4,
     modelo = (geometria = "barra en el eje X₂D, empotrada en x = 0, carga P de tracción en x = L",

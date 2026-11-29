@@ -22,7 +22,7 @@ bloque(s) = (a = _sub(s, ASINTOTICA_B27);
              (n_el = s.n_el, h = s.h, delta_h = s.valor, error = s.error, U_h = s.U_h, kappa = s.kappa,
               rama_asintotica = ASINTOTICA_B27, pendiente = pendiente_convergencia(a.h, abs.(a.error))[1]))
 κ = maximum(maximum(s.kappa) for s in se)
-amp = amplificacion_errores(collect(se), fill(ref.delta, 3))
+amp = amplificacion_errores(collect(se), fill(ref.delta, 3))   # ref/mín|error| (malla más fina; H1)
 destino = escribir_benchmark("b27", "Voladizo de canto variable, I(x) = I₀(1 − c x/L)³ (B-27, sintético)";
     hipotesis = vcat(HIPOTESIS_N4, ["sección rectangular de ancho constante y canto lineal: A ∝ (1 − c x/L), I ∝ (1 − c x/L)³"]),
     modelo = (geometria = "voladizo en el eje X₂D, empotrado en x = 0, carga P según −Y en x = L",

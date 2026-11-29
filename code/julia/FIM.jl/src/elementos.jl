@@ -306,8 +306,11 @@ f̄e = ∫₀ᴸ [N; H]ᵀ q(x̄) dx̄ con funciones lineales (axil) y de Hermit
 integrando (forma × carga) es un polinomio de grado ≤ 2·n_gauss − 1:
 Hermite (cúbica) × carga lineal = grado 4, n_gauss ≥ 3. Con cargas número
 se usa la expresión cerrada (y `n_gauss` no interviene). Con cargas que son
-función solo se obtienen valores nodales: `esfuerzos_viga2d` no admite
-cargas que son función (contrato N4 §7).
+función, FIM.jl da solo **desplazamientos nodales** (y reacciones):
+`esfuerzos_viga2d` no admite esas cargas (contrato N4 §7). Los esfuerzos
+en los extremos de un elemento pueden obtenerse como acciones nodales
+K̄ū − f̄ (en ejes locales). No llame a `esfuerzos_*` omitiendo la carga: sin
+la solución particular, M y V salen erróneos incluso en los nudos.
 
 Correspondencia con CALFEM: `fe` de `beam2e(ex, ey, ep, eq)` (ADR-011).
 """
@@ -318,6 +321,9 @@ function cargas_nodales_equivalentes_viga2d(ex, ey; qx = 0.0, qy = 0.0, n_gauss:
         (isfinite(px) && isfinite(py)) || throw(ArgumentError("qx y qy deben ser finitas"))
         fl = [px * L / 2, py * L / 2, py * L^2 / 12, px * L / 2, py * L / 2, -py * L^2 / 12]
         return transpose(transformacion_viga2d(ex, ey)) * fl
+    end
+    for (nombre, q) in (("qx", qx), ("qy", qy))           # la que sea número, también finita (H12)
+        q isa Real && !isfinite(q) && throw(ArgumentError("$nombre debe ser finita"))
     end
     cx(x) = qx isa Real ? Float64(qx) : _carga("qx", qx, x)
     cy(x) = qy isa Real ? Float64(qy) : _carga("qy", qy, x)

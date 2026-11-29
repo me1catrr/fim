@@ -22,14 +22,18 @@ const AI = AnaliticaIntegracion
             for k in 0:2n-1                                                 # exacta hasta grado 2n − 1
                 @test isapprox(sum(w .* ξ .^ k), AI.monomio(k); atol = tol, rtol = tol)
             end
-            # Grado 2n: NO es exacta (el test discrimina). El error es positivo
-            # (la cuadratura de Gauss subestima ∫ξ^(2n)) y muy por encima de tol.
-            @test AI.monomio(2n) - sum(w .* ξ .^ (2n)) > 1e3 * tol
+            # Grado 2n: NO es exacta, y el error es el conocido en forma cerrada
+            # (resto de Gauss, convenio exacta − cuadratura > 0; H5).
+            @test isapprox(AI.monomio(2n) - sum(w .* ξ .^ (2n)), AI.error_gauss_monomio(n); atol = tol)
+            @test AI.error_gauss_monomio(n) > 1e3 * tol
         end
-        # integrar_gauss: cambio de variable a [a, b] y valores matriciales.
+        # integrar_gauss: cambio de variable a [a, b] (con jacobiano ≠ 1, H4)
+        # y valores matriciales.
         @test isapprox(integrar_gauss(x -> 3x^2 + 1, 1.0, 3.0; n = 2), 28.0; rtol = tol)       # ∫₁³ = 26 + 2
-        M = integrar_gauss(x -> [1.0 x; x x^2], 0.0, 2.0; n = 2)
-        @test isapprox(M, [2.0 2.0; 2.0 8 / 3]; rtol = tol)
+        @test isapprox(integrar_gauss(x -> 3x^2 + 1, 0.2, 1.9; n = 2), (1.9^3 + 1.9) - (0.2^3 + 0.2); rtol = tol)
+        @test isapprox(integrar_gauss(x -> x^5, 0.0, 1.7; n = 3), 1.7^6 / 6; rtol = tol)
+        M = integrar_gauss(x -> [1.0 x; x x^2], 0.0, 1.7; n = 2)
+        @test isapprox(M, [1.7 1.7^2/2; 1.7^2/2 1.7^3/3]; rtol = tol)
         @test_throws ArgumentError puntos_gauss_legendre(0)
         @test_throws ArgumentError puntos_gauss_legendre(6)
         @test_throws ArgumentError integrar_gauss(x -> x, 0.0, Inf; n = 2)
@@ -47,36 +51,45 @@ const AI = AnaliticaIntegracion
         # Hermite: valores y pendientes nodales.
         H0, HL = funciones_forma_hermite(0.0, L), funciones_forma_hermite(L, L)
         @test H0 == [1.0 0.0 0.0 0.0] && isapprox(HL, [0.0 0.0 1.0 0.0]; atol = tol * L)
-        # Pendientes nodales por diferencias centradas de orden 2 (error O(δ²)).
-        δ = 1e-5
-        dH(x) = (funciones_forma_hermite(x + δ, L) .- funciones_forma_hermite(x - δ, L)) ./ 2δ
-        @test isapprox(dH(δ), [0 1 0 0]; atol = 1e-4) && isapprox(dH(L - δ), [0 0 0 1]; atol = 1e-4)
+        # Pendientes nodales con la derivada escrita a mano en el test (H7):
+        # dH/dx̄ = [(−6s + 6s²)/L, 1 − 4s + 3s², (6s − 6s²)/L, −2s + 3s²]; en los
+        # nudos, [0 1 0 0] y [0 0 0 1] exactos. Y la curvatura que da FIM debe
+        # ser la derivada de esa expresión: se compara con una diferencia
+        # centrada de dH, exacta para un polinomio de grado 2 salvo redondeo
+        # (≈ 2·eps·máx|dH|/δ, con δ = 10⁻⁴ y |dH| ≤ 1,5: ≈ 10⁻¹¹; tol 10⁻⁹).
+        dH(x) = (s = x / L; [(-6s + 6s^2) / L 1 - 4s + 3s^2 (6s - 6s^2) / L -2s + 3s^2])
+        @test dH(0.0) == [0 1 0 0] && dH(L) == [0 0 0 1]
+        @test all(abs.((funciones_forma_hermite(1e-6, L) .- H0) ./ 1e-6 .- dH(0.0)) .<= 1e-5)  # O(δ): 3δ/L·máx
+        for x in (0.2, 0.8, 1.5)
+            d2 = (dH(x + 1e-4) .- dH(x - 1e-4)) ./ 2e-4
+            @test all(abs.(d2 .- curvatura_forma_hermite(x, L)) .<= 1e-9 .* max.(1, abs.(curvatura_forma_hermite(x, L))))
+        end
         for x in (0.0, 0.4, 1.1, L)
             H = funciones_forma_hermite(x, L)
             @test isapprox(H[1] + H[3], 1; atol = tol)                      # traslación rígida
             @test isapprox(L * H[3] + H[2] + H[4], x; atol = tol * L)        # giro rígido: v = x, φ = 1
-            # Curvatura: segunda derivada de H (diferencias centradas).
-            if 0.01 < x < L - 0.01
-                d2 = (funciones_forma_hermite(x + 1e-4, L) .- 2funciones_forma_hermite(x, L) .+
-                      funciones_forma_hermite(x - 1e-4, L)) ./ 1e-8
-                @test isapprox(d2, curvatura_forma_hermite(x, L); atol = 1e-5)
-            end
         end
         # Modos rígidos en el núcleo de las rigideces integradas (sección variable).
         Kb = rigidez_local_barra2d_integrada(2e11, x -> 1e-3 * (1 + x), L)
         @test norm(Kb * [1.0, 0.0, 1.0, 0.0]) <= 64eps() * opnorm(Kb)
         Kv = rigidez_local_viga2d_integrada(2e11, x -> 1e-3 * (1 + x), x -> 1e-6 * (1 + x)^3, L)
+        # Tolerancia de los modos rígidos: K·m es una suma de 6 productos con
+        # entradas de magnitudes muy distintas (EA/L frente a EI/L³); el
+        # redondeo de la integración (3 puntos, sumas de 3 términos) y del
+        # producto es ≲ 6·3·eps·|K||m|, acotado por 10³·eps·‖K‖·‖m‖ (H8).
         for m in ([1.0, 0, 0, 1.0, 0, 0], [0, 1.0, 0, 0, 1.0, 0], [0, 0, 1.0, 0, L, 1.0])
             @test norm(Kv * m) <= 1e3 * eps() * opnorm(Kv) * norm(m)
         end
         @test rank(Kv) == 3 && Kv == transpose(Kv)
         @test_throws ArgumentError funciones_forma_hermite(0.1, 0.0)
+        @test_throws ArgumentError funciones_forma_barra(L + 0.01, L)            # fuera de [0, L] (H6)
+        @test_throws ArgumentError curvatura_forma_hermite(-0.01, L)
         @test_throws ArgumentError rigidez_local_barra2d_integrada(2e11, x -> -1.0, L)
         @test_throws ArgumentError rigidez_local_viga2d_integrada(2e11, 1e-3, "no", L)
     end
 
     @testset "G-3 · K y f integrados frente a N2 (CI) y carga triangular (VI)" begin
-        E, A, I, L = 2.1e11, 4e-3, 2e-5, 2.0
+        E, A, I, L = 2.1e11, 4e-3, 2e-5, 1.7                       # L ≠ 2: jacobiano ≠ 1 (H4)
         tol = 64eps()
         # Consistencia interna con N2 (sección y carga constantes), con atol
         # escalado por componente: 64·eps·√(K_ii K_jj) (contrato §5).
@@ -102,9 +115,11 @@ const AI = AnaliticaIntegracion
         f2 = cargas_nodales_equivalentes_viga2d(ex, ey; qy = x -> q0 * x / L, n_gauss = 2)
         escT = q0 .* [L, L^2, L, L^2]
         @test all(abs.(f3[[2, 3, 5, 6]] .- ref) .<= tol .* escT) && f3[[1, 4]] == [0.0, 0.0]
-        @test any(abs.(f2[[2, 3, 5, 6]] .- ref) .> 1e6 .* tol .* escT)
+        # Con 2 puntos, el error conocido en forma cerrada (H5).
+        @test all(abs.((f2[[2, 3, 5, 6]] .- ref) .- AI.triangular_hermite_error_2puntos(q0, L)) .<= tol .* escT)
         # En un elemento inclinado, la resultante de una carga transversal
-        # lineal es su integral (q₀L/2) en la dirección ȳ.
+        # lineal es su integral (q₀L/2) en la dirección ȳ. Tolerancia: 6
+        # sumas de 3 términos más el giro (≲ 20·eps·q₀L), con margen 10³·eps.
         β = 0.6; exi, eyi = [0.0, L * cos(β)], [0.0, L * sin(β)]
         fg = cargas_nodales_equivalentes_viga2d(exi, eyi; qy = x -> q0 * x / L)
         @test isapprox([fg[1] + fg[4], fg[2] + fg[5]], q0 * L / 2 .* [-sin(β), cos(β)]; atol = 1e3eps() * q0 * L)
@@ -112,6 +127,7 @@ const AI = AnaliticaIntegracion
         @test_throws ArgumentError esfuerzos_viga2d(ex, ey, zeros(6); E, A, I, qy = x -> 1.0)
         @test_throws ArgumentError esfuerzos_barra2d(ex, ey, zeros(4); E, A, qx = x -> 1.0, n = 3)
         @test_throws ArgumentError cargas_nodales_equivalentes_viga2d(ex, ey; qy = x -> NaN)
+        @test_throws ArgumentError cargas_nodales_equivalentes_viga2d(ex, ey; qx = Inf, qy = x -> 1.0)   # H12
     end
 
     @testset "energia_deformacion y pendiente_convergencia" begin
@@ -146,6 +162,8 @@ const AI = AnaliticaIntegracion
         c, se, ref = comprobar_b26(; DATOS_B26...)
         @test sin_fallos(c) == String[]
         # Analítica frente a la integral ∫ P/(E A) por Simpson (independiente).
+        # Error de Simpson ≤ L h⁴ máx|g⁽⁴⁾|/180; con m = 2000 y c = 0,5,
+        # g⁽⁴⁾ ≤ 24 (c/L)⁴ g/(1 − c)⁴ ⇒ error relativo ≲ 10⁻¹⁴: rtol = 10⁻¹².
         d = DATOS_B26
         m = 2000; hs = d.L / m
         g(x) = d.P / (d.E * d.A0 * (1 - d.c * x / d.L))
@@ -161,6 +179,7 @@ const AI = AnaliticaIntegracion
         @test sin_fallos(c) == String[]
         d = DATOS_B27
         # Analítica frente a Simpson (independiente) y límite c → 0 (serie).
+        # Simpson con m = 4000: error relativo ≲ 10⁻¹³ con estos datos; rtol 10⁻¹².
         m = 4000; hs = d.L / m
         g(x) = d.P * (d.L - x)^2 / (d.E * d.I0 * (1 - d.c * x / d.L)^3)
         S = hs / 3 * (g(0.0) + g(d.L) + sum((isodd(k) ? 4 : 2) * g(k * hs) for k in 1:m-1))

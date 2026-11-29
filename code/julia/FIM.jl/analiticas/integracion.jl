@@ -10,11 +10,29 @@ module AnaliticaIntegracion
 monomio(k) = iseven(k) ? 2 / (k + 1) : 0.0
 
 """
+Error de la cuadratura de Gauss–Legendre de n puntos para ξ^(2n), con el
+convenio exacta − cuadratura (positivo): por la fórmula del resto,
+E_n = 2^(2n+1) (n!)⁴ / ((2n + 1) ((2n)!)³) · f^(2n), con f^(2n) = (2n)!:
+
+    E_n = 2^(2n+1) (n!)⁴ / ((2n + 1) ((2n)!)²)   (2/3, 8/45, … para n = 1, 2).
+"""
+error_gauss_monomio(n) = 2.0^(2n + 1) * factorial(n)^4 / ((2n + 1) * Float64(factorial(2n))^2)
+
+"""
 Cargas nodales equivalentes locales de una viga con carga triangular
 q(x̄) = q₀ x̄/L según +ȳ (G-3), en (v̄_i, φ_i, v̄_j, φ_j), por integración
 exacta de Hermite × carga: q₀L·(3/20, L/30, 7/20, −L/20).
 """
 triangular_hermite(q0, L) = q0 * L .* [3 / 20, L / 30, 7 / 20, -L / 20]
+
+"""
+Error conocido de la carga triangular con 2 puntos de Gauss (G-3, H5 de la
+revisión): f₂ − f = q₀L·(−1/90, −L/180, 1/90, −L/180). El integrando
+(Hermite cúbica × carga lineal) es de grado 4 y la regla de 2 puntos solo
+integra exactamente hasta grado 3; el error es el resto de Gauss aplicado al
+término de grado 4 de cada H_i·s (coeficientes 2, 1, −2, 1 en s⁴, por L).
+"""
+triangular_hermite_error_2puntos(q0, L) = q0 * L .* [-1 / 90, -L / 180, 1 / 90, -L / 180]
 
 """
     b17(; L, E, A, q0, x) -> (u, U, N)
