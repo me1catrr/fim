@@ -44,6 +44,7 @@ normas comunes, la propiedad de ficheros y las directivas de la oleada 1
 | **F02 · Modelos estructurales y métodos energéticos** | `feat/f02-energia` | Teoría, métodos energéticos y comparación de métodos | Los números de E02 y de las tareas 3 y 4 de E00 necesitan N3 y datos de perfiles con fuente verificada. Hasta entonces, en forma simbólica |
 | **F05 · Preparación** | `prep/f05-guion` | Guion conceptual, criterios de E05, figuras previstas y dependencias (`chapters/f05-proyecto/guion.md`, que no se publica) | El desarrollo completo espera a F02–F04 y a N4 |
 | **Núcleo** (sesión existente) | Una por hito | N2c (#18) → N2d (B-07 y B-24 con los datos del #26) → **N3**: `geometria_colector`, propiedades de secciones, masas y centro de gravedad, empezando por un registro D-xx de catálogo de perfiles verificado | — |
+| **Núcleo · N4** (integración numérica y convergencia) | Propia, tras N3 | **Pendiente de autorización del profesor.** Contrato propuesto en `contrato-n4.md`: Gauss–Legendre, funciones de forma, K̄ y f̄ integrados (con sección y carga variables), energía y pendiente de convergencia; benchmarks G-1 a G-3, B-17, B-26 (barra de sección variable) y B-27 (voladizo de canto variable, sujeto a la decisión D2 de F05; parámetros SIN) | Autorización expresa; conviene que N3 esté fusionado |
 | **Visual** (sesión existente) | — | Peticiones de símbolos y patrones de las tres líneas | — |
 
 ## 3. Propiedad de ficheros
