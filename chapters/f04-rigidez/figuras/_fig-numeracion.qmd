@@ -1,0 +1,29 @@
+::: {#fig-f04-numeracion}
+```{=html}
+<svg class="fim-fig" id="svg-f04-numeracion" viewBox="0 0 400 270" data-niveles="tecnica">
+  <title>Grados de libertad de un nudo de pórtico y su numeración</title>
+  <desc>Un nudo n de un pórtico plano al que llegan tres barras. Del nudo salen sus tres grados de libertad: u X hacia la derecha, u Y hacia arriba y el giro φ antihorario. Vista técnica: con tres gdl por nudo numerados nudo a nudo, u X es el gdl 3n − 2, u Y el 3n − 1 y φ el 3n; por ejemplo, el nudo 4 tiene los gdl 10, 11 y 12.</desc>
+  <path class="fim-fig-trazo" d="M40,190 L150,150" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M150,150 L260,110" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M150,150 L150,250" style="stroke-width:6"/>
+  <circle class="fim-fig-punto" cx="150" cy="150" r="6"/>
+  <path class="fim-fig-desplazamiento" d="M160,150 H220" marker-end="url(#fim-m-desplazamiento)"/>
+  <path class="fim-fig-desplazamiento" d="M150,140 V80" marker-end="url(#fim-m-desplazamiento)"/>
+  <use href="#fim-s-momento" class="fim-fig-desplazamiento" transform="translate(150,150)"/>
+  <text x="116" y="184" font-weight="700">n</text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="206" y="178">u<tspan class="fim-fig-sub" dy="5">X</tspan><tspan dy="-5"></tspan>: 3n − 2</text>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="158" y="76">u<tspan class="fim-fig-sub" dy="5">Y</tspan><tspan dy="-5"></tspan>: 3n − 1</text>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="40" y="120">φ: 3n</text>
+    <text x="270" y="200">nudo 4:</text>
+    <text x="270" y="226">gdl 10, 11, 12</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="270" y="200">3 movimientos</text>
+    <text class="fim-fig-tenue" x="270" y="226">por nudo</text>
+  </g>
+</svg>
+```
+
+Todas las barras que concurren en un nudo rígido comparten sus tres movimientos: esa es la compatibilidad que el método impone sin escribirla. Con 3 gdl por nudo, el nudo $n$ tiene los gdl $3n-2$, $3n-1$ y $3n$.
+:::

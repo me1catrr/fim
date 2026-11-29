@@ -1,0 +1,47 @@
+::: {#fig-f04-celosia}
+```{=html}
+<svg class="fim-fig" id="svg-f04-celosia" viewBox="0 0 400 330" data-niveles="tecnica">
+  <title>Celosía de tres barras: nudos, elementos y grados de libertad</title>
+  <desc>Celosía plana con cuatro nudos en las esquinas de un rectángulo algo más ancho que alto. Nudo 1 abajo a la izquierda, nudo 2 arriba a la izquierda, nudo 3 abajo a la derecha y nudo 4 arriba a la derecha. Barra 1 horizontal del nudo 1 al 3; barra 2 vertical del nudo 3 al 4; barra 3 diagonal del nudo 2 al 3. Los nudos 1 y 2 tienen articulaciones fijas a la izquierda y el nudo 4, a la derecha. En el nudo 3, libre, actúa una carga P vertical hacia abajo. Vista técnica: cada nudo n tiene los grados de libertad 2n−1 (u_X) y 2n (u_Y); en el nudo 3 se dibujan u5 hacia la derecha y u6 hacia arriba; los apoyos llevan los gdl 1, 2, 3, 4, 7 y 8.</desc>
+  <path class="fim-fig-trazo" d="M95,250 L335,250" style="stroke-width:5"/>
+  <path class="fim-fig-trazo" d="M335,250 L335,70" style="stroke-width:5"/>
+  <path class="fim-fig-trazo" d="M95,70 L335,250" style="stroke-width:5"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(95,250) rotate(90)"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(95,70) rotate(90)"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(335,70) rotate(-90)"/>
+  <circle class="fim-fig-punto" cx="95" cy="250" r="5"/>
+  <circle class="fim-fig-punto" cx="95" cy="70" r="5"/>
+  <circle class="fim-fig-punto" cx="335" cy="250" r="5"/>
+  <circle class="fim-fig-punto" cx="335" cy="70" r="5"/>
+  <path class="fim-fig-carga" d="M335,260 V312" marker-end="url(#fim-m-carga)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="345" y="306">P</text>
+  <text x="105" y="276" font-weight="700">1</text>
+  <text x="105" y="58" font-weight="700">2</text>
+  <text x="311" y="276" font-weight="700">3</text>
+  <text x="311" y="58" font-weight="700">4</text>
+  <rect class="fim-fig-trazo" x="202" y="263" width="26" height="24" rx="3" fill="none" style="stroke-width:1.5"/>
+  <text x="215" y="281" text-anchor="middle">1</text>
+  <rect class="fim-fig-trazo" x="293" y="149" width="26" height="24" rx="3" fill="none" style="stroke-width:1.5"/>
+  <text x="306" y="167" text-anchor="middle">2</text>
+  <rect class="fim-fig-trazo" x="173" y="161" width="26" height="24" rx="3" fill="none" style="stroke-width:1.5"/>
+  <text x="186" y="179" text-anchor="middle">3</text>
+  <g class="fim-fig-tecnica">
+    <path class="fim-fig-desplazamiento" d="M343,250 H379" marker-end="url(#fim-m-desplazamiento)"/>
+    <path class="fim-fig-desplazamiento" d="M349,244 V206" marker-end="url(#fim-m-desplazamiento)"/>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="361" y="274">u<tspan class="fim-fig-sub" dy="5">5</tspan><tspan dy="-5"></tspan></text>
+    <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="355" y="216">u<tspan class="fim-fig-sub" dy="5">6</tspan><tspan dy="-5"></tspan></text>
+    <text class="fim-fig-tenue" x="22" y="306">gdl 1, 2</text>
+    <text class="fim-fig-tenue" x="22" y="34">gdl 3, 4</text>
+    <text class="fim-fig-tenue" x="300" y="34">gdl 7, 8</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="22" y="306">apoyo</text>
+    <text class="fim-fig-tenue" x="22" y="34">apoyo</text>
+    <text class="fim-fig-tenue" x="300" y="34">apoyo</text>
+    <text class="fim-fig-tenue" x="347" y="236">libre</text>
+  </g>
+</svg>
+```
+
+Celosía del problema resuelto 1 (adaptada de `exs_bar2` de CALFEM). Números en negrita: nudos; en recuadro: elementos. Cada nudo $n$ aporta los gdl $2n-1$ ($u_X$) y $2n$ ($u_Y$): de los 8 gdl, solo $u_5$ y $u_6$ son libres.
+:::

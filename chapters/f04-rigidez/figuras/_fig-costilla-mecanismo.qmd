@@ -1,0 +1,32 @@
+::: {#fig-f04-costilla-mecanismo}
+```{=html}
+<svg class="fim-fig" id="svg-f04-costilla-mecanismo" viewBox="0 0 400 305" data-niveles="tecnica">
+  <title>E04 con k φ = 0: mecanismo de giro alrededor del eje</title>
+  <desc>La costilla en V de E04 con una articulación en O y sin muelle de giro. En discontinuo, la misma costilla girada un ángulo exagerado en sentido antihorario alrededor de O, sin cambiar de forma; una flecha curva en la punta derecha indica el giro. Vista técnica: con k φ = 0 el giro de O es libre y la rigidez reducida es singular, con un modo de mecanismo (sus dimensiones y su rango están en el texto).</desc>
+  <path class="fim-fig-trazo" d="M200,200 L278.7,163.3" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M278.7,163.3 L357.3,126.6" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M200,200 L121.3,163.3" style="stroke-width:6"/>
+  <path class="fim-fig-trazo" d="M121.3,163.3 L42.7,126.6" style="stroke-width:6"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(200,200)"/>
+  <circle class="fim-fig-punto" cx="200" cy="200" r="4.5"/>
+  <circle class="fim-fig-punto" cx="278.7" cy="163.3" r="4.5"/>
+  <circle class="fim-fig-punto" cx="357.3" cy="126.6" r="4.5"/>
+  <circle class="fim-fig-punto" cx="121.3" cy="163.3" r="4.5"/>
+  <circle class="fim-fig-punto" cx="42.7" cy="126.6" r="4.5"/>
+  <path class="fim-fig-deformada" d="M200,200 L271.1,150.2" style="stroke-width:2.6"/>
+  <path class="fim-fig-deformada" d="M271.1,150.2 L342.2,100.4" style="stroke-width:2.6"/>
+  <path class="fim-fig-deformada" d="M200,200 L116.2,177.5" style="stroke-width:2.6"/>
+  <path class="fim-fig-deformada" d="M116.2,177.5 L32.3,155.1" style="stroke-width:2.6"/>
+  <path class="fim-fig-desplazamiento" d="M375.3,136.6 A160,160 0 0 0 360.2,96.4" fill="none" marker-end="url(#fim-m-desplazamiento)"/>
+  <text class="fim-fig-mat fim-fig-halo" x="210" y="256">O</text>
+  <g class="fim-fig-tecnica">
+    <text class="fim-fig-mat" x="200" y="290" text-anchor="middle">k<tspan class="fim-fig-sub" dy="5">φ</tspan><tspan dy="-5"></tspan> = 0: φ libre, K<tspan class="fim-fig-sub" dy="5">LL</tspan><tspan dy="-5"></tspan> singular</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+    <text class="fim-fig-tenue" x="200" y="290" text-anchor="middle">gira sin deformarse</text>
+  </g>
+</svg>
+```
+
+Con $k_\varphi = 0$ la costilla puede girar como un sólido rígido alrededor de $O$: un modo de mecanismo, aunque $K_{ii} > 0$ en todos los gdl libres. Giro exagerado.
+:::

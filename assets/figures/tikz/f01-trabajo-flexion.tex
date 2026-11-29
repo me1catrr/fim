@@ -1,0 +1,28 @@
+% F01 · 07, tarea 1: malla deformada por el campo u_x = k x y,
+% u_y = −(k/2)(x² + ν y²), con ν del acero (data/referencia/f01.json) y un
+% k de dibujo exagerado, positivo (no es un dato). Código original de FIM
+% (código MIT; figura CC BY-SA 4.0). Diagrama (familia TikZ, ADR-014);
+% ejes del punto material x →, y ↑.
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}[x=1.5cm,y=1.5cm]
+\pgfmathsetmacro{\nu}{\fimdato{f01.material.nu}}
+\pgfmathsetmacro{\k}{0.16}   % curvatura de dibujo (exagerada)
+\def\a{2.4}\def\b{0.6}
+% malla sin deformar
+\draw[guia] (-\a,-\b) rectangle (\a,\b);
+% fibras horizontales deformadas
+\foreach \y in {-0.6,-0.3,0,0.3,0.6}{
+  \draw[trazo, domain=-\a:\a, samples=40, variable=\x]
+    plot ({\x + \k*\x*\y}, {\y - \k/2*(\x*\x + \nu*\y*\y)});}
+% secciones deformadas (rectas)
+\foreach \x in {-2.4,-1.2,0,1.2,2.4}{
+  \draw[trazo, domain=-\b:\b, samples=10, variable=\y]
+    plot ({\x + \k*\x*\y}, {\y - \k/2*(\x*\x + \nu*\y*\y)});}
+% ejes
+\draw[eje] (-\a-0.35,-1.45) -- ++(0.6,0) node[right]{$x$};
+\draw[eje] (-\a-0.35,-1.45) -- ++(0,0.6) node[above]{$y$};
+\node[anchor=north west, nota, align=left] at (-1.6,-1.2) {$k > 0$ y desplazamientos exagerados;\\discontinuo: sin deformar};
+\end{tikzpicture}
+\end{document}

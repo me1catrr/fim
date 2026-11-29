@@ -1,0 +1,228 @@
+# Banco de preguntas de F04 · Método directo de rigidez.
+# Contrato: _extensions/fim/README.md (pregunta.lua). Microevaluación formativa:
+# intentos ilimitados (sin `intentos`), retroalimentación en cada opción,
+# solución explicada y cifras desde data/referencia/f04.json (`fuente`).
+# Los enunciados no contienen cifras: los datos se dan en el texto del capítulo
+# con el shortcode `num`, justo antes de cada pregunta.
+# Estado científico: borrador-ia.
+preguntas:
+
+  # ---------------------------------------------------------------------------
+  # Antes de clase · test diagnóstico (autónomo, dentro de los 30 min)
+  # ---------------------------------------------------------------------------
+  - id: f04-d01
+    tipo: numerico
+    nivel: 1
+    duracion: 3
+    enunciado: >-
+      Con los datos de la barra 2 de la celosía dados arriba, calcula su
+      **rigidez axil** $k = EA/L$ en MN/m.
+    fuente: "f04 celosia.k_MN.2"
+    tolrel: 0.01
+    pistas:
+      - "Pasa $A$ a m² ($1\\ \\text{cm}^2 = 10^{-4}\\ \\text{m}^2$) y $E$ a Pa; el resultado sale en N/m. Divide entre $10^6$ para tenerlo en MN/m."
+    diagnosticos:
+      - caso: unidades
+        texto: >-
+          El orden de magnitud no cuadra por un factor $10^{\pm 3}$ o
+          $10^{\pm 6}$: revisa el paso de cm² a m² y de GPa a Pa, y que el
+          resultado se pide en MN/m.
+      - caso: otro
+        texto: >-
+          Comprueba que divides entre la longitud **de la barra 2** y no
+          multiplicas por ella: una barra más larga es más flexible.
+    solucion: >-
+      $k_2 = EA_2/L_2$, la fuerza axil que hay que aplicar para alargar la
+      barra un metro (en régimen lineal). Es el número que aparece en la
+      matriz elemental de la barra.
+
+  - id: f04-d02
+    tipo: opcion
+    nivel: 1
+    duracion: 2
+    enunciado: >-
+      En F03 trabajaste con **flexibilidades** (desplazamiento por unidad de
+      fuerza). Para un muelle de constante $k$, ¿qué relación hay entre su
+      flexibilidad $f$ y su rigidez?
+    opciones:
+      - texto: "$f = 1/k$: una es la inversa de la otra"
+        correcta: true
+        feedback: >-
+          Correcto para un muelle con un extremo fijo. En una estructura,
+          $\mathbf K$ y la matriz de flexibilidad solo son inversas cuando
+          los apoyos impiden todos los movimientos de sólido rígido: lo verás
+          en 3.6.
+      - texto: "$f = k$: son la misma magnitud con distinto nombre"
+        correcta: false
+        feedback: "No: sus unidades son inversas (m/N frente a N/m)."
+      - texto: "$f = -k$, por el signo de la reacción"
+        correcta: false
+        feedback: "El signo no interviene: las dos son positivas en un muelle estable."
+    solucion: >-
+      $f = 1/k$. El método de flexibilidad (F03) toma como incógnitas
+      fuerzas; el de rigidez (F04), desplazamientos.
+
+  - id: f04-d03
+    tipo: opcion
+    nivel: 2
+    duracion: 3
+    enunciado: >-
+      En la celosía de la figura, el nudo 3 es el único libre y le llegan
+      **tres** barras articuladas. ¿Puedes obtener los tres axiles solo con
+      el equilibrio del nudo 3?
+    opciones:
+      - texto: "Sí: con el equilibrio de fuerzas y de momentos del nudo hay tres ecuaciones"
+        correcta: false
+        feedback: >-
+          En un nudo articulado todas las fuerzas pasan por el mismo punto:
+          el equilibrio de momentos se cumple siempre y no aporta ecuación.
+      - texto: "No: hay dos ecuaciones ($\\sum F_X = 0$, $\\sum F_Y = 0$) y tres incógnitas; es hiperestática de grado 1"
+        correcta: true
+        feedback: >-
+          Correcto. En F03 añadirías una ecuación de compatibilidad. El
+          método de rigidez la incluye sin pedírtela: sus incógnitas son los
+          dos desplazamientos del nudo, y los tres axiles salen de ellos.
+      - texto: "Sí, porque los apoyos son articulados"
+        correcta: false
+        feedback: "El tipo de apoyo no cambia el recuento de incógnitas y ecuaciones del nudo 3."
+    solucion: >-
+      No. Hiperestática de grado 1: 3 axiles y 2 ecuaciones. El método
+      directo de rigidez no distingue entre estructuras isostáticas e
+      hiperestáticas.
+
+  - id: f04-d04
+    tipo: reflexion
+    nivel: 1
+    duracion: 3
+    enunciado: >-
+      Lee la ficha histórica. El artículo de 1956 habla de «estructuras
+      complejas» y apareció en una revista de ciencias aeronáuticas. ¿Por qué
+      crees que un método **sistemático**, que se repite igual para cada
+      barra, interesaba más que los métodos manuales de F02 y F03 para
+      calcular un avión o, hoy, una costilla con muchas barras?
+    solucion: >-
+      Porque un ordenador ejecuta muy bien las mismas operaciones muchas
+      veces y muy mal las decisiones de ingenio (elegir redundantes, el corte
+      más cómodo, la ecuación de compatibilidad adecuada). El método directo
+      de rigidez es un **algoritmo**: matriz elemental, transformación,
+      ensamblaje, contorno y resolución, iguales para 3 barras o para 3000.
+
+  # ---------------------------------------------------------------------------
+  # 08 · Autoevaluación final (≈ 8 min)
+  # ---------------------------------------------------------------------------
+  - id: f04-a01
+    tipo: opcion
+    nivel: 2
+    duracion: 2
+    enunciado: >-
+      Sobre la matriz de rigidez global $\mathbf K$ ensamblada, **antes** de
+      imponer los apoyos, marca todas las afirmaciones correctas.
+    opciones:
+      - texto: "Es simétrica"
+        correcta: true
+        feedback: "Correcto: es suma de matrices elementales simétricas (reciprocidad de Maxwell–Betti)."
+      - texto: "Es singular"
+        correcta: true
+        feedback: "Correcto: los movimientos de sólido rígido no deforman ningún elemento, así que $\\mathbf K\\mathbf u = \\mathbf 0$ tiene soluciones no nulas."
+      - texto: "Es definida positiva"
+        correcta: false
+        feedback: "Solo semidefinida: $\\mathbf u^{\\mathsf T}\\mathbf K\\mathbf u = 0$ en un movimiento rígido. Pasa a definida positiva al quitar los gdl prescritos, si no hay mecanismos."
+      - texto: "La mayoría de sus términos son nulos"
+        correcta: true
+        feedback: "Correcto en estructuras grandes: $K_{ij} \\neq 0$ solo si los gdl $i$ y $j$ comparten algún elemento (matriz dispersa; apartado 09)."
+    solucion: >-
+      Simétrica, singular (semidefinida positiva) y dispersa. Repasa 3.5 y
+      3.8.
+
+  - id: f04-a02
+    tipo: numerico
+    nivel: 1
+    duracion: 2
+    enunciado: >-
+      En la costilla de E04 (caso base, $\theta = 0$), ¿cuánto vale la
+      reacción vertical en $O$, en kN? Hazlo sin el ordenador.
+    fuente: "f04 e04.reacciones.RY_kN"
+    tolrel: 0.001
+    unidad: "kN"
+    pistas:
+      - "Equilibrio global de fuerzas verticales: la reacción equilibra todas las cargas."
+    diagnosticos:
+      - caso: signo
+        texto: "La reacción sostiene la costilla: es hacia **arriba** (+Y₂D), con las cargas hacia abajo."
+      - caso: factor
+        factor: 0.5
+        texto: "Has contado un solo brazo: hay cuatro cargas $P$, dos por brazo."
+      - caso: unidades
+        texto: "Revisa las unidades: $P$ está en N y se pide en kN."
+    solucion: >-
+      $R_Y = 4P$. Es la primera comprobación de cualquier modelo: si el
+      ordenador no da exactamente esto, el error está en las cargas o en el
+      ensamblaje del vector $\mathbf f$ (repasa 3.8).
+
+  - id: f04-a03
+    tipo: opcion
+    nivel: 2
+    duracion: 1
+    enunciado: >-
+      ¿En qué orden se hacen estos pasos para cada elemento?
+    opciones:
+      - texto: "Matriz local → transformación a globales → ensamblaje"
+        correcta: true
+        feedback: "Correcto: solo se pueden sumar matrices expresadas en los mismos ejes, los globales."
+      - texto: "Matriz local → ensamblaje → transformación de la matriz global"
+        correcta: false
+        feedback: "Cada elemento tiene su propia orientación: no hay una única $\\mathbf T$ que transforme la matriz global."
+      - texto: "Ensamblaje de las matrices locales y después contorno"
+        correcta: false
+        feedback: "Sumar matrices locales de barras con orientaciones distintas mezcla direcciones: el resultado no tiene sentido físico."
+    solucion: >-
+      $\mathbf K_e = \mathbf T^{\mathsf T}\bar{\mathbf K}_e\mathbf T$ y
+      después se ensambla. Repasa 3.3 y 3.5.
+
+  - id: f04-a04
+    tipo: numerico
+    nivel: 3
+    duracion: 2
+    enunciado: >-
+      Con la costilla girada el ángulo de seguimiento de arriba y el giro de
+      $O$ impedido, calcula el momento de reacción en $O$ con el equilibrio
+      de momentos alrededor de $O$ (en kN·m, positivo antihorario). Los datos
+      de la costilla están en 6.1.
+    fuente: "f04 e04.orientacion.M_reaccion_kNm"
+    tolrel: 0.005
+    unidad: "kN·m"
+    pistas:
+      - "La reacción equilibra el momento gravitatorio de las cargas, $M_g = \\sum_i X_i\\,(-P)$: $M_O = -M_g$, con $X_i$ las abscisas de los cuatro nudos cargados en la posición girada."
+    diagnosticos:
+      - caso: signo
+        texto: >-
+          Has dado $M_g$, el momento gravitatorio **de las cargas** respecto
+          de $O$. La reacción es el opuesto. Con $\theta > 0$, la abscisa
+          $|X|$ (el brazo de palanca respecto de $O$) de las cargas del
+          brazo izquierdo es mayor que la de las del derecho.
+      - caso: unidades
+        texto: "Revisa las unidades: N·m frente a kN·m."
+    solucion: >-
+      $M_O = -M_g = P\sum_i X_i$ (en N·m), con
+      $M_g = 3PL\sin\alpha\sin\theta$: coincide con la reacción que calcula
+      `resolver` (los valores están en el trabajo posterior, tarea 3).
+      Repasa 3.7 y 3.8.
+
+  - id: f04-a05
+    tipo: vf
+    nivel: 2
+    duracion: 1
+    razonado: si
+    respuesta: f
+    enunciado: >-
+      Si `resolver` no lanza ningún error ni aviso, los resultados del modelo
+      son correctos.
+    razonamiento: >-
+      `resolver` comprueba que el sistema tiene solución única y bien
+      condicionada, no que el modelo represente la estructura: una carga
+      con el signo cambiado, un área en cm² en lugar de m² o un apoyo mal
+      puesto dan una solución perfectamente calculada… de otro problema.
+    solucion: >-
+      Falso. Hacen falta verificaciones independientes: equilibrio con las
+      cargas reales, energía, simetría, casos límite y referencias (3.8 y
+      6.3).
