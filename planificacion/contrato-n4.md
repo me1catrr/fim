@@ -1,10 +1,11 @@
 # Contrato N4 de FIM.jl: integración numérica y convergencia (propuesta)
 
-Estado: **propuesta pendiente de autorización del profesor** · `borrador-ia`.
+Estado: **autorizado por el profesor (2026-11-29)** · `borrador-ia`.
 Redactada por la línea F05 y acordada con Núcleo (PR #30, commit `8bf24c2`,
 2026-11-29); revisada de forma independiente (0 críticos; 5 importantes y 10
-menores, aplicados) e integrada aquí por la coordinadora. **Nadie implementa N4 hasta que el
-profesor la autorice** en `oleada-2.md`. Núcleo decide los nombres definitivos
+menores, aplicados) e integrada aquí por la coordinadora. **El profesor autorizó iniciar N4 con
+este contrato y las decisiones del §8 el 2026-11-29.** La autorización cubre
+N4; no autoriza el desarrollo completo de F05 ni su publicación. Núcleo decide los nombres definitivos
 (ADR-011) y puede proponer cambios; este texto fija lo que F05 necesita, no
 cómo se programa.
 
@@ -154,8 +155,8 @@ partir de estas funciones; no forma parte de N4.
 
 ## 8. Cuestiones resueltas con Núcleo (2026-11-29)
 
-1. **Numeración:** la coordinadora asigna B-26 y B-27. Se darán de alta en
-   `benchmarks.md` cuando se autorice N4.
+1. **Numeración:** B-26 y B-27, dados de alta en `benchmarks.md`. B-27 es
+   un benchmark sintético; su incorporación a E05 sigue pendiente de D2.
 2. **A(x̄) e I(x̄):** número o función, distinguidos por tipo; sin API
    específica para la variación lineal.
 3. **Integrador:** un único `integrar_gauss` genérico, usado por dentro de
