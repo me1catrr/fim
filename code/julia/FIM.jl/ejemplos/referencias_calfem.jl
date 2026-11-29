@@ -21,16 +21,27 @@
 # grados de libertad con `numerar_gdl` y `gdl_elemento`, y las coordenadas
 # con `coordenadas_elemento`, desde los nudos y la conectividad (en
 # exs_beam2 los pilares van de la cabeza a la base). Se exige que coincidan
-# exactamente con el edof y los ex/ey del JSON.
+# exactamente con el edof y los ex/ey del JSON. Limitación: en B-07 el JSON
+# no da los nudos de cada elemento y el par (i, j) se deduce del propio edof,
+# así que esa parte del contraste es en parte tautológica (sí comprueba
+# coordenadas_elemento frente a ex/ey); en B-24 el par sale de la clave
+# `nudos` del JSON y el contraste es completo.
 #
 # Tolerancias (contraste entre dos implementaciones), COMPONENTE A COMPONENTE
 # y con un único modelo de error:
 # - escala de error de cada desplazamiento U_j = Ub_j + √n·‖u‖∞:
-#   · Ub_j (`cota_bloque_u`) acota el error de FIM (Cholesky estable con el
-#     análisis escalado: cota en las variables escaladas u_j√K_jj);
-#   · √n·‖u‖∞ ≥ ‖u‖₂ acota el de CALFEM (LU de numpy sobre K_LL sin
+#   · Ub_j (`cota_bloque_u`) es la escala del error de FIM (Cholesky estable
+#     con el análisis escalado: estimación en las variables escaladas
+#     u_j√K_jj);
+#   · √n·‖u‖∞ ≥ ‖u‖₂ es la del de CALFEM (LU de numpy sobre K_LL sin
 #     escalar: ‖δu‖₂ ≲ κ₂·eps·‖u‖₂), también en los gdl rígidos, donde Ub no
 #     basta (H-2 de la revisión de N2d);
+#   · son ESTIMACIONES con margen ×20 (rtol = 2·(10κ + 50)·eps frente al
+#     κ·eps de las cotas teóricas), no cotas rigurosas;
+#   · U_j no es dimensionalmente homogénea: suma metros y radianes en
+#     ‖u‖∞ (la norma de la LU sin escalar mezcla las componentes de u). Es
+#     válida como desigualdad numérica en SI, que es el sistema de todos los
+#     datos (N-2 de la segunda comprobación);
 # - |u_FIM − u_CALFEM|_j ≤ rtol·U_j, con rtol = 2·rtol_resolucion(κ) y
 #   κ = max(κ̃, κ₂(K_LL)) (`rtol_externo`);
 # - reacciones: rtol·(|K| U + |f|) en cada gdl; N, V y M: rtol por la cota
@@ -75,10 +86,13 @@ gdl y las coordenadas de cada elemento salen de `numerar_gdl`,
 los ex/ey del JSON. `fE1` multiplica E del primer elemento. Mutaciones (solo
 en los metatests): `:fe_momentos_signo` cambia el signo de los momentos de
 las cargas nodales equivalentes; `:sentido_esfuerzos` recupera los
-esfuerzos con cada elemento recorrido de j a i (u y r no cambian).
+esfuerzos con cada elemento recorrido de j a i; `:ybar_menos90` los recupera
+con ȳ = x̄ girado −90° (en lugar de +90°); `:signo_V` cambia el signo de V
+solo en la recuperación. En las tres últimas u y r no cambian.
 """
 function resolver_caso_calfem(caso; fE1 = 1.0, mutacion = :ninguna)
-    mutacion in (:ninguna, :fe_momentos_signo, :sentido_esfuerzos) || throw(ArgumentError("mutación desconocida: $mutacion"))
+    mutacion in (:ninguna, :fe_momentos_signo, :sentido_esfuerzos, :ybar_menos90, :signo_V) ||
+        throw(ArgumentError("mutación desconocida: $mutacion"))
     m = caso["modelo"]
     gpn = m["gdl_por_nudo"]
     datos = get(m, "datos", Dict{String,Any}())
@@ -117,24 +131,35 @@ function resolver_caso_calfem(caso; fE1 = 1.0, mutacion = :ninguna)
     #endregion
     npts = [length(e["x"]) for e in caso["resultados"]["esfuerzos"]]
     sol = (; K, f, u, r, props, prescritos, gpn, gdl, coord, diagnostico = diagnosticar_rigidez(K, prescritos))
-    return merge(sol, (esf = esfuerzos_calfem(sol, npts; invertir = mutacion === :sentido_esfuerzos),))
+    esf = esfuerzos_calfem(sol, npts; invertir = mutacion === :sentido_esfuerzos, ybar_menos90 = mutacion === :ybar_menos90)
+    if mutacion === :signo_V && gpn == 3
+        esf = [merge(e, (V = -e.V,)) for e in esf]                       # solo en el metatest
+    end
+    return merge(sol, (esf = esf,))
 end
 
 """
-    esfuerzos_calfem(sol, npts; invertir = false)
+    esfuerzos_calfem(sol, npts; invertir = false, ybar_menos90 = false)
 
 N (barras) o N, V y M (vigas) de cada elemento en `npts[k]` puntos
 equidistantes, como `bar2s`/`beam2s`. Con `invertir = true` (metatest) cada
 elemento se recorre de j a i: cargas locales con el signo cambiado y los
-puntos en orden inverso respecto de i.
+puntos en orden inverso respecto de i. Con `ybar_menos90 = true`
+(metatest) los desplazamientos locales se toman con ȳ = x̄ girado −90°:
+ū = T'u con la fila de ȳ cambiada de signo, es decir, ue' = Tᵀ D T ue con
+D = diag(1, −1, 1, 1, −1, 1) (cambia v̄ y no ū ni φ).
 """
-function esfuerzos_calfem(sol, npts; invertir = false)
+function esfuerzos_calfem(sol, npts; invertir = false, ybar_menos90 = false)
     return map(enumerate(sol.props)) do (k, p)
         npt = npts[k]
         ex, ey, ue = p.ex, p.ey, sol.u[p.g]
         if invertir
             ex, ey = reverse(ex), reverse(ey)
             ue = vcat(ue[sol.gpn+1:end], ue[1:sol.gpn])
+        end
+        if ybar_menos90 && sol.gpn == 3
+            T = transformacion_viga2d(ex, ey)
+            ue = transpose(T) * ([1, -1, 1, 1, -1, 1] .* (T * ue))
         end
         if sol.gpn == 2
             (x = collect(range(0, geometria_barra2d(ex, ey)[1]; length = npt)),

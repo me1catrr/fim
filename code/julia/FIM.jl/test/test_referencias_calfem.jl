@@ -77,10 +77,11 @@ end
         @test any(contains("N en los puntos"), vi) == hiper
         # Los residuos se comparan solo con cota absoluta.
         @test any(x -> x.categoria == RESIDUO && contains(x.nombre, "gdl libres"), c)
-        # Tope de la tolerancia (H-11): con estos modelos κ = max(κ̃, κ₂) < 2·10⁴,
-        # así que rtol = 2·rtol_resolucion(κ) < 10⁻⁹. Valores registrados en el PR.
-        @test info.rtol < 1e-9 && max(info.kappa_escalado, info.kappa2) < 2e4
+        # Tope de la tolerancia (H-11, N-3): rtol < 10⁻⁹. κ̃, κ₂, rtol y el
+        # margen de cada caso se registran en la salida del test y en el README.
+        @test info.rtol < 1e-9
         @test info.margen <= 1
+        @info "CALFEM · $nombre" kappa_escalado = info.kappa_escalado kappa2 = info.kappa2 rtol = info.rtol margen = info.margen
     end
 
     @testset "Cargas con las nodales equivalentes frente a CALFEM (exs_beam2)" begin
@@ -107,7 +108,15 @@ end
                 c, _ = comparar_calfem(resolver_caso_calfem(caso; mutacion = :sentido_esfuerzos), caso; hiperestatica = hiper)
                 falla(t) = any(!x.cumple for x in c if contains(x.nombre, t))
                 @test falla("M en los puntos")
+                @test !falla("N en los puntos")
                 @test !falla("desplazamientos") && !falla("giros") && !falla("reacciones") && !falla("residuo")
+                # ȳ girado −90° en la recuperación (N-4): fallan V y M, no N.
+                c, _ = comparar_calfem(resolver_caso_calfem(caso; mutacion = :ybar_menos90), caso; hiperestatica = hiper)
+                @test falla("V en los puntos") && falla("M en los puntos") && !falla("N en los puntos")
+                @test !falla("desplazamientos") && !falla("reacciones")
+                # V con el signo cambiado solo en la recuperación: falla V y nada más.
+                c, _ = comparar_calfem(resolver_caso_calfem(caso; mutacion = :signo_V), caso; hiperestatica = hiper)
+                @test [x.nombre for x in c if !x.cumple] == ["V en los puntos de cálculo frente a CALFEM"]
             end
         end
         # exs_beam2 (carga repartida en el dintel): momentos de las cargas
