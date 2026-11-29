@@ -883,7 +883,7 @@ Reciprocidad de Maxwell en una viga biapoyada: $f_{12} = f_{21}$, aunque las def
 :::
 
 ::: {.profundizar titulo="Apoyos elásticos, movimientos impuestos y efectos térmicos"}
-- **Apoyo elástico** de rigidez $k$ en el punto de la redundante: el vínculo cede $\Delta = -X/k$, y la ecuación pasa a $(f_{11} + 1/k)X + \delta_{10} = 0$. El muelle se suma en **serie** con la estructura. En el colector, el giro de la estructura central se modela así, con el muelle $k_\varphi$ de E04 (especificación §7).
+- **Apoyo elástico** de rigidez $k$ en el punto de la redundante: el vínculo cede $\Delta = -X/k$, y la ecuación pasa a $(f_{11} + 1/k)X + \delta_{10} = 0$. El muelle se suma en **serie** con la estructura. En el colector, el giro de la estructura central se modela así, con el muelle $k_\varphi$ de E04 (especificación §7). $k_\varphi$ es una **rigidez** (N·m/rad): no es el par gravitatorio $M_g(\theta)$ ni el par del accionamiento, que son magnitudes distintas (especificación §3.2).
 - **Movimiento impuesto** (asiento $\Delta_1$ de un apoyo): $f_{11}X + \delta_{10} = \Delta_1$. En una isostática un asiento no produce esfuerzos; en una hiperestática, sí.
 - **Efecto térmico**: un incremento uniforme $\Delta T$ alarga una barra libre $\alpha\,\Delta T\,L$; si la barra es un tirante de una hiperestática, ese término entra en $\delta_{10}$. Con el acero del colector, $\alpha =$ {{< num f01 material.alpha_micro dec=1 >}}·10⁻⁶&nbsp;K⁻¹ (CTE DB SE-A, registro D-07; véase F01). En el tirante de E03 un calentamiento lo alarga y **descarga** parte de su esfuerzo: compruébalo con tu función de E03.
 :::
