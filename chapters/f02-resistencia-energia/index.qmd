@@ -98,6 +98,9 @@ En todo el capítulo:
 
 Dos minutos para activar lo que ya sabes.
 
+{{< include figuras/_fig-tension-esfuerzo.qmd >}}
+
+
 ::: {#f02-partida .ejercicio tipo="oral" nivel="1" clase="si" duracion="2"}
 En parejas: ¿qué diferencia hay entre una **tensión** $\sigma$ (F01) y un **esfuerzo** $M$? ¿Qué operación convierte una cosa en la otra?
 
@@ -369,6 +372,9 @@ $$
 $$ {#eq-castigliano}
 
 Como $\partial M/\partial P_i$ es justamente el flector producido por una carga unidad en el lugar de $P_i$, @eq-castigliano y @eq-fuerza-unidad son **la misma integral**: dos lecturas del mismo principio. Si en el punto no hay carga, se añade una **carga ficticia** $F$, se deriva y se hace $F = 0$; para un giro, un momento ficticio.
+
+{{< include figuras/_fig-castigliano-ficticia.qmd >}}
+
 
 En el problema común, $\partial U/\partial P = (2U_P + U_{Pq})/P$, que da {{< num f02 voladizo.delta_castigliano_mm dec=2 unidad=mm >}} (en Julia, por diferencias centradas de $U(P)$, exactas porque $U$ es cuadrática).
 
@@ -893,6 +899,9 @@ En la práctica guiada programarás y verificarás la flecha del voladizo común
 
 **Especificación.** Entradas en SI: $L$ (m), $E$ (Pa), $I$ (m⁴), $P$ (N), $q$ (N/m), $\beta$ (rad). Salidas: $\delta$ (m) y $\varphi$ (rad) en el extremo y $M$, $V$, $N$ en el empotramiento, con ADR-010. Verificación: elástica, fuerza unidad y rigidez deben coincidir con una tolerancia relativa justificada.
 
+{{< include figuras/_fig-especificacion.qmd >}}
+
+
 ::: {#f02-jl-prediccion .ejercicio tipo="opcion" nivel="2" clase="si" duracion="2" respuesta="1"}
 **Predice antes de ejecutar.** Con **un solo** elemento de viga de Hermite y las cargas nodales equivalentes de `cargas_nodales_equivalentes_viga2d`, ¿cuánto se parecerá la flecha del extremo del voladizo común a la de la elástica?
 
@@ -919,6 +928,9 @@ Las tres vías analíticas del problema común, tal como las ejecuta el generado
 La cuarta vía, con el método directo de rigidez de `FIM.jl` (F04):
 
 {{< codigo archivo="code/julia/referencia/generar_f02.jl" region="voladizo_matricial" lang="julia" >}}
+
+{{< include figuras/_fig-un-elemento.qmd >}}
+
 
 Y el brazo inclinado de E02, en forma de función de $\beta$:
 
@@ -954,6 +966,9 @@ Ejecuta el bloque de rigidez y escribe la flecha del extremo en mm.
 Tolerancias: relativas de $10^{-9}$ entre métodos (el mayor número de condición de las matrices resueltas, del orden de $10^{3}$–$10^{4}$, por el épsilon de la máquina, con un margen amplio) y de $10^{-12}$ en las identidades algebraicas.
 :::
 
+{{< include figuras/_fig-verificacion.qmd >}}
+
+
 ::: {#f02-jl-error .ejercicio tipo="error" nivel="3" clase="si" duracion="4" respuesta="3"}
 **Detecta el error del ingeniero.** Un compañero modela el brazo inclinado con `FIM.jl`, con peso propio y pesos de espejo. Los pesos de espejo dan la flecha correcta, pero la parte debida al peso propio sale multiplicada por $1/\cos\beta$. ¿Dónde está el error?
 
@@ -976,6 +991,9 @@ Paso 3. Es un error de **sistema de referencia** (ADR-012): una carga en globale
 ### 6.4 · Registro del uso de IA
 
 Si usas un asistente de IA, registra en la sección E02 del informe el **prompt razonado** (con la especificación, los ejes y el convenio), qué parte del código propuso, qué **tests independientes** escribiste tú y qué errores detectaste. Un código generado que no pasa los tests no se entrega.
+
+{{< include figuras/_fig-ciclo-ia.qmd >}}
+
 
 ::: {#f02-ia .ejercicio tipo="reflexion" nivel="2" clase="si" duracion="2"}
 Escribe el prompt que darías a un asistente para obtener la función `brazo(β)`. ¿Qué datos del convenio tienes que incluir para que el resultado sea comprobable?
@@ -1022,9 +1040,12 @@ $\varphi = PL^2/(2EI) + qL^3/(6EI) =$ {{< num f02 voladizo.theta_mrad dec=2 >}}&
 
 **Mientras no llegue N3**, las tareas se entregan en forma simbólica y con los resultados del brazo sintético declarados como SIN; cuando lleguen los datos, se sustituyen y se repiten las verificaciones, sin cambiar el código.
 
+{{< include figuras/_fig-trabajo-posterior.qmd >}}
+
+
 Criterio de calidad del informe: cada número sale de código ejecutado (no tecleado), cada valor lleva su clase de dato, cada resultado tiene al menos una verificación independiente y las hipótesis están declaradas.
 
-## 08 · Autoevaluación
+## 08 · Autoevaluación {.sin-figura motivo="preguntas de repaso de la sesión; cada una remite a la figura del apartado que repasa"}
 
 Al final de la sesión (≈ 8 min, sin nota, intentos ilimitados). Si fallas alguna, la solución indica el apartado que conviene repasar.
 
@@ -1062,6 +1083,8 @@ Euler–Bernoulli desprecia la deformación por cortante. Con ella, la flecha de
 | $\delta_V/\delta_M$ (%) | {{< num f02 cortante.delta_V_sobre_M_pct.1 dec=1 >}} | {{< num f02 cortante.delta_V_sobre_M_pct.2 dec=1 >}} | {{< num f02 cortante.delta_V_sobre_M_pct.3 dec=2 >}} | {{< num f02 cortante.delta_V_sobre_M_pct.4 dec=2 >}} |
 
 : Contribución del cortante a la flecha de un voladizo de sección rectangular (Julia, `f02.json`). {.striped}
+
+{{< include figuras/_fig-cortante.qmd >}}
 
 Con esbelteces de 10 o más, el cortante es despreciable: es el ámbito de validez declarado al principio. La teoría que lo incluye se asocia habitualmente a Timoshenko. La referencia que suele citarse, de 1921, trata de vibraciones, y la corrección estática podría ser anterior: ambas cuestiones están pendientes de verificar y se ha propuesto su registro.
 :::

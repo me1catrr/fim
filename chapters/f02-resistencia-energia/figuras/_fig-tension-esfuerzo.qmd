@@ -1,0 +1,36 @@
+::: {#fig-f02-tension-esfuerzo}
+```{=html}
+<svg class="fim-fig" id="svg-f02-tension-esfuerzo" viewBox="0 0 400 266" data-niveles="tecnica">
+  <title>De las tensiones al esfuerzo: flexión en una sección</title>
+  <desc>A la izquierda, un tramo de viga cortado por una sección, con el flector positivo M antihorario sobre la cara de normal +x̄ y la fibra neutra discontinua a media altura. A la derecha, la distribución de la tensión normal en esa cara: lineal, de compresión por encima de la fibra neutra y de tracción por debajo, con flechas proporcionales al valor de σ. Abajo, σ = −M ȳ/I y M = −∫σ ȳ dA: el flector es la resultante en momento de las tensiones.</desc>
+  <rect class="fim-fig-cuerpo" x="20" y="80" width="150" height="80"/>
+  <path class="fim-fig-guia" d="M14,120 H176"/>
+  <use href="#fim-s-momento" class="fim-fig-esfuerzo" transform="translate(196,120) scale(0.9)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="206" y="88">M</text>
+  <path class="fim-fig-trazo" d="M268,74 V166" stroke-width="3"/>
+  <path class="fim-fig-diagrama" d="M268,80 L212,80 L324,160 L268,160 Z"/>
+  <path class="fim-fig-esfuerzo" d="M268,90 L226,90" marker-end="url(#fim-m-esfuerzo)" stroke-width="1.8"/>
+  <path class="fim-fig-esfuerzo" d="M268,100 L240,100" marker-end="url(#fim-m-esfuerzo)" stroke-width="1.8"/>
+  <path class="fim-fig-esfuerzo" d="M268,110 L254,110" marker-end="url(#fim-m-esfuerzo)" stroke-width="1.8"/>
+  <path class="fim-fig-esfuerzo" d="M268,130 L282,130" marker-end="url(#fim-m-esfuerzo)" stroke-width="1.8"/>
+  <path class="fim-fig-esfuerzo" d="M268,140 L296,140" marker-end="url(#fim-m-esfuerzo)" stroke-width="1.8"/>
+  <path class="fim-fig-esfuerzo" d="M268,150 L310,150" marker-end="url(#fim-m-esfuerzo)" stroke-width="1.8"/>
+  <path class="fim-fig-guia" d="M198,120 H348"/>
+  <text x="208" y="68" font-size="18">compresión</text>
+  <text x="328" y="186" text-anchor="end" font-size="18">tracción</text>
+  <g class="fim-fig-tecnica">
+  <text class="fim-fig-tenue" x="332" y="114" font-size="18">fibra neutra</text>
+  <path class="fim-fig-eje" d="M178,120 L178,76" marker-end="url(#fim-m-eje)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="184" y="88">ȳ</text>
+  <text class="fim-fig-mat" x="200" y="226" text-anchor="middle">σ = −M ȳ ⁄ I</text>
+  <text class="fim-fig-mat" x="200" y="254" text-anchor="middle">M = −∫ σ ȳ dA</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+  <text class="fim-fig-tenue" x="200" y="226" text-anchor="middle">muchas tensiones σ en la sección…</text>
+  <text class="fim-fig-tenue" x="200" y="254" text-anchor="middle">…una sola resultante: el flector M</text>
+  </g>
+</svg>
+```
+
+Tensión frente a esfuerzo. Con M positivo (ADR-010) se tracciona la fibra inferior: $\sigma = -M\bar y/I$ es lineal en el canto y nula en la fibra neutra. El esfuerzo $M$ es la resultante de todas esas tensiones; el modelo de viga trabaja con él y no con cada $\sigma$.
+:::

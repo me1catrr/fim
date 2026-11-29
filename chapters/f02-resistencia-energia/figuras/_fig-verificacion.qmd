@@ -1,0 +1,30 @@
+::: {#fig-f02-verificacion}
+```{=html}
+<svg class="fim-fig" id="svg-f02-verificacion" viewBox="0 0 400 290">
+  <title>Diferencias entre métodos frente a la tolerancia</title>
+  <desc>Gráfica de barras horizontales en escala logarítmica, de 10 elevado a −17 a 10 elevado a −8. Tres barras, una por método (fuerza unidad, Castigliano y rigidez con FIM.jl), con la diferencia relativa de su flecha frente a la de la elástica en el problema común: todas quedan entre 10 elevado a −16 y 10 elevado a −13, cerca del épsilon de máquina (línea vertical punteada) y muy por debajo de la tolerancia de 10 elevado a −9 que exige el generador (línea vertical discontinua).</desc>
+  <text x="142" y="62" text-anchor="end" font-size="18">fuerza unidad</text>
+  <rect class="fim-fig-diagrama" x="150" y="46" width="31.8" height="24"/>
+  <text x="142" y="108" text-anchor="end" font-size="18">Castigliano</text>
+  <rect class="fim-fig-diagrama" x="150" y="92" width="79.1" height="24"/>
+  <text x="142" y="154" text-anchor="end" font-size="18">rigidez (FIM.jl)</text>
+  <rect class="fim-fig-diagrama" x="150" y="138" width="53.4" height="24"/>
+  <path class="fim-fig-trazo" d="M150,186 H380" stroke-width="1.4"/>
+  <path class="fim-fig-trazo" d="M150,186 V192" stroke-width="1.4"/>
+  <text x="150" y="214" text-anchor="middle" font-size="18">10<tspan font−size="14" dy="−8">−17</tspan></text>
+  <path class="fim-fig-trazo" d="M226.7,186 V192" stroke-width="1.4"/>
+  <text x="226.7" y="214" text-anchor="middle" font-size="18">10<tspan font−size="14" dy="−8">−14</tspan></text>
+  <path class="fim-fig-trazo" d="M303.3,186 V192" stroke-width="1.4"/>
+  <text x="303.3" y="214" text-anchor="middle" font-size="18">10<tspan font−size="14" dy="−8">−11</tspan></text>
+  <path class="fim-fig-trazo" d="M380,186 V192" stroke-width="1.4"/>
+  <text x="380" y="214" text-anchor="middle" font-size="18">10<tspan font−size="14" dy="−8">−8</tspan></text>
+  <path class="fim-fig-cota" d="M354.4,30 V186" stroke-dasharray="6 4"/>
+  <text class="fim-fig-cota" x="350.4" y="26" text-anchor="end" font-size="18">tolerancia 10⁻⁹</text>
+  <path class="fim-fig-guia" d="M184.4,30 V186"/>
+  <text class="fim-fig-tenue" x="188.4" y="250" font-size="18">épsilon de máquina</text>
+  <text x="200" y="280" text-anchor="middle" font-size="18">diferencia relativa con la elástica</text>
+</svg>
+```
+
+Resultado de la verificación de `generar_f02.jl` (valores de `f02.json`): las tres vías coinciden con la elástica hasta el redondeo, varios órdenes de magnitud por debajo de la tolerancia. Una barra que cruzara la línea de la tolerancia detendría el generador.
+:::

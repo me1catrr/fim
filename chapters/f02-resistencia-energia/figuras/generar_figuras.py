@@ -500,4 +500,210 @@ bloque("metodos", "0 0 400 350", "Cuándo usar cada método",
        "Diagrama de decisión. Arriba, «¿Qué necesito?». Tres ramas: si se necesita toda la deformada v(x), la elástica, EI v″ = M; si se necesita un movimiento en un punto, la fuerza unidad o Castigliano; si hay muchas barras o nudos, el método de rigidez de F04. Debajo, dos notas: si la estructura es hiperestática, hace falta la compatibilidad de F03; los cuatro métodos dan la misma flecha.",
        c, "Guía para elegir método. No es una regla rígida: en el problema común del apartado 3.7 los cuatro métodos dan la misma flecha, y conviene saber hacerlo con al menos dos para **verificar**.",
        niveles="tecnica")
+# ======================== figuras añadidas (máxima densidad gráfica) =====
+def flecha(x1, y1, x2, y2, cls="fim-fig-trazo", extra=""):
+    fam = cls.split()[0].replace("fim-fig-", "")
+    return f'<path class="{cls}" d="M{f(x1)},{f(y1)} L{f(x2)},{f(y2)}" marker-end="url(#fim-m-{fam})"{extra}/>'
+
+# ---------------------------------------------------- 3.0 tensión y esfuerzo
+c = []
+yt, yb, ym = 80, 160, 120          # canto de 80 unidades, fibra neutra en 120
+c.append(f'<rect class="fim-fig-cuerpo" x="20" y="{yt}" width="150" height="{yb-yt}"/>')
+c.append(f'<path class="fim-fig-guia" d="M14,{ym} H176"/>')
+c.append(f'<use href="#fim-s-momento" class="fim-fig-esfuerzo" transform="translate(196,{ym}) scale(0.9)"/>')
+c.append(T(206, 88, "M", cls="fim-fig-esfuerzo fim-fig-mat"))
+x0 = 268
+c.append(f'<path class="fim-fig-trazo" d="M{x0},{yt-6} V{yb+6}" stroke-width="3"/>')
+c.append(f'<path class="fim-fig-diagrama" d="M{x0},{yt} L{x0-56},{yt} L{x0+56},{yb} L{x0},{yb} Z"/>')
+for k in range(1, 8):
+    y = yt + k * (yb - yt) / 8
+    lon = 56 * (y - ym) / (yb - ym)
+    if abs(lon) < 6: continue
+    c.append(flecha(x0, y, x0 + lon, y, "fim-fig-esfuerzo", ' stroke-width="1.8"'))
+c.append(f'<path class="fim-fig-guia" d="M{x0-70},{ym} H{x0+80}"/>')
+c.append(T(x0 - 60, yt - 12, "compresión", extra=' font-size="18"'))
+c.append(T(x0 + 60, yb + 26, "tracción", anchor="end", extra=' font-size="18"'))
+c.append('<g class="fim-fig-tecnica">')
+c.append(T(x0 + 64, ym - 6, "fibra neutra", cls="fim-fig-tenue", extra=' font-size="18"'))
+c.append(flecha(x0 - 90, ym, x0 - 90, yt - 4, "fim-fig-eje"))
+c.append(T(x0 - 84, yt + 8, "ȳ", cls="fim-fig-eje fim-fig-mat"))
+c.append(T(200, 226, "σ = −M ȳ ⁄ I", anchor="middle", cls="fim-fig-mat"))
+c.append(T(200, 254, "M = −∫ σ ȳ dA", anchor="middle", cls="fim-fig-mat"))
+c.append('</g>')
+c.append('<g class="fim-fig-solo-conceptual">')
+c.append(T(200, 226, "muchas tensiones σ en la sección…", anchor="middle", cls="fim-fig-tenue"))
+c.append(T(200, 254, "…una sola resultante: el flector M", anchor="middle", cls="fim-fig-tenue"))
+c.append('</g>')
+bloque("tension-esfuerzo", "0 0 400 266", "De las tensiones al esfuerzo: flexión en una sección",
+       "A la izquierda, un tramo de viga cortado por una sección, con el flector positivo M antihorario sobre la cara de normal +x̄ y la fibra neutra discontinua a media altura. A la derecha, la distribución de la tensión normal en esa cara: lineal, de compresión por encima de la fibra neutra y de tracción por debajo, con flechas proporcionales al valor de σ. Abajo, σ = −M ȳ/I y M = −∫σ ȳ dA: el flector es la resultante en momento de las tensiones.",
+       c, "Tensión frente a esfuerzo. Con M positivo (ADR-010) se tracciona la fibra inferior: $\\sigma = -M\\bar y/I$ es lineal en el canto y nula en la fibra neutra. El esfuerzo $M$ es la resultante de todas esas tensiones; el modelo de viga trabaja con él y no con cada $\\sigma$.",
+       niveles="tecnica")
+
+# ------------------------------------------- 3.6 Castigliano con carga ficticia
+c = []
+x0, xL, y0 = 60, 340, 86
+c.append(dist_load(60, 32, 280))
+c.append(f'<rect class="fim-fig-cuerpo" x="{x0}" y="{y0-6}" width="{xL-x0}" height="12"/>')
+c.append(f'<use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate({x0},{y0+6})"/>')
+c.append(f'<use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate({xL},{y0+6})"/>')
+c.append(T(196, 24, "q", cls="fim-fig-carga fim-fig-mat"))
+c.append(flecha(200, y0 + 22, 200, y0 + 64, "fim-fig-carga", ' stroke-dasharray="6 4"'))
+c.append(T(212, y0 + 54, "F → 0", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
+# gráfica U(F) = U0 + δ F + k F²/2, con el vértice en F < 0
+gx0, gy0, gw, gh = 70, 300, 300, 140      # origen de F en gx0 + gw/2
+fx = lambda F: gx0 + gw / 2 + F * 120
+uy = lambda U: gy0 - U * 120
+U0, dlt, kk = 0.35, 0.45, 0.9
+c.append(flecha(gx0, gy0, gx0 + gw + 10, gy0, "fim-fig-eje"))
+c.append(flecha(fx(0), gy0 + 6, fx(0), gy0 - gh, "fim-fig-eje"))
+c.append(T(gx0 + gw + 4, gy0 + 24, "F", anchor="end", cls="fim-fig-eje fim-fig-mat"))
+c.append(T(fx(0) + 8, gy0 - gh + 14, "U", cls="fim-fig-eje fim-fig-mat"))
+pts = [(fx(F), uy(U0 + dlt * F + kk * F * F / 2)) for F in [-1.0 + i * 0.05 for i in range(41)]]
+pts = [p for p in pts if gy0 - gh <= p[1] <= gy0 and gx0 <= p[0] <= gx0 + gw]
+c.append(f'<path class="fim-fig-trazo" d="{path(pts)}"/>')
+c.append(f'<path class="fim-fig-esfuerzo" d="M{f(fx(-0.45))},{f(uy(U0 - dlt*0.45))} L{f(fx(0.55))},{f(uy(U0 + dlt*0.55))}"/>')
+c.append(f'<circle class="fim-fig-punto" cx="{f(fx(0))}" cy="{f(uy(U0))}" r="4.5"/>')
+c.append('<g class="fim-fig-tecnica">')
+c.append(T(fx(0.08), uy(U0) + 30, "pendiente en F = 0: δ", cls="fim-fig-esfuerzo fim-fig-halo", extra=' font-size="18"'))
+c.append(T(200, gy0 + 30, "δ = ∂U ⁄ ∂F |F = 0", anchor="middle", cls="fim-fig-mat"))
+c.append('</g>')
+c.append('<g class="fim-fig-solo-conceptual">')
+c.append(T(200, gy0 + 30, "la flecha es la pendiente de U en F = 0", anchor="middle", cls="fim-fig-tenue"))
+c.append('</g>')
+bloque("castigliano-ficticia", "0 0 400 340", "Castigliano con una carga ficticia",
+       "Arriba, una viga biapoyada con carga uniforme q y, en el centro, una carga ficticia F hacia abajo, dibujada en discontinuo, que se hará tender a cero. Abajo, la gráfica de la energía de deformación U frente a F: una parábola que corta el eje de U en F = 0 con pendiente positiva; la recta tangente en ese punto tiene pendiente igual a la flecha del centro, δ = ∂U/∂F evaluada en F = 0.",
+       c, "Carga ficticia: para la flecha en un punto sin carga se añade $F$, se escribe $U(F)$, se deriva y se hace $F = 0$. La pendiente de $U(F)$ en $F = 0$ no es nula porque $q$ ya flecta la viga; el vértice de la parábola está en $F < 0$. Esquema cualitativo: los valores de la viga están en el problema resuelto 2.",
+       niveles="tecnica")
+
+# ------------------------------------------------ 6.1 especificación
+c = []
+def caja2(x, y, w, h, titulo, lineas, cls="fim-fig-cuerpo", extra=""):
+    o = [f'<rect class="{cls}" x="{x}" y="{y}" width="{w}" height="{h}" rx="8"{extra}/>',
+         T(x + 12, y + 24, titulo, extra=' font-weight="700"')]
+    for i, l in enumerate(lineas):
+        o.append(T(x + 12, y + 48 + 22 * i, l, extra=' font-size="18"'))
+    return o
+c += caja2(10, 8, 380, 76, "Entradas (SI)", ["L, a_k [m] · E [Pa] · I [m⁴]", "q [N/m] · P_k [N] · β [rad]"])
+c.append(flecha(200, 86, 200, 112))
+c += caja2(10, 116, 380, 76, "brazo(β)", ["gravedad (0, −g); x̄ alejándose del eje", "signos ADR-010 · ejes ADR-012"])
+c.append(flecha(200, 194, 200, 220))
+c += caja2(10, 224, 380, 76, "Salidas", ["δ [m] hacia −ȳ · φ [rad] horario", "M, V [N·m, N] · N [N] en el empotramiento"])
+c.append(flecha(200, 302, 200, 328))
+c += caja2(10, 332, 380, 76, "Verificación independiente", ["elástica = fuerza unidad = rigidez", "q = 0 → B-22 · β = 90° → sin flexión"], extra=' stroke-dasharray="6 4"')
+bloque("especificacion", "0 0 400 416", "Especificación de la función del brazo",
+       "Cuatro cajas encadenadas de arriba abajo. Entradas en unidades SI: longitudes y posiciones de las cargas en metros, módulo E en pascales, inercia en metros a la cuarta, peso propio en newtons por metro, pesos de espejo en newtons y ángulo β en radianes. Función brazo de β, con la gravedad (0, −g), el eje x̄ alejándose del eje de seguimiento y los convenios de ADR-010 y ADR-012. Salidas: flecha en metros hacia −ȳ, giro horario en radianes y M, V y N en el empotramiento. Verificación independiente, con borde discontinuo: la elástica, la fuerza unidad y la rigidez deben coincidir; con q = 0 se recupera B-22, y con β = 90° no hay flexión.",
+       c, "Especificación antes del código: unidades, convenios y resultados esperados. La última caja no la escribe la función: son los **tests** que la contrastan con referencias independientes.")
+
+# ------------------------------------------------ 6.2 modelo de un elemento
+c = []
+xa, xb, yy = 80, 320, 170
+c.append(f'<rect class="fim-fig-cuerpo" x="{xa}" y="{yy-6}" width="{xb-xa}" height="12"/>')
+c.append(f'<use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate({xa},{yy})"/>')
+for x, n in ((xa, "1"), (xb, "2")):
+    c.append(f'<circle class="fim-fig-cuerpo" cx="{x}" cy="{yy}" r="6"/>')
+    c.append(T(x, yy + 44, n, anchor="middle", extra=' font-weight="700"'))
+# cargas nodales equivalentes en el nudo 2 (las del nudo 1 las absorbe el empotramiento)
+c.append(flecha(xb, yy - 92, xb, yy - 10, "fim-fig-carga"))
+c.append(T(xb + 10, yy - 70, "qL⁄2 + P", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
+c.append(f'<use href="#fim-s-momento" class="fim-fig-carga" transform="translate({xb},{yy}) scale(1.1)"/>')
+c.append(T(xb + 30, yy + 34, "qL²⁄12", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
+c.append(flecha(xa + 30, yy - 92, xa + 30, yy - 10, "fim-fig-carga", ' stroke-dasharray="6 4"'))
+c.append(T(xa + 40, yy - 70, "qL⁄2", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
+c.append('<g class="fim-fig-tecnica">')
+c.append(T(xa - 70, 44, "gdl 1, 2, 3: prescritos", extra=' font-size="18"'))
+c.append(T(xb - 150, 44, "gdl 4, 5, 6: libres", extra=' font-size="18"'))
+c.append('<use href="#fim-s-ejes-2d" class="fim-fig-eje" transform="translate(40,300) scale(0.8)"/>')
+c.append(T(200, 262, "f₅ = −qL⁄2 − P · f₆ = +qL²⁄12", anchor="middle", cls="fim-fig-mat"))
+c.append('</g>')
+bloque("un-elemento", "0 0 400 310", "El voladizo común con un elemento de viga",
+       "Un solo elemento de viga entre el nudo 1, empotrado a la izquierda, y el nudo 2, libre a la derecha. Cada nudo tiene tres grados de libertad (u_X, u_Y, φ): los 1, 2 y 3 del nudo 1 están prescritos; los 4, 5 y 6 del nudo 2 son libres. La carga uniforme q se sustituye por cargas nodales equivalentes: qL/2 hacia abajo y qL²/12 en cada extremo, horario en el nudo 1 y antihorario en el nudo 2; en el nudo 2 se suma la carga P. Las del nudo 1, en discontinuo, las absorbe el empotramiento. Abajo, f₅ = −qL/2 − P y f₆ = +qL²/12, y los ejes 2D.",
+       c, "Modelo de `voladizo_matricial`: un elemento de Hermite, cargas nodales equivalentes de `cargas_nodales_equivalentes_viga2d` (en globales, con el giro antihorario positivo de ADR-012) y la carga $P$ en el nudo 2. Los momentos $\\pm qL^2/12$ son los que hacen exacta la flecha nodal.",
+       niveles="tecnica")
+
+# ------------------------------------------------ 6.3 verificación (gráfica)
+c = []
+v = REF["voladizo"]
+dif = [("fuerza unidad", v["dif_unidad_rel"]), ("Castigliano", v["dif_castigliano_rel"]), ("rigidez (FIM.jl)", v["dif_matricial_rel"])]
+lx0, lx1, e0, e1 = 150, 380, -17, -8          # escala logarítmica de 10^-17 a 10^-8
+X = lambda e: lx0 + (e - e0) * (lx1 - lx0) / (e1 - e0)
+for k, (nom, d) in enumerate(dif):
+    e = math.log10(max(d, 1e-17))
+    y = 40 + 46 * k
+    c.append(T(lx0 - 8, y + 22, nom, anchor="end", extra=' font-size="18"'))
+    c.append(f'<rect class="fim-fig-diagrama" x="{lx0}" y="{y+6}" width="{f(X(e)-lx0)}" height="24"/>')
+c.append(f'<path class="fim-fig-trazo" d="M{lx0},{186} H{lx1}" stroke-width="1.4"/>')
+for e in range(e0, e1 + 1, 3):
+    c.append(f'<path class="fim-fig-trazo" d="M{f(X(e))},186 V192" stroke-width="1.4"/>')
+    c.append(T(X(e), 214, f"10<tspan font-size=\"14\" dy=\"-8\">{e}</tspan>".replace("-", "−"), anchor="middle", extra=' font-size="18"'))
+c.append(f'<path class="fim-fig-cota" d="M{f(X(-9))},30 V186" stroke-dasharray="6 4"/>')
+c.append(T(X(-9) - 4, 26, "tolerancia 10⁻⁹", anchor="end", cls="fim-fig-cota", extra=' font-size="18"'))
+c.append(f'<path class="fim-fig-guia" d="M{f(X(math.log10(2.22e-16)))},30 V186"/>')
+c.append(T(X(math.log10(2.22e-16)) + 4, 250, "épsilon de máquina", cls="fim-fig-tenue", extra=' font-size="18"'))
+c.append(T(200, 280, "diferencia relativa con la elástica", anchor="middle", extra=' font-size="18"'))
+bloque("verificacion", "0 0 400 290", "Diferencias entre métodos frente a la tolerancia",
+       "Gráfica de barras horizontales en escala logarítmica, de 10 elevado a −17 a 10 elevado a −8. Tres barras, una por método (fuerza unidad, Castigliano y rigidez con FIM.jl), con la diferencia relativa de su flecha frente a la de la elástica en el problema común: todas quedan entre 10 elevado a −16 y 10 elevado a −13, cerca del épsilon de máquina (línea vertical punteada) y muy por debajo de la tolerancia de 10 elevado a −9 que exige el generador (línea vertical discontinua).",
+       c, "Resultado de la verificación de `generar_f02.jl` (valores de `f02.json`): las tres vías coinciden con la elástica hasta el redondeo, varios órdenes de magnitud por debajo de la tolerancia. Una barra que cruzara la línea de la tolerancia detendría el generador.")
+
+# ------------------------------------------------ 6.4 ciclo con IA
+c = []
+pasos = [("1 · especificación", False), ("2 · predicción", False), ("3 · prompt razonado", True),
+         ("4 · implementación", True), ("5 · tests independientes", False), ("6 · depuración", False),
+         ("7 · interpretación", False), ("8 · registro del uso de IA", False)]
+for k, (txt, ia) in enumerate(pasos):
+    y = 8 + 44 * k
+    extra = ' stroke-dasharray="6 4"' if ia else ""
+    c.append(f'<rect class="fim-fig-cuerpo" x="60" y="{y}" width="280" height="34" rx="8"{extra}/>')
+    c.append(T(200, y + 23, txt + (" (IA opcional)" if ia else ""), anchor="middle", extra=' font-size="18"'))
+    if k < len(pasos) - 1:
+        c.append(flecha(200, y + 34, 200, y + 43))
+c.append(f'<path class="fim-fig-trazo" d="M340,{8+44*5+17} H372 V{8+44*3+17} H346" marker-end="url(#fim-m-trazo)"/>')
+c.append(T(378, 8 + 44 * 4 + 22, "si falla", extra=' font-size="16" writing-mode="tb"'))
+bloque("ciclo-ia", "0 0 400 362", "Ciclo de programación asistida",
+       "Ocho pasos encadenados de arriba abajo: especificación, predicción, prompt razonado, implementación, tests independientes, depuración, interpretación y registro del uso de IA. Los pasos 3 y 4, con borde discontinuo, son los únicos en los que puede intervenir un asistente de IA (opcional). Una flecha de retorno lleva de la depuración a la implementación si un test falla.",
+       c, "Dónde entra la IA y dónde no: el asistente puede proponer el prompt y el código (borde discontinuo), pero la especificación, la predicción, los tests independientes y la interpretación son tuyos. Hay una vía equivalente sin IA.")
+
+# ------------------------------------------------ 07 trabajo posterior
+c = []
+tareas = [("E02.1 analítica", 45, False), ("E02.2 Julia", 60, False), ("E02.3 métodos", 40, False),
+          ("E02.4 dimensiones y θ", 35, True), ("E02.5 informe", 30, True),
+          ("E00.3 secciones y masas", 30, True), ("E00.4 G, par y peso", 30, True)]
+y = 10
+for nom, mins, n3 in tareas:
+    w = mins * 4
+    extra = ' stroke-dasharray="6 4"' if n3 else ""
+    c.append(f'<rect class="fim-fig-cuerpo" x="150" y="{y}" width="{w}" height="30" rx="4"{extra}/>')
+    c.append(T(142, y + 22, nom, anchor="end", extra=' font-size="18"'))
+    y += 40
+c.append(f'<rect class="fim-fig-cuerpo" x="150" y="{y+6}" width="40" height="22" rx="4" stroke-dasharray="6 4"/>')
+c.append(T(198, y + 24, "cifras finales con N3", extra=' font-size="18"'))
+bloque("trabajo-posterior", "0 0 400 330", "Tareas del trabajo posterior",
+       "Siete barras horizontales, una por tarea, con longitud proporcional a sus minutos: E02.1 analítica, E02.2 Julia, E02.3 comparación de métodos, E02.4 dimensiones y θ, E02.5 informe, E00.3 secciones y masas y E00.4 centro de gravedad, par gravitatorio y peso propio. Las cuatro últimas, con borde discontinuo, necesitan los datos de N3 para sus cifras finales; hasta entonces se hacen en forma simbólica o con el brazo sintético.",
+       c, "Reparto del trabajo posterior (la tabla da los minutos). Con borde discontinuo, las tareas cuyas cifras finales esperan a N3: se pueden hacer ya en forma simbólica y con el brazo sintético, y se completan sin cambiar el código cuando lleguen los datos.")
+
+# ------------------------------------------------ 09 contribución del cortante
+c = []
+ct = REF["cortante"]
+gx0, gx1, gy0, gy1 = 70, 370, 230, 30         # L/h de 2 a 22; % de 0 a 10
+X = lambda l: gx0 + (l - 2) * (gx1 - gx0) / 20
+Y = lambda p: gy0 - p * (gy0 - gy1) / 10
+coef = ct["delta_V_sobre_M_pct"][0] * ct["L_sobre_h"][0] ** 2     # = 100·E/(4κG)
+curva = [(X(l), Y(coef / l ** 2)) for l in [2.9 + 0.2 * i for i in range(97)] if coef / l ** 2 <= 10]
+c.append(f'<rect class="fim-fig-diagrama" x="{f(X(10))}" y="{gy1}" width="{f(X(22)-X(10))}" height="{gy0-gy1}" fill-opacity="0.08"/>')
+c.append(flecha(gx0, gy0, gx1 + 10, gy0, "fim-fig-eje"))
+c.append(flecha(gx0, gy0, gx0, gy1 - 10, "fim-fig-eje"))
+c.append(f'<path class="fim-fig-trazo" d="{path(curva)}"/>')
+for l, pc in zip(ct["L_sobre_h"], ct["delta_V_sobre_M_pct"]):
+    c.append(f'<circle class="fim-fig-punto" cx="{f(X(l))}" cy="{f(Y(pc))}" r="5"/>')
+for l in (5, 10, 15, 20):
+    c.append(T(X(l), gy0 + 24, str(l), anchor="middle", extra=' font-size="18"'))
+for p_ in (0, 5, 10):
+    c.append(T(gx0 - 8, Y(p_) + 6, str(p_), anchor="end", extra=' font-size="18"'))
+c.append(T(gx1, gy0 + 46, "L ⁄ h", anchor="end", cls="fim-fig-mat"))
+c.append(T(gx0 + 6, gy1 - 12, 'δ<tspan class="fim-fig-sub" dy="5">V</tspan><tspan dy="-5"> ⁄ δ</tspan><tspan class="fim-fig-sub" dy="5">M</tspan><tspan dy="-5"> (%)</tspan>', cls="fim-fig-mat"))
+c.append(T(X(16), gy1 + 30, "Euler–Bernoulli", anchor="middle", extra=' font-size="18"'))
+c.append(T(X(16), gy1 + 52, "suficiente", anchor="middle", extra=' font-size="18"'))
+bloque("cortante", "0 0 400 290", "Contribución del cortante a la flecha",
+       "Gráfica del cociente entre la flecha por cortante y la flecha por flexión, en porcentaje, frente a la esbeltez L/h de un voladizo de sección rectangular con carga en el extremo. La curva decrece como 1/(L/h)²: casi un 9 % con L/h = 3, un 3 % con 5, menos del 1 % con 10 y en torno al 0,2 % con 20. Los cuatro puntos son los valores de la tabla. La zona sombreada, a partir de L/h = 10, es el ámbito en que basta Euler–Bernoulli.",
+       c, "Curva $\\delta_V/\\delta_M = \\tfrac{E}{4\\kappa G}(h/L)^2$ con los puntos de la tabla (Julia, `f02.json`). A partir de $L/h \\approx 10$ el cortante aporta menos del 1 %.")
+
 print("figuras escritas en", OUT)
