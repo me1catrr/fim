@@ -264,7 +264,7 @@ async function main() {
         usos: refs.length, rotas };
     })()`);
     comprobar("figuras accesibles (role, título y descripción) y símbolos resueltos",
-      fig.n === 3 && fig.accesibles && fig.biblioteca === 1 && fig.usos > 10 && fig.rotas.length === 0, JSON.stringify(fig));
+      fig.n === 5 && fig.accesibles && fig.biblioteca === 1 && fig.usos > 10 && fig.rotas.length === 0, JSON.stringify(fig));
 
     const vistas = () => ev(`(() => {
       const s = document.getElementById('prueba-voladizo');

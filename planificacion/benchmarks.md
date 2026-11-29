@@ -13,6 +13,14 @@ caso está en `code/julia/FIM.jl/` y en `data/referencia/`):
 | Contraste externo preliminar (datos de CALFEM 3.6.16 en `data/externos/calfem/`, 44/44 coincidencias) | B-07 y B-24: pendientes de los tests definitivos de Núcleo (N2d) |
 | Especificado, sin implementar | B-15 a B-17, B-19 y B-20 |
 
+**Alcance de B-07 y B-24 (N2d):** se contrastan desplazamientos, reacciones
+y esfuerzos N, V y M en los extremos y puntos de `beam2s`. **No** se
+contrastan las interpolaciones `edi`/`eci` de desplazamientos dentro del
+elemento, porque FIM.jl no tiene esa función. Excepción al criterio general:
+la comparación es por bloques (norma ∞ con amplificación), no componente a
+componente, porque la tolerancia sale de una cota en norma de la resolución
+de CALFEM (LU sin escalar).
+
 ## Criterios generales
 
 - **Hipótesis por defecto:** pequeñas deformaciones, material elástico
