@@ -516,6 +516,14 @@ equivalentes), cada una con su ruta (`raiz.clave[i]`).
 - Un número suelto se compara con su propio valor: un JSON de referencia no
   debe guardar como escalar una magnitud nula en teoría (un residuo de
   10⁻¹³), que solo es ruido de redondeo.
+- **Campos derivados:** si un objeto declara `"derivados": ["clave", …]`,
+  esas claves se comparan solo en estructura (presentes en las dos
+  referencias y del mismo tipo), no en valor. Es para magnitudes que se
+  recalculan a partir de otras que el propio JSON guarda y que sí se
+  comparan (por ejemplo, la pendiente de un ajuste log–log a partir de los
+  errores), y cuya sensibilidad al redondeo es mucho mayor que la de los
+  datos de los que salen. Sus valores los vigilan los tests (recalculándolos
+  con su propia tolerancia). La lista `derivados` se compara exactamente.
 
 Se usa para comprobar que regenerar un JSON en otra plataforma solo cambia
 los últimos bits (BLAS y LAPACK distintos), no para verificar resultados
@@ -557,11 +565,17 @@ function _comparar!(difs, a, b, ruta, rtol)
             end
         end
     elseif a isa AbstractDict && b isa AbstractDict
+        derivados = get(b, "derivados", nothing)
+        derivados = derivados isa AbstractVector && all(x -> x isa AbstractString, derivados) ? derivados : String[]
         for k in sort!(collect(union(keys(a), keys(b))))
             if !haskey(a, k)
                 push!(difs, "$ruta.$k: solo en la versionada")
             elseif !haskey(b, k)
                 push!(difs, "$ruta.$k: solo en la regenerada")
+            elseif k in derivados && k != "derivados"
+                # Solo estructura: mismo tipo (número con número, etc.).
+                (typeof(a[k]) == typeof(b[k]) || (a[k] isa Real && b[k] isa Real)) ||
+                    push!(difs, "$ruta.$k (derivado): tipos $(typeof(a[k])) y $(typeof(b[k]))")
             else
                 _comparar!(difs, a[k], b[k], "$ruta.$k", rtol)
             end

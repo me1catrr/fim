@@ -19,9 +19,11 @@ d = DATOS_B26
 c, se, ref = comprobar_b26(; d...)
 bloque(s) = (a = _sub(s, ASINTOTICA_B26);
              (n_el = s.n_el, h = s.h, u_h = s.valor, error = s.error, U_h = s.U_h, kappa = s.kappa,
-              rama_asintotica = ASINTOTICA_B26, pendiente = pendiente_convergencia(a.h, abs.(a.error))[1]))
+              rama_asintotica = ASINTOTICA_B26, pendiente = pendiente_convergencia(a.h, abs.(a.error))[1],
+              residuo_ajuste = pendiente_convergencia(a.h, abs.(a.error))[2],
+              derivados = ["pendiente", "residuo_ajuste"], nota_derivados = "pendiente y residuo_ajuste se recalculan a partir de los errores guardados (rama_asintotica); comprobar_referencias no los compara en valor y los vigila un test"))
 κ = maximum(maximum(s.kappa) for s in se)
-amp = amplificacion_errores(collect(se), fill(ref.u_L, 3))   # ref/mín|error| (malla más fina; H1)
+amp = amplificacion_errores(collect(se), fill(ref.u_L, 3))   # ref/máx|error| (malla más gruesa; véase el docstring)
 destino = escribir_benchmark("b26", "Barra de sección variable A(x) = A₀(1 − c x/L) (B-26)";
     hipotesis = HIPOTESIS_N4,
     modelo = (geometria = "barra en el eje X₂D, empotrada en x = 0, carga P de tracción en x = L",

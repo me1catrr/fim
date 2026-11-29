@@ -218,6 +218,15 @@ json_texto(x) = sprint(FIM.escribir_json, x)
         # Un escalar se compara con su propio valor: el ruido cerca de cero no se tolera.
         @test length(diferencias_referencia(Dict("r" => 1e-14), Dict("r" => 0.0); rtol = 1e-10)) == 1
         @test_throws ArgumentError diferencias_referencia(a, a; rtol = -1.0)
+        # Campos derivados (N4, H1): solo estructura, no valor; el resto del
+        # objeto se sigue comparando con la misma tolerancia.
+        D = Dict("e" => [1e-3, 1e-6], "pendiente" => 2.0, "derivados" => ["pendiente"])
+        @test isempty(diferencias_referencia(merge(D, Dict("pendiente" => 1.9)), D; rtol = 1e-14))
+        @test length(diferencias_referencia(merge(D, Dict("e" => [1e-3, 2e-6])), D; rtol = 1e-6)) == 1
+        @test length(diferencias_referencia(merge(D, Dict("pendiente" => "dos")), D; rtol = 1e-14)) == 1   # tipo
+        sin = delete!(deepcopy(D), "pendiente")
+        @test length(diferencias_referencia(sin, D; rtol = 1e-14)) == 1                                      # ausente
+        @test length(diferencias_referencia(merge(D, Dict("derivados" => String[])), D; rtol = 1e-14)) >= 1  # lista exacta
     end
 
     @testset "Comprobación de reproducibilidad (script de la CI)" begin

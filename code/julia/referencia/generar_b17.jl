@@ -32,7 +32,7 @@ gauss = [let (ξ, w) = puntos_gauss_legendre(n)
               # Convenio: exacta − cuadratura (positivo), adimensional (H10).
               error_grado_2n = AnaliticaIntegracion.monomio(2n) - sum(w .* ξ .^ (2n)))
          end for n in 1:5]
-amp = amplificacion_errores([serie], [ref.U])          # ref/mín|error| (malla más fina; H1)
+amp = amplificacion_errores([serie], [ref.U])          # ref/máx|error| (malla más gruesa; véase el docstring)
 destino = escribir_benchmark("b17", "Convergencia: barra con carga axial lineal y elementos lineales (B-17)";
     hipotesis = HIPOTESIS_N4,
     modelo = (geometria = "barra en el eje X₂D, empotrada en x = 0, libre en x = L",
@@ -45,6 +45,7 @@ destino = escribir_benchmark("b17", "Convergencia: barra con carga axial lineal 
     analitica = (U = ref.U, u = "q₀(L²x/2 − x³/6)/(EA·L)"),
     matricial = (n_el = serie.n_el, h = serie.h, U_h = serie.U_h, error_energia = serie.error,
                  kappa = serie.kappa, rama_asintotica = ASINTOTICA_B17, pendiente = p, residuo_ajuste = res,
+                 derivados = ["pendiente", "residuo_ajuste"], nota_derivados = "pendiente y residuo_ajuste se recalculan a partir de los errores guardados (rama_asintotica); comprobar_referencias no los compara en valor y los vigila un test",
                  desplazamientos_nodales = u_nodales),
     comprobaciones = c,
     tolerancias = merge(tolerancias_benchmark(maximum(serie.kappa); desplazamiento = d.q0 * d.L^2 / (d.E * d.A),

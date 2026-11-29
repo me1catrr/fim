@@ -20,9 +20,11 @@ d = DATOS_B27
 c, se, ref, sub = comprobar_b27(; d...)
 bloque(s) = (a = _sub(s, ASINTOTICA_B27);
              (n_el = s.n_el, h = s.h, delta_h = s.valor, error = s.error, U_h = s.U_h, kappa = s.kappa,
-              rama_asintotica = ASINTOTICA_B27, pendiente = pendiente_convergencia(a.h, abs.(a.error))[1]))
+              rama_asintotica = ASINTOTICA_B27, pendiente = pendiente_convergencia(a.h, abs.(a.error))[1],
+              residuo_ajuste = pendiente_convergencia(a.h, abs.(a.error))[2],
+              derivados = ["pendiente", "residuo_ajuste"], nota_derivados = "pendiente y residuo_ajuste se recalculan a partir de los errores guardados (rama_asintotica); comprobar_referencias no los compara en valor y los vigila un test"))
 κ = maximum(maximum(s.kappa) for s in se)
-amp = amplificacion_errores(collect(se), fill(ref.delta, 3))   # ref/mín|error| (malla más fina; H1)
+amp = amplificacion_errores(collect(se), fill(ref.delta, 3))   # ref/máx|error| (malla más gruesa; véase el docstring)
 destino = escribir_benchmark("b27", "Voladizo de canto variable, I(x) = I₀(1 − c x/L)³ (B-27, sintético)";
     hipotesis = vcat(HIPOTESIS_N4, ["sección rectangular de ancho constante y canto lineal: A ∝ (1 − c x/L), I ∝ (1 − c x/L)³"]),
     modelo = (geometria = "voladizo en el eje X₂D, empotrado en x = 0, carga P según −Y en x = L",

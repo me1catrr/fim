@@ -137,13 +137,16 @@ end
     amplificacion_errores(series, ref)
 
 Amplificación de la reproducibilidad por la cancelación de los errores
-(contrato §5): máx |referencia|/mín|error| sobre las series, es decir, la
-de la malla MÁS FINA. Así queda cubierta no solo cada lista de errores
-(cuya escala de bloque es el error mayor) sino también los escalares que
-salen de los errores finos, como la pendiente y el residuo del ajuste
-(H1 de la revisión de N4). Multiplica el κ declarado en los metadatos.
+(contrato §5): máx |referencia|/máx|error| sobre las series, es decir, la de
+la malla MÁS GRUESA. Cubre las listas de errores (cada una se compara como
+un bloque cuya escala es su error mayor) y las de valores (δ_h, U_h, u
+nodales), que no tienen cancelación. NO cubre la pendiente ni el residuo del
+ajuste, que salen de los errores finos (amplificación ref/mín|error|, hasta
+≈ 10⁶ en B-27): se declaran `derivados` en el JSON, `comprobar_referencias`
+no los compara en valor y un test los recalcula desde los errores guardados
+(H1 de la revisión de N4).
 """
-amplificacion_errores(series, ref) = maximum(abs(r) / minimum(abs.(s.error)) for (s, r) in zip(series, ref))
+amplificacion_errores(series, ref) = maximum(abs(r) / maximum(abs.(s.error)) for (s, r) in zip(series, ref))
 
 # ---------------------------------------------------------------------------
 # Mallas (contrato §5: rama asintótica, ≥ 3 refinamientos, error de la malla

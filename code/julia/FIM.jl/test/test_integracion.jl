@@ -193,4 +193,32 @@ const AI = AnaliticaIntegracion
         end
         @test_throws ArgumentError resolver_voladizo_variable(; L = 1.0, E = 1.0, A = 1.0, I = 1.0, P = 1.0, n_el = 2, variante = :otra)
     end
+    @testset "Pendientes guardadas: derivadas de los errores del JSON (H1)" begin
+        # comprobar_referencias no compara en valor la pendiente ni el residuo
+        # (campos `derivados`). Este test los recalcula con
+        # pendiente_convergencia a partir de los h y errores que el propio JSON
+        # guarda en la rama asintótica declarada. Como salen exactamente de
+        # esos datos, la única diferencia es el redondeo del ajuste (sumas de
+        # ≤ 6 logaritmos de orden 10: ≲ 10³·eps); tolerancia 10⁻¹⁰, mucho
+        # más estricta que la sensibilidad de la pendiente al error de las
+        # mallas finas entre plataformas (≈ 10⁻⁴), que no interviene aquí
+        # porque el JSON se regenera entero. Además, cada pendiente debe
+        # estar a ±0,1 de la teórica (contrato §5).
+        dir = joinpath(FIM.raiz_repositorio(), "data", "referencia")
+        function revisar(bloque, teorica)
+            @test bloque["derivados"] == ["pendiente", "residuo_ajuste"]
+            asin = Int.(bloque["rama_asintotica"])
+            idx = findall(in(asin), Int.(bloque["n_el"]))
+            e = haskey(bloque, "error_energia") ? bloque["error_energia"] : bloque["error"]
+            p, r = pendiente_convergencia(Float64.(bloque["h"][idx]), abs.(Float64.(e[idx])))
+            @test abs(p - bloque["pendiente"]) <= 1e-10
+            @test abs(r - bloque["residuo_ajuste"]) <= 1e-10
+            @test abs(p - teorica) <= 0.1
+        end
+        revisar(leer_referencia(joinpath(dir, "b17.json"))["matricial"], 2.0)
+        m26 = leer_referencia(joinpath(dir, "b26.json"))["matricial"]
+        revisar(m26["integrada"], 2.0); revisar(m26["prismatica"], 2.0); revisar(m26["extremo"], 1.0)
+        m27 = leer_referencia(joinpath(dir, "b27.json"))["matricial"]
+        revisar(m27["gauss3"], 4.0); revisar(m27["gauss2"], 4.0); revisar(m27["prismatica"], 2.0)
+    end
 end
