@@ -1,11 +1,16 @@
 {
+  "f01-ciclo-ia": "afb4022cbeccbbce6747f58124bd78d0c92e15bd862a45f7506758d0c3fe00c3",
   "f01-cubo-tensiones": "5be119c4290bb8a58fec21cf3575bb70035a3a95ae24b012de2cffd58bd14c58",
   "f01-e01-elementos": "5dec738e3b085689cb639eb997170eb8635c876b2a1b4e9c3e473c79479e3421",
   "f01-e01-mohr": "715b79b3a63b4779df74da5cf4ab1c851b1b9fa721ce005d7f67724ea4e65958",
   "f01-ecuaciones-campo": "60d8834ba757bf2e89b939753160021b5c50366001d134781994a578c9d6e09c",
   "f01-energia": "91bdfe7d148d07de0651101dd396a039e4c53e38da4cbacc40ca9eeeef40beed",
   "f01-pr1-descomposicion": "7fe2aebb66e352e3df1dd24eb0f95322071ba6e606420c803ab8cc05dc66d240",
+  "f01-programa-flujo": "1bebbfa723a61ccb04823aa27e9fc6cb29564b61df50d8849ea57a747eef0bd2",
+  "f01-test-cortante": "0692b643f7d23850a6264ee3c7b8cba0c938c5e884b4f2bcf86ddb8bc5f3b81f",
   "f01-tetraedro-cauchy": "dd27ea9bafa7349746a8a7539cd6bdeda01f1cdd96741ffbd4196a2e39986ae3",
+  "f01-trabajo-flexion": "ad96890224efa0557ef339618ab22177b3af5ca03c83efe967f4fe80fa11d4e6",
+  "f01-voigt-d": "d1038e14dec17496ae4396327f4de18bfb43eb31030c3713f2c833bc850a5f76",
   "muestra-curva-galga": "c7759e01e0e1c8d86893be0d5077711f9f49ca5f207137162cd8a7d527a91bbd",
   "muestra-tensor-deformacion": "23ace363354196860b0968fc9cf1c877dd972d7bcf72024a2cfc1c2638ea7f3e"
 }
