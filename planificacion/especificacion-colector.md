@@ -223,9 +223,18 @@ atribuirle ningún dimensionado.
 | Límite elástico f_y | S275: 275 MPa (t ≤ 16 mm); S355: 355 MPa (t ≤ 16 mm) | NOR | Ídem; disminuye con el espesor |
 | Masa superficial de los espejos | m_e (kg/m²) | SIN | Pendiente de fuente (vidrio + soporte) |
 
-Secciones (HIP): brazo y costilla con perfiles tubulares o abiertos de
-catálogo; A, I y, si procede, W de catálogo comercial con fuente, fijados en
-la Fase 2. La estructura de torsión central se idealiza en el plano como
+Secciones (HIP): brazo y costilla con perfiles tubulares o abiertos. Los
+perfiles son una **hipótesis de diseño o de estudio paramétrico**, no la
+sección real del colector. Decisión del profesor del 2026-11-28 («solo
+dimensiones»):
+
+- de cada perfil solo se toman las **dimensiones nominales** con fuente
+  registrada (NOR; para los IPE, h, b, t_w, t_f y r, ficha D-09);
+- A, I, W, masa lineal e I_t las **calcula FIM.jl** (NUM), con dos modelos
+  declarados: tres rectángulos y sección con acuerdos;
+- las propiedades del catálogo comercial solo sirven de **contraste local**:
+  no se versionan ni se publican, y no se exige coincidencia exacta (I_t por
+  suma de rectángulos es una cota inferior). La estructura de torsión central se idealiza en el plano como
 **nudo rígido** o como barra de gran rigidez (HIP declarada).
 
 ## 6. Hipótesis de cálculo (comunes a todos los modelos)
@@ -311,11 +320,14 @@ Reglas de continuidad:
 
 1. Cotas oficiales de SENERtrough (apertura y focal) en la ficha técnica de
    Sener; si se publican, decidir si sustituyen a las de LS-3/EuroTrough.
-2. Masa superficial de espejos y propiedades de secciones con fuente.
+2. Masa superficial de espejos con fuente. Secciones: dimensiones IPE
+   registradas (D-09; falta comprobar que EN 10365:2026 no las cambia);
+   perfiles tubulares, pendientes de fuente.
 3. Selección de coeficientes aerodinámicos concretos de D-04 (casos, ángulos)
    y zona eólica de Posadas en el CTE (D-08).
 4. Rango de θ y posición de abrigo (el colector de Nevada Solar One se pone
    en defensa 30° por debajo del horizonte; no extrapolar a SENERtrough).
 5. Aprobación del convenio de signos de esfuerzos (§3.3, ADR-010).
-6. Fuente para la práctica de situar el eje de seguimiento cerca del centro de gravedad (§3.2) y valor de k_φ (§7).
+6. Valor base de e_g, a partir de la geometría del tubo de torsión (propuesta
+   de N3, HIP; §3.2), y valor de k_φ (§7).
 7. Revisión científica y aprobación docente del profesor.
