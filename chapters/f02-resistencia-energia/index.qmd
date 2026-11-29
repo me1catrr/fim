@@ -7,7 +7,7 @@ resources:
   - ../../data/referencia/f02.json
 ---
 
-*F02 · Modelos estructurales y métodos energéticos — 4 h presenciales · 4 h 30 min de trabajo posterior* (cifras de `temario.toml`).
+*F02 · Modelos estructurales y métodos energéticos — {{< temario F02 sesion >}} presenciales · {{< temario F02 despues >}} de trabajo posterior* (cifras de `temario.toml`).
 
 **Entregables:** E02 · Brazo resistente aislado, y las tareas 3 y 4 de E00 (secciones, masas, centro de gravedad y peso propio), que se resuelven aquí porque el peso propio las motiva (Plan Maestro §3).
 
@@ -31,7 +31,7 @@ Competencias de la guía de FIM a las que contribuye: cálculo de estructuras, t
 ## 02 · Antes de venir a clase
 
 ::: antes
-**30 minutos de trabajo autónomo.** Lee este apartado y la ficha histórica de Galileo (≈ 12 min), haz el test diagnóstico (≈ 12 min) y repasa, si lo necesitas, el diagrama de flectores de una viga sencilla en tus apuntes de ERM-I (≈ 6 min).
+**{{< temario F02 antes >}} de trabajo autónomo.** Lee este apartado y la ficha histórica de Galileo (≈ 12 min), haz el test diagnóstico (≈ 12 min) y repasa, si lo necesitas, el diagrama de flectores de una viga sencilla en tus apuntes de ERM-I (≈ 6 min).
 :::
 
 **Lo que ya sabes.** En ERM-I calculaste reacciones y diagramas de esfuerzos de vigas isostáticas y la tensión de flexión $\sigma = M y/I$. En F01 viste que el problema completo de la elasticidad son quince ecuaciones en derivadas parciales con solución analítica solo en casos sencillos.
@@ -50,7 +50,7 @@ En 1638 se imprimieron en Leiden, en la casa de los Elzevir, los *Discorsi e dim
 **Conexión con este capítulo.** La hipótesis de distribución de tensiones de Galileo no coincide con la teoría actual (@fig-f02-galileo, que es un esquema propio): hubo que esperar a la elástica de los Bernoulli y de Euler y a la sistematización de Navier (apartado 09) para disponer de la flexión que usamos hoy. Pero la pregunta del voladizo, cómo crece su respuesta con la longitud y con el canto, sigue siendo la de E02.
 
 ::: reflexion
-Si duplicas todas las dimensiones de un voladizo de acero que solo soporta su peso propio (longitud, canto y ancho), ¿se duplica su flecha, se cuadruplica o algo más? Lo comprobarás con la fórmula de la flecha bajo carga uniforme del apartado 3.3: ten en cuenta que el peso por unidad de longitud crece con el área y la inercia, con la cuarta potencia de las dimensiones de la sección.
+Si duplicas todas las dimensiones de un voladizo de acero que solo soporta su peso propio (longitud, canto y ancho), ¿se duplica su flecha, se cuadruplica o algo más? Lo comprobarás con la fórmula de la flecha bajo carga uniforme del apartado 3.3: ten en cuenta que el peso por unidad de longitud crece con el área de la sección ($s^2$), y la inercia con $s^4$.
 :::
 
 ::: fuentes
@@ -456,7 +456,7 @@ El colector gira para seguir al sol, y con él giran los brazos. ¿Cómo cambia 
 {{< include figuras/_fig-e02-brazo.qmd >}}
 
 ::: {.clase-dato clase="SIN"}
-Brazo sintético (ADR-012 §4, B-22): $L =$ {{< num f02 brazo_sin.L dec=1 unidad=m >}}, inclinado $\alpha =$ {{< num f02 brazo_sin.alpha_deg dec=0 >}}° sobre la horizontal con $\theta = 0$; $A =$ {{< num f02 brazo_sin.A_cm2 dec=0 >}}&nbsp;cm², $I =$ {{< num f02 brazo_sin.I_cm4 dec=0 >}}&nbsp;cm⁴; dos pesos de espejo de {{< num f02 brazo_sin.P.1 dec=0 unidad=N >}} en $L/2$ y en $L$. Peso propio $q = \rho g A =$ {{< num f02 brazo_sin.q dec=1 >}}&nbsp;N/m ($\rho$ NOR; $g = 9{,}81$&nbsp;m/s², HIP).
+Brazo sintético (ADR-012 §4, B-22): $L =$ {{< num f02 brazo_sin.L dec=1 unidad=m >}}, inclinado $\alpha =$ {{< num f02 brazo_sin.alpha_deg dec=0 >}}° sobre la horizontal con $\theta = 0$; $A =$ {{< num f02 brazo_sin.A_cm2 dec=0 >}}&nbsp;cm², $I =$ {{< num f02 brazo_sin.I_cm4 dec=0 >}}&nbsp;cm⁴; dos pesos de espejo de {{< num f02 brazo_sin.P.1 dec=0 unidad=N >}} en $L/2$ y en $L$. Peso propio $q = \rho g A =$ {{< num f02 brazo_sin.q dec=1 >}}&nbsp;N/m ($\rho$ NOR; $g =$ {{< num f02 material.g dec=2 >}}&nbsp;m/s², HIP).
 :::
 
 ::: {#f02-i1-prediccion .ejercicio tipo="prediccion" nivel="2" clase="si" duracion="2" desbloquea="e02-interactivo" respuesta="2"}
@@ -468,7 +468,7 @@ Brazo sintético (ADR-012 §4, B-22): $L =$ {{< num f02 brazo_sin.L dec=1 unidad
 2. Para $\theta = -\alpha$, cuando el brazo derecho queda horizontal
    - Es tu predicción: compruébala con el interactivo y mira qué componente de la gravedad flecta el brazo.
 3. Para $\theta = 90°$, con el colector girado un cuarto de vuelta hacia la izquierda
-   - Es tu predicción: compruébala. Pista: con $\beta$ cerca de 90°, el brazo está casi vertical.
+   - Es tu predicción: compruébala. Pista: con $\theta = 90°$, $\beta = 115°$: ¿qué fracción del peso es normal al brazo, $|\cos\beta|$?
 :::
 
 ::: solucion
@@ -534,7 +534,7 @@ M<sub>emp</sub> = ${fmt(i1.actual.der.M / 1e3)} kN·m, N<sub>emp</sub> = ${fmt(i
 (${i1.actual.der.N < -1e-9 ? "compresión" : i1.actual.der.N > 1e-9 ? "tracción" : "nulo"}).</p>
 <p>Brazo izquierdo: β = ${fmt(180 - i1.b.alpha_deg + i1_theta, 0)}°, flecha ${fmt(Math.abs(i1.actual.izq.delta) * 1e3)} mm,
 M<sub>emp</sub> = ${fmt(i1.actual.izq.M / 1e3)} kN·m, N<sub>emp</sub> = ${fmt(i1.actual.izq.N / 1e3)} kN.</p>
-<p>Los signos de M siguen ADR-010 con x̄ alejándose del eje: en los dos brazos se tracciona la fibra superior, aunque el signo de M sea opuesto (ADR-012 §4).</p></div>`
+<p>Los signos de M siguen ADR-010 con x̄ alejándose del eje: el signo de M depende de hacia dónde apunte ȳ en cada brazo; la fibra traccionada es siempre la superior (ADR-012 §4).</p></div>`
 ```
 :::
 
@@ -553,7 +553,7 @@ M<sub>emp</sub> = ${fmt(i1.actual.izq.M / 1e3)} kN·m, N<sub>emp</sub> = ${fmt(i
 | {{< num f02 brazo_sin.theta_deg.8 dec=0 >}} | {{< num f02 brazo_sin.der_delta_mm.8 dec=2 >}} | {{< num f02 brazo_sin.der_M_kNm.8 dec=2 >}} | {{< num f02 brazo_sin.der_N_kN.8 dec=2 >}} | {{< num f02 brazo_sin.izq_delta_mm.8 dec=2 >}} | {{< num f02 brazo_sin.izq_M_kNm.8 dec=2 >}} |
 | {{< num f02 brazo_sin.theta_deg.9 dec=0 >}} | {{< num f02 brazo_sin.der_delta_mm.9 dec=2 >}} | {{< num f02 brazo_sin.der_M_kNm.9 dec=2 >}} | {{< num f02 brazo_sin.der_N_kN.9 dec=2 >}} | {{< num f02 brazo_sin.izq_delta_mm.9 dec=2 >}} | {{< num f02 brazo_sin.izq_M_kNm.9 dec=2 >}} |
 
-: Brazo sintético con peso propio frente al ángulo de seguimiento. En el brazo izquierdo $\bar y$ apunta hacia abajo, y por eso su flecha y su flector tienen el signo opuesto al del derecho para la misma fibra traccionada. {.striped}
+: Brazo sintético con peso propio frente al ángulo de seguimiento. El signo de $\delta$ y de $M$ depende de hacia dónde apunte $\bar y$ en cada brazo; la fibra traccionada es siempre la superior. En el rango de la tabla, $|\theta| \le 60° < 90° - \alpha$, $\bar y$ apunta hacia abajo en el brazo izquierdo y hacia arriba en el derecho, y por eso sus signos son opuestos; con $|\theta| > 90° - \alpha$ (deslizador del interactivo), los dos flectores pueden tener el mismo signo. {.striped}
 :::
 
 ::: {#f02-i1-interpreta .ejercicio tipo="opcion" nivel="3" clase="si" duracion="3" respuesta="2"}
@@ -585,7 +585,7 @@ $$
 \end{aligned}
 $$ {#eq-par-gravitatorio}
 
-donde $M_g$ y $X_G$ dependen de $\theta$ y $\mathbf r_G(\theta) = \mathbf R(\theta)\big((\xi_G, \eta_G) - (0, e_g)\big)$ y el sentido antihorario positivo (ADR-012). Con $G$ sobre el eje óptico ($\xi_G = 0$) y $d = \eta_G - e_g > 0$, $M_g = m g\,d\sin\theta$: **nulo con la apertura al cénit y de signo contrario a un lado y a otro**. Una estructura equilibrada en una orientación necesita par en otra, sin cambiar su masa ni su geometría.
+donde $X_G$ es la abscisa de $\mathbf r_G(\theta) = \mathbf R(\theta)\big((\xi_G, \eta_G) - (0, e_g)\big)$, y $M_g$ es positivo antihorario (ADR-012). Con $G$ sobre el eje óptico ($\xi_G = 0$) y $d = \eta_G - e_g > 0$, $M_g = m g\,d\sin\theta$: **nulo con la apertura al cénit y de signo contrario a un lado y a otro**. Una estructura equilibrada en una orientación necesita par en otra, sin cambiar su masa ni su geometría. El par es **desestabilizador**: con $G$ por encima del eje, $\theta = 0$ es un equilibrio **inestable**, como el de un péndulo invertido; al apartarse de él, el peso tiende a aumentar el giro, y es el **accionamiento** el que lo equilibra.
 
 ::: {.clase-dato clase="SIN"}
 **Masas relativas ficticias.** Las masas del interactivo son números sin unidades, elegidos para practicar: **no son masas del colector**, que esperan a N3. Las posiciones del reflector (centroide de su línea) y del receptor (foco) se derivan de la geometría DOC-OP de LS-3/EuroTrough; la del tubo de torsión y del eje, $e_g = \eta_t =$ {{< num f02 cdg.eta_t dec=2 unidad=m >}}, y la de los brazos son hipótesis docentes ilustrativas (HIP). El desplazamiento lateral $\xi_G$ es sintético (SIN).
@@ -708,7 +708,7 @@ html`<div class="sim-lectura" aria-live="polite">
 :::
 
 ::: solucion
-La 2. Situar el eje cerca de $G$ reduciría ese par (afirmación pendiente de fuente, especificación §3.2), pero con el tubo detrás del vértice $d > 0$ siempre.
+La 2. Consecuencia estática: el par máximo vale $m g\,d$, así que acercar el eje a $G$ lo reduciría; que los diseños reales lo hagan es una afirmación pendiente de fuente (especificación §3.2). Con el tubo detrás del vértice, $d > 0$ siempre.
 :::
 :::
 
@@ -967,7 +967,7 @@ Ejecuta el bloque de rigidez y escribe la flecha del extremo en mm.
 - **Convenio del giro**: en `FIM.jl` el giro positivo es antihorario (ADR-012); el $\varphi$ del capítulo es horario positivo, así que se compara con $-\varphi_{\text{FIM}}$.
 - **Reproducibilidad**: la CI regenera `f02.json` y exige el mismo resultado; los interactivos reproducen el JSON (`node:test`).
 
-Tolerancias: relativas de $10^{-9}$ entre métodos (el mayor número de condición de las matrices resueltas, del orden de $10^{3}$–$10^{4}$, por el épsilon de la máquina, con un margen amplio) y de $10^{-12}$ en las identidades algebraicas.
+Tolerancias: relativas de $10^{-9}$ entre métodos (el mayor número de condición de las matrices resueltas, del orden de $10^{3}$–$10^{4}$, por el épsilon de la máquina, con un margen amplio) y de $10^{-12}$ en las identidades algebraicas. En Castigliano el error no lo fija el condicionamiento sino la cancelación de la diferencia centrada, $\approx \varepsilon\,U/(h\,\delta) \approx 1{,}3\cdot 10^{3}\,\varepsilon$ con $h = 10^{-3}P$, también muy por debajo de la tolerancia.
 :::
 
 {{< include figuras/_fig-verificacion.qmd >}}
@@ -988,7 +988,7 @@ Tolerancias: relativas de $10^{-9}$ entre métodos (el mayor número de condici�
 :::
 
 ::: solucion
-Paso 3. Es un error de **sistema de referencia** (ADR-012): una carga en globales pasada como si fuera local. Las cargas puntuales en los nudos se dan en globales y no se ven afectadas, por eso B-22 (sin peso propio) no lo detecta; sí lo detecta el contraste con la analítica del brazo con peso propio (B-25, en N3).
+Paso 3. Es un error de **sistema de referencia** (ADR-012): una carga en globales pasada como si fuera local. Las cargas puntuales en los nudos se dan en globales y no se ven afectadas, por eso B-22 (sin peso propio) no lo detecta; sí lo detecta el contraste con la solución analítica del brazo con peso propio, que ya hace `generar_f02.jl`; B-25 lo incorporará a los tests de `FIM.jl` en N3.
 :::
 :::
 
@@ -1010,7 +1010,7 @@ Como mínimo: (1) el **sistema de referencia** (ángulo $\beta$ desde $+X_{2D}$,
 ## 07 · Trabajo posterior
 
 ::: despues
-**4 h 30 min de trabajo autónomo obligatorio.** Son la sección **E02** del informe Quarto reproducible y las **tareas 3 y 4 de E00** (medios de ejecución práctica, 16 %), que defenderás en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). Ambas son **individuales**.
+**{{< temario F02 despues >}} de trabajo autónomo obligatorio.** Son la sección **E02** del informe Quarto reproducible y las **tareas 3 y 4 de E00** (medios de ejecución práctica, 16 %), que defenderás en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). Ambas son **individuales**.
 :::
 
 | Tarea | Contenido | min |
@@ -1090,7 +1090,7 @@ Euler–Bernoulli desprecia la deformación por cortante. Con ella, la flecha de
 
 {{< include figuras/_fig-cortante.qmd >}}
 
-Con esbelteces de 10 o más, el cortante es despreciable: es el ámbito de validez declarado al principio. La teoría que lo incluye se asocia habitualmente a Timoshenko. La referencia que suele citarse, de 1921, trata de vibraciones, y la corrección estática podría ser anterior: ambas cuestiones están pendientes de verificar y se ha propuesto su registro.
+Con esbelteces de 10 o más, el cortante es despreciable: es el ámbito de validez declarado al principio. La teoría que lo incluye se asocia habitualmente a Timoshenko. El artículo que suele citarse, S. P. Timoshenko, «On the correction for shear of the differential equation for transverse vibrations of prismatic bars», *Philosophical Magazine* 41 (1921) 744–746, [doi:10.1080/14786442108636264](https://doi.org/10.1080/14786442108636264) (metadatos comprobados en Crossref; registro propuesto), trata de **vibraciones**; que la corrección estática de la flecha por cortante sea anterior está **pendiente** de verificar.
 :::
 
 ## 10 · Referencias
@@ -1102,6 +1102,7 @@ Con esbelteces de 10 o más, el cortante es despreciable: es el ámbito de valid
 - Menabrea, L. F. (1858). Nouveau principe sur la distribution des tensions dans les systèmes élastiques. *Comptes rendus* 46, 1056 (H-12).
 - Navier, C.-L. (1826). *Résumé des leçons données à l'École des ponts et chaussées sur l'application de la mécanique*. [facsímil en archive.org](https://archive.org/details/bub_gb_XNxymwWaTDkC) (H-07).
 - Bernoulli, J. (1694), Euler, L. (1744), Maxwell, J. C. (1864), Betti, E. (1872), Ritz, W. (1909): registros H-04, H-05, H-13, H-14 y H-18.
+- Timoshenko, S. P. (1921). On the correction for shear of the differential equation for transverse vibrations of prismatic bars. *Philosophical Magazine* 41(245), 744–746. [doi:10.1080/14786442108636264](https://doi.org/10.1080/14786442108636264) (registro propuesto a la coordinadora).
 
 **Bibliografía científica:**
 

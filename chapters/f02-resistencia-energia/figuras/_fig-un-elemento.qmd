@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f02-un-elemento" viewBox="0 0 400 326" data-niveles="tecnica">
   <title>El voladizo común con un elemento de viga</title>
-  <desc>Un solo elemento de viga entre el nudo 1, empotrado a la izquierda, y el nudo 2, libre a la derecha. Cada nudo tiene tres grados de libertad (u_X, u_Y, φ): los 1, 2 y 3 del nudo 1 están prescritos; los 4, 5 y 6 del nudo 2 son libres. La carga uniforme q se sustituye por cargas nodales equivalentes: qL/2 hacia abajo y qL²/12 en cada extremo, horario en el nudo 1 y antihorario en el nudo 2; en el nudo 2 se suma la carga P. Las del nudo 1, en discontinuo, las absorbe el empotramiento. Abajo, f₅ = −qL/2 − P y f₆ = +qL²/12, y los ejes 2D.</desc>
+  <desc>Un solo elemento de viga entre el nudo 1, empotrado a la izquierda, y el nudo 2, libre a la derecha. Cada nudo tiene tres grados de libertad (u_X, u_Y, φ): los 1, 2 y 3 del nudo 1 están prescritos; los 4, 5 y 6 del nudo 2 son libres. La carga uniforme q se sustituye por cargas nodales equivalentes: qL/2 hacia abajo y qL²/12 en cada extremo, horario en el nudo 1 y antihorario en el nudo 2; en el nudo 2 se suma la carga P. En el nudo 1 se dibujan también, la fuerza en discontinuo y el momento horario atenuado, porque las absorbe el empotramiento. Abajo, f₅ = −qL/2 − P y f₆ = +qL²/12, y los ejes 2D.</desc>
   <rect class="fim-fig-cuerpo" x="80" y="164" width="240" height="12"/>
   <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(80,170)"/>
   <circle class="fim-fig-cuerpo" cx="80" cy="170" r="6"/>
@@ -13,8 +13,10 @@
   <text class="fim-fig-carga fim-fig-mat fim-fig-halo" x="310" y="100" text-anchor="end">qL⁄2 + P</text>
   <use href="#fim-s-momento" class="fim-fig-carga" transform="translate(320,170) scale(1.1)"/>
   <text class="fim-fig-carga fim-fig-mat fim-fig-halo" x="292" y="202" text-anchor="end">qL²⁄12</text>
-  <path class="fim-fig-carga" d="M110,78 L110,160" marker-end="url(#fim-m-carga)" stroke-dasharray="6 4"/>
-  <text class="fim-fig-carga fim-fig-mat fim-fig-halo" x="120" y="100">qL⁄2</text>
+  <path class="fim-fig-carga" d="M80,78 L80,160" marker-end="url(#fim-m-carga)" stroke-dasharray="6 4"/>
+  <text class="fim-fig-carga fim-fig-mat fim-fig-halo" x="90" y="100">qL⁄2</text>
+  <use href="#fim-s-momento" class="fim-fig-carga" transform="translate(80,170) scale(-1.1,1.1)" opacity="0.6"/>
+  <text class="fim-fig-carga fim-fig-mat fim-fig-halo" x="108" y="202">qL²⁄12</text>
   <g class="fim-fig-tecnica">
   <text x="10" y="28" font-size="18">gdl 1, 2, 3 (nudo 1): prescritos</text>
   <text x="10" y="52" font-size="18">gdl 4, 5, 6 (nudo 2): libres</text>

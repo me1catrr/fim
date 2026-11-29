@@ -11,6 +11,7 @@ OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 REF = json.load(open(sys.argv[2]))
 
 def f(x): return f"{x:.1f}".rstrip("0").rstrip(".")
+def coma(x, d): return f"{x:.{d}f}".replace(".", ",")
 def path(pts, close=False):
     s = "M" + " L".join(f"{f(x)},{f(y)}" for x, y in pts)
     return s + (" Z" if close else "")
@@ -607,8 +608,10 @@ c.append(flecha(xb, yy - 92, xb, yy - 10, "fim-fig-carga"))
 c.append(T(xb - 10, yy - 70, "qL⁄2 + P", anchor="end", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
 c.append(f'<use href="#fim-s-momento" class="fim-fig-carga" transform="translate({xb},{yy}) scale(1.1)"/>')
 c.append(T(xb - 28, yy + 32, "qL²⁄12", anchor="end", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
-c.append(flecha(xa + 30, yy - 92, xa + 30, yy - 10, "fim-fig-carga", ' stroke-dasharray="6 4"'))
-c.append(T(xa + 40, yy - 70, "qL⁄2", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
+c.append(flecha(xa, yy - 92, xa, yy - 10, "fim-fig-carga", ' stroke-dasharray="6 4"'))
+c.append(T(xa + 10, yy - 70, "qL⁄2", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
+c.append(f'<use href="#fim-s-momento" class="fim-fig-carga" transform="translate({xa},{yy}) scale(-1.1,1.1)" opacity="0.6"/>')
+c.append(T(xa + 28, yy + 32, "qL²⁄12", cls="fim-fig-carga fim-fig-mat fim-fig-halo"))
 c.append('<g class="fim-fig-tecnica">')
 c.append(T(10, 28, "gdl 1, 2, 3 (nudo 1): prescritos", extra=' font-size="18"'))
 c.append(T(10, 52, "gdl 4, 5, 6 (nudo 2): libres", extra=' font-size="18"'))
@@ -617,7 +620,7 @@ c.append(T(392, 262, "f₅ = −qL⁄2 − P", anchor="end", cls="fim-fig-mat"))
 c.append(T(392, 290, "f₆ = +qL²⁄12", anchor="end", cls="fim-fig-mat"))
 c.append('</g>')
 bloque("un-elemento", "0 0 400 326", "El voladizo común con un elemento de viga",
-       "Un solo elemento de viga entre el nudo 1, empotrado a la izquierda, y el nudo 2, libre a la derecha. Cada nudo tiene tres grados de libertad (u_X, u_Y, φ): los 1, 2 y 3 del nudo 1 están prescritos; los 4, 5 y 6 del nudo 2 son libres. La carga uniforme q se sustituye por cargas nodales equivalentes: qL/2 hacia abajo y qL²/12 en cada extremo, horario en el nudo 1 y antihorario en el nudo 2; en el nudo 2 se suma la carga P. Las del nudo 1, en discontinuo, las absorbe el empotramiento. Abajo, f₅ = −qL/2 − P y f₆ = +qL²/12, y los ejes 2D.",
+       "Un solo elemento de viga entre el nudo 1, empotrado a la izquierda, y el nudo 2, libre a la derecha. Cada nudo tiene tres grados de libertad (u_X, u_Y, φ): los 1, 2 y 3 del nudo 1 están prescritos; los 4, 5 y 6 del nudo 2 son libres. La carga uniforme q se sustituye por cargas nodales equivalentes: qL/2 hacia abajo y qL²/12 en cada extremo, horario en el nudo 1 y antihorario en el nudo 2; en el nudo 2 se suma la carga P. En el nudo 1 se dibujan también, la fuerza en discontinuo y el momento horario atenuado, porque las absorbe el empotramiento. Abajo, f₅ = −qL/2 − P y f₆ = +qL²/12, y los ejes 2D.",
        c, "Modelo de `voladizo_matricial`: un elemento de Hermite, cargas nodales equivalentes de `cargas_nodales_equivalentes_viga2d` (en globales, con el giro antihorario positivo de ADR-012) y la carga $P$ en el nudo 2. Los momentos $\\pm qL^2/12$ son los que hacen exacta la flecha nodal.",
        niveles="tecnica")
 
@@ -642,33 +645,45 @@ c.append(T(X(-9) - 4, 26, "tolerancia 10⁻⁹", anchor="end", cls="fim-fig-cota
 c.append(f'<path class="fim-fig-guia" d="M{f(X(math.log10(2.22e-16)))},30 V186"/>')
 c.append(T(X(math.log10(2.22e-16)) + 4, 250, "épsilon de máquina", cls="fim-fig-tenue", extra=' font-size="18"'))
 c.append(T(200, 280, "diferencia relativa con la elástica", anchor="middle", extra=' font-size="18"'))
+_ex = [math.log10(max(d, 1e-17)) for _, d in dif]
+_lo, _hi = math.floor(min(_ex)), math.ceil(max(_ex))
 bloque("verificacion", "0 0 400 290", "Diferencias entre métodos frente a la tolerancia",
-       "Gráfica de barras horizontales en escala logarítmica, de 10 elevado a −17 a 10 elevado a −8. Tres barras, una por método (fuerza unidad, Castigliano y rigidez con FIM.jl), con la diferencia relativa de su flecha frente a la de la elástica en el problema común: todas quedan entre 10 elevado a −16 y 10 elevado a −13, cerca del épsilon de máquina (línea vertical punteada) y muy por debajo de la tolerancia de 10 elevado a −9 que exige el generador (línea vertical discontinua).",
+       f"Gráfica de barras horizontales en escala logarítmica, de 10 elevado a −17 a 10 elevado a −8. Tres barras, una por método (fuerza unidad, Castigliano y rigidez con FIM.jl), con la diferencia relativa de su flecha frente a la de la elástica en el problema común: todas quedan entre 10 elevado a {_lo} y 10 elevado a {_hi}".replace("-", "−") + ", cerca del épsilon de máquina (línea vertical punteada) y muy por debajo de la tolerancia de 10 elevado a −9 que exige el generador (línea vertical discontinua).",
        c, "Resultado de la verificación de `generar_f02.jl` (valores de `f02.json`): las tres vías coinciden con la elástica hasta el redondeo, varios órdenes de magnitud por debajo de la tolerancia. Una barra que cruzara la línea de la tolerancia detendría el generador.")
 
 # ------------------------------------------------ 6.4 ciclo con IA
 c = []
-pasos = [("1 · especificación", False), ("2 · predicción", False), ("3 · prompt razonado", True),
-         ("4 · implementación", True), ("5 · tests independientes", False), ("6 · depuración", False),
-         ("7 · interpretación", False), ("8 · registro del uso de IA", False)]
+pasos = [("1 · especificación física y matemática", False), ("2 · predicción", False),
+         ("3 · prompt razonado", False), ("4 · plantilla y código", True),
+         ("5 · tests propuestos", True), ("6 · validación con tus referencias", False),
+         ("7 · depuración y explicaciones", True), ("8 · interpretación", False),
+         ("9 · registro del uso de IA", False)]
 for k, (txt, ia) in enumerate(pasos):
-    y = 8 + 44 * k
+    y = 8 + 42 * k
     extra = ' stroke-dasharray="6 4"' if ia else ""
-    c.append(f'<rect class="fim-fig-cuerpo" x="60" y="{y}" width="280" height="34" rx="8"{extra}/>')
-    c.append(T(200, y + 23, txt + (" (IA opcional)" if ia else ""), anchor="middle", extra=' font-size="18"'))
+    c.append(f'<rect class="fim-fig-cuerpo" x="10" y="{y}" width="330" height="32" rx="8"{extra}/>')
+    c.append(T(22, y + 22, txt, extra=' font-size="18"'))
+    c.append(T(394, y + 22, "IA" if ia else "tú", anchor="end", extra=' font-size="18" font-weight="700"'))
     if k < len(pasos) - 1:
-        c.append(flecha(200, y + 34, 200, y + 43))
-c.append(f'<path class="fim-fig-trazo" d="M340,{8+44*5+17} H372 V{8+44*3+17} H346" marker-end="url(#fim-m-trazo)"/>')
-c.append(T(378, 8 + 44 * 4 + 22, "si falla", extra=' font-size="16" writing-mode="tb"'))
-bloque("ciclo-ia", "0 0 400 362", "Ciclo de programación asistida",
-       "Ocho pasos encadenados de arriba abajo: especificación, predicción, prompt razonado, implementación, tests independientes, depuración, interpretación y registro del uso de IA. Los pasos 3 y 4, con borde discontinuo, son los únicos en los que puede intervenir un asistente de IA (opcional). Una flecha de retorno lleva de la depuración a la implementación si un test falla.",
-       c, "Dónde entra la IA y dónde no: el asistente puede proponer el prompt y el código (borde discontinuo), pero la especificación, la predicción, los tests independientes y la interpretación son tuyos. Hay una vía equivalente sin IA.")
+        c.append(flecha(175, y + 32, 175, y + 41))
+c.append(f'<path class="fim-fig-trazo" d="M340,{8+42*6+16} H356 V{8+42*3+16} H344" marker-end="url(#fim-m-trazo)"/>')
+bloque("ciclo-ia", "0 0 400 386", "Laboratorio con IA: qué propone la IA y qué te corresponde",
+       "Nueve pasos en una columna unidos por flechas: 1 especificación física y matemática, 2 predicción, 3 prompt razonado, 4 plantilla y código, 5 tests propuestos, 6 validación con tus referencias independientes, 7 depuración y explicaciones, 8 interpretación y 9 registro del uso de IA. A la derecha de cada paso se indica quién lo hace: los pasos 4, 5 y 7, con borde discontinuo, los puede proponer la IA; los demás te corresponden a ti. Una flecha de retorno lleva de la depuración a la plantilla y el código.",
+       c, "Secuencia de cada laboratorio con IA (criterio del profesor, como en F01): la IA puede proponer código, tests, depuración y explicaciones (borde discontinuo); a ti te corresponden la especificación, la predicción, el prompt, fijar las referencias independientes y validar con ellas todo lo que propone la IA, interpretar y registrar. Siempre hay una vía equivalente sin IA.")
 
 # ------------------------------------------------ 07 trabajo posterior
 c = []
-tareas = [("E02.1 analítica", 45, False), ("E02.2 Julia", 60, False), ("E02.3 métodos", 40, False),
-          ("E02.4 dimensiones y θ", 35, True), ("E02.5 informe", 30, True),
-          ("E00.3 secciones y masas", 30, True), ("E00.4 G, par y peso", 30, True)]
+# Minutos tomados de la tabla del apartado 07 de index.qmd (fuente única)
+import re as _re
+_tabla = (OUT.parent / "index.qmd").read_text(encoding="utf-8")
+def _min(id_):
+    m = _re.search(r"^\| " + _re.escape(id_) + r" ·.*\| (\d+) \|$", _tabla, _re.M)
+    assert m, id_
+    return int(m.group(1))
+tareas = [("E02.1 analítica", _min("E02.1"), False), ("E02.2 Julia", _min("E02.2"), False),
+          ("E02.3 métodos", _min("E02.3"), False), ("E02.4 dimensiones y θ", _min("E02.4"), True),
+          ("E02.5 informe", _min("E02.5"), True), ("E00.3 secciones y masas", _min("E00.3"), True),
+          ("E00.4 G, par y peso", _min("E00.4"), True)]
 y = 6
 for nom, mins, n3 in tareas:
     extra = ' stroke-dasharray="6 4"' if n3 else ""
@@ -703,8 +718,9 @@ c.append(T(gx1, gy0 + 46, "L ⁄ h", anchor="end", cls="fim-fig-mat"))
 c.append(T(gx0 + 6, gy1 - 12, 'δ<tspan class="fim-fig-sub" dy="5">V</tspan><tspan dy="-5"> ⁄ δ</tspan><tspan class="fim-fig-sub" dy="5">M</tspan><tspan dy="-5"> (%)</tspan>', cls="fim-fig-mat"))
 c.append(T(X(16), gy1 + 30, "Euler–Bernoulli", anchor="middle", extra=' font-size="18"'))
 c.append(T(X(16), gy1 + 52, "suficiente", anchor="middle", extra=' font-size="18"'))
+_pc = ", ".join(f"{coma(pc, 2 if pc < 1 else 1)} % con L/h = {int(l)}" for l, pc in zip(ct["L_sobre_h"], ct["delta_V_sobre_M_pct"]))
 bloque("cortante", "0 0 336 290", "Contribución del cortante a la flecha",
-       "Gráfica del cociente entre la flecha por cortante y la flecha por flexión, en porcentaje, frente a la esbeltez L/h de un voladizo de sección rectangular con carga en el extremo. La curva decrece como 1/(L/h)²: casi un 9 % con L/h = 3, un 3 % con 5, menos del 1 % con 10 y en torno al 0,2 % con 20. Los cuatro puntos son los valores de la tabla. La zona sombreada, a partir de L/h = 10, es el ámbito en que basta Euler–Bernoulli.",
+       "Gráfica del cociente entre la flecha por cortante y la flecha por flexión, en porcentaje, frente a la esbeltez L/h de un voladizo de sección rectangular con carga en el extremo. La curva decrece como 1/(L/h)²; los cuatro puntos son los valores de la tabla: " + _pc + ". La zona sombreada, a partir de L/h = 10, es el ámbito en que basta Euler–Bernoulli.",
        c, "Curva $\\delta_V/\\delta_M = \\tfrac{E}{4\\kappa G}(h/L)^2$ con los puntos de la tabla (Julia, `f02.json`). A partir de $L/h \\approx 10$ el cortante aporta menos del 1 %.")
 
 print("figuras escritas en", OUT)

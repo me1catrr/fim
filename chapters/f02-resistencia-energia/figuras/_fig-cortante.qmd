@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f02-cortante" viewBox="0 0 336 290">
   <title>Contribución del cortante a la flecha</title>
-  <desc>Gráfica del cociente entre la flecha por cortante y la flecha por flexión, en porcentaje, frente a la esbeltez L/h de un voladizo de sección rectangular con carga en el extremo. La curva decrece como 1/(L/h)²: casi un 9 % con L/h = 3, un 3 % con 5, menos del 1 % con 10 y en torno al 0,2 % con 20. Los cuatro puntos son los valores de la tabla. La zona sombreada, a partir de L/h = 10, es el ámbito en que basta Euler–Bernoulli.</desc>
+  <desc>Gráfica del cociente entre la flecha por cortante y la flecha por flexión, en porcentaje, frente a la esbeltez L/h de un voladizo de sección rectangular con carga en el extremo. La curva decrece como 1/(L/h)²; los cuatro puntos son los valores de la tabla: 8,7 % con L/h = 3, 3,1 % con L/h = 5, 0,78 % con L/h = 10, 0,19 % con L/h = 20. La zona sombreada, a partir de L/h = 10, es el ámbito en que basta Euler–Bernoulli.</desc>
   <rect class="fim-fig-diagrama" x="161.6" y="30" width="158.4" height="200" fill-opacity="0.08"/>
   <path class="fim-fig-eje" d="M56,230 L330,230" marker-end="url(#fim-m-eje)"/>
   <path class="fim-fig-eje" d="M56,230 L56,20" marker-end="url(#fim-m-eje)"/>
