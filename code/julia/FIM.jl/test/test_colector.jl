@@ -444,4 +444,24 @@ const AC = AnaliticaColector
             @test abs(r[gdl[1, 2]] - sum(P)) <= sum(cr[gdl[:, 2]]) + 10nn * eps() * sum(P)
         end
     end
+    @testset "colector.json: geometría con el valor base e_g = −0,30 m" begin
+        cj = leer_referencia(joinpath(FIM.raiz_repositorio(), "data", "referencia", "colector.json"))
+        @test cj["parametros"]["e_g"] == -0.30 && startswith(cj["clase_documento"], "HIP")
+        @test cj["clases"]["W"] == "DOC-OP" && startswith(cj["clases"]["e_g"], "HIP")
+        @test contains(cj["aviso"], "no es un cálculo industrial certificado") && contains(cj["aviso"], "La Africana")
+        @test [c["n_e"] for c in cj["casos"]] == [1, 2, 3, 4]
+        for c in cj["casos"]
+            G = geometria_colector(; e_g = -0.30, n_e = c["n_e"])
+            @test reduce(vcat, permutedims.(c["nudos_2d"])) == G.nudos
+            @test reduce(vcat, permutedims.(c["topologia_radial"])) == G.topologia
+            @test c["arco_tributario"] == G.arco_tributario
+            @test c["delta_eta_G_espejos"] == G.delta_eta_G_espejos
+        end
+        # Δη_G ≈ 0,131 m con n_e = 1 y brazo exterior de 2,37 m a 24,5° con
+        # n_e = 2 (propuesta aprobada; redondeo a la última cifra escrita).
+        @test abs(cj["casos"][1]["delta_eta_G_espejos"] - 0.131) <= 0.0005
+        b2 = cj["casos"][2]["brazos_radiales"]
+        @test abs(b2["L"][2] - 2.37) <= 0.005 && abs(rad2deg(b2["alfa"][2]) - 24.5) <= 0.05
+        @test all(x -> x["cumple"], cj["comprobaciones"])
+    end
 end
