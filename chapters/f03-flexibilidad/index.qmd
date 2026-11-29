@@ -730,7 +730,13 @@ Simetría y definición positiva. Si tu `flecha_biapoyada_puntual` tiene un erro
 :::
 :::
 
-### 6.2 · Implementación explícita de la flexibilidad {.sin-figura motivo="código Julia; las figuras de los modelos están en 3.4, 3.6 y en los problemas resueltos"}
+### 6.2 · Implementación explícita de la flexibilidad
+
+::: {#fig-f03-variables}
+{{< include figuras/_fig-variables.qmd >}}
+
+Mapa entre el código y la estructura base de 3.4: cada elemento `F[i, j]` es una flecha de la viga biapoyada, y la función tiene dos ramas según el punto quede a la izquierda o a la derecha de la carga.
+:::
 
 Las «tablas» de la estructura base, como funciones (`code/julia/referencia/generar_f03.jl`):
 
@@ -760,7 +766,7 @@ Has resuelto solo con la diagonal de `F`: comprueba que construyes la matriz com
 :::
 :::
 
-### 6.3 · Contraste con el motor de rigidez {.sin-figura motivo="contraste numérico; el reparto se representa en el interactivo del apartado 04"}
+### 6.3 · Contraste con el motor de rigidez
 
 El motor de rigidez de `FIM.jl` resuelve la viga de tres vanos sin usar ninguna fórmula de flecha: ensambla tres elementos de pórtico con sus cargas nodales equivalentes y resuelve $\mathbf K\mathbf u = \mathbf f$ por partición. Aquí se usa como contraste: el ensamblaje, la numeración de grados de libertad y la partición se explican en F04.
 
@@ -777,6 +783,37 @@ Con la viga de tres vanos, $\mathbf K_c$ sale del ensamblaje de `FIM.jl` y $\mat
 En código:
 
 {{< codigo archivo="code/julia/referencia/generar_f03.jl" region="puente_condensacion" lang="julia" >}}
+
+El contraste se ve mejor en una gráfica: para cada caso del barrido del interactivo (las diez áreas no nulas del tirante), la diferencia relativa entre la flecha de B calculada por flexibilidad y la que da el motor de rigidez, frente a la tolerancia que exige el generador.
+
+::: {#fig-f03-contraste}
+```{ojs}
+//| echo: false
+f03_contraste = {
+  const filas = f03_ref.barrido_At.filter(f => f.factor > 0).map(f => ({
+    k: f.factor,
+    dif: Math.max(Math.abs(f.delta_matricial - f.delta) / Math.abs(f.delta), 1e-17),
+    exacta: f.delta_matricial === f.delta,
+  }));
+  const svg = Plot.plot({
+    width: 620, height: 300, marginLeft: 64, marginBottom: 44,
+    style: {fontSize: "14px", background: "transparent"},
+    x: {type: "log", label: "A_t / A_t de B-13", labelAnchor: "center", grid: true, ticks: [0.01, 0.1, 1, 10, 100], tickFormat: d => fmt(d, d < 1 ? 2 : 0)},
+    y: {type: "log", domain: [1e-17, 1e-6], label: "|δ_rigidez − δ_flexibilidad| / δ", grid: true, ticks: [1e-16, 1e-14, 1e-12, 1e-10, 1e-8, 1e-6], tickFormat: d => `10⁻${String(-Math.round(Math.log10(d))).replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c])}`},
+    marks: [
+      Plot.ruleY([1e-8], {stroke: "var(--fim-fig-carga)", strokeWidth: 2, strokeDasharray: "8 5"}),
+      Plot.text([{x: 0.02, y: 1e-8}], {x: "x", y: "y", text: () => "tolerancia del generador (10⁻⁸)", dy: -10, textAnchor: "start", fill: "currentColor"}),
+      Plot.dot(filas, {x: "k", y: "dif", r: 6, symbol: d => d.exacta ? "square" : "circle", fill: "var(--fim-fig-esfuerzo)"}),
+    ],
+  });
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `Diferencia relativa entre flexibilidad y rigidez en la flecha de B para ${filas.length} áreas del tirante: todas por debajo de 1e-12, muy lejos de la tolerancia de 1e-8.`);
+  return html`<div style="overflow-x:auto">${svg}</div>`;
+}
+```
+
+Contraste de los dos métodos en el barrido del área del tirante (datos de `f03.json`). Cada círculo es un caso; un cuadrado en el suelo de la gráfica significa coincidencia exacta en todos los bits. Sin JavaScript: todas las diferencias quedan por debajo de $10^{-12}$, frente a una tolerancia de $10^{-8}$ (véase la caja de verificación).
+:::
 
 ::: verificacion
 - **Dos métodos independientes**: flexibilidad con fórmulas de la base frente a rigidez con el ensamblaje de `FIM.jl` (viga de tres vanos, B-11 y B-13).
