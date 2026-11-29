@@ -87,7 +87,7 @@ prescrito tratado como fuerza; 5.3 cálculo con unidades de un término de **K**
 | Bloque | Contenido | min |
 |:--|:--|--:|
 | Gauss–Legendre | Puntos y pesos para n = 1–3; exactitud 2n − 1; integrar **K** de barra con A(x) lineal (1 punto exacto) y de viga con I(x) cúbica (BᵀB cuadrático × I cúbico = grado 5 → 3 puntos); vector de peso propio ρgA(x): barra N lineal × A lineal = grado 2 → 2 puntos, Hermite N cúbica × A lineal = grado 4 → 3 puntos; tests frente a la integral exacta | 60 |
-| Convergencia aplicada | Brazo de canto variable: n elementos prismáticos (I evaluada en el centro de cada elemento) frente a elementos con integración de Gauss; referencia analítica del voladizo de canto variable con carga en el extremo (B-27, en `planificacion/contrato-n4.md`, PR #42); malla muy fina o Richardson solo para el modelo completo del colector; pendientes esperadas 4 (Gauss exacto) y 2 (prismático) | 45 |
+| Convergencia aplicada | Brazo de canto variable: n elementos prismáticos (I evaluada en el centro de cada elemento) frente a elementos con integración de Gauss; referencia analítica del voladizo de canto variable con carga en el extremo (B-27, en `planificacion/contrato-n4.md`); malla muy fina o Richardson solo para el modelo completo del colector; pendientes esperadas 4 (Gauss exacto) y 2 (prismático) | 45 |
 | Análisis final del colector | Modelo E05 sobre la malla de `geometria_colector`: peso propio, espejos, orientación θ (barrido), viento idealizado (si hay coeficientes D-04 seleccionados), sensibilidad a k_φ; precisión óptica: error de pendiente relativo δ = φ_apoyo − φ_central con desviación ≈ 2δ (§9 de la especificación) y, aparte, el giro φ_central del conjunto como error de seguimiento (desviación ≈ φ, porque el receptor gira con él; factor pendiente de fuente) | 105 |
 | Comprobaciones | Equilibrio global; simetría y rango; mecanismo con k_φ = 0; E05 → E04 al refinar; límites de E03; unidades; signos ADR-010 y ejes ADR-012; órdenes de magnitud frente a D-01/D-02 | 60 |
 | Conclusiones e informe | Sección E05 de la plantilla, render reproducible, tabla de verificaciones, registro del uso de IA y de la autoría de cada parte | 60 |
@@ -187,9 +187,9 @@ Con e_g ≠ η_G hay un par gravitatorio residual M_g(θ) ≠ 0 para θ ≠ 0:
 - **Barrido en θ (I3):** la respuesta ya no es simétrica en θ por el
   término en sen θ; el barrido debe cubrir θ positivos y negativos.
 
-**Contrato N4:** `planificacion/contrato-n4.md` (PR #42 de la
-coordinadora), acordado con Núcleo el 2026-11-29 y pendiente de
-autorización del profesor.
+**Contrato N4:** `planificacion/contrato-n4.md`, acordado con Núcleo y
+autorizado por el profesor el 2026-11-29 (solo N4; el desarrollo de F05
+sigue sin autorizar).
 
 **Advertencia para B-17 y E05.** En barra con EA constante por elemento y
 elementos lineales, y en viga de Hermite con EI constante por elemento, los
