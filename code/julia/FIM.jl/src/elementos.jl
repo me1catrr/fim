@@ -308,9 +308,11 @@ Hermite (cúbica) × carga lineal = grado 4, n_gauss ≥ 3. Con cargas número
 se usa la expresión cerrada (y `n_gauss` no interviene). Con cargas que son
 función, FIM.jl da solo **desplazamientos nodales** (y reacciones):
 `esfuerzos_viga2d` no admite esas cargas (contrato N4 §7). Los esfuerzos
-en los extremos de un elemento pueden obtenerse como acciones nodales
-K̄ū − f̄ (en ejes locales). No llame a `esfuerzos_*` omitiendo la carga: sin
-la solución particular, M y V salen erróneos incluso en los nudos.
+en los extremos salen de las acciones de extremo (acciones nodales locales)
+S̄ = K̄ū − f̄ con la conversión de ADR-010: N(0) = −S̄₁, V(0) = −S̄₂,
+M(0) = −S̄₃; N(L) = S̄₄, V(L) = S̄₅, M(L) = S̄₆. No llame a `esfuerzos_*`
+omitiendo la carga: sin la solución particular, M y V salen erróneos
+incluso en los nudos.
 
 Correspondencia con CALFEM: `fe` de `beam2e(ex, ey, ep, eq)` (ADR-011).
 """

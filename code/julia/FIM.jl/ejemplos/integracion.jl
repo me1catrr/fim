@@ -142,9 +142,9 @@ la malla MÁS GRUESA. Cubre las listas de errores (cada una se compara como
 un bloque cuya escala es su error mayor) y las de valores (δ_h, U_h, u
 nodales), que no tienen cancelación. NO cubre la pendiente ni el residuo del
 ajuste, que salen de los errores finos (amplificación ref/mín|error|, hasta
-≈ 10⁶ en B-27): se declaran `derivados` en el JSON, `comprobar_referencias`
-no los compara en valor y un test los recalcula desde los errores guardados
-(H1 de la revisión de N4).
+≈ 10⁶ en B-27): se declaran en `no_comparar_valor` en el JSON,
+`comprobar_referencias` no los compara en valor y un test los recalcula
+desde los errores guardados (H1 de la revisión de N4).
 """
 amplificacion_errores(series, ref) = maximum(abs(r) / maximum(abs.(s.error)) for (s, r) in zip(series, ref))
 
@@ -276,8 +276,10 @@ function subintegracion_b27(; L, E, A0, I0, c, kw...)
     K3 = rigidez_local_viga2d_integrada(E, Af, If, L; n_gauss = 3)
     # Rango con K escalada por su diagonal (como diagnosticar_rigidez): las
     # filas de diagonal nula son nulas (semidefinida positiva) y no suman
-    # rango; en la escalada los autovalores son O(1) y el umbral 10⁻¹⁰
-    # (≫ n·eps·κ con estos κ) separa los nulos (H8 de la revisión).
+    # rango. En la escalada (diagonal unidad) el mayor autovalor es O(1); los
+    # nulos quedan en el redondeo, ≲ n·eps ≈ 10⁻¹⁵, y los no nulos por encima
+    # de 1/κ̃ (κ̃ ≲ 10⁴ en un elemento con estos datos). El umbral 10⁻¹⁰ está
+    # entre ambos con márgenes de 10⁵ y 10⁶ (H8; N4 de la segunda comprobación).
     function rango(K)
         dg = diag(K); idx = findall(>(0), dg)
         Ks = K[idx, idx] ./ sqrt.(dg[idx] * dg[idx]')

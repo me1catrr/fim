@@ -45,7 +45,7 @@ destino = escribir_benchmark("b17", "Convergencia: barra con carga axial lineal 
     analitica = (U = ref.U, u = "q₀(L²x/2 − x³/6)/(EA·L)"),
     matricial = (n_el = serie.n_el, h = serie.h, U_h = serie.U_h, error_energia = serie.error,
                  kappa = serie.kappa, rama_asintotica = ASINTOTICA_B17, pendiente = p, residuo_ajuste = res,
-                 derivados = ["pendiente", "residuo_ajuste"], nota_derivados = "pendiente y residuo_ajuste se recalculan a partir de los errores guardados (rama_asintotica); comprobar_referencias no los compara en valor y los vigila un test",
+                 no_comparar_valor = ["pendiente", "residuo_ajuste"], nota_no_comparar_valor = "pendiente y residuo_ajuste se recalculan a partir de los errores guardados (rama_asintotica); comprobar_referencias no los compara en valor y los vigila un test",
                  desplazamientos_nodales = u_nodales),
     comprobaciones = c,
     tolerancias = merge(tolerancias_benchmark(maximum(serie.kappa); desplazamiento = d.q0 * d.L^2 / (d.E * d.A),

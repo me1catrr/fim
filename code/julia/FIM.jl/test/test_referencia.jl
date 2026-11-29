@@ -218,15 +218,28 @@ json_texto(x) = sprint(FIM.escribir_json, x)
         # Un escalar se compara con su propio valor: el ruido cerca de cero no se tolera.
         @test length(diferencias_referencia(Dict("r" => 1e-14), Dict("r" => 0.0); rtol = 1e-10)) == 1
         @test_throws ArgumentError diferencias_referencia(a, a; rtol = -1.0)
-        # Campos derivados (N4, H1): solo estructura, no valor; el resto del
-        # objeto se sigue comparando con la misma tolerancia.
-        D = Dict("e" => [1e-3, 1e-6], "pendiente" => 2.0, "derivados" => ["pendiente"])
+        # Escalares que no se comparan en valor (N4, H1; N1 y N3 de la
+        # segunda comprobación): solo escalares reales; el resto del objeto se
+        # sigue comparando con la misma tolerancia.
+        D = Dict("e" => [1e-3, 1e-6], "pendiente" => 2.0, "no_comparar_valor" => ["pendiente"])
         @test isempty(diferencias_referencia(merge(D, Dict("pendiente" => 1.9)), D; rtol = 1e-14))
         @test length(diferencias_referencia(merge(D, Dict("e" => [1e-3, 2e-6])), D; rtol = 1e-6)) == 1
-        @test length(diferencias_referencia(merge(D, Dict("pendiente" => "dos")), D; rtol = 1e-14)) == 1   # tipo
+        @test length(diferencias_referencia(merge(D, Dict("pendiente" => "dos")), D; rtol = 1e-14)) == 1   # no escalar
+        @test length(diferencias_referencia(merge(D, Dict("pendiente" => true)), D; rtol = 1e-14)) == 1    # Bool
         sin = delete!(deepcopy(D), "pendiente")
-        @test length(diferencias_referencia(sin, D; rtol = 1e-14)) == 1                                      # ausente
-        @test length(diferencias_referencia(merge(D, Dict("derivados" => String[])), D; rtol = 1e-14)) >= 1  # lista exacta
+        @test !isempty(diferencias_referencia(sin, D; rtol = 1e-14))                                         # ausente
+        @test !isempty(diferencias_referencia(merge(D, Dict("no_comparar_valor" => String[])), D; rtol = 1e-14))
+        # Un contenedor declarado como exento falla aunque sea igual.
+        C = Dict("e" => [1.0, 2.0], "no_comparar_valor" => ["e"])
+        @test !isempty(diferencias_referencia(merge(C, Dict("e" => [1.0, 2.5])), C; rtol = 1e-14))
+        @test !isempty(diferencias_referencia(C, deepcopy(C); rtol = 1e-14))
+        # Claves reservadas: fallo.
+        R = Dict("metadatos" => 1.0, "no_comparar_valor" => ["metadatos"])
+        @test !isempty(diferencias_referencia(R, deepcopy(R); rtol = 1e-14))
+        # Anidado: vale solo en el objeto que lo declara.
+        N = Dict("serie" => Dict("p" => 4.0, "no_comparar_valor" => ["p"]), "p" => 1.0)
+        @test isempty(diferencias_referencia(Dict("serie" => Dict("p" => 3.9, "no_comparar_valor" => ["p"]), "p" => 1.0), N; rtol = 1e-14))
+        @test length(diferencias_referencia(Dict("serie" => Dict("p" => 4.0, "no_comparar_valor" => ["p"]), "p" => 1.1), N; rtol = 1e-14)) == 1
     end
 
     @testset "Comprobación de reproducibilidad (script de la CI)" begin

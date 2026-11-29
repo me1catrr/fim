@@ -516,14 +516,17 @@ equivalentes), cada una con su ruta (`raiz.clave[i]`).
 - Un número suelto se compara con su propio valor: un JSON de referencia no
   debe guardar como escalar una magnitud nula en teoría (un residuo de
   10⁻¹³), que solo es ruido de redondeo.
-- **Campos derivados:** si un objeto declara `"derivados": ["clave", …]`,
-  esas claves se comparan solo en estructura (presentes en las dos
-  referencias y del mismo tipo), no en valor. Es para magnitudes que se
-  recalculan a partir de otras que el propio JSON guarda y que sí se
-  comparan (por ejemplo, la pendiente de un ajuste log–log a partir de los
-  errores), y cuya sensibilidad al redondeo es mucho mayor que la de los
-  datos de los que salen. Sus valores los vigilan los tests (recalculándolos
-  con su propia tolerancia). La lista `derivados` se compara exactamente.
+- **Escalares que no se comparan en valor:** si un objeto declara
+  `"no_comparar_valor": ["clave", …]`, cada una de esas claves debe existir
+  en las dos referencias y ser en ambas un **escalar real** (no booleano);
+  solo se comprueba eso, no su valor. Si la clave falta, es un contenedor u
+  otro tipo, o es una clave reservada (`metadatos`, `no_comparar_valor`),
+  es un fallo. Es para escalares que se recalculan a partir de datos que el
+  propio JSON guarda y que sí se comparan (por ejemplo, la pendiente de un
+  ajuste log–log a partir de los errores), y cuya sensibilidad al redondeo
+  es mucho mayor que la de esos datos. Sus valores los vigilan los tests,
+  recalculándolos con su propia tolerancia. La lista se compara exactamente
+  y vale solo para las claves de ese mismo objeto.
 
 Se usa para comprobar que regenerar un JSON en otra plataforma solo cambia
 los últimos bits (BLAS y LAPACK distintos), no para verificar resultados
@@ -565,17 +568,26 @@ function _comparar!(difs, a, b, ruta, rtol)
             end
         end
     elseif a isa AbstractDict && b isa AbstractDict
-        derivados = get(b, "derivados", nothing)
-        derivados = derivados isa AbstractVector && all(x -> x isa AbstractString, derivados) ? derivados : String[]
+        exentos = get(b, "no_comparar_valor", nothing)
+        if exentos !== nothing && !(exentos isa AbstractVector && all(x -> x isa AbstractString, exentos))
+            push!(difs, "$ruta.no_comparar_valor: debe ser una lista de nombres de clave")
+            exentos = String[]
+        end
+        exentos = exentos === nothing ? String[] : exentos
+        for k in exentos
+            k in ("metadatos", "no_comparar_valor") && push!(difs, "$ruta.no_comparar_valor: «$k» es una clave reservada")
+            (haskey(a, k) && haskey(b, k)) || push!(difs, "$ruta.no_comparar_valor: «$k» no existe en las dos referencias")
+        end
         for k in sort!(collect(union(keys(a), keys(b))))
             if !haskey(a, k)
                 push!(difs, "$ruta.$k: solo en la versionada")
             elseif !haskey(b, k)
                 push!(difs, "$ruta.$k: solo en la regenerada")
-            elseif k in derivados && k != "derivados"
-                # Solo estructura: mismo tipo (número con número, etc.).
-                (typeof(a[k]) == typeof(b[k]) || (a[k] isa Real && b[k] isa Real)) ||
-                    push!(difs, "$ruta.$k (derivado): tipos $(typeof(a[k])) y $(typeof(b[k]))")
+            elseif k in exentos && !(k in ("metadatos", "no_comparar_valor"))
+                # Solo se exige un escalar real (no booleano) en las dos.
+                escalar(x) = x isa Real && !(x isa Bool)
+                (escalar(a[k]) && escalar(b[k])) ||
+                    push!(difs, "$ruta.$k (no_comparar_valor): debe ser un escalar real en las dos referencias ($(typeof(a[k])), $(typeof(b[k])))")
             else
                 _comparar!(difs, a[k], b[k], "$ruta.$k", rtol)
             end

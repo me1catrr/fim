@@ -123,8 +123,13 @@ const AI = AnaliticaIntegracion
         β = 0.6; exi, eyi = [0.0, L * cos(β)], [0.0, L * sin(β)]
         fg = cargas_nodales_equivalentes_viga2d(exi, eyi; qy = x -> q0 * x / L)
         @test isapprox([fg[1] + fg[4], fg[2] + fg[5]], q0 * L / 2 .* [-sin(β), cos(β)]; atol = 1e3eps() * q0 * L)
-        # Esfuerzos con cargas que son función: error claro (contrato §7).
+        # Esfuerzos con cargas que son función: error claro (contrato §7), que
+        # explica la vía de las acciones de extremo con la conversión de ADR-010.
         @test_throws ArgumentError esfuerzos_viga2d(ex, ey, zeros(6); E, A, I, qy = x -> 1.0)
+        msg = try esfuerzos_viga2d(ex, ey, zeros(6); E, A, I, qy = x -> 1.0); "" catch err; err.msg end
+        @test contains(msg, "K̄ū − f̄") && contains(msg, "M(0) = −S̄₃") && contains(msg, "M(L) = S̄₆")
+        msgb = try esfuerzos_barra2d(ex, ey, zeros(4); E, A, qx = x -> 1.0, n = 3); "" catch err; err.msg end
+        @test contains(msgb, "N(0) = −S̄₁") && !contains(msgb, "M(")
         @test_throws ArgumentError esfuerzos_barra2d(ex, ey, zeros(4); E, A, qx = x -> 1.0, n = 3)
         @test_throws ArgumentError cargas_nodales_equivalentes_viga2d(ex, ey; qy = x -> NaN)
         @test_throws ArgumentError cargas_nodales_equivalentes_viga2d(ex, ey; qx = Inf, qy = x -> 1.0)   # H12
@@ -195,7 +200,7 @@ const AI = AnaliticaIntegracion
     end
     @testset "Pendientes guardadas: derivadas de los errores del JSON (H1)" begin
         # comprobar_referencias no compara en valor la pendiente ni el residuo
-        # (campos `derivados`). Este test los recalcula con
+        # (`no_comparar_valor`). Este test los recalcula con
         # pendiente_convergencia a partir de los h y errores que el propio JSON
         # guarda en la rama asintótica declarada. Como salen exactamente de
         # esos datos, la única diferencia es el redondeo del ajuste (sumas de
@@ -206,7 +211,7 @@ const AI = AnaliticaIntegracion
         # estar a ±0,1 de la teórica (contrato §5).
         dir = joinpath(FIM.raiz_repositorio(), "data", "referencia")
         function revisar(bloque, teorica)
-            @test bloque["derivados"] == ["pendiente", "residuo_ajuste"]
+            @test bloque["no_comparar_valor"] == ["pendiente", "residuo_ajuste"]
             asin = Int.(bloque["rama_asintotica"])
             idx = findall(in(asin), Int.(bloque["n_el"]))
             e = haskey(bloque, "error_energia") ? bloque["error_energia"] : bloque["error"]
