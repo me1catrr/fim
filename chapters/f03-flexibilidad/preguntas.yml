@@ -124,7 +124,7 @@ preguntas:
         feedback: "Las reacciones siguen siendo seis, pero la rótula añade la ecuación M = 0 en ese punto."
       - texto: "Pasa a 0: el pórtico se convierte en un mecanismo"
         correcta: false
-        feedback: "Una sola rótula no basta para formar un mecanismo en un pórtico biempotrado. Harían falta cuatro."
+        feedback: "Una sola rótula no basta para formar un mecanismo en un pórtico biempotrado. En general, GH + 1 = 4 rótulas forman un mecanismo completo; uno parcial del dintel se forma con tres."
     solucion: "GH = 6 − 3 − 1 = 2. Repasa 3.1."
 
   - id: f03-a03

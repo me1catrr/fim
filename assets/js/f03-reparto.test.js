@@ -7,9 +7,10 @@
 // - frente a la flexibilidad de Julia: rtol = 1e-12 (mismas operaciones,
 //   salvo el orden);
 // - frente al motor de rigidez (b13.json y columnas *_matricial del barrido):
-//   rtol = 1e-8, cota holgada: la de una resolución estable, 10·κ·eps con
-//   κ ≤ 60 (rigidez reducida escalada), multiplicada por la amplificación
-//   P/F ≤ 160 de F = P − X sen α (A_t × 100), da ≈ 2·10⁻¹¹.
+//   rtol = barrido_contraste.tol de f03.json (10⁻⁸), cota holgada: la de una
+//   resolución estable, 10·κ·eps·(P/F), con κ = reproducibilidad.condicion_max
+//   y P/F = reproducibilidad.amplificacion_P_F, está unas
+//   barrido_contraste.margen veces por debajo (cifras en el JSON).
 // Código original de FIM (MIT).
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -22,6 +23,7 @@ const leer = (n) =>
 const f03 = leer("f03.json");
 const b13 = leer("b13.json");
 const datos = f03.e03.datos;
+const TOL = f03.barrido_contraste.tol;
 
 function cerca(a, b, rtol = 1e-12, atol = 0, msg = "") {
   const lim = atol + rtol * Math.abs(b);
@@ -33,10 +35,10 @@ test("E03 (B-13): flexibilidad igual a la de Julia y al motor de rigidez", () =>
   cerca(r.f11, f03.e03.f11, 1e-12, 0, "f11");
   cerca(r.X, f03.e03.X, 1e-12, 0, "X");
   cerca(r.delta, f03.e03.delta, 1e-12, 0, "δ");
-  cerca(r.X, b13.matricial.X, 1e-8, 0, "X frente al motor");
-  cerca(r.delta, b13.matricial.delta, 1e-8, 0, "δ frente al motor");
-  cerca(r.MA, b13.matricial.M_A, 1e-8, 0, "M_A frente al motor");
-  cerca(r.Nbrazo, b13.matricial.N_brazo, 1e-8, 0, "N del brazo frente al motor");
+  cerca(r.X, b13.matricial.X, TOL, 0, "X frente al motor");
+  cerca(r.delta, b13.matricial.delta, TOL, 0, "δ frente al motor");
+  cerca(r.MA, b13.matricial.M_A, TOL, 0, "M_A frente al motor");
+  cerca(r.Nbrazo, b13.matricial.N_brazo, TOL, 0, "N del brazo frente al motor");
 });
 
 test("barrido del área del tirante: Julia (flexibilidad y rigidez)", () => {
@@ -44,7 +46,7 @@ test("barrido del área del tirante: Julia (flexibilidad y rigidez)", () => {
     const r = reparto({ ...datos, At: fila.At });
     cerca(r.fraccion, fila.fraccion, 1e-12, 1e-15, `fracción (factor ${fila.factor})`);
     cerca(r.delta, fila.delta, 1e-12, 0, `δ (factor ${fila.factor})`);
-    cerca(r.delta, fila.delta_matricial, 1e-8, 1e-15, `δ motor (factor ${fila.factor})`);
+    cerca(r.delta, fila.delta_matricial, TOL, 1e-15, `δ motor (factor ${fila.factor})`);
   }
 });
 
@@ -52,7 +54,7 @@ test("barrido de la altura del anclaje: Julia", () => {
   for (const fila of f03.barrido_h) {
     const r = reparto({ ...datos, h: fila.h });
     cerca(r.fraccion, fila.fraccion, 1e-12, 0, `fracción (h = ${fila.h})`);
-    cerca(r.delta * 1, fila.delta_matricial, 1e-8, 0, `δ motor (h = ${fila.h})`);
+    cerca(r.delta * 1, fila.delta_matricial, TOL, 0, `δ motor (h = ${fila.h})`);
     cerca(r.alfaDeg, fila.alfa_deg, 1e-12, 0, `α (h = ${fila.h})`);
   }
 });

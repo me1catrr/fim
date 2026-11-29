@@ -1,7 +1,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f03-configuraciones" viewBox="0 0 400 230">
   <title>Tres configuraciones de refuerzo del brazo para comparar en E03</title>
-  <desc>Tres esquemas del brazo AB, empotrado en A y con la carga P hacia abajo en B. Los anclajes C y D son articulaciones fijas. a) Tirante desde un anclaje C a la altura h sobre A hasta B, como en B-13. b) El mismo tirante con el anclaje a la mitad de altura, h/2: más tumbado. c) Puntal: una barra articulada que sube desde un anclaje D situado bajo A hasta B; trabaja a compresión en lugar de a tracción.</desc>
+  <desc>Tres esquemas del brazo AB, empotrado en A y con la carga P hacia abajo en B. Los anclajes C y D son articulaciones fijas y el refuerzo se une al brazo en B con una articulación. a) Tirante desde un anclaje C a la altura h sobre A hasta B, como en B-13. b) El mismo tirante con el anclaje a la mitad de altura, h/2: más tumbado. c) Puntal: una barra articulada que sube desde un anclaje D situado bajo A hasta B; trabaja a compresión en lugar de a tracción.</desc>
   <path class="fim-fig-trazo" d="M34,90 L124,140"/>
   <rect class="fim-fig-cuerpo" x="34" y="135" width="90" height="10"/>
   <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(34,140)"/>
@@ -22,6 +22,11 @@
   <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(390,135)"/>
   <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(300,190) rotate(90)"/>
   <text x="318" y="226">c) puntal</text>
+  <g class="fim-fig-trazo">
+    <circle cx="124" cy="140" r="4.5" style="fill:var(--fim-fig-fondo)"/>
+    <circle cx="257" cy="140" r="4.5" style="fill:var(--fim-fig-fondo)"/>
+    <circle cx="390" cy="140" r="4.5" style="fill:var(--fim-fig-fondo)"/>
+  </g>
   <g class="fim-fig-mat">
     <text x="38" y="166">A</text><text x="114" y="166">B</text><text x="40" y="86">C</text>
     <text x="171" y="166">A</text><text x="247" y="166">B</text><text x="173" y="111">C</text>

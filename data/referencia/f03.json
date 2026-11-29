@@ -8,7 +8,7 @@
     "julia": "1.12.3",
     "condicion": 82612.845994601,
     "huellas": {
-      "code/julia/referencia/generar_f03.jl": "sha256:67cdc79d9917e7a5572794736a7c1d4e929a0f9e3953312fcb08855dca99d3dc",
+      "code/julia/referencia/generar_f03.jl": "sha256:ed756c7d8ba9b7e93aa3d3955da484d46e57cec34945c2108ce02afaa810eadc",
       "code/julia/FIM.jl/analiticas/b13_brazo_tirante.jl": "sha256:013d013d1bf4bc4a76562af1aa6802bf93b12bf99e7013ab87c346f13fec2fa0",
       "code/julia/FIM.jl/ejemplos/b13_brazo_tirante.jl": "sha256:a00133eb071e9885cf79c1ffb3691cff0f4f057c0210ddd6264f7f3389e31d21",
       "code/julia/FIM.jl/src/FIM.jl": "sha256:5ba65edd634a29dca6d21beb8dc0eff7a685f781ce6a5d0114d46c2a69c7c43c",
@@ -219,6 +219,14 @@
     "condicion_max": 53.8328157299972,
     "amplificacion_P_F": 153.4618705604261,
     "nota": "metadatos.condicion = 10·max(κ₂(K̃))·max(P/F), con K̃ la rigidez reducida escalada por su diagonal de cada resolución (viga de tres vanos, base y barridos de B-13) y F = P − X sen α (A_t × 100 da P/F ≈ 150). Solo fija la tolerancia de reproducibilidad del JSON (rtol = 100·κ·eps en comprobar_referencias.jl); no es el número de condición de ninguna matriz ni la tolerancia de verificación."
+  },
+  "barrido_contraste": {
+    "tol": 1.0e-8,
+    "tol_exp10": -8,
+    "dif_exp10": -13,
+    "cota_mant": 1.8343736750603634,
+    "cota_exp10": -11,
+    "margen": 545.1451978382175
   },
   "barrido_At": [
     {

@@ -42,9 +42,9 @@ Repaso de F02: el voladizo con una carga en el extremo (B-08). Su flecha, $\delt
 :::
 
 ::: {.historia titulo="Maxwell y las celosías que el equilibrio no resolvía"}
-En 1864, James Clerk Maxwell publicó en el *Philosophical Magazine* una nota de seis páginas, «On the calculation of the equilibrium and stiffness of frames»: un método para calcular celosías (*frames*) con más barras de las estrictamente necesarias, en las que el equilibrio de los nudos no basta para obtener los esfuerzos.
+En 1864, James Clerk Maxwell publicó en el *Philosophical Magazine* una nota de seis páginas, «On the calculation of the equilibrium and stiffness of frames». Según la bibliografía secundaria habitual (el registro H-13 solo verifica los metadatos del artículo y la lectura del original está pendiente), es un método para calcular celosías (*frames*) con más barras de las estrictamente necesarias, en las que el equilibrio de los nudos no basta para obtener los esfuerzos.
 
-**La idea** (según la bibliografía secundaria habitual: el registro H-13 solo verifica los metadatos del artículo y la lectura del original está pendiente). Maxwell planteó el cálculo de esas estructuras a partir de los alargamientos de las barras y de la condición de que la celosía siga «encajando» después de deformarse, es decir, a partir de la **compatibilidad**. En el mismo trabajo aparece el resultado que hoy llamamos **teorema de reciprocidad de Maxwell**: el desplazamiento del punto 2 causado por una carga unidad en 1 es igual al desplazamiento de 1 causado por una carga unidad en 2. En la notación de este capítulo, $f_{21} = f_{12}$: la matriz de flexibilidad es simétrica.
+**La idea** (misma fuente secundaria). Maxwell planteó el cálculo de esas estructuras a partir de los alargamientos de las barras y de la condición de que la celosía siga «encajando» después de deformarse, es decir, a partir de la **compatibilidad**. En el mismo trabajo aparece el resultado que hoy llamamos **teorema de reciprocidad de Maxwell**: el desplazamiento del punto 2 causado por una carga unidad en 1 es igual al desplazamiento de 1 causado por una carga unidad en 2. En la notación de este capítulo, $f_{21} = f_{12}$: la matriz de flexibilidad es simétrica.
 
 **Conexión con este capítulo.** El método que usarás hoy, con estructura base, redundantes y coeficientes de flexibilidad, es la versión sistemática de esa idea. Según una fuente secundaria, Christian Otto Mohr trató las estructuras hiperestáticas en 1874 con el principio de los trabajos virtuales; esa obra está **pendiente** de comprobar en el original (registro H-16).
 
@@ -611,7 +611,7 @@ Problema resuelto 1: viga, cortantes y flectores (ADR-010). La guía vertical un
 **Aviso fijo del ejercicio vertebrador.** Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles.
 :::
 
-**Enunciado.** El brazo del colector, que en E02 se modela como un voladizo, se refuerza con un tirante articulado entre su extremo B y un anclaje C situado por encima del empotramiento (especificación del colector, §7 y §10, modelo E03). Calcula el esfuerzo del tirante, la flecha de B y los esfuerzos del brazo; compáralos con E02 y verifica el resultado con el motor de rigidez.
+**Enunciado.** El brazo del colector, que en E02 se modela como un voladizo, se refuerza con un tirante articulado entre su extremo B y un anclaje C situado por encima del empotramiento (especificación del colector, §7 y §10, modelo E03). Calcula el esfuerzo del tirante, la flecha de B y los esfuerzos del brazo; compáralos con el voladizo de referencia sin tirante (B-08/B-13) y verifica el resultado con el motor de rigidez.
 
 ::: {#fig-f03-e03}
 {{< include figuras/_fig-e03.qmd >}}
@@ -790,6 +790,8 @@ El contraste se ve mejor en una gráfica: para cada caso del barrido del interac
 ```{ojs}
 //| echo: false
 f03_contraste = {
+  const tol = f03_ref.barrido_contraste.tol;
+  const pot = d => `10${String(Math.round(Math.log10(d))).replace("-", "⁻").replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c])}`;
   const filas = f03_ref.barrido_At.filter(f => f.factor > 0).map(f => ({
     k: f.factor,
     dif: Math.max(Math.abs(f.delta_matricial - f.delta) / Math.abs(f.delta), 1e-17),
@@ -801,18 +803,19 @@ f03_contraste = {
     x: {type: "log", label: "A_t / A_t de B-13", labelAnchor: "center", grid: true, ticks: [0.01, 0.1, 1, 10, 100], tickFormat: d => fmt(d, d < 1 ? 2 : 0)},
     y: {type: "log", domain: [1e-17, 1e-6], label: "|δ_rigidez − δ_flexibilidad| / δ", grid: true, ticks: [1e-16, 1e-14, 1e-12, 1e-10, 1e-8, 1e-6], tickFormat: d => `10⁻${String(-Math.round(Math.log10(d))).replace(/\d/g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c])}`},
     marks: [
-      Plot.ruleY([1e-8], {stroke: "var(--fim-fig-carga)", strokeWidth: 2, strokeDasharray: "8 5"}),
-      Plot.text([{x: 0.02, y: 1e-8}], {x: "x", y: "y", text: () => "tolerancia del generador (10⁻⁸)", dy: -10, textAnchor: "start", fill: "currentColor"}),
+      Plot.ruleY([tol], {stroke: "var(--fim-fig-carga)", strokeWidth: 2, strokeDasharray: "8 5"}),
+      Plot.text([{x: 0.02, y: tol}], {x: "x", y: "y", text: () => `tolerancia del generador (${pot(tol)})`, dy: -10, textAnchor: "start", fill: "currentColor"}),
       Plot.dot(filas, {x: "k", y: "dif", r: 6, symbol: d => d.exacta ? "square" : "circle", fill: "var(--fim-fig-esfuerzo)"}),
     ],
   });
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", `Diferencia relativa entre flexibilidad y rigidez en la flecha de B para ${filas.length} áreas del tirante: todas por debajo de 1e-12, muy lejos de la tolerancia de 1e-8.`);
+  const maxima = Math.max(...filas.map(f => f.dif));
+  svg.setAttribute("aria-label", `Diferencia relativa entre flexibilidad y rigidez en la flecha de B para ${filas.length} áreas del tirante: la mayor vale ${maxima.toExponential(1).replace(".", ",")}, frente a una tolerancia de ${tol.toExponential(0)}.`);
   return html`<div style="overflow-x:auto">${svg}</div>`;
 }
 ```
 
-Contraste de los dos métodos en el barrido del área del tirante (datos de `f03.json`). Cada círculo es un caso; un cuadrado en el suelo de la gráfica significa coincidencia exacta en todos los bits. Sin JavaScript: todas las diferencias quedan por debajo de $10^{-12}$, frente a una tolerancia de $10^{-8}$ (véase la caja de verificación).
+Contraste de los dos métodos en el barrido del área del tirante (datos de `f03.json`). Cada círculo es un caso; un cuadrado en el suelo de la gráfica significa coincidencia exacta en todos los bits. Sin JavaScript: todas las diferencias quedan por debajo de 10<sup>{{< num f03 barrido_contraste.dif_exp10 dec=0 >}}</sup>, frente a una tolerancia de 10<sup>{{< num f03 barrido_contraste.tol_exp10 dec=0 >}}</sup> (véase la caja de verificación).
 :::
 
 ::: verificacion
@@ -824,7 +827,7 @@ Contraste de los dos métodos en el barrido del área del tirante (datos de `f03
 - **Barrido del interactivo**: once áreas y siete alturas del tirante, resueltas por los dos métodos, coinciden en $X$ y en $\delta$ con tolerancia relativa de $10^{-8}$.
 - **Reproducibilidad**: la integración continua regenera `f03.json` y exige el mismo resultado (`comprobar_referencias.jl`), y el módulo del interactivo reproduce el JSON (`node:test`).
 
-Tolerancias relativas: $10^{-10}$ entre fórmulas cerradas; $10^{-9}$ frente a `b11.json`; $10^{-12}$ ($X$), $10^{-11}$ ($\delta$) y $10^{-14}$ ($f_{11}$) frente a `b13.json`; $10^{-8}$ en el barrido. Esta última es una cota holgada: la de una resolución estable, $10\,\kappa\,\varepsilon_{\text{máq}}$ con $\kappa \le 60$ (rigidez reducida escalada), multiplicada por la amplificación $P/F \le 160$ de la diferencia $F = P - X\sin\alpha$ con el tirante cien veces más rígido, da unos $2\cdot10^{-11}$; las diferencias observadas son del orden de $10^{-14}$.
+Tolerancias relativas: $10^{-10}$ entre fórmulas cerradas; $10^{-9}$ frente a `b11.json`; $10^{-12}$ ($X$), $10^{-11}$ ($\delta$) y $10^{-13}$ ($f_{11}$) frente a `b13.json`; 10<sup>{{< num f03 barrido_contraste.tol_exp10 dec=0 >}}</sup> en el barrido. Esta última es una cota holgada: la de una resolución estable, $10\,\kappa\,\varepsilon_{\text{máq}}$ con $\kappa =$ {{< num f03 reproducibilidad.condicion_max dec=1 >}} (el mayor de la rigidez reducida escalada), multiplicada por la amplificación $P/F =$ {{< num f03 reproducibilidad.amplificacion_P_F dec=1 >}} de la diferencia $F = P - X\sin\alpha$ con el tirante cien veces más rígido, da $\approx$ {{< num f03 barrido_contraste.cota_mant dec=1 >}}·10<sup>{{< num f03 barrido_contraste.cota_exp10 dec=0 >}}</sup>, unas {{< num f03 barrido_contraste.margen dec=0 >}} veces menos; las diferencias observadas son menores que 10<sup>{{< num f03 barrido_contraste.dif_exp10 dec=0 >}}</sup>.
 :::
 
 ::: {#f03-jl-error .ejercicio tipo="error" nivel="3" clase="si" duracion="4" respuesta="2"}

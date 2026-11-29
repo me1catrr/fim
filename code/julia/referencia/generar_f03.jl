@@ -165,7 +165,7 @@ function tirante_flexibilidad(; L, h, E, A, I, Et, At, P)
     return (; Lt, s, c, fb, fa, ft, f11, d1P, X, F,
             fraccion = X * s / P,                   # parte de P que recoge el tirante
             delta = F * L^3 / (3E * I),             # flecha de B (hacia abajo)
-            delta0 = P * L^3 / (3E * I))            # sin tirante (E02)
+            delta0 = P * L^3 / (3E * I))            # voladizo de referencia sin tirante (B-08/B-13)
 end
 #endregion
 d13 = DATOS_B13
@@ -175,10 +175,10 @@ b13 = leer_referencia(joinpath(RAIZ, "data", "referencia", "b13.json"))
 # κ(K̃) = 2,74, así que X lleva un error relativo ≲ 10·κ·eps ≈ 6·10⁻¹⁵; δ sale
 # de F = P − X sen α, que lo amplifica por P/F = 17,2 (≈ 10⁻¹³). f11 es la
 # misma fórmula cerrada (≈ 30 operaciones, 50·eps ≈ 10⁻¹⁴). Se usan 10⁻¹²,
-# 10⁻¹¹ y 10⁻¹⁴, con margen ≥ 100 sobre esas cotas salvo en f11 (×1).
+# 10⁻¹¹ y 10⁻¹³, con margen ≥ 10 sobre esas cotas.
 @assert cerca(sol_e03.X, b13["matricial"]["X"]; rtol = 1e-12)
 @assert cerca(sol_e03.delta, b13["matricial"]["delta"]; rtol = 1e-11)
-@assert cerca(sol_e03.f11, b13["analitica"]["f11"]; rtol = 1e-14)
+@assert cerca(sol_e03.f11, b13["analitica"]["f11"]; rtol = 1e-13)
 sol13 = resolver_b13(; d13...)
 ana13 = AnaliticaB13.solucion(; d13...)
 push!(condiciones, sol13.diagnostico.condicion)
@@ -199,17 +199,18 @@ hX = 1e-4 * sol_e03.X
 # --- Interactivo: barrido del área del tirante (factor sobre A_t de B-13)
 # y de la altura h del anclaje, con flexibilidad y con el motor de rigidez.
 # Tolerancia del barrido (motor frente a flexibilidad): la cota de una
-# resolución estable, 10·κ·eps, con κ ≤ 60 (rigidez reducida escalada) y la
-# amplificación P/F ≤ 160 de la flecha, da ≈ 2·10⁻¹¹; se usa 10⁻⁸ como cota
-# holgada (las diferencias observadas son del orden de 10⁻¹⁴).
+# resolución estable, 10·κ·eps, multiplicada por la amplificación P/F de la
+# flecha, se calcula abajo (barrido_contraste.cota_*); TOL_BARRIDO = 10⁻⁸ es una
+# cota holgada, con un margen de varios cientos sobre ella.
+const TOL_BARRIDO = 1e-8
 factores = [0.0, 0.01, 0.03, 0.1, 0.3, 0.5, 1.0, 2.0, 3.0, 10.0, 100.0]
 barrido_At = map(factores) do k
     a = tirante_flexibilidad(; d13..., At = k * d13.At)
     s = k == 0 ? resolver_b13(; d13..., con_tirante = false) :
                  resolver_b13(; d13..., At = k * d13.At)
     push!(condiciones, s.diagnostico.condicion)
-    @assert cerca(-s.v_B, a.delta; rtol = 1e-8, atol = 1e-15)
-    @assert cerca(s.N_tirante, a.X; rtol = 1e-8, atol = 1e-9)
+    @assert cerca(-s.v_B, a.delta; rtol = TOL_BARRIDO, atol = 1e-15)
+    @assert cerca(s.N_tirante, a.X; rtol = TOL_BARRIDO, atol = 1e-9)
     (factor = k, At = k * d13.At, X = a.X, fraccion = a.fraccion,
      delta = a.delta, delta_rel = a.delta / a.delta0,
      delta_matricial = -s.v_B, X_matricial = s.N_tirante)
@@ -220,8 +221,8 @@ barrido_h = map(alturas) do hh
     a = tirante_flexibilidad(; d13..., h = hh)
     s = resolver_b13(; d13..., h = hh)
     push!(condiciones, s.diagnostico.condicion)
-    @assert cerca(-s.v_B, a.delta; rtol = 1e-8)
-    @assert cerca(s.N_tirante, a.X; rtol = 1e-8)
+    @assert cerca(-s.v_B, a.delta; rtol = TOL_BARRIDO)
+    @assert cerca(s.N_tirante, a.X; rtol = TOL_BARRIDO)
     (h = hh, alfa_deg = rad2deg(atan(hh, d13.L)), X = a.X, X_kN = a.X / 1e3, fraccion = a.fraccion,
      delta_rel = a.delta / a.delta0, delta_matricial = -s.v_B,
      N_brazo_kN = -a.X * a.c / 1e3, N_Pcr_pct = 100 * a.X * a.c / Pcr)
@@ -260,6 +261,16 @@ gh = (voladizo = grado(r = 3), empotrada_apoyada = grado(r = 4),
 # 10 de margen para las magnitudes derivadas.
 amplificacion = maximum(d13.P / tirante_flexibilidad(; d13..., At = k * d13.At).F for k in factores)
 condicion = 10 * maximum(condiciones) * amplificacion
+
+# Contraste del barrido para la gráfica de 6.3. La diferencia observada es
+# ruido de redondeo y cambia entre plataformas: se guarda solo la potencia de
+# diez que la acota (estable), no su valor. La cota teórica sí es reproducible.
+dif_max = maximum(abs(f.delta_matricial - f.delta) / f.delta for f in barrido_At if f.factor > 0)
+dif_exp10 = ceil(Int, log10(dif_max))
+@assert dif_max < 10.0^dif_exp10 <= TOL_BARRIDO / 100
+cota = 10 * maximum(condiciones) * eps() * amplificacion
+cota_exp10 = floor(Int, log10(cota))
+@assert cota < TOL_BARRIDO / 100
 
 documento = (
     capitulo = "F03",
@@ -335,6 +346,12 @@ documento = (
         condicion_max = maximum(condiciones),
         amplificacion_P_F = amplificacion,
         nota = "metadatos.condicion = 10·max(κ₂(K̃))·max(P/F), con K̃ la rigidez reducida escalada por su diagonal de cada resolución (viga de tres vanos, base y barridos de B-13) y F = P − X sen α (A_t × 100 da P/F ≈ 150). Solo fija la tolerancia de reproducibilidad del JSON (rtol = 100·κ·eps en comprobar_referencias.jl); no es el número de condición de ninguna matriz ni la tolerancia de verificación.",
+    ),
+    barrido_contraste = (
+        tol = TOL_BARRIDO, tol_exp10 = round(Int, log10(TOL_BARRIDO)),
+        dif_exp10 = dif_exp10,                       # todas las diferencias < 10^dif_exp10
+        cota_mant = cota / 10.0^cota_exp10, cota_exp10 = cota_exp10,
+        margen = TOL_BARRIDO / cota,
     ),
     barrido_At = barrido_At,
     barrido_h = barrido_h,

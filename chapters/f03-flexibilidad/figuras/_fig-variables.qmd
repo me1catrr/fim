@@ -1,7 +1,7 @@
 ```{=html}
-<svg class="fim-fig" id="svg-f03-variables" viewBox="0 0 400 290">
+<svg class="fim-fig" id="svg-f03-variables" viewBox="0 0 400 312">
   <title>Variables del código de la matriz de flexibilidad sobre la estructura base</title>
-  <desc>Estructura base del ejemplo de 3.4: viga biapoyada de luz l = 3L, con una articulación a la izquierda y un apoyo deslizante a la derecha. Sobre ella, los dos puntos de las redundantes, xr[1] = L y xr[2] = 2L. Una fuerza unidad aplicada en a = xr[j] produce en x = xr[i] la flecha F[i, j]. La función de flecha tiene dos ramas: la de la izquierda de la carga (x ≤ a) y la de la derecha (x > a); el elemento F[2, 1] usa la rama x > a y el F[1, 2], la rama x ≤ a. Si las dos ramas están bien programadas, la matriz sale simétrica.</desc>
+  <desc>Estructura base del ejemplo de 3.4: viga biapoyada de luz l = 3L, con una articulación a la izquierda y un apoyo deslizante a la derecha. Sobre ella, los dos puntos de las redundantes, xr[1] = L y xr[2] = 2L. Una fuerza unidad aplicada en a = xr[j] produce en x = xr[i] la flecha F[i, j], medida en el sentido de la carga unidad (en 3.4 las redundantes y la fuerza unidad van hacia arriba; aquí se dibuja hacia abajo, y el signo no cambia F). La función de flecha tiene dos ramas: la de la izquierda de la carga (x ≤ a) y la de la derecha (x > a); el elemento F[2, 1] usa la rama x > a y el F[1, 2], la rama x ≤ a. Si las dos ramas están bien programadas, la matriz sale simétrica.</desc>
   <rect class="fim-fig-cuerpo" x="30" y="114" width="340" height="12"/>
   <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(30,120)"/>
   <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(370,120)"/>
@@ -17,6 +17,7 @@
   <path class="fim-fig-cota" d="M30,262 H370" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
   <text class="fim-fig-mat fim-fig-halo" x="200" y="256" text-anchor="middle">l = 3L</text>
   <text class="fim-fig-mat fim-fig-desplazamiento" x="266" y="150">x = xr[i]</text>
-  <text x="200" y="284" text-anchor="middle">F[i, j] = flecha en xr[i] por 1 en xr[j]</text>
+  <text x="200" y="284" text-anchor="middle">F[i, j] = flecha en xr[i] por 1 en xr[j],</text>
+  <text x="200" y="308" text-anchor="middle">medida en el sentido de la carga unidad</text>
 </svg>
 ```
