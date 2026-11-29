@@ -1,0 +1,478 @@
+{
+  "metadatos": {
+    "esquema": 2,
+    "generador": "code/julia/referencia/generar_f04.jl",
+    "fecha": "2026-11-28",
+    "estado": "borrador-ia",
+    "fim_jl": "0.1.0",
+    "julia": "1.12.3",
+    "condicion": 1.2736185683787845e6,
+    "huellas": {
+      "code/julia/referencia/generar_f04.jl": "sha256:7a014613d6b75521fd8eb9d8b87a5416ba25021db363abd7b2a0d6b593a0c1eb",
+      "data/externos/calfem/b07.json": "sha256:fe297f64c87f1d8f8852662171298b77f51f00d5d49e70a21cee63b12ad08fad",
+      "data/externos/calfem/b24.json": "sha256:bdb33a6cbc5b9e5b2671793957e6fccb58f88acebbd33ef898c2b70c78c158ee",
+      "code/julia/FIM.jl/src/FIM.jl": "sha256:5ba65edd634a29dca6d21beb8dc0eff7a685f781ce6a5d0114d46c2a69c7c43c",
+      "code/julia/FIM.jl/src/elementos.jl": "sha256:9714868d0f7ff800fa5aaae83302c27df3768a65f577e8752fd606d9be66e036",
+      "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:dfa01b2f194c8487c5f421fff6a8cbd5e97114b8b273ab9bf7425a983f079c32",
+      "code/julia/FIM.jl/src/referencia.jl": "sha256:85f5ed1c0ca7c635adb02abc5cbaaf0e96665045c7f194f6ca6157290037a9f5",
+      "code/julia/FIM.jl/src/resolucion.jl": "sha256:38ca105e6b766eb5a52ab5143cd23452aa7865e669d4703e9ca30b60ce6c305a",
+      "code/julia/FIM.jl/src/sistemas.jl": "sha256:fd9c493af4103f8ba6ed446ca4ac909be3fe3649b7f5daebbd022f280e7e8b84",
+      "code/julia/FIM.jl/src/tensiones.jl": "sha256:79ebfcbaed27eaa568914201da75c46c9b83dc45b40652a9d321e903b2559433",
+      "code/julia/FIM.jl/src/topologia.jl": "sha256:fe3c3c14163c13782f172e02139e32525cbc6cf0a4ecee1b12098661909bec32",
+      "code/julia/FIM.jl/src/verificacion.jl": "sha256:95bb4b539c246f4f8017dce2a5a1ecb78e70ccc3082ddec430a3b78541f61642",
+      "code/julia/FIM.jl/Manifest.toml": "sha256:127c7ca04c3bc4372ba3630a6e974ec95f1c1c930e28a902698e5f7db950af61"
+    },
+    "convenciones": {
+      "unidades": {
+        "documento": "especificación del colector §2: SI coherente (N, m, Pa, kg, s, rad)",
+        "longitud": "m",
+        "masa": "kg",
+        "tiempo": "s",
+        "fuerza": "N",
+        "momento": "N·m",
+        "carga_distribuida": "N/m",
+        "tension": "Pa",
+        "modulo_elastico": "Pa",
+        "deformacion": "adimensional (m/m)",
+        "area": "m²",
+        "inercia": "m⁴",
+        "densidad": "kg/m³",
+        "aceleracion": "m/s²",
+        "angulo": "rad (en el texto y en los interactivos, grados)",
+        "giro": "rad",
+        "energia": "J",
+        "densidad_energia": "J/m³",
+        "rigidez_traslacion": "N/m",
+        "rigidez_giro": "N·m/rad"
+      },
+      "tensiones": {
+        "documento": "planificacion/convenio-signos.md §1",
+        "signo": "tracción positiva",
+        "indices": "σ_ij: componente en la dirección j sobre el plano de normal i; positiva si apunta en el sentido positivo del eje j en la cara de normal exterior positiva",
+        "deformaciones": "ε_ij = (∂u_i/∂x_j + ∂u_j/∂x_i)/2, alargamiento positivo; distorsión ingenieril γ_ij = 2ε_ij (i ≠ j), positiva si el ángulo recto entre las fibras disminuye",
+        "voigt": "[εx, εy, εz, γxy, γxz, γyz] y [σx, σy, σz, τxy, τxz, τyz] (orden de hooke de CALFEM); estados planos [εx, εy, γxy] y [σx, σy, τxy]",
+        "principales": "λ₁ ≥ λ₂ ≥ λ₃; v₃ = v₁ × v₂ (base dextrógira)",
+        "cambio_de_base": "Q con los vectores de la nueva base por filas; A' = Q A Qᵀ",
+        "ejes": "(x, y, z) del punto material, declarados en cada problema; no se mezclan con los sistemas de ADR-012 sin declarar la transformación"
+      },
+      "signos": {
+        "documento": "ADR-010 (planificacion/convenio-signos.md)",
+        "axil": "N > 0 a tracción",
+        "flector": "M > 0 si tracciona la fibra inferior (ȳ < 0)",
+        "cortante": "V > 0 según +ȳ en la cara de normal +x̄",
+        "equilibrio": "dN/dx̄ = −q_x̄; dV/dx̄ = −q_ȳ; dM/dx̄ = −V",
+        "sentido_del_elemento": "el signo de M depende del sentido i→j: al invertirlo, M cambia de signo y N y V se conservan; los diagramas de M se dibujan del lado traccionado y los brazos se orientan alejándose del eje de seguimiento (ADR-012 §4)",
+        "acciones_nodales": "fuerzas y desplazamientos positivos según los ejes del sistema en que se expresan (X₂D, Y₂D en globales; x̄, ȳ en locales), en ambos extremos; giros y momentos antihorarios positivos (alrededor de +x físico)",
+        "calfem": "coincide con CALFEM en N, V y M (sin conversión)"
+      },
+      "sistemas": {
+        "documento": "ADR-012",
+        "global_fisico": "triedro dextrógiro; x: eje de seguimiento; y: vertical hacia arriba; z: hacia la izquierda en la sección; gravedad (0, −g, 0)",
+        "computacional_2d": "X₂D = −z, Y₂D = y; φ = θ_x, antihorario positivo; u_X = −u_z, u_Y = u_y; gravedad (0, −g)",
+        "local_barra": "x̄ de i a j; ȳ = x̄ girado +90° en el plano X₂D–Y₂D",
+        "gdl": "barra articulada: (u_X, u_Y) por nodo; viga-pórtico: (u_X, u_Y, φ) por nodo; numeración nodo a nodo, base 1"
+      }
+    }
+  },
+  "capitulo": "F04",
+  "clases_de_dato": "ADR-007: NOR normativo, SIN sintético, IDE geometría idealizada, HIP hipótesis, NUM resultado numérico",
+  "presentacion": "Claves sin sufijo en SI (m, N, N·m, Pa, rad, J); sufijos de presentación: _mm, _kN, _kNm, _MN (MN/m), _1e8 (unidades de 10⁸ N/m), _grados",
+  "sistemas": "Computacional 2D de ADR-012 (X₂D = −z, Y₂D = y, φ = θ_x antihorario); x̄ de i a j, ȳ = x̄ girado +90°; N, V, M de ADR-010",
+  "celosia": {
+    "clase": "SIN: datos adaptados de examples/exs_bar2.py de CALFEM Python 3.6.16 (© 2018-2026 Division of Structural Mechanics, Lund University, MIT); resultados NUM",
+    "caso_benchmark": "B-07 (exs_bar2)",
+    "coord": [
+      [0.0, 0.0],
+      [0.0, 1.2],
+      [1.6, 0.0],
+      [1.6, 1.2]
+    ],
+    "conect": [
+      [1, 3],
+      [3, 4],
+      [2, 3]
+    ],
+    "E": 2.0e11,
+    "E_GPa": 200.0,
+    "A": [0.0006, 0.0003, 0.001],
+    "A_cm2": [5.999999999999999, 2.9999999999999996, 10.0],
+    "L": [1.6, 1.2, 2.0],
+    "k_MN": [74.99999999999999, 49.99999999999999, 100.0],
+    "P_kN": 80.0,
+    "gdl": [
+      [1, 2],
+      [3, 4],
+      [5, 6],
+      [7, 8]
+    ],
+    "prescritos": [1, 2, 3, 4, 7, 8],
+    "libres": [5, 6],
+    "n_gdl": 8,
+    "n_libres": 2,
+    "gdl_uy_nudo3": 6,
+    "e3": {
+      "L": 2.0,
+      "c": 0.8,
+      "s": -0.6,
+      "k_1e8": 1.0,
+      "k_MN": 100.0,
+      "beta_grados": -36.86989764584401,
+      "T": [
+        [0.8, -0.6, 0.0, 0.0],
+        [0.6, 0.8, 0.0, 0.0],
+        [0.0, 0.0, 0.8, -0.6],
+        [0.0, 0.0, 0.6, 0.8]
+      ],
+      "Klocal_1e8": [
+        [1.0, 0.0, -1.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ],
+      "Ke_1e8": [
+        [0.64, -0.48, -0.64, 0.48],
+        [-0.48, 0.36, 0.48, -0.36],
+        [-0.64, 0.48, 0.64, -0.48],
+        [0.48, -0.36, -0.48, 0.36]
+      ],
+      "Ke12_MN": -48.0,
+      "Ke11_MN": 64.0,
+      "Ke22_MN": 36.0,
+      "c2": 0.6400000000000001,
+      "cs": -0.48,
+      "s2": 0.36,
+      "gdl": [3, 4, 5, 6]
+    },
+    "K_MN": [
+      [74.99999999999999, 0.0, 0.0, 0.0, -74.99999999999999, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 64.0, -48.0, -64.0, 48.0, 0.0, 0.0],
+      [0.0, 0.0, -48.0, 36.0, 48.0, -36.0, 0.0, 0.0],
+      [-74.99999999999999, 0.0, -64.0, 48.0, 139.0, -48.0, 0.0, 0.0],
+      [0.0, 0.0, 48.0, -36.0, -48.0, 86.0, 0.0, -49.99999999999999],
+      [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0, -49.99999999999999, 0.0, 49.99999999999999]
+    ],
+    "KLL_MN": [
+      [139.0, -48.0],
+      [-48.0, 86.0]
+    ],
+    "K55_MN": 139.0,
+    "K56_MN": -48.0,
+    "K66_MN": 86.0,
+    "det_KLL": 9.65e15,
+    "det_KLL_MN2": 9650.0,
+    "producto_diagonal_MN2": 11954.0,
+    "u": [0.0, 0.0, 0.0, 0.0, -0.0003979274611398962, -0.0011523316062176162, 0.0, 0.0],
+    "u_mm": [0.0, 0.0, 0.0, 0.0, -0.3979274611398962, -1.152331606217616, 0.0, 0.0],
+    "uX3_mm": -0.3979274611398962,
+    "uY3_mm": -1.152331606217616,
+    "r_kN": [29.84455958549221, 0.0, -29.84455958549222, 22.383419689119165, 0.0, 0.0, 0.0, 57.616580310880806],
+    "N_kN": [-29.84455958549221, 57.616580310880806, 37.305699481865275],
+    "tension_MPa": [-49.74093264248702, 192.05526770293602, 37.305699481865275],
+    "U": 46.09326424870465,
+    "condicion": 2.5651914570489325,
+    "rango_K": 3
+  },
+  "p04": {
+    "clase": "SIN (modificaciones docentes de la celosía); resultados NUM",
+    "configuraciones": [
+      {
+        "id": "base",
+        "texto": "Tres barras; nudos 1, 2 y 4 articulados",
+        "barras": [1, 2, 3],
+        "prescritos": [1, 2, 3, 4, 7, 8],
+        "libres": [5, 6],
+        "rango": 2,
+        "sin_rigidez": [],
+        "mecanismo": false,
+        "u": [0.0, 0.0, 0.0, 0.0, -0.0003979274611398962, -0.0011523316062176162, 0.0, 0.0],
+        "u_mm": [0.0, 0.0, 0.0, 0.0, -0.3979274611398962, -1.152331606217616, 0.0, 0.0],
+        "N_kN": [-29.84455958549221, 57.616580310880806, 37.305699481865275],
+        "r_kN": [29.84455958549221, 0.0, -29.84455958549222, 22.383419689119165, 0.0, 0.0, 0.0, 57.616580310880806],
+        "condicion": 2.5651914570489325
+      },
+      {
+        "id": "sin_b1",
+        "texto": "Sin la barra 1",
+        "barras": [2, 3],
+        "prescritos": [1, 2, 3, 4, 7, 8],
+        "libres": [5, 6],
+        "rango": 2,
+        "sin_rigidez": [],
+        "mecanismo": false,
+        "u": [0.0, 0.0, 0.0, 0.0, -0.0012, -0.0016, 0.0, 0.0],
+        "u_mm": [0.0, 0.0, 0.0, 0.0, -1.2, -1.6, 0.0, 0.0],
+        "N_kN": [0.0, 79.99999999999999, 9.457712391025552e-15],
+        "r_kN": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 79.99999999999999],
+        "condicion": 4.665668438918969
+      },
+      {
+        "id": "sin_b2",
+        "texto": "Sin la barra 2",
+        "barras": [1, 3],
+        "prescritos": [1, 2, 3, 4, 7, 8],
+        "libres": [5, 6],
+        "rango": 2,
+        "sin_rigidez": [],
+        "mecanismo": false,
+        "u": [0.0, 0.0, 0.0, 0.0, -0.0014222222222222212, -0.004118518518518516, 0.0, 0.0],
+        "u_mm": [0.0, 0.0, 0.0, 0.0, -1.4222222222222212, -4.118518518518516, 0.0, 0.0],
+        "N_kN": [-106.66666666666657, 0.0, 133.33333333333326],
+        "r_kN": [106.66666666666657, 0.0, -106.66666666666661, 79.99999999999997, 0.0, 0.0, 0.0, 0.0],
+        "condicion": 5.221829572811005
+      },
+      {
+        "id": "sin_b1_b2",
+        "texto": "Sin las barras 1 y 2",
+        "barras": [3],
+        "prescritos": [1, 2, 3, 4, 7, 8],
+        "libres": [5, 6],
+        "rango": 1,
+        "sin_rigidez": [],
+        "mecanismo": true,
+        "modo": [0.0, 0.0, 0.0, 0.0, 0.7500000000000001, 1.0, 0.0, 0.0],
+        "condicion": null
+      },
+      {
+        "id": "nudo4_ux_libre",
+        "texto": "Nudo 4 con u_X libre (deslizadera vertical)",
+        "barras": [1, 2, 3],
+        "prescritos": [1, 2, 3, 4, 8],
+        "libres": [5, 6, 7],
+        "rango": 2,
+        "sin_rigidez": [7],
+        "mecanismo": true,
+        "modo": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0],
+        "condicion": null
+      },
+      {
+        "id": "nudo2_uy_libre",
+        "texto": "Nudo 2 con u_Y libre (deslizadera horizontal)",
+        "barras": [1, 2, 3],
+        "prescritos": [1, 2, 3, 7, 8],
+        "libres": [4, 5, 6],
+        "rango": 3,
+        "sin_rigidez": [],
+        "mecanismo": false,
+        "u": [0.0, 0.0, 0.0, -0.0015999999999999999, 0.0, -0.0016, 0.0, 0.0],
+        "u_mm": [0.0, 0.0, 0.0, -1.5999999999999999, 0.0, -1.6, 0.0, 0.0],
+        "N_kN": [0.0, 79.99999999999999, 1.0842021724855044e-14],
+        "r_kN": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 79.99999999999999],
+        "condicion": 8.529800416770229
+      }
+    ]
+  },
+  "portico": {
+    "clase": "SIN: datos adaptados de examples/exs_beam2.py de CALFEM Python 3.6.16 (MIT); resultados NUM",
+    "caso_benchmark": "B-07 (exs_beam2)",
+    "coord": [
+      [0.0, 0.0],
+      [0.0, 4.0],
+      [6.0, 4.0],
+      [6.0, 0.0]
+    ],
+    "conect": [
+      [2, 1],
+      [3, 4],
+      [2, 3]
+    ],
+    "luz": 6.0,
+    "altura": 4.0,
+    "E": 2.0e11,
+    "E_GPa": 200.0,
+    "A": [0.002, 0.002, 0.006],
+    "I": [1.6e-5, 1.6e-5, 5.4e-5],
+    "A_cm2": [20.0, 20.0, 60.0],
+    "I_cm4": [1600.0, 1600.0, 5400.0],
+    "q": [0.0, 0.0, -10000.0],
+    "q_kN_m": 10.0,
+    "H_kN": 2.0,
+    "carga_dintel_kN": 60.0,
+    "prescritos": [1, 2, 3, 10, 11],
+    "fe_dintel": [0.0, -30000.0, -30000.0, 0.0, -30000.0, 30000.0],
+    "fe_dintel_kN": [-30.0, -30.0],
+    "fe_dintel_kNm": [-30.0, 30.0],
+    "u": [0.0, 0.0, 0.0, 0.007535708535740651, -0.0002874087832106346, -0.005373487697818081, 0.007516074735160964, -0.0003125912167893654, 0.004665581509438208, 0.0, 0.0, -0.005151318780404465],
+    "u_mm": [0.0, 0.0, 0.0, 7.535708535740651, -0.2874087832106346, -5.3734876978180806, 7.516074735160965, -0.3125912167893654, 4.665581509438208, 0.0, 0.0, -5.151318780404465],
+    "uX2_mm": 7.535708535740651,
+    "phi2_mrad": -5.3734876978180806,
+    "reacciones_kN": {
+      "R1": [1.9267601159373067, 28.740878321063462],
+      "M1_kNm": 0.4452699263798512,
+      "R4": [-3.9267601159370704, 31.259121678936538]
+    },
+    "esfuerzos": [
+      {
+        "N_kN": [-28.740878321063462, -28.740878321063462],
+        "V_kN": [1.9267601159373067, 1.9267601159373067],
+        "M_kNm": [8.152310390129077, 0.4452699263798515],
+        "x": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.8, 4.0],
+        "M_kNm_puntos": [8.152310390129077, 7.7669583669416165, 7.381606343754155, 6.996254320566694, 6.610902297379232, 6.225550274191771, 5.84019825100431, 5.454846227816849, 5.069494204629386, 4.684142181441925, 4.298790158254465, 3.913438135067003, 3.528086111879543, 3.1427340886920807, 2.7573820655046206, 2.372030042317158, 1.9866780191296958, 1.6013259959422361, 1.2159739727547734, 0.8306219495673145, 0.4452699263798515]
+      },
+      {
+        "N_kN": [-31.259121678936538, -31.259121678936538],
+        "V_kN": [-3.9267601159370695, -3.9267601159370695],
+        "M_kNm": [-15.707040463748278, 0.0],
+        "x": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.2, 3.4, 3.6, 3.8, 4.0],
+        "M_kNm_puntos": [-15.707040463748278, -14.921688440560867, -14.136336417373451, -13.350984394186037, -12.565632370998625, -11.780280347811209, -10.994928324623796, -10.209576301436382, -9.424224278248966, -8.638872255061553, -7.853520231874139, -7.068168208686723, -6.282816185499311, -5.497464162311896, -4.712112139124483, -3.926760115937068, -3.1414080927496535, -2.3560560695622432, -1.5707040463748254, -0.7853520231874134, 0.0]
+      },
+      {
+        "N_kN": [-3.92676011593731, -3.92676011593731],
+        "V_kN": [-28.74087832106347, 31.25912167893653],
+        "M_kNm": [-8.152310390129085, -15.707040463748278],
+        "x": [0.0, 0.3, 0.6, 0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0, 3.3, 3.6, 3.9, 4.2, 4.5, 4.8, 5.1, 5.4, 5.7, 6.0],
+        "M_kNm_puntos": [-8.152310390129085, 0.01995310618995791, 7.292216602508999, 13.664480098828037, 19.13674359514707, 23.70900709146612, 27.38127058778516, 30.15353408410421, 32.02579758042322, 32.998061076742275, 33.07032457306132, 32.24258806938037, 30.51485156569939, 27.88711506201845, 24.359378558337493, 19.93164205465652, 14.603905550975536, 8.376169047294592, 1.2484325436136132, -6.779303960067296, -15.707040463748278]
+      }
+    ],
+    "M_max_dintel_kNm": 33.14959394317972,
+    "x_M_max_dintel": 2.8740878321063468,
+    "M_centro_dintel_kNm": 33.07032457306132,
+    "condicion": 1324.7868307609076,
+    "amplificacion_hermite": 3.2184754530048263
+  },
+  "e04": {
+    "clase": "SIN/IDE: costilla sintética con dos brazos de B-22 (datos de la verificación de ADR-012); E NOR; resultados NUM. No es la geometría del colector real (geometria_colector, N3)",
+    "aviso": "Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles.",
+    "L": 2.8,
+    "alpha_grados": 25.0,
+    "P": 1200.0,
+    "E": 2.1e11,
+    "E_GPa": 210.0,
+    "A": 0.004,
+    "I": 2.0e-5,
+    "A_cm2": 40.0,
+    "I_cm4": 2000.0000000000002,
+    "coord": [
+      [0.0, 0.0],
+      [1.2688309018513098, 0.5916655664369792],
+      [2.5376618037026195, 1.1833311328739584],
+      [-1.2688309018513098, 0.5916655664369792],
+      [-2.5376618037026195, 1.1833311328739584]
+    ],
+    "conect": [
+      [1, 2],
+      [2, 3],
+      [1, 4],
+      [4, 5]
+    ],
+    "n_gdl": 15,
+    "n_libres": 12,
+    "gdl_phi_nudo4": 12,
+    "gdl_phi_nudo4_por_componentes": 14,
+    "u": [0.0, 0.0, 0.0, 0.0003488055697668406, -0.0007520159582772689, -0.001015064721481046, 0.0010487148426298787, -0.0022549762376608672, -0.0012688309018513073, -0.00034880556976684063, -0.000752015958277269, 0.001015064721481046, -0.0010487148426298787, -0.0022549762376608672, 0.0012688309018513073],
+    "u_mm": [0.0, 0.0, 0.0, 0.3488055697668406, -0.752015958277269, -1.015064721481046, 1.0487148426298787, -2.254976237660867, -1.2688309018513073, -0.34880556976684063, -0.7520159582772691, 1.015064721481046, -1.0487148426298787, -2.254976237660867, 1.2688309018513073],
+    "punta": {
+      "uX_mm": 1.0487148426298787,
+      "uY_mm": -2.254976237660867,
+      "phi_mrad": -1.2688309018513073
+    },
+    "flecha_normal_mm": 2.4869085676285616,
+    "flecha_normal_ana_mm": 2.4869085676285665,
+    "acortamiento_um": 2.535709570444063,
+    "M_emp_der_kNm": -4.567791246664703,
+    "M_emp_izq_kNm": 4.567791246664704,
+    "M_emp_ana_kNm": -4.567791246664715,
+    "N1_kN": -1.0142838281775997,
+    "N2_kN": -0.5071419140888381,
+    "V1_kN": -2.1751386888879503,
+    "V2_kN": -1.0875693444439776,
+    "M_mitad_der_kNm": -1.5225970822215678,
+    "esfuerzos": [
+      {
+        "N_kN": [-1.0142838281775997, -1.0142838281775997],
+        "V_kN": [-2.1751386888879503, -2.1751386888879503],
+        "M_kNm": [-4.567791246664703, -1.522597082221574]
+      },
+      {
+        "N_kN": [-0.5071419140888381, -0.5071419140888381],
+        "V_kN": [-1.0875693444439776, -1.0875693444439776],
+        "M_kNm": [-1.5225970822215678, 0.0]
+      },
+      {
+        "N_kN": [-1.0142838281775945, -1.0142838281775945],
+        "V_kN": [2.175138688887953, 2.175138688887953],
+        "M_kNm": [4.567791246664704, 1.5225970822215722]
+      },
+      {
+        "N_kN": [-0.5071419140888431, -0.5071419140888431],
+        "V_kN": [1.0875693444439776, 1.0875693444439776],
+        "M_kNm": [1.5225970822215638, 0.0]
+      }
+    ],
+    "reacciones": {
+      "RX_kN": 0.0,
+      "RY_kN": 4.79999999999988,
+      "M_kNm": 0.0
+    },
+    "U": 3.6083906351257635,
+    "U_ana": 3.6083906351257693,
+    "condicion": 1341.8065281037711,
+    "amplificacion_hermite": 41.00000000000013,
+    "muelle": {
+      "kphi": 500000.0,
+      "kphi_kNm_rad": 500.0,
+      "phiO": 0.0
+    },
+    "error_transformacion": {
+      "RY_kN": 4.800000000000005,
+      "RX_kN": 0.0,
+      "punta_der_mm": [0.0, -2.744000000000007],
+      "M_reaccion_kNm": 10.080000000000023
+    },
+    "mecanismo": {
+      "n_libres": 13,
+      "rango": 12,
+      "deficit": 1,
+      "momento_carga": 0.0,
+      "modo": [0.0, 0.0, 0.3940635424866103, -0.2331538290775029, 0.5000000000000088, 0.3940635424866076, -0.4663076581549984, 1.0, 0.39406354248658965, -0.23315382907750032, -0.5000000000000018, 0.3940635424866012, -0.4663076581549967, -0.999999999999995, 0.39406354248659736],
+      "tipo": "giro",
+      "nudo_centro": 1,
+      "mensaje": "MecanismoError: la estructura es un mecanismo: la rigidez reducida K_LL (13×13) tiene rango 12, con 1 modo(s) que no deforman ningún elemento. Modo 1: giro rígido de los nudos 1, 2, 3, 4, 5 alrededor del nudo 1 (0.0, 0.0). Componentes (máximo 1): (nudo 1, φ): 0.3941; (nudo 2, u_X): -0.2332; (nudo 2, u_Y): 0.5; (nudo 2, φ): 0.3941; (nudo 3, u_X): -0.4663; (nudo 3, u_Y): 1.0; (nudo 3, φ): 0.3941; (nudo 4, u_X): -0.2332; (nudo 4, u_Y): -0.5; (nudo 4, φ): 0.3941; (nudo 5, u_X): -0.4663; (nudo 5, u_Y): -1.0; (nudo 5, φ): 0.3941. Falta impedir el giro alrededor del nudo 1: un empotramiento, un muelle de giro con rigidez positiva o un elemento o apoyo que triangule la estructura."
+    },
+    "orientacion": {
+      "theta_grados": 29.999999999999996,
+      "coord": [
+        [0.0, 0.0],
+        [0.8030070108914645, 1.1468128620045883],
+        [1.606014021782929, 2.2936257240091766],
+        [-1.3946725773284436, -0.1220180398467212],
+        [-2.7893451546568873, -0.2440360796934424]
+      ],
+      "M_g_kNm": 2.129996039173124,
+      "mg_kN": 4.8,
+      "d_G": 0.8874983496554688,
+      "M_reaccion_kNm": -2.129996039173367,
+      "M_reaccion_ana_kNm": -2.129996039173124,
+      "punta_der_mm": [1.2864391978557834, -0.9067744237870721],
+      "punta_izq_mm": [0.2377243552260278, -2.7232018138737195],
+      "M_emp_der_kNm": -2.890825239209039,
+      "M_emp_izq_kNm": 5.020821278382406,
+      "phiO_muelle_mrad": 4.259992078344982
+    }
+  },
+  "contraste_calfem": {
+    "estado": "preliminar (borrador-ia) hasta que Núcleo cierre N2d",
+    "version": "calfem-python 3.6.16",
+    "b07": {
+      "fuente": "data/externos/calfem/b07.json",
+      "celosia": "u, N y reacciones de exs_bar2: diferencia relativa en norma infinito ≤ rtol_resolucion(κ)",
+      "portico": "u de exs_beam2 ≤ rtol_resolucion(κ); N, V y M en 21 puntos por elemento ≤ rtol_resolucion(κ)·amplificación de Hermite",
+      "superado": true
+    },
+    "b24": {
+      "fuente": "data/externos/calfem/b24.json (brazo_b22, 4 elementos)",
+      "condicion_modelo_externo": 5539.848172671701,
+      "tolerancia_u": "rtol_resolucion(max(κ_e04, κ_b24))",
+      "e04": "brazo derecho de E04: u en O, L/2 y la punta ≤ rtol_resolucion(κ); N, V y M en los extremos de los tramos ≤ rtol_resolucion(κ)·amplificación de Hermite",
+      "superado": true
+    },
+    "tolerancia": "rtol_resolucion(κ) = 10κ·eps + 50·eps, con κ el número de condición escalado guardado en cada modelo (celosia.condicion, portico.condicion, e04.condicion)"
+  },
+  "verificacion": {
+    "celosia": "K_LL a mano y regla de Cramer; equilibrio global (fuerzas y momentos) y del nudo 3 con los axiles; energía ½uᵀf = ΣN²L/(2EA)",
+    "portico": "equilibrio global de fuerzas y momentos; M = 0 en la articulación; equilibrio de momentos del nudo 2; dM/dx̄ = −V; máximo del dintel donde V = 0",
+    "e04": "flecha normal, acortamiento, M, N y V del brazo frente a la solución analítica de B-22; simetría; equilibrio global; energía integrada a mano; muelle con carga simétrica (φ_O = 0); mecanismo con k_φ = 0 (giro alrededor de O); orientación θ: M_g = Σ X_i(−P) de las cargas respecto de O, reacción −M_g con el giro impedido y φ_O = M_g/k_φ con muelle; error de transformación: sin T, ΣF se cumple pero el momento de reacción en O no es nulo",
+    "tolerancias": "rtol_resolucion(κ) (10κ·eps + 50 eps) en desplazamientos; ×amplificación de Hermite en M y V; equilibrio global con 1e-9 relativo a la carga"
+  }
+}
