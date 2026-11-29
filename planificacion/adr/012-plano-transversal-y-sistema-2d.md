@@ -38,6 +38,10 @@ matricial plano habitual (CALFEM, `FIM.jl`) sin alterar el sistema físico.
      vértice. Queda un par gravitatorio M_g(θ) = m g (η_G − e_g) sen θ (con
      G sobre el eje óptico), distinto de la rigidez k_φ y del par de
      accionamiento (especificación §3.2).
+   - **Revisión del 2026-11-29 (decisión del profesor):** valor base
+     e_g = −0,30 m (HIP). Con G entre el eje y el foco, M_g es
+     desestabilizador (θ = 0 es un equilibrio inestable) y lo equilibra el
+     accionamiento (especificación §3.2).
 
 ## Verificación antes de cerrar la decisión
 

@@ -1,0 +1,33 @@
+::: {#fig-f02-celosia}
+```{=html}
+<svg class="fim-fig" id="svg-f02-celosia" viewBox="0 0 400 342" data-niveles="tecnica">
+  <title>Celosía simétrica de dos barras con carga en el vértice</title>
+  <desc>Dos barras iguales de longitud L, inclinadas un ángulo α sobre la horizontal, articuladas en dos apoyos fijos a la misma altura y unidas en el vértice superior, donde actúa una carga P hacia abajo. Por simetría, las dos barras soportan el mismo axil N = −P/(2 sen α), de compresión; con una fuerza unidad en el vértice, n = −1/(2 sen α). La flecha del vértice es la suma, en las dos barras, de N n L dividido por EA.</desc>
+  <path class="fim-fig-trazo" d="M85.1,220 L200,123.6" stroke-width="6"/>
+  <path class="fim-fig-trazo" d="M314.9,220 L200,123.6" stroke-width="6"/>
+  <circle class="fim-fig-cuerpo" cx="85.1" cy="220" r="5"/>
+  <circle class="fim-fig-cuerpo" cx="314.9" cy="220" r="5"/>
+  <circle class="fim-fig-cuerpo" cx="200" cy="123.6" r="5"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(85.1,220)"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(314.9,220)"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(200,117.6)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="210" y="83.6">P</text>
+  <text x="110" y="150" text-anchor="middle">①</text>
+  <text x="290" y="150" text-anchor="middle">②</text>
+  <path class="fim-fig-guia" d="M85.1,220 H165.1"/>
+  <path class="fim-fig-trazo" d="M140.1,220 A55,55 0 0 0 127.2,184.6" stroke-width="1.6"/>
+  <text class="fim-fig-mat fim-fig-halo" x="146.1" y="210">α</text>
+  <g class="fim-fig-tecnica">
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="200" y="302" text-anchor="middle">N = −P ⁄ (2 sen α)</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="200" y="330" text-anchor="middle">n = −1 ⁄ (2 sen α)</text>
+  <text class="fim-fig-cota fim-fig-mat fim-fig-halo" x="271.5" y="163.8">L</text>
+  <text class="fim-fig-mat" x="200" y="272" text-anchor="middle">δ = Σ N n L ⁄ EA</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+  <text class="fim-fig-tenue" x="200" y="272" text-anchor="middle">las dos barras se comprimen</text>
+  </g>
+</svg>
+```
+
+Celosía sintética del problema resuelto 1. En una barra articulada solo hay axil, y la integral de la fuerza unidad se convierte en una suma sobre las barras.
+:::

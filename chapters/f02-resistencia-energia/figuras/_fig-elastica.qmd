@@ -1,0 +1,34 @@
+::: {#fig-f02-elastica}
+```{=html}
+<svg class="fim-fig" id="svg-f02-elastica" viewBox="0 0 400 260" data-niveles="tecnica">
+  <title>Elástica de un voladizo con carga en el extremo</title>
+  <desc>Voladizo empotrado a la izquierda, de longitud L, con una carga P hacia abajo en el extremo libre. En discontinuo, la deformada exagerada v̄(x̄), con tangente horizontal en el empotramiento y curvatura máxima allí. En el extremo, la flecha δ hacia abajo y el giro φ, ángulo entre la tangente a la deformada y la horizontal. Arriba, la ecuación de la elástica EI v̄″ = M(x̄). Ejes locales x̄ hacia la derecha e ȳ hacia arriba.</desc>
+  <rect class="fim-fig-cuerpo" x="60" y="93" width="280" height="14"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(60,100)"/>
+  <path class="fim-fig-deformada" d="M60,100 L67,100.1 L74,100.3 L81,100.6 L88,101 L95,101.6 L102,102.2 L109,103 L116,103.9 L123,104.9 L130,106 L137,107.2 L144,108.5 L151,109.9 L158,111.4 L165,112.9 L172,114.6 L179,116.3 L186,118.1 L193,119.9 L200,121.9 L207,123.9 L214,125.9 L221,128.1 L228,130.2 L235,132.5 L242,134.8 L249,137.1 L256,139.4 L263,141.9 L270,144.3 L277,146.8 L284,149.3 L291,151.8 L298,154.4 L305,156.9 L312,159.5 L319,162.1 L326,164.8 L333,167.4 L340,170"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(340,161)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="350" y="118">P</text>
+  <path class="fim-fig-desplazamiento" d="M364,100 V170" marker-end="url(#fim-m-desplazamiento)"/>
+  <text class="fim-fig-desplazamiento fim-fig-mat" x="370" y="144">δ</text>
+  <path class="fim-fig-guia" d="M230,128.8 L380,185"/>
+  <path class="fim-fig-guia" d="M230,170 H380"/>
+  <path class="fim-fig-trazo" d="M260,170 A80,80 0 0 1 265.1,141.9" stroke-width="1.6"/>
+  <text class="fim-fig-mat fim-fig-halo" x="238" y="164">φ</text>
+  <g class="fim-fig-tecnica">
+  <use href="#fim-s-ejes-locales" class="fim-fig-eje" transform="translate(80,220) scale(0.8)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="130" y="226">x̄</text>
+  <text class="fim-fig-eje fim-fig-mat" x="86" y="180">ȳ</text>
+  <text class="fim-fig-mat" x="200" y="40" text-anchor="middle">EI v̄″ = M(x̄)</text>
+  <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="150" y="170">v̄(x̄)</text>
+  <path class="fim-fig-cota" d="M60,242 H340" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat fim-fig-halo" x="200" y="234" text-anchor="middle">L</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+  <text class="fim-fig-tenue" x="200" y="40" text-anchor="middle">la curvatura sigue al flector</text>
+  <text class="fim-fig-desplazamiento fim-fig-halo" x="160" y="164">deformada</text>
+  </g>
+</svg>
+```
+
+Elástica del voladizo de B-08: la forma dibujada es la exacta, $v(x)\propto x^2(3L - x)$, con la amplitud exagerada. La flecha $\delta$ y el giro $\varphi$ del extremo son los que buscan todos los métodos del capítulo. Con los ejes de la figura, $v < 0$ y el giro es horario.
+:::
