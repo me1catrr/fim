@@ -94,9 +94,13 @@ const AC = AnaliticaColector
         @test abs(s.ul[end, 1] - (-3.14322e-6)) <= 0.5e-11
         # Brazo izquierdo: mismas flechas físicas u_y; u_z y M cambian de signo.
         si = resolver_b25(; d..., lado = :izquierdo)
-        tol = 10rtol_resolucion(s.diagnostico.condicion)
-        @test isapprox([f[1] for f in si.fis], [f[1] for f in s.fis]; rtol = tol, atol = tol * maximum(abs, s.u))
-        @test isapprox([f[2] for f in si.fis], -[f[2] for f in s.fis]; rtol = tol, atol = tol * maximum(abs, s.u))
+        # Dos resoluciones independientes, cada una con error ≲ rtol·U_j
+        # (cota_bloque_u): su diferencia, ≲ 2·rtol·máx(U_j), componente a
+        # componente (u_y es el gdl Y; u_z, el X cambiado de signo).
+        rt = rtol_resolucion(s.diagnostico.condicion)
+        Ub = max.(cota_bloque_u(s), cota_bloque_u(si))
+        @test all(abs.([f[1] for f in si.fis] .- [f[1] for f in s.fis]) .<= 2rt .* Ub[s.gdl[:, 2]])
+        @test all(abs.([f[2] for f in si.fis] .+ [f[2] for f in s.fis]) .<= 2rt .* Ub[s.gdl[:, 1]])
         # Dos resoluciones distintas: diferencias ≲ 2·rtol_resolucion(κ),
         # amplificadas al recuperar M (por bloques, como en B-23).
         am = max(amplificacion_bloque_momentos(s, s.Es, e -> d.I), amplificacion_bloque_momentos(si, si.Es, e -> d.I))
@@ -211,6 +215,17 @@ const AC = AnaliticaColector
         @test isapprox((4g2.I - g1.I) / 3, p.I; rtol = 1e-10)
         @test isapprox(g2.v_G, dims[1] / 2; atol = 100eps() * dims[1])
         @test isapprox((4g2.I_u - g1.I_u) / 3, p.I_z; rtol = 1e-10)          # eje débil
+        # Camino asimétrico de la composición (M10): una T (ala arriba) no es un
+        # tipo público, pero _componer la admite; contraste con su polígono.
+        bT, tfT, twT, hwT = 0.12, 0.01, 0.008, 0.15
+        cT = FIM._componer([FIM._rectangulo(twT, hwT, 0.0), FIM._rectangulo(bT, tfT, hwT)], hwT + tfT)
+        uT = [-twT / 2, twT / 2, twT / 2, bT / 2, bT / 2, -bT / 2, -bT / 2, -twT / 2]
+        vT = [0.0, 0.0, hwT, hwT, hwT + tfT, hwT + tfT, hwT, hwT]
+        gT = AC.propiedades_poligono(uT, vT)
+        @test isapprox(cT.A, gT.A; rtol = 100eps()) && isapprox(cT.y_G, gT.v_G; rtol = 100eps())
+        @test isapprox(cT.I, gT.I; rtol = 100eps()) && isapprox(cT.I_z, gT.I_u; rtol = 100eps())
+        @test isapprox(cT.W_inf, gT.I / gT.v_G; rtol = 100eps())
+        @test isapprox(cT.W_sup, gT.I / (hwT + tfT - gT.v_G); rtol = 100eps()) && cT.W_sup > cT.W_inf
     end
 
     @testset "Secciones: masa lineal, clases y errores" begin
@@ -384,6 +399,14 @@ const AC = AnaliticaColector
             @test x0 < ξc < x0 + a && ηc > ξc^2 / (4f)
             @test G.centroides_franja[k+3, :] == [-ξc, ηc]                    # simetría
         end
+        # N6: el centro de gravedad de los espejos con los centroides exactos
+        # de las franjas queda Δη_G por encima del concentrado en los apoyos;
+        # con n_e = 1 es del orden de 0,13 m y decrece como 1/n_e².
+        Δ = [geometria_colector(; e_g = -0.3, n_e = n).delta_eta_G_espejos for n in (1, 2, 4, 8)]
+        @test 0.10 < Δ[1] < 0.16 && all(>(0), Δ)
+        @test all(3.5 < Δ[k] / Δ[k+1] < 4.5 for k in 1:3)
+        G2 = geometria_colector(; e_g = -0.3, n_e = 2)
+        @test G2.delta_eta_franja == G2.centroides_franja[:, 2] .- G2.propias[2:end, 2]
         # H5: con el modelo concentrado (HIP), la reacción de momento en el eje
         # de una costilla radial con los pesos de espejo en los apoyos es
         # −M_g(θ), con M_g calculado con esas mismas masas concentradas.
@@ -406,9 +429,17 @@ const AC = AnaliticaColector
             comp = [(m = P[k] / g, xi = Gθ.propias[k, 1], eta = Gθ.propias[k, 2]) for k in 2:nn]
             mt, ξG, ηG = centro_gravedad(comp)
             Mg = par_gravitatorio(θ; m = mt, xi_G = ξG, eta_G = ηG, e_g = -0.3, g)
-            escala = sum(P) * maximum(abs, Gθ.nudos)
-            @test isapprox(r[gdl[1, 3]], -Mg; atol = 1e-9 * escala)
-            @test isapprox(r[gdl[1, 2]], sum(P); rtol = 1e-12)
+            # Tolerancia: la reacción de momento iguala −(momento de las cargas)
+            # salvo los residuos de la resolución, con su brazo (como en
+            # comprobaciones_comunes): Σ (|X| c_Y + |Y| c_X + c_φ), con
+            # c = cota_residuo fila a fila; más el redondeo de M_g (suma de
+            # n productos: 10·n·eps·Σ|P X|).
+            cr = cota_residuo(K, u, fv)
+            X, Y = Gθ.nudos[:, 1], Gθ.nudos[:, 2]
+            tolM = sum(abs.(X) .* cr[gdl[:, 2]] .+ abs.(Y) .* cr[gdl[:, 1]] .+ cr[gdl[:, 3]]) +
+                   10nn * eps() * sum(abs.(P) .* abs.(X))
+            @test abs(r[gdl[1, 3]] + Mg) <= tolM
+            @test abs(r[gdl[1, 2]] - sum(P)) <= sum(cr[gdl[:, 2]]) + 10nn * eps() * sum(P)
         end
     end
 end

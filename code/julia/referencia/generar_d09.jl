@@ -91,7 +91,7 @@ datos = (
     modelos = (tres_rectangulos = "Sección idealizada: dos alas b × t_f y alma t_w × (h − 2t_f), sin acuerdos",
                con_acuerdos = "Añade las cuatro enjutas de radio r entre alma y alas (alas de espesor constante); geometría exacta de la sección nominal",
                catalogo = "Propiedades nominales del catálogo: solo contraste local, no se publican"),
-    aproximaciones = (I_t = "Suma de los tres rectángulos con la serie de Saint-Venant, sin la contribución de las uniones alma–ala ni de los acuerdos: aproximación por defecto, del orden de un 25–30 % por debajo de los valores nominales de catálogo (contraste local); sirve como orden de magnitud (k_φ ≈ GJ/ℓ se da como dato, especificación §7)",
+    aproximaciones = (I_t = "Suma de los tres rectángulos con la serie de Saint-Venant, sin la contribución de las uniones alma–ala ni de los acuerdos: cota inferior rigurosa (la función de Prandtl de cada rectángulo, extendida con cero, es admisible; principio de la energía complementaria), del orden de un 23–32 % por debajo de los valores nominales de catálogo en estos seis IPE (contraste local); sirve como orden de magnitud (k_φ ≈ GJ/ℓ se da como dato, especificación §7)",
                       acuerdos = "El efecto de r se da en `efecto_acuerdos` (aumento relativo de A, I_y e I_z respecto de la sección de tres rectángulos)",
                       catalogo = "No se exige coincidencia exacta con el catálogo: las propiedades nominales publicadas están redondeadas a 3–4 cifras"),
     hipotesis = ["sección prismática y homogénea", "dimensiones nominales, sin tolerancias de laminación (EN 10034)",

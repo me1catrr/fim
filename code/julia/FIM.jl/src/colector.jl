@@ -51,6 +51,9 @@ y, con G sobre el eje óptico (ξ_G = 0) y d = η_G − e_g,
 M_g(θ) = m g d sen θ (especificación §3.2). Es una acción exterior sobre el
 conjunto giratorio; no es la rigidez k_φ del modelo ni el par del
 accionamiento, que la equilibra junto con el resto de cargas.
+
+g = 9,81 m/s² por defecto: HIP (valor redondeado; la gravedad normal es
+9,80665 m/s²).
 """
 function par_gravitatorio(theta; m, eta_G, e_g, xi_G = 0.0, g = 9.81)
     vals = Float64.((theta, eta_G, e_g, xi_G))
@@ -124,7 +127,11 @@ de reflector, P_k = m_e g b_k s_c (§8), se aplica en su apoyo (nudo k), que
 no es su centro de masas. Para que η_G (F02) y el par de las cargas en E04
 sean coherentes, η_G debe calcularse con esas mismas masas concentradas en
 los apoyos; `centroides_franja` da el centroide exacto de cada franja (arco
-de parábola) para cuantificar la aproximación.
+de parábola) para cuantificar la aproximación. **Advertencia:** con n_e
+pequeño el error es apreciable: el centro de gravedad de los espejos sube
+Δη_G = Σ b_k (η̄_k − η_k) / Σ b_k respecto del modelo concentrado
+(`delta_eta_G_espejos`; ≈ 0,13 m con n_e = 1), y esa diferencia entra en
+M_g = m g (η_G − e_g) sen θ. Disminuye como 1/n_e².
 
 Numeración (base 1): nudo 1 en el eje de seguimiento; nudos 2 … n_e + 1 los
 apoyos del lado ξ > 0 (de dentro afuera) y n_e + 2 … 2n_e + 1 los del lado
@@ -145,6 +152,8 @@ Devuelve:
   2 … 2n_e + 1), por integración exacta sobre la parábola (t = ξ/(2f)):
   ∫ξ ds = (4f²/3)(1 + t²)^(3/2) y
   ∫η ds = (f²/4)[t(2t² + 1)√(1 + t²) − asinh t];
+- `delta_eta_franja` (η̄_k − η_k de cada apoyo, m) y
+  `delta_eta_G_espejos` (Δη_G de los espejos, m; véase la advertencia);
 - `foco` (X₂D, Y₂D) para el ángulo θ, `parametros` y `clases`.
 """
 function geometria_colector(; W = 5.76, f = 1.71, e_g, n_e::Integer, theta = 0.0, topologia::Symbol = :radial)
@@ -184,13 +193,15 @@ function geometria_colector(; W = 5.76, f = 1.71, e_g, n_e::Integer, theta = 0.0
         ((Sxi(tb) - Sxi(ta)) / ds, (Seta(tb) - Seta(ta)) / ds)
     end
     centroides = vcat(reduce(vcat, [[x y] for (x, y) in cen]), reduce(vcat, [[-x y] for (x, y) in cen]))
+    deta = centroides[:, 2] .- eta[2:end]
+    deta_G = sum(arco[2:end] .* deta) / sum(arco[2:end])
     foco = rot((0.0, f))
     phi_r = 2atan(W / (4f)); h_p = W^2 / (16f)
     referencia = W == 5.76 && f == 1.71
     cW = W == 5.76 ? "DOC-OP" : "SIN"; cf = f == 1.71 ? "DOC-OP" : "SIN"
     cder = (referencia ? "DOC-OP" : "SIN") * " (derivada de W y f)"
     return (propias = propias, nudos = nudos, fisicas = fisicas, topologia = topo, arco_tributario = arco,
-            centroides_franja = centroides, foco = foco,
+            centroides_franja = centroides, delta_eta_franja = deta, delta_eta_G_espejos = deta_G, foco = foco,
             parametros = (W = W, f = f, phi_r = phi_r, h_p = h_p, e_g = Float64(e_g), n_e = Int(n_e),
                           theta = Float64(theta), topologia = topologia),
             clases = (W = cW, f = cf, phi_r = cder, h_p = cder, e_g = "HIP", n_e = "HIP",

@@ -99,9 +99,12 @@ Devuelve un NamedTuple con:
 - `I_t` [m⁴]: constante de torsión **aproximada** y `metodo_I_t`:
   rectángulo, serie exacta de Saint-Venant; tubo, fórmula de Bredt de pared
   delgada, 4A_m²t/p_m; doble T, suma de los tres rectángulos (Saint-Venant)
-  **sin** la contribución de las uniones ni de los acuerdos, que la
-  aumentan: es una cota inferior de orden de magnitud, no el valor de
-  catálogo;
+  **sin** la contribución de las uniones ni de los acuerdos. En la doble T
+  es una **cota inferior rigurosa**: la función de Prandtl de cada
+  rectángulo, extendida con cero al resto, es admisible en la sección
+  (nula en su contorno), y el principio de la energía complementaria da
+  I_t ≥ la suma. No es el valor de catálogo (del orden de un 23–32 % menor
+  en los IPE de D-09);
 - `modelo`, `tipo`, `h`, `b`, `clase`, `fuente` y `dimensiones`.
 
 `clase` es obligatoria (ADR-007: `"NOR"` para dimensiones normalizadas de
@@ -149,7 +152,7 @@ function propiedades_seccion(tipo::Symbol; clase, fuente::AbstractString = "", r
             end
         end
         It = 2_torsion_rectangulo(b, tf) + _torsion_rectangulo(h - 2tf, tw)
-        metodo = "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: aproximación por defecto"
+        metodo = "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
         modelo = r > 0 ? "doble T con acuerdos interiores" : "doble T idealizada de tres rectángulos (sin acuerdos)"
     else
         throw(ArgumentError("tipo de sección desconocido: $tipo (válidos: :rectangular, :tubo_rectangular, :doble_t)"))
