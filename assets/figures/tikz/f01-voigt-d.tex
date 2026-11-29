@@ -1,0 +1,24 @@
+% F01 · 6.2: σ = D ε en notación de Voigt con los términos de la D de tensión
+% plana del acero, leídos de data/referencia/f01.json (ADR-002).
+% Código original de FIM (código MIT; figura CC BY-SA 4.0). Diagrama
+% matemático (familia TikZ, ADR-014): el término D33 = G y la componente γxy
+% se señalan con un recuadro y un rótulo que nombra el término, no con color.
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}
+\pgfmathsetmacro{\Dun}{\fimdato{f01.material.D_tp_11_GPa}}
+\pgfmathsetmacro{\Ddo}{\fimdato{f01.material.D_tp_12_GPa}}
+\pgfmathsetmacro{\Dtr}{\fimdato{f01.material.D_tp_33_GPa}}
+\newcommand{\n}[1]{\pgfmathprintnumber[fixed,zerofill,precision=1,use comma]{#1}}
+\node (M) {$
+\begin{bmatrix}\sigma_x\\ \sigma_y\\ \tau_{xy}\end{bmatrix}
+=
+\begin{bmatrix}\n{\Dun} & \n{\Ddo} & 0\\ \n{\Ddo} & \n{\Dun} & 0\\ 0 & 0 & \tikz[baseline]\node[anchor=base, draw=fimtrazo, line width=1pt, inner sep=2pt, rounded corners=2pt] (d33) {\n{\Dtr}};\end{bmatrix}
+\begin{bmatrix}\varepsilon_x\\ \varepsilon_y\\ \tikz[baseline]\node[anchor=base, draw=fimtrazo, line width=1pt, inner sep=2pt, rounded corners=2pt] (gam) {$\gamma_{xy}$};\end{bmatrix}
+$};
+\node[anchor=north west, nota] at ($(M.south west)+(0,-0.05)$) {$\mathbf D$ de tensión plana del acero, en GPa};
+\node[anchor=north west, align=left] at ($(M.south west)+(0,-0.7)$) {recuadro en $D_{33}$: $D_{33} = G$};
+\node[anchor=north west, align=left] at ($(M.south west)+(0,-1.3)$) {recuadro en $\gamma_{xy}$: $\gamma_{xy} = 2\varepsilon_{xy}$, no $\varepsilon_{xy}$};
+\end{tikzpicture}
+\end{document}

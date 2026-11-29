@@ -1,0 +1,36 @@
+::: {#fig-f01-tension-esfuerzo}
+```{=html}
+<svg class="fim-fig" id="svg-f01-tension-esfuerzo" viewBox="0 0 400 262">
+  <title>Tensiones en una sección y esfuerzos resultantes</title>
+  <desc>Dos vistas de la misma porción de una pieza, cortada por una sección de normal exterior +x̄, con x̄ a la derecha e ȳ hacia arriba. A la izquierda, las tensiones normales σ en varios puntos de la sección: varían linealmente con la altura, comprimen arriba (flechas hacia la cara) y traccionan abajo (flechas hacia fuera). Las tangenciales τ no se dibujan. A la derecha, sus resultantes en la sección, dibujadas en su sentido positivo (ADR-010): el axil N hacia +x̄ (tracción), sobre el eje de la pieza, el cortante V hacia +ȳ, apoyado en la cara de normal +x̄, y el flector M antihorario, que tracciona la fibra inferior. Una tensión es fuerza por unidad de superficie en un punto y un plano; un esfuerzo es la resultante sobre toda la sección.</desc>
+  <!-- tensiones -->
+  <rect class="fim-fig-cuerpo" x="20" y="70" width="130" height="100"/>
+  <path class="fim-fig-esfuerzo" d="M172,75 H153" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M152,120 H166" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M152,142 H182" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M152,165 H198" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-guia" d="M174,70 L150,103 L198,170"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="176" y="66">σ</text>
+  <text x="85" y="202" text-anchor="middle">tensiones σ, τ</text>
+  <text class="fim-fig-tenue" x="85" y="226" text-anchor="middle">(punto y plano)</text>
+  <!-- ejes -->
+  <use href="#fim-s-ejes-locales" class="fim-fig-eje" transform="translate(30,58)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="90" y="64">x̄</text>
+  <text class="fim-fig-eje fim-fig-mat" x="38" y="16">ȳ</text>
+  <text class="fim-fig-mat" x="214" y="128" text-anchor="middle">=</text>
+  <!-- esfuerzos -->
+  <rect class="fim-fig-cuerpo" x="240" y="70" width="90" height="100"/>
+  <use href="#fim-s-momento" class="fim-fig-esfuerzo" transform="translate(330,120)"/>
+  <path class="fim-fig-esfuerzo" d="M332,120 H388" marker-end="url(#fim-m-esfuerzo)"/>
+  <path class="fim-fig-esfuerzo" d="M338,166 V76" marker-end="url(#fim-m-esfuerzo)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="374" y="110">N</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="346" y="80">V</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="300" y="94">M</text>
+  <text x="295" y="202" text-anchor="middle">esfuerzos N, V, M</text>
+  <text class="fim-fig-tenue" x="295" y="226" text-anchor="middle">(resultantes)</text>
+  <text class="fim-fig-tenue" x="200" y="256" text-anchor="middle">sentidos positivos (ADR-010)</text>
+</svg>
+```
+
+Tensión frente a esfuerzo. A la izquierda, las tensiones normales en la sección (lineales, de compresión arriba y de tracción abajo); a la derecha, sus resultantes $N$, $V$ y $M$, en su sentido positivo (ADR-010). $V$ resulta de las tangenciales $\tau$, que no se dibujan.
+:::
