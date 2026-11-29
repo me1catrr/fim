@@ -1,0 +1,51 @@
+::: {#fig-f02-e00-centros}
+```{=html}
+<svg class="fim-fig" id="svg-f02-e00-centros" viewBox="0 0 400 345" data-niveles="tecnica">
+  <title>Centroide del arco, centroide de la superficie y centro de gravedad</title>
+  <desc>A la izquierda, la sección del reflector parabólico a escala, con el vértice V abajo, el eje óptico η vertical, el receptor en el foco F a la distancia f del vértice, la apertura W y la profundidad h_p, y el tubo de torsión detrás del vértice. A la derecha, un detalle ampliado del eje óptico, graduado en metros entre −0,25 y 0,75, con cuatro puntos: el tubo de torsión, por cuyo centro pasa el eje de seguimiento, por debajo de cero; G, centro de gravedad del ejemplo con masas ficticias, poco por encima de cero; C_s, centroide de la línea parabólica del espejo; y C_A, centroide de la superficie entre la parábola y la cuerda, el más alto.</desc>
+  <path class="fim-fig-trazo" d="M25,217.4 L29.2,220.8 L33.3,224.2 L37.5,227.4 L41.7,230.5 L45.8,233.5 L50,236.3 L54.2,239.1 L58.3,241.7 L62.5,244.2 L66.7,246.6 L70.8,248.9 L75,251.1 L79.2,253.1 L83.3,255 L87.5,256.8 L91.7,258.5 L95.8,260.1 L100,261.6 L104.2,262.9 L108.3,264.2 L112.5,265.3 L116.7,266.3 L120.8,267.1 L125,267.9 L129.2,268.5 L133.3,269.1 L137.5,269.5 L141.7,269.8 L145.8,269.9 L150,270 L154.2,269.9 L158.3,269.8 L162.5,269.5 L166.7,269.1 L170.8,268.5 L175,267.9 L179.2,267.1 L183.3,266.3 L187.5,265.3 L191.7,264.2 L195.8,262.9 L200,261.6 L204.2,260.1 L208.3,258.5 L212.5,256.8 L216.7,255 L220.8,253.1 L225,251.1 L229.2,248.9 L233.3,246.6 L237.5,244.2 L241.7,241.7 L245.8,239.1 L250,236.3 L254.2,233.5 L258.3,230.5 L262.5,227.4 L266.7,224.2 L270.8,220.8 L275,217.4" stroke-width="4"/>
+  <path class="fim-fig-guia" d="M25,217.4 H275"/>
+  <path class="fim-fig-eje" d="M150,310 V161.8" marker-end="url(#fim-m-eje)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="158" y="165.8">η</text>
+  <circle class="fim-fig-cuerpo" cx="150" cy="195.8" r="6"/>
+  <text x="162" y="201.8">F</text>
+  <circle class="fim-fig-cuerpo" cx="150" cy="283" r="9"/>
+  <text x="138" y="262" text-anchor="end">V</text>
+  <path class="fim-fig-trazo" d="M330,330 V70" stroke-width="1.6"/>
+  <path class="fim-fig-trazo" d="M325,300 H335" stroke-width="1.4"/>
+  <text x="340" y="306" font-size="14">−0,25</text>
+  <path class="fim-fig-trazo" d="M325,250 H335" stroke-width="1.4"/>
+  <text x="340" y="256" font-size="14">0,00</text>
+  <path class="fim-fig-trazo" d="M325,200 H335" stroke-width="1.4"/>
+  <text x="340" y="206" font-size="14">0,25</text>
+  <path class="fim-fig-trazo" d="M325,150 H335" stroke-width="1.4"/>
+  <text x="340" y="156" font-size="14">0,50</text>
+  <path class="fim-fig-trazo" d="M325,100 H335" stroke-width="1.4"/>
+  <text x="340" y="106" font-size="14">0,75</text>
+  <path class="fim-fig-guia" d="M160,270 L322,250 M160,283 L322,310"/>
+  <text x="330" y="58" text-anchor="middle" font-size="14">detalle (m)</text>
+  <rect class="fim-fig-cuerpo" x="324.5" y="99" width="11" height="11"/>
+  <text class="fim-fig-mat fim-fig-halo" x="316" y="111.5" text-anchor="end">C<tspan class="fim-fig-sub" dy="5">A</tspan></text>
+  <circle class="fim-fig-punto" cx="330" cy="163.1" r="5.5"/>
+  <text class="fim-fig-mat fim-fig-halo" x="316" y="170.1" text-anchor="end">C<tspan class="fim-fig-sub" dy="5">s</tspan></text>
+  <path class="fim-fig-cuerpo" d="M330,205.9 L337,212.9 L330,219.9 L323,212.9 Z"/>
+  <text class="fim-fig-mat fim-fig-halo" x="316" y="219.9" text-anchor="end">G</text>
+  <circle class="fim-fig-cuerpo" cx="330" cy="310" r="7"/>
+  <text class="fim-fig-mat fim-fig-halo" x="316" y="317" text-anchor="end">eje</text>
+  <g class="fim-fig-tecnica">
+  <path class="fim-fig-cota" d="M15,270 V217.4" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat fim-fig-halo" x="23" y="251.7">h<tspan class="fim-fig-sub" dy="5">p</tspan></text>
+  <path class="fim-fig-guia" d="M9,270 H150"/>
+  <path class="fim-fig-cota" d="M25,330 H275" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat fim-fig-halo" x="210" y="324" text-anchor="middle">W</text>
+  <path class="fim-fig-cota" d="M124,270 V195.8" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat fim-fig-halo" x="118" y="232.9" text-anchor="end">f</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+  <text class="fim-fig-tenue" x="300" y="195.1" text-anchor="end" font-size="15">espejo</text>
+  </g>
+</svg>
+```
+
+Tres «centros» distintos sobre el eje óptico, con la geometría DOC-OP de LS-3/EuroTrough a escala y un detalle ampliado a la derecha: el centroide de la **línea** del espejo ($C_s$), el de la **superficie** de la apertura ($C_A$, a $3h_p/5$) y el **centro de gravedad** $G$ de un conjunto con masas relativas ficticias (SIN) y el tubo de torsión, por cuyo centro pasa el eje de seguimiento, en una posición ilustrativa detrás del vértice ($e_g < 0$, HIP). El par gravitatorio depende de la distancia de $G$ al eje del tubo.
+:::

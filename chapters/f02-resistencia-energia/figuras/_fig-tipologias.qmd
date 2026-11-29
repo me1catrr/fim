@@ -1,0 +1,59 @@
+::: {#fig-f02-tipologias}
+```{=html}
+<svg class="fim-fig" id="svg-f02-tipologias" viewBox="0 0 400 400" data-niveles="conceptual">
+  <title>Cuatro tipologías estructurales planas</title>
+  <desc>Cuatro paneles. Arriba a la izquierda, una celosía triangulada sobre una articulación y un apoyo deslizante, con una carga puntual en un nudo superior: sus barras articuladas trabajan solo a axil. Arriba a la derecha, una viga biapoyada con carga uniforme: trabaja a flexión, con cortante y flector. Abajo a la izquierda, un pórtico de dos pilares empotrados y un dintel con nudos rígidos y una carga horizontal: axil, cortante y flector. Abajo a la derecha, la sección transversal del colector: la parábola del reflector, el tubo de torsión en el centro, cuatro brazos que salen de él hasta la parábola y el receptor en el foco; los brazos son voladizos.</desc>
+  <path class="fim-fig-trazo" d="M20,130 L170,130"/>
+  <path class="fim-fig-trazo" d="M45,80 L145,80"/>
+  <path class="fim-fig-trazo" d="M20,130 L45,80"/>
+  <path class="fim-fig-trazo" d="M45,80 L70,130"/>
+  <path class="fim-fig-trazo" d="M70,130 L95,80"/>
+  <path class="fim-fig-trazo" d="M95,80 L120,130"/>
+  <path class="fim-fig-trazo" d="M120,130 L145,80"/>
+  <path class="fim-fig-trazo" d="M145,80 L170,130"/>
+  <circle class="fim-fig-cuerpo" cx="20" cy="130" r="3.5"/>
+  <circle class="fim-fig-cuerpo" cx="70" cy="130" r="3.5"/>
+  <circle class="fim-fig-cuerpo" cx="120" cy="130" r="3.5"/>
+  <circle class="fim-fig-cuerpo" cx="170" cy="130" r="3.5"/>
+  <circle class="fim-fig-cuerpo" cx="45" cy="80" r="3.5"/>
+  <circle class="fim-fig-cuerpo" cx="95" cy="80" r="3.5"/>
+  <circle class="fim-fig-cuerpo" cx="145" cy="80" r="3.5"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(20,130) scale(0.7)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(170,130) scale(0.7)"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(95,76) scale(0.7)"/>
+  <text x="100" y="26" text-anchor="middle" font-weight="700">Celosía</text>
+  <rect class="fim-fig-cuerpo" x="220" y="118" width="160" height="12"/>
+  <g transform="translate(220,70)"><rect width="160" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H160"/></g>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(220,130) scale(0.7)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(380,130) scale(0.7)"/>
+  <text x="300" y="26" text-anchor="middle" font-weight="700">Viga</text>
+  <path class="fim-fig-cuerpo" d="M40,350 V262 H160 V350 H150 V272 H50 V350 Z"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(45,350) rotate(-90) scale(0.6)"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(155,350) rotate(-90) scale(0.6)"/>
+  <path class="fim-fig-carga" d="M4,267 H34" marker-end="url(#fim-m-carga)"/>
+  <text x="100" y="228" text-anchor="middle" font-weight="700">Pórtico</text>
+  <path class="fim-fig-trazo" d="M215,282.2 L219.2,285.7 L223.5,289 L227.8,292.1 L232,295.1 L236.2,297.9 L240.5,300.5 L244.8,302.9 L249,305.1 L253.2,307.2 L257.5,309.1 L261.8,310.8 L266,312.3 L270.2,313.6 L274.5,314.8 L278.8,315.8 L283,316.6 L287.2,317.2 L291.5,317.6 L295.8,317.9 L300,318 L304.2,317.9 L308.5,317.6 L312.8,317.2 L317,316.6 L321.2,315.8 L325.5,314.8 L329.8,313.6 L334,312.3 L338.2,310.8 L342.5,309.1 L346.8,307.2 L351,305.1 L355.2,302.9 L359.5,300.5 L363.8,297.9 L368,295.1 L372.2,292.1 L376.5,289 L380.8,285.7 L385,282.2"/>
+  <path class="fim-fig-trazo" d="M300,336 L215,282.2" stroke-width="3"/>
+  <path class="fim-fig-trazo" d="M300,336 L257.5,309.1" stroke-width="3"/>
+  <path class="fim-fig-trazo" d="M300,336 L342.5,309.1" stroke-width="3"/>
+  <path class="fim-fig-trazo" d="M300,336 L385,282.2" stroke-width="3"/>
+  <circle class="fim-fig-cuerpo" cx="300" cy="336" r="9"/>
+  <circle class="fim-fig-trazo" cx="300" cy="267.5" r="5"/>
+  <text x="300" y="228" text-anchor="middle" font-weight="700">Colector</text>
+  <g class="fim-fig-tecnica">
+  <text x="100" y="172" text-anchor="middle">barras articuladas: N</text>
+  <text x="300" y="172" text-anchor="middle">flexión: V y M</text>
+  <text x="100" y="386" text-anchor="middle">nudos rígidos: N, V, M</text>
+  <text x="300" y="386" text-anchor="middle">brazos en voladizo</text>
+  </g>
+  <g class="fim-fig-solo-conceptual">
+  <text class="fim-fig-tenue" x="100" y="172" text-anchor="middle">triángulos de barras</text>
+  <text class="fim-fig-tenue" x="300" y="172" text-anchor="middle">una pieza que se curva</text>
+  <text class="fim-fig-tenue" x="100" y="386" text-anchor="middle">pilares y dintel unidos</text>
+  <text class="fim-fig-tenue" x="300" y="386" text-anchor="middle">brazos desde el tubo</text>
+  </g>
+</svg>
+```
+
+Tipologías estructurales planas del capítulo. Las tres primeras son las del programa oficial; la cuarta, un esquema de la sección del colector docente (parábola de LS-3/EuroTrough a escala, DOC-OP; brazos y tubo de torsión idealizados, HIP), combina brazos en voladizo que en F04 se ensamblarán como pórtico.
+:::

@@ -1,0 +1,219 @@
+# Banco de preguntas de F02 · Modelos estructurales y métodos energéticos.
+# Contrato: _extensions/fim/README.md (pregunta.lua). Microevaluación formativa:
+# intentos ilimitados (sin `intentos`), retroalimentación en cada opción,
+# solución explicada y cifras desde data/referencia/f02.json (`fuente`).
+# Los enunciados no contienen cifras: los datos se dan en el texto del capítulo
+# con el shortcode `num`, justo antes de cada pregunta.
+# Estado científico: borrador-ia.
+preguntas:
+
+  # ---------------------------------------------------------------------------
+  # Antes de clase · test diagnóstico (autónomo, dentro de los 30 min)
+  # ---------------------------------------------------------------------------
+  - id: f02-d01
+    tipo: opcion
+    nivel: 1
+    duracion: 2
+    enunciado: >-
+      En el voladizo del test (carga puntual en el extremo y carga uniforme en
+      toda la longitud), ¿dónde es máximo el valor absoluto del flector?
+    opciones:
+      - texto: "En el empotramiento"
+        correcta: true
+        feedback: >-
+          Correcto: allí el brazo de palanca de todas las cargas es máximo. Es
+          la sección que más se tensa y la que fija la curvatura máxima.
+      - texto: "En el extremo libre, donde está la carga puntual"
+        correcta: false
+        feedback: >-
+          En el extremo libre no hay nada a la derecha del corte: el flector
+          es nulo. La carga produce momento en las secciones que están entre
+          ella y el apoyo.
+      - texto: "En el centro del voladizo"
+        correcta: false
+        feedback: >-
+          Eso ocurre en una viga biapoyada con carga simétrica. En un voladizo,
+          |M| crece monótonamente hacia el empotramiento.
+    solucion: >-
+      En el empotramiento. Repasa el diagrama de flectores de un voladizo en
+      tus apuntes de ERM-I; en clase se dibuja en la figura de diagramas del
+      apartado 3.3.
+
+  - id: f02-d02
+    tipo: numerico
+    nivel: 1
+    duracion: 4
+    enunciado: >-
+      Con los datos del test, calcula el flector en el empotramiento, en kN·m,
+      con el convenio del curso (M positivo si tracciona la fibra inferior).
+    fuente: "f02 voladizo.M_emp_kNm"
+    tolrel: 0.005
+    unidad: "kN·m"
+    pistas:
+      - "Equilibrio de momentos de todo el voladizo respecto al empotramiento: la carga puntual actúa a la distancia $L$ y la resultante $qL$ de la carga uniforme, a $L/2$."
+    diagnosticos:
+      - caso: signo
+        texto: >-
+          El valor absoluto es correcto, pero el signo no: el voladizo se
+          estira por **arriba**, así que con el convenio del curso M es
+          negativo.
+      - caso: valor
+        fuente: "f02 voladizo.M_emp_solo_P_kNm"
+        texto: "Solo has tenido en cuenta la carga puntual; la carga uniforme también produce momento."
+      - caso: valor
+        fuente: "f02 voladizo.error_M_sin_mitad_kNm"
+        texto: >-
+          Has puesto la resultante $qL$ en el extremo. Actúa en el centro de la
+          carga repartida, a $L/2$: su momento es $qL^2/2$.
+      - caso: unidades
+        texto: "Revisa la conversión: con kN y m, el momento sale en kN·m."
+    solucion: >-
+      $M = -(PL + qL^2/2)$: negativo porque tracciona la fibra superior. Los
+      valores están en la tabla del apartado 3.3.
+
+  - id: f02-d03
+    tipo: opcion
+    nivel: 1
+    duracion: 2
+    enunciado: >-
+      En el empotramiento de un voladizo, ¿qué condiciones de contorno
+      **esenciales** (F01) se imponen a la flecha $v$ y al giro $v'$?
+    opciones:
+      - texto: "$v = 0$ y $v' = 0$"
+        correcta: true
+        feedback: >-
+          Correcto: el empotramiento impide el desplazamiento y el giro. Son
+          las dos condiciones que fijan las constantes de integración de la
+          elástica.
+      - texto: "$v = 0$ y $M = 0$"
+        correcta: false
+        feedback: >-
+          $M = 0$ es una condición natural (de esfuerzos) de un apoyo simple o
+          de un extremo libre, no del empotramiento, donde el momento es
+          máximo.
+      - texto: "$v' = 0$ y $V = 0$"
+        correcta: false
+        feedback: >-
+          En el empotramiento el cortante es la reacción, en general distinta
+          de cero; y el desplazamiento también está impedido.
+    solucion: >-
+      $v(0) = 0$ y $v'(0) = 0$. En el extremo libre, en cambio, se conocen los
+      esfuerzos (condiciones naturales).
+
+  - id: f02-d04
+    tipo: vf
+    nivel: 2
+    duracion: 3
+    razonado: si
+    respuesta: v
+    enunciado: >-
+      Si se duplica la longitud de un voladizo con una carga puntual en el
+      extremo, sin cambiar la carga ni la sección, su flecha se multiplica por
+      8.
+    razonamiento: >-
+      La flecha es $PL^3/(3EI)$: proporcional a $L^3$, y $2^3 = 8$. Con carga
+      uniforme sería $L^4$ (factor 16), y si además la carga es el peso propio
+      y se escalan todas las dimensiones, el resultado es otro: es la pregunta
+      de la escala de Galileo.
+    solucion: >-
+      Verdadero. Las dimensiones de un problema determinan cómo crece su
+      respuesta; conviene comprobar siempre las unidades y la escala de una
+      fórmula.
+
+  # ---------------------------------------------------------------------------
+  # Autoevaluación final (≈ 8 min)
+  # ---------------------------------------------------------------------------
+  - id: f02-a01
+    tipo: opcion
+    nivel: 2
+    duracion: 2
+    enunciado: >-
+      Necesitas el **giro** del brazo en un apoyo de espejo intermedio, porque
+      condiciona la precisión óptica. ¿Qué sistema virtual usas con el método
+      de la fuerza unidad?
+    opciones:
+      - texto: "Un momento unidad aplicado en ese apoyo"
+        correcta: true
+        feedback: >-
+          Correcto: el trabajo virtual del momento unidad es $1\cdot\varphi$.
+          Su diagrama $m(x)$ vale $-1$ entre el empotramiento y el apoyo y
+          cero más allá (con el giro horario positivo).
+      - texto: "Una fuerza unidad vertical en ese apoyo"
+        correcta: false
+        feedback: "Con una fuerza unidad obtienes la flecha del apoyo, no su giro."
+      - texto: "Un momento unidad en el extremo libre"
+        correcta: false
+        feedback: >-
+          Darías el giro del extremo. El sistema virtual se aplica en el punto
+          y en la dirección del movimiento que buscas.
+    solucion: >-
+      Momento unidad en el apoyo. Repasa el apartado 3.5 y el ejercicio de
+      detección de errores.
+
+  - id: f02-a02
+    tipo: vf
+    nivel: 2
+    duracion: 2
+    razonado: si
+    respuesta: f
+    enunciado: >-
+      En una estructura elástica lineal, tanto los desplazamientos como la
+      energía de deformación de varias cargas se obtienen sumando los de cada
+      carga por separado.
+    razonamiento: >-
+      Los desplazamientos son lineales en las cargas y se superponen. La
+      energía es **cuadrática**: tiene términos cruzados, como $PqL^4/(8EI)$
+      en el voladizo común. Por eso $\delta = 2U/P$ solo vale con una carga.
+    solucion: >-
+      Falso. Repasa el apartado 3.4 y la tabla de energías.
+
+  - id: f02-a03
+    tipo: numerico
+    nivel: 2
+    duracion: 2
+    enunciado: >-
+      Con los datos del problema resuelto 2, calcula el flector máximo de la
+      viga biapoyada, en kN·m.
+    fuente: "f02 biapoyada.M_max_kNm"
+    tolrel: 0.005
+    unidad: "kN·m"
+    pistas:
+      - "Por simetría, el máximo está en el centro: $M = \\frac{qL}{2}\\frac L2 - \\frac{qL}{2}\\frac L4$."
+    diagnosticos:
+      - caso: factor
+        factor: 2
+        texto: >-
+          Has olvidado restar el momento de la carga repartida de la mitad
+          izquierda: el resultado correcto es $qL^2/8$, no $qL^2/4$.
+      - caso: signo
+        texto: "En la biapoyada la fibra traccionada es la inferior: M es positivo."
+    solucion: >-
+      $M_{\max} = qL^2/8$, positivo (tracciona la fibra inferior).
+
+  - id: f02-a04
+    tipo: opcion
+    nivel: 3
+    duracion: 2
+    enunciado: >-
+      Con $\theta = 0$, el flector de empotramiento del brazo izquierdo sale
+      con signo opuesto al del derecho. ¿Qué significa?
+    opciones:
+      - texto: "Que en los dos brazos se tracciona la misma fibra física (la superior); el signo cambia porque $\\bar y$ apunta hacia abajo en el brazo izquierdo"
+        correcta: true
+        feedback: >-
+          Correcto (ADR-012 §4): el signo de M depende del sentido de $\bar x$,
+          y los dos brazos se orientan alejándose del eje. Por eso los
+          diagramas se dibujan del lado traccionado.
+      - texto: "Que el brazo izquierdo flecta hacia arriba"
+        correcta: false
+        feedback: >-
+          Los dos brazos flectan hacia abajo bajo su peso; la flecha y el
+          flector cambian de signo solo por los ejes locales.
+      - texto: "Que hay un error en el modelo: por simetría, M debería ser igual"
+        correcta: false
+        feedback: >-
+          La simetría exige la misma fibra traccionada y el mismo valor
+          absoluto, no el mismo signo en dos sistemas locales distintos.
+    solucion: >-
+      Misma fibra traccionada, signo opuesto por los ejes locales. Repasa el
+      interactivo 4.1 y el convenio de ADR-012.

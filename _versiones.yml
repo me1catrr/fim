@@ -9,6 +9,9 @@ versiones:
   F01:
     version: "0.1"
     estado: borrador-ia
+  F02:
+    version: "0.1"
+    estado: borrador-ia
   F03:
     version: "0.1"
     estado: borrador-ia

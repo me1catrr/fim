@@ -55,7 +55,7 @@ normas comunes, la propiedad de ficheros y las directivas de la oleada 1
 | F03 | `chapters/f03-flexibilidad/**`, `code/julia/referencia/generar_f03.jl`, `data/referencia/f03.json`, `assets/figures/tikz/f03-*`, `assets/js/f03-*.js` y `assets/js/f03-*.test.js` (módulos nuevos de sus interactivos) |
 | F02 | `chapters/f02-resistencia-energia/**`, `code/julia/referencia/generar_f02.jl`, `data/referencia/f02.json`, `assets/figures/tikz/f02-*`, `assets/js/f02-*.js` y `assets/js/f02-*.test.js` (módulos nuevos de sus interactivos) |
 | F05 (preparación) | `chapters/f05-proyecto/guion.md` |
-| Núcleo | `code/julia/FIM.jl/**`, `code/julia/referencia/generar_b*.jl` y `generar_d*.jl`, `data/referencia/b*.json` y `d*.json` |
+| Núcleo | `code/julia/FIM.jl/**`, `code/julia/referencia/generar_b*.jl`, `generar_d*.jl` y `generar_colector.jl`, `data/referencia/b*.json`, `d*.json` y `colector.json` |
 | Coordinadora | Lo indicado en `oleada-1.md` §2 |
 
 - **`FIM.jl` y la API:** las líneas de capítulo **proponen** a Núcleo, nunca

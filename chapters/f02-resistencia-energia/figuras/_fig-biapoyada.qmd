@@ -1,0 +1,24 @@
+::: {#fig-f02-biapoyada}
+```{=html}
+<svg class="fim-fig" id="svg-f02-biapoyada" viewBox="0 0 400 250" data-niveles="tecnica">
+  <title>Viga biapoyada con carga uniforme</title>
+  <desc>Viga de longitud L sobre una articulación a la izquierda y un apoyo deslizante a la derecha, con carga uniforme q hacia abajo en toda la luz. En discontinuo, la deformada simétrica, con la flecha máxima δ en el centro. En trazo discontinuo de carga, la fuerza unidad virtual aplicada en el centro, hacia abajo.</desc>
+  <g transform="translate(60,56)"><rect width="280" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H280"/></g>
+  <rect class="fim-fig-cuerpo" x="60" y="104" width="280" height="12"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(60,116)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(340,116)"/>
+  <path class="fim-fig-deformada" d="M60,110 L67,112.7 L74,115.4 L81,118.1 L88,120.7 L95,123.2 L102,125.6 L109,128 L116,130.2 L123,132.3 L130,134.2 L137,136 L144,137.6 L151,139.1 L158,140.4 L165,141.5 L172,142.4 L179,143.1 L186,143.6 L193,143.9 L200,144 L207,143.9 L214,143.6 L221,143.1 L228,142.4 L235,141.5 L242,140.4 L249,139.1 L256,137.6 L263,136 L270,134.2 L277,132.3 L284,130.2 L291,128 L298,125.6 L305,123.2 L312,120.7 L319,118.1 L326,115.4 L333,112.7 L340,110"/>
+  <text class="fim-fig-carga fim-fig-mat" x="196" y="48">q</text>
+  <g class="fim-fig-tecnica">
+  <path class="fim-fig-desplazamiento" d="M224,110 V144" marker-end="url(#fim-m-desplazamiento)"/>
+  <text class="fim-fig-desplazamiento fim-fig-mat fim-fig-halo" x="232" y="142">δ</text>
+  <path class="fim-fig-carga" d="M200,170 V210" marker-end="url(#fim-m-carga)" stroke-dasharray="6 4"/>
+  <text class="fim-fig-carga fim-fig-mat" x="186" y="202" text-anchor="end">1</text>
+  <path class="fim-fig-cota" d="M60,238 H340" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-cota fim-fig-mat fim-fig-halo" x="200" y="232" text-anchor="middle">L</text>
+  </g>
+</svg>
+```
+
+Viga biapoyada de B-10. Para la flecha central con la fuerza unidad, el diagrama virtual $m(x)$ es un triángulo con su máximo $L/4$ en el centro; la integral se parte en dos tramos.
+:::

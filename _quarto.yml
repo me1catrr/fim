@@ -46,6 +46,7 @@ book:
     - part: "Del sólido deformable a la estructura"
       chapters:
         - chapters/f01-elasticidad/index.qmd
+        - chapters/f02-resistencia-energia/index.qmd
         - chapters/f03-flexibilidad/index.qmd
     - part: "Del cálculo matricial al MEF"
       chapters:
