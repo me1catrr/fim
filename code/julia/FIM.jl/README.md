@@ -39,8 +39,9 @@ de `HEAD` (ADR-002).
 | `src/sistemas.jl` | `coordenadas_2d`, `coordenadas_fisicas`, `desplazamientos_2d`, `desplazamientos_fisicos` (ADR-012: X₂D = −z, Y₂D = y, φ = θ_x) |
 | `analiticas/` | Soluciones analíticas **independientes del motor** (no cargan `FIM`) |
 | `ejemplos/` | Casos resueltos con la API, probados y aptos para el shortcode `codigo` |
+| `ejemplos/referencias_calfem.jl` | Contraste con las salidas de calfem-python 3.6.16 guardadas en `data/externos/calfem/` (B-07, B-24): desplazamientos, reacciones, residuos y N, V y M (`es`), componente a componente; **no** se contrastan `edi` ni `eci` (desplazamientos interiores y abscisas). CALFEM no es dependencia |
 | `scripts/comprobar_referencias.jl` | Reproducibilidad de los JSON (lo ejecuta la CI) |
-| `test/` | Infraestructura, tensiones (propuesta F01, signos y unidades), elementos, resolución, esfuerzos, B-13, benchmarks básicos (B-01, B-03, B-04, B-06, B-08) con cargas distribuidas (B-05, B-09 a B-12), pórtico (B-14), sistemas de ADR-012 (B-21 a B-23) e integración y convergencia (G-1 a G-3, B-17, B-26 y B-27) |
+| `test/` | Infraestructura, tensiones (propuesta F01, signos y unidades), elementos, resolución, esfuerzos, B-13, benchmarks básicos (B-01, B-03, B-04, B-06, B-08) con cargas distribuidas (B-05, B-09 a B-12), pórtico (B-14), sistemas de ADR-012 (B-21 a B-23), contraste con CALFEM (B-07, B-24) e integración y convergencia (G-1 a G-3, B-17, B-26 y B-27) |
 
 ## Correspondencia con CALFEM (ADR-011)
 
@@ -71,6 +72,17 @@ Una sola implementación, sin alias. CALFEM se lee como documentación.
 **Convenio de ejes:** coordenadas en el sistema computacional 2D
 (X₂D = −z, Y₂D = y; ADR-012), eje local x̄ de i a j, ȳ = x̄ girado +90°,
 giro antihorario positivo.
+
+## Contraste con CALFEM (B-07, B-24): registro
+
+Lo repite cada ejecución de `test/test_referencias_calfem.jl` (mensajes `@info`). κ̃ es el número de condición escalado de FIM y κ₂ el de K_LL sin escalar, que gobierna la LU de CALFEM. rtol = 2·rtol_resolucion(max(κ̃, κ₂)). El margen es el máximo de |diferencia|/tolerancia sobre todos los contrastes (≤ 1 si cumple). Las tolerancias son estimaciones con margen ×20, no cotas rigurosas (véase la cabecera de `ejemplos/referencias_calfem.jl`).
+
+| Caso | κ̃ | κ₂(K_LL) | rtol | margen |
+|:--|--:|--:|--:|--:|
+| B-07 · exs_bar2 | 2,565 | 2,901 | 3,51·10⁻¹⁴ | 0,0083 |
+| B-07 · exs_beam2 | 1325 | 1427 | 6,36·10⁻¹² | 0,0067 |
+| B-24 · brazo de B-22 | 5540 | 16 730 | 7,43·10⁻¹¹ | 0,031 |
+| B-24 · brazo invertido | 5540 | 16 730 | 7,43·10⁻¹¹ | 0,031 |
 
 ## Procedencia
 

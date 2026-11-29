@@ -11,6 +11,11 @@
   "f01-tetraedro-cauchy": "dd27ea9bafa7349746a8a7539cd6bdeda01f1cdd96741ffbd4196a2e39986ae3",
   "f01-trabajo-flexion": "ad96890224efa0557ef339618ab22177b3af5ca03c83efe967f4fe80fa11d4e6",
   "f01-voigt-d": "d1038e14dec17496ae4396327f4de18bfb43eb31030c3713f2c833bc850a5f76",
+  "f04-costilla-esfuerzos": "095d1aacb3382a16e28b4d9c294a98f5c1c8a9e2d4d20c021b9b1b141a24f02e",
+  "f04-ensamblaje": "dceb7e40209fcac0d8a42f82e11ad273e33fad6fb1dae6f96d3241a4c08a235c",
+  "f04-flujo": "eb64fc70676f774c97777403e28e796b11a716fb41383e8b4d6b035eca2bc002",
+  "f04-particion": "c0c03fd79a535a48308dc5c2cc24e623b300ef5782d8eade7478315ea3886e90",
+  "f04-portico-esfuerzos": "762e902fcd70d0e8d694e6c670e80f0e1fe506de64b26eb2f3b608b741e6dbc2",
   "muestra-curva-galga": "c7759e01e0e1c8d86893be0d5077711f9f49ca5f207137162cd8a7d527a91bbd",
   "muestra-tensor-deformacion": "23ace363354196860b0968fc9cf1c877dd972d7bcf72024a2cfc1c2638ea7f3e"
 }

@@ -1,0 +1,113 @@
+% F04 · Ensamblaje de la celosía del problema resuelto 1 (ADR-014, familia TikZ).
+% Código original de FIM (MIT). Cada término K_ij de la matriz global (8×8)
+% muestra las barras que contribuyen a él; la topología (gdl de cada barra)
+% es la de numerar_gdl/gdl_elemento. El valor de K_55 sale de
+% data/referencia/f04.json (ADR-002). El color no es la única señal: cada
+% celda lleva escrito el número de las barras.
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\begin{document}
+\begin{tikzpicture}
+  % topología de cada barra
+  \node[anchor=west, text=fimcarga] at (-0.1,1.95) {barra 1: gdl 1 2 5 6};
+  \node[anchor=west, text=fimreaccion] at (-0.1,1.35) {barra 2: gdl 5 6 7 8};
+  \node[anchor=west, text=fimdesplazamiento] at (-0.1,0.75) {barra 3: gdl 3 4 5 6};
+  % celdas con contribución
+  \fill[fimcarga, opacity=0.22] (0.00,0.00) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (0.31,-0.31) {1};
+  \fill[fimcarga, opacity=0.22] (0.62,0.00) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (0.93,-0.31) {1};
+  \fill[fimcarga, opacity=0.22] (2.48,0.00) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (2.79,-0.31) {1};
+  \fill[fimcarga, opacity=0.22] (3.10,0.00) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (3.41,-0.31) {1};
+  \fill[fimcarga, opacity=0.22] (0.00,-0.62) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (0.31,-0.93) {1};
+  \fill[fimcarga, opacity=0.22] (0.62,-0.62) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (0.93,-0.93) {1};
+  \fill[fimcarga, opacity=0.22] (2.48,-0.62) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (2.79,-0.93) {1};
+  \fill[fimcarga, opacity=0.22] (3.10,-0.62) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (3.41,-0.93) {1};
+  \fill[fimdesplazamiento, opacity=0.22] (1.24,-1.24) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (1.55,-1.55) {3};
+  \fill[fimdesplazamiento, opacity=0.22] (1.86,-1.24) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (2.17,-1.55) {3};
+  \fill[fimdesplazamiento, opacity=0.22] (2.48,-1.24) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (2.79,-1.55) {3};
+  \fill[fimdesplazamiento, opacity=0.22] (3.10,-1.24) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (3.41,-1.55) {3};
+  \fill[fimdesplazamiento, opacity=0.22] (1.24,-1.86) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (1.55,-2.17) {3};
+  \fill[fimdesplazamiento, opacity=0.22] (1.86,-1.86) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (2.17,-2.17) {3};
+  \fill[fimdesplazamiento, opacity=0.22] (2.48,-1.86) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (2.79,-2.17) {3};
+  \fill[fimdesplazamiento, opacity=0.22] (3.10,-1.86) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (3.41,-2.17) {3};
+  \fill[fimcarga, opacity=0.22] (0.00,-2.48) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (0.31,-2.79) {1};
+  \fill[fimcarga, opacity=0.22] (0.62,-2.48) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (0.93,-2.79) {1};
+  \fill[fimdesplazamiento, opacity=0.22] (1.24,-2.48) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (1.55,-2.79) {3};
+  \fill[fimdesplazamiento, opacity=0.22] (1.86,-2.48) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (2.17,-2.79) {3};
+  \fill[fimtenue, opacity=0.30] (2.48,-2.48) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (2.79,-2.79) {123};
+  \fill[fimtenue, opacity=0.30] (3.10,-2.48) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (3.41,-2.79) {123};
+  \fill[fimreaccion, opacity=0.22] (3.72,-2.48) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (4.03,-2.79) {2};
+  \fill[fimreaccion, opacity=0.22] (4.34,-2.48) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (4.65,-2.79) {2};
+  \fill[fimcarga, opacity=0.22] (0.00,-3.10) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (0.31,-3.41) {1};
+  \fill[fimcarga, opacity=0.22] (0.62,-3.10) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (0.93,-3.41) {1};
+  \fill[fimdesplazamiento, opacity=0.22] (1.24,-3.10) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (1.55,-3.41) {3};
+  \fill[fimdesplazamiento, opacity=0.22] (1.86,-3.10) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (2.17,-3.41) {3};
+  \fill[fimtenue, opacity=0.30] (2.48,-3.10) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (2.79,-3.41) {123};
+  \fill[fimtenue, opacity=0.30] (3.10,-3.10) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (3.41,-3.41) {123};
+  \fill[fimreaccion, opacity=0.22] (3.72,-3.10) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (4.03,-3.41) {2};
+  \fill[fimreaccion, opacity=0.22] (4.34,-3.10) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (4.65,-3.41) {2};
+  \fill[fimreaccion, opacity=0.22] (2.48,-3.72) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (2.79,-4.03) {2};
+  \fill[fimreaccion, opacity=0.22] (3.10,-3.72) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (3.41,-4.03) {2};
+  \fill[fimreaccion, opacity=0.22] (3.72,-3.72) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (4.03,-4.03) {2};
+  \fill[fimreaccion, opacity=0.22] (4.34,-3.72) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (4.65,-4.03) {2};
+  \fill[fimreaccion, opacity=0.22] (2.48,-4.34) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (2.79,-4.65) {2};
+  \fill[fimreaccion, opacity=0.22] (3.10,-4.34) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (3.41,-4.65) {2};
+  \fill[fimreaccion, opacity=0.22] (3.72,-4.34) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (4.03,-4.65) {2};
+  \fill[fimreaccion, opacity=0.22] (4.34,-4.34) rectangle ++(0.62,-0.62);
+  \node[inner sep=0pt] at (4.65,-4.65) {2};
+  % rejilla y numeración de filas y columnas
+  \draw[fimtenue, line width=0.4pt] (0,0) grid[step=0.62] (4.96,-4.96);
+  \draw[trazo] (0,0) rectangle (4.96,-4.96);
+  \foreach \k in {1,...,8} {
+    \node[text=fimtenue] at ({(\k-1)*0.62+0.31},0.28) {\k};
+    \node[text=fimtenue] at (-0.3,{-(\k-1)*0.62-0.31}) {\k};
+  }
+  % filas y columnas prescritas (nudos 1, 2 y 4) en trazo discontinuo
+  \draw[guia] (2.48,0.05) -- (2.48,-5.0);
+  \draw[guia] (3.72,0.05) -- (3.72,-5.0);
+  \draw[guia] (-0.05,-2.48) -- (5.0,-2.48);
+  \draw[guia] (-0.05,-3.72) -- (5.0,-3.72);
+  \node[anchor=west, align=left] at (5.25,-1.0) {$\mathbf K$ (8$\times$8)};
+  \node[anchor=west, align=left, text=fimtenue] at (5.25,-1.8) {libres:\\gdl 5 y 6};
+  \node[anchor=west, align=left] at (5.25,-3.6)
+    {$K_{55} = k_1 + 0{,}64\,k_3$\\$=\pgfmathprintnumber[fixed,precision=0,use comma]{\fimdato{f04.celosia.K55_MN}}$~MN/m};
+\end{tikzpicture}
+\end{document}

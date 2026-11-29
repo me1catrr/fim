@@ -1,0 +1,29 @@
+::: {#fig-f02-cortante}
+```{=html}
+<svg class="fim-fig" id="svg-f02-cortante" viewBox="0 0 336 290">
+  <title>Contribución del cortante a la flecha</title>
+  <desc>Gráfica del cociente entre la flecha por cortante y la flecha por flexión, en porcentaje, frente a la esbeltez L/h de un voladizo de sección rectangular con carga en el extremo. La curva decrece como 1/(L/h)²; los cuatro puntos son los valores de la tabla: 8,7 % con L/h = 3, 3,1 % con L/h = 5, 0,78 % con L/h = 10, 0,19 % con L/h = 20. La zona sombreada, a partir de L/h = 10, es el ámbito en que basta Euler–Bernoulli.</desc>
+  <rect class="fim-fig-diagrama" x="161.6" y="30" width="158.4" height="200" fill-opacity="0.08"/>
+  <path class="fim-fig-eje" d="M56,230 L330,230" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-eje" d="M56,230 L56,20" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-trazo" d="M67.9,44.5 L70.5,67.7 L73.2,86.7 L75.8,102.7 L78.4,116 L81.1,127.4 L83.7,137.2 L86.4,145.6 L89,153 L91.6,159.4 L94.3,165 L96.9,170 L99.6,174.5 L102.2,178.4 L104.8,182 L107.5,185.2 L110.1,188.1 L112.8,190.7 L115.4,193.1 L118,195.2 L120.7,197.2 L123.3,199.1 L126,200.7 L128.6,202.3 L131.2,203.7 L133.9,205 L136.5,206.2 L139.2,207.4 L141.8,208.4 L144.4,209.4 L147.1,210.3 L149.7,211.2 L152.4,212 L155,212.7 L157.6,213.4 L160.3,214.1 L162.9,214.7 L165.6,215.3 L168.2,215.9 L170.8,216.4 L173.5,216.9 L176.1,217.3 L178.8,217.8 L181.4,218.2 L184,218.6 L186.7,219 L189.3,219.3 L192,219.7 L194.6,220 L197.2,220.3 L199.9,220.6 L202.5,220.9 L205.2,221.2 L207.8,221.4 L210.4,221.7 L213.1,221.9 L215.7,222.2 L218.4,222.4 L221,222.6 L223.6,222.8 L226.3,223 L228.9,223.2 L231.6,223.3 L234.2,223.5 L236.8,223.7 L239.5,223.8 L242.1,224 L244.8,224.1 L247.4,224.3 L250,224.4 L252.7,224.5 L255.3,224.7 L258,224.8 L260.6,224.9 L263.2,225 L265.9,225.1 L268.5,225.2 L271.2,225.3 L273.8,225.4 L276.4,225.5 L279.1,225.6 L281.7,225.7 L284.4,225.8 L287,225.9 L289.6,226 L292.3,226.1 L294.9,226.1 L297.6,226.2 L300.2,226.3 L302.8,226.4 L305.5,226.4 L308.1,226.5 L310.8,226.6 L313.4,226.6 L316,226.7 L318.7,226.7 L321.3,226.8"/>
+  <circle class="fim-fig-punto" cx="69.2" cy="56.7" r="5"/>
+  <circle class="fim-fig-punto" cx="95.6" cy="167.6" r="5"/>
+  <circle class="fim-fig-punto" cx="161.6" cy="214.4" r="5"/>
+  <circle class="fim-fig-punto" cx="293.6" cy="226.1" r="5"/>
+  <text x="95.6" y="254" text-anchor="middle" font-size="18">5</text>
+  <text x="161.6" y="254" text-anchor="middle" font-size="18">10</text>
+  <text x="227.6" y="254" text-anchor="middle" font-size="18">15</text>
+  <text x="293.6" y="254" text-anchor="middle" font-size="18">20</text>
+  <text x="48" y="236" text-anchor="end" font-size="18">0</text>
+  <text x="48" y="136" text-anchor="end" font-size="18">5</text>
+  <text x="48" y="36" text-anchor="end" font-size="18">10</text>
+  <text class="fim-fig-mat" x="320" y="276" text-anchor="end">L ⁄ h</text>
+  <text class="fim-fig-mat" x="62" y="18">δ<tspan class="fim-fig-sub" dy="5">V</tspan><tspan dy="-5"> ⁄ δ</tspan><tspan class="fim-fig-sub" dy="5">M</tspan><tspan dy="-5"> (%)</tspan></text>
+  <text x="240.8" y="60" text-anchor="middle" font-size="18">Euler–Bernoulli</text>
+  <text x="240.8" y="82" text-anchor="middle" font-size="18">suficiente</text>
+</svg>
+```
+
+Curva $\delta_V/\delta_M = \tfrac{E}{4\kappa G}(h/L)^2$ con los puntos de la tabla (Julia, `f02.json`). A partir de $L/h \approx 10$ el cortante aporta menos del 1 %.
+:::

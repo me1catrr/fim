@@ -1,0 +1,41 @@
+% F04 · Diagrama de momentos flectores del pórtico del problema resuelto 2.
+% Código original de FIM (MIT). Valores de data/referencia/f04.json (ADR-002),
+% calculados con esfuerzos_viga2d (ADR-010). M se dibuja del lado de la fibra
+% traccionada, que no depende del sentido i→j (ADR-012 §4): en cada barra, el
+% valor M(x̄) se lleva según −ȳ (pilares: ȳ = +X, porque van de la cabeza a la
+% base; dintel: ȳ = +Y). Escala: 0,045 cm por kN·m.
+\documentclass[12pt,border=2pt]{standalone}
+\usepackage{fim}
+\pgfkeys{/pgf/number format/.cd, fixed, precision=1, use comma}
+\begin{document}
+\begin{tikzpicture}[x=0.95cm, y=0.95cm]
+  \pgfmathsetmacro{\es}{0.045/0.95}
+  \pgfmathsetmacro{\Mp}{\fimdato{f04.portico.esfuerzos.1.M_kNm.1}}  % pilar 1, cabeza (nudo 2)
+  \pgfmathsetmacro{\Mb}{\fimdato{f04.portico.esfuerzos.1.M_kNm.2}}  % pilar 1, base (nudo 1)
+  \pgfmathsetmacro{\Mq}{\fimdato{f04.portico.esfuerzos.2.M_kNm.1}}  % pilar 2, cabeza (nudo 3)
+  \pgfmathsetmacro{\Mi}{\fimdato{f04.portico.esfuerzos.3.M_kNm.1}}  % dintel, nudo 2
+  \pgfmathsetmacro{\Mj}{\fimdato{f04.portico.esfuerzos.3.M_kNm.2}}  % dintel, nudo 3
+  \pgfmathsetmacro{\q}{\fimdato{f04.portico.q_kN_m}}
+  \pgfmathsetmacro{\Mmax}{\fimdato{f04.portico.M_max_dintel_kNm}}
+  \pgfmathsetmacro{\xm}{\fimdato{f04.portico.x_M_max_dintel}}
+  % estructura
+  \draw[trazo, line width=1.6pt] (0,0) -- (0,4) -- (6,4) -- (6,0);
+  % pilar 1 (2→1): ȳ = +X, M > 0 se dibuja hacia −X
+  \filldraw[esfuerzo, -, fill=fimesfuerzo, fill opacity=0.16]
+    (0,4) -- ({-\Mp*\es},4) -- ({-\Mb*\es},0) -- (0,0) -- cycle;
+  % pilar 2 (3→4): ȳ = +X
+  \filldraw[esfuerzo, -, fill=fimesfuerzo, fill opacity=0.16]
+    (6,4) -- ({6-\Mq*\es},4) -- (6,0) -- cycle;
+  % dintel (2→3): ȳ = +Y, M > 0 hacia abajo; M(x) = Mi(1−x/6) + Mj x/6 + q x(6−x)/2
+  \filldraw[esfuerzo, -, fill=fimesfuerzo, fill opacity=0.16]
+    (0,4) -- plot[domain=0:6, samples=41, smooth] (\x, {4 - (\Mi*(1-\x/6) + \Mj*\x/6 + \q*\x*(6-\x)/2)*\es}) -- (6,4) -- cycle;
+  % valores (kN·m)
+  \node[anchor=east, text=fimesfuerzo] at ({-\Mp*\es-0.05},4.25) {$\pgfmathprintnumber{\Mp}$};
+  \node[anchor=east, text=fimesfuerzo] at (-0.15,0.25) {$\pgfmathprintnumber{\Mb}$};
+  \node[anchor=south, text=fimesfuerzo] at (5.55,{4-\Mj*\es+0.05}) {$\pgfmathprintnumber{\Mj}$};
+  \node[anchor=north, text=fimesfuerzo] at (\xm,{4-\Mmax*\es-0.05}) {$\pgfmathprintnumber{\Mmax}$};
+  \draw[guia] (\xm,4) -- (\xm,{4-\Mmax*\es});
+  \node[anchor=south, text=fimesfuerzo] at (0.6,{4-\Mi*\es+0.02}) {$\pgfmathprintnumber{\Mi}$};
+  \node[text=fimtenue] at (3,-0.45) {$M$ en kN$\cdot$m, del lado traccionado};
+\end{tikzpicture}
+\end{document}
