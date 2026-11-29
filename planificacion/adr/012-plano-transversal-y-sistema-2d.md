@@ -32,7 +32,12 @@ matricial plano habitual (CALFEM, `FIM.jl`) sin alterar el sistema físico.
      depende del sentido.
    - Por convenio, los brazos se orientan alejándose del eje de seguimiento.
 5. **Sin cambios** en las dimensiones geométricas, las condiciones de apoyo
-   ni otros acuerdos: e_g = η_G, el muelle k_φ y el caso base k_φ → ∞.
+   ni otros acuerdos: el muelle k_φ y el caso base k_φ → ∞.
+   - **Revisión del 2026-11-28 (decisión del profesor):** se retira e_g = η_G.
+     El eje de seguimiento coincide con el eje del tubo de torsión, detrás del
+     vértice. Queda un par gravitatorio M_g(θ) = m g (η_G − e_g) sen θ (con
+     G sobre el eje óptico), distinto de la rigidez k_φ y del par de
+     accionamiento (especificación §3.2).
 
 ## Verificación antes de cerrar la decisión
 
