@@ -873,3 +873,12 @@ svg.fim-roseta-curva { margin-top: 0.2rem; }
 .fim-fig .fim-roseta-solo-js { display: none; }
 svg.fim-fig.fim-roseta-js .fim-roseta-solo-js { display: inline; }
 svg.fim-fig.fim-roseta-js[data-vista="conceptual"] .fim-fig-tecnica .fim-roseta-solo-js { display: none; }
+
+/* Ningún contenido ensancha la página en móvil. Si algo desborda, el
+   navegador agranda la ventana y arrastra la cabecera: así desbordaban las
+   ecuaciones largas, el código en línea, los enlaces y las migas. Propuesta de
+   la línea Visual, verificada en F01 (innerWidth de 503 a 375 px). */
+mjx-container[display="true"] { min-width: 0 !important; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+:not(pre) > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+#quarto-document-content a { overflow-wrap: anywhere; }
+.ejercicio label > .ej-texto, .ej-opcion > .ej-texto, .ej-paso > .ej-texto { min-width: 0; }
