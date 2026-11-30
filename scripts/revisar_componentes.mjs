@@ -35,6 +35,20 @@ const ADMITIDOS = [
   /^https:\/\/cdn\.jsdelivr\.net\/npm\/(@observablehq\/|d3@|htl@|marked@|mathjax@|@mathjax\/)/,  // OJS y MathJax (con sus fuentes matemáticas)
   /^https:\/\/cdnjs\.cloudflare\.com\/polyfill\//,
 ];
+// Mide el desbordamiento horizontal a 375 px y nombra los elementos culpables
+// (los más externos que salen de la columna fuera de un contenedor con scroll).
+const MEDIR_DESBORDE = `(() => {
+  const d = document.documentElement, lim = d.clientWidth;
+  const conScroll = (e) => { for (let p = e.parentElement; p; p = p.parentElement) {
+    const o = getComputedStyle(p).overflowX; if (o === 'auto' || o === 'scroll' || o === 'hidden') return true; } return false; };
+  const fuera = [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect();
+    return r.width > 0 && r.right > lim + 1 && !conScroll(e) && !e.closest('header') && e.id !== 'quarto-sidebar-glass'; });
+  const culpables = fuera.filter((e) => !fuera.includes(e.parentElement)).slice(0, 4)
+    .map((e) => e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\\s+/).slice(0, 2).join('.') : '')
+      + ' (' + Math.round(e.getBoundingClientRect().right) + ' px): ' + (e.textContent || '').trim().slice(0, 40));
+  return { inner: innerWidth, client: lim, scroll: d.scrollWidth, culpables };
+})()`;
+
 // Marcas en el HTML de una página con algo que ejecutar en el navegador.
 const MARCAS_INTERACTIVAS = [/ojs-module-contents/, /class="ejercicio[\s"]/, /data-niveles=/, /data-fim-interactivo=/];
 
@@ -128,6 +142,7 @@ class CDP {
 }
 
 const resultados = [];
+const avisosGlobales = [];
 function comprobar(nombre, ok, detalle = "") {
   resultados.push({ nombre, ok: Boolean(ok), detalle });
 }
@@ -149,11 +164,18 @@ async function main() {
     const { sessionId: s } = await cdp.enviar("Target.attachToTarget", { targetId, flatten: true });
     const errores = [];
     const peticiones = [];
+    const avisosRed = [];
     cdp.oyentes.push((m) => {
       if (m.sessionId !== s) return;
       if (m.method === "Runtime.exceptionThrown") errores.push(m.params.exceptionDetails.text);
       if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") errores.push(JSON.stringify(m.params.args.map((a) => a.value)));
-      if (m.method === "Log.entryAdded" && m.params.entry.level === "error") errores.push(m.params.entry.text);
+      if (m.method === "Log.entryAdded" && m.params.entry.level === "error") {
+        // Un fallo de red al cargar del CDN admitido (ADR-013) es del entorno, no del
+        // componente: se avisa aparte. Si OJS no carga, lo detectan sus comprobaciones.
+        const e = m.params.entry;
+        if (e.source === "network" && ADMITIDOS.some((r) => r.test(e.url || ""))) avisosRed.push(`${e.text} (${e.url})`);
+        else errores.push(e.text);
+      }
       if (m.method === "Network.requestWillBeSent") peticiones.push({ url: m.params.request.url, iniciador: JSON.stringify(m.params.initiator) });
     });
     for (const d of ["Runtime.enable", "Log.enable", "Network.enable", "Page.enable"]) await cdp.enviar(d, {}, s);
@@ -331,7 +353,10 @@ async function main() {
       const tk = document.querySelector('svg.fim-fig-tikz');
       const tikz = 12 * tk.getBoundingClientRect().width / tk.viewBox.baseVal.width;
       return { min: +min.toFixed(2), rotulo: +Math.min(...px).toFixed(2), tikz: +tikz.toFixed(2),
-        desborde: document.documentElement.scrollWidth - innerWidth };
+        // Con emulación móvil, si algo desborda el navegador ensancha la ventana
+        // (innerWidth > 375): se exige innerWidth = 375 y scrollWidth ≤ clientWidth.
+        desborde: Math.max(document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          innerWidth - 375) };
     })()`);
     comprobar("375 px: rótulos ≥ texto secundario y sin desbordamiento horizontal",
       escala.rotulo >= escala.min && escala.tikz >= escala.min && escala.desborde <= 0, JSON.stringify(escala));
@@ -419,6 +444,7 @@ async function main() {
 
     // ---- páginas del libro publicado con interactivos (comprobaciones genéricas) ----
     await revisarPaginasDelLibro({ cdp, s, ev, errores, peticiones });
+    avisosGlobales.push(...avisosRed);
   } finally {
     try { cdp.sock?.close(); } catch { /* nada */ }
     proc.kill("SIGKILL");
@@ -428,6 +454,7 @@ async function main() {
   }
 
   for (const r of resultados) console.log(`${r.ok ? "✔" : "✘"} ${r.nombre}${r.ok ? "" : ` — ${r.detalle}`}`);
+  for (const a of avisosGlobales) console.log(`AVISO (red, ADR-013): ${a}`);
   const fallos = resultados.filter((r) => !r.ok).length;
   console.log(`\nNavegador: ${resultados.length - fallos}/${resultados.length} comprobaciones superadas.`);
   return fallos ? 1 : 0;
@@ -440,6 +467,9 @@ async function main() {
  *   consola sin errores · recursos externos solo de ADR-013 · ninguna celda OJS
  *   en error · ejercicios montados · selector de niveles · interactivos montados
  *   (data-fim-<nombre>-montada) · destinos de «desbloquea» inertes hasta predecir.
+ * Y, a 375 px con emulación móvil: innerWidth = 375 y scrollWidth ≤ clientWidth
+ * (sin desbordamiento horizontal), con los elementos culpables si falla, y sin
+ * errores de consola en esa carga (p. ej., atributos SVG mal formados).
  */
 async function revisarPaginasDelLibro({ cdp, s, ev, errores, peticiones }) {
   const paginas = paginasInteractivas(LIBRO);
@@ -493,6 +523,27 @@ async function revisarPaginasDelLibro({ cdp, s, ev, errores, peticiones }) {
       comprobar(`libro · ${pagina}: ${resumen}`, ok,
         JSON.stringify({ errores: nuevosErrores, externas, ojsError: r.ojsError, sinMontar: r.sinMontar,
           sinVista: r.sinVista, sinInteractivo: r.sinInteractivo, sinBloquear: r.sinBloquear }));
+
+      // A 375 px: sin desbordamiento horizontal.
+      const e1 = errores.length;
+      await cdp.enviar("Emulation.setDeviceMetricsOverride", { width: 375, height: 812, deviceScaleFactor: 2, mobile: true }, s);
+      try {
+        await cdp.enviar("Page.navigate", { url: `${origen}/${pagina}` }, s);
+        await dormir(600);
+        for (let i = 0, estables = 0; i < 40 && estables < 3; i++) {
+          await dormir(250);
+          const ocupado = await ev(`document.readyState !== "complete" ||
+            document.querySelectorAll('.observablehq--running, .observablehq--pending').length > 0`);
+          estables = ocupado ? 0 : estables + 1;
+        }
+        const m = await ev(MEDIR_DESBORDE);
+        const erroresMovil = errores.slice(e1);
+        comprobar(`libro · ${pagina} a 375 px: sin desbordamiento horizontal`,
+          m.inner === 375 && m.scroll <= m.client && erroresMovil.length === 0,
+          JSON.stringify({ ...m, errores: erroresMovil }));
+      } finally {
+        await cdp.enviar("Emulation.clearDeviceMetricsOverride", {}, s);
+      }
     }
   } finally {
     srv.close();
