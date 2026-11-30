@@ -1,0 +1,23 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-flujo" viewBox="0 0 400 350">
+  <title>Algoritmo del método de flexibilidad</title>
+  <desc>Cinco pasos encadenados de arriba abajo. 1: grado de hiperestaticidad GH y elección de las redundantes X. 2: estructura base con las cargas y sus desplazamientos δ₀ en los puntos de las redundantes. 3: estructura base con cada redundante unidad y la matriz de flexibilidad F, simétrica. 4: compatibilidad, F·X = −δ₀, que se resuelve sin calcular inversas. 5: superposición de esfuerzos y contraste independiente con el motor de rigidez de FIM.jl.</desc>
+  <g class="fim-fig-cuerpo">
+    <rect x="30" y="8" width="340" height="46" rx="6"/>
+    <rect x="30" y="78" width="340" height="46" rx="6"/>
+    <rect x="30" y="148" width="340" height="46" rx="6"/>
+    <rect x="30" y="218" width="340" height="46" rx="6"/>
+    <rect x="30" y="288" width="340" height="46" rx="6"/>
+  </g>
+  <path class="fim-fig-trazo" d="M200,54 V76 M200,124 V146 M200,194 V216 M200,264 V286"/>
+  <path class="fim-fig-trazo" d="M200,60 V76" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M200,130 V146" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M200,200 V216" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M200,270 V286" marker-end="url(#fim-m-trazo)"/>
+  <text x="200" y="37" text-anchor="middle">1 · GH y redundantes X</text>
+  <text x="200" y="107" text-anchor="middle">2 · Base con cargas: δ<tspan class="fim-fig-sub" dy="5">0</tspan></text>
+  <text x="200" y="177" text-anchor="middle">3 · Base con X = 1: matriz F</text>
+  <text x="200" y="247" text-anchor="middle">4 · Compatibilidad: F·X = −δ<tspan class="fim-fig-sub" dy="5">0</tspan></text>
+  <text x="200" y="317" text-anchor="middle">5 · Superposición y contraste</text>
+</svg>
+```

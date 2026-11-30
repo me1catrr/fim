@@ -47,6 +47,7 @@ book:
       chapters:
         - chapters/f01-elasticidad/index.qmd
         - chapters/f02-resistencia-energia/index.qmd
+        - chapters/f03-flexibilidad/index.qmd
     - part: "Del cálculo matricial al MEF"
       chapters:
         - chapters/f04-rigidez/index.qmd

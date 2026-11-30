@@ -1,0 +1,30 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-bases" viewBox="0 0 400 392">
+  <title>Viga empotrada y apoyada y dos estructuras base con su redundante</title>
+  <desc>Arriba, la estructura real: viga empotrada en A y con apoyo deslizante en B, con carga uniforme w; GH = 1. En medio, base 1: se suprime el apoyo B y queda un voladizo cargado con w y con la redundante X₁ = R_B, una fuerza vertical hacia arriba en B. Abajo, base 2: se sustituye el empotramiento por una articulación y queda una viga biapoyada cargada con w y con la redundante X₁ = M_A,reac, el momento de reacción en A, antihorario positivo (alrededor de +x, ADR-012).</desc>
+  <text x="14" y="24">real</text>
+  <g transform="translate(60,10)"><rect width="240" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H240"/></g>
+  <rect class="fim-fig-cuerpo" x="60" y="54" width="240" height="12"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(60,60)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(300,60)"/>
+  <text class="fim-fig-mat fim-fig-carga" x="310" y="30">w</text>
+  <text x="66" y="118">A</text><text x="276" y="118">B</text>
+
+  <text x="14" y="134">base 1</text>
+  <g transform="translate(60,140)"><rect width="240" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H240"/></g>
+  <rect class="fim-fig-cuerpo" x="60" y="184" width="240" height="12"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(60,190)"/>
+  <path class="fim-fig-reaccion" d="M300,252 V198" marker-end="url(#fim-m-reaccion)"/>
+  <text class="fim-fig-mat fim-fig-reaccion" x="310" y="244">X<tspan class="fim-fig-sub" dy="5">1</tspan><tspan dy="-5"> = R</tspan><tspan class="fim-fig-sub" dy="5">B</tspan></text>
+  <text class="fim-fig-tenue" x="80" y="234">voladizo</text>
+
+  <text x="14" y="274">base 2</text>
+  <g transform="translate(60,280)"><rect width="240" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H240"/></g>
+  <rect class="fim-fig-cuerpo" x="60" y="324" width="240" height="12"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(60,330)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(300,330)"/>
+  <use href="#fim-s-momento" class="fim-fig-reaccion" transform="translate(60,330)"/>
+  <text class="fim-fig-mat fim-fig-reaccion fim-fig-halo" x="88" y="384">X<tspan class="fim-fig-sub" dy="5">1</tspan><tspan dy="-5"> = M</tspan><tspan class="fim-fig-sub" dy="5">A,reac</tspan></text>
+  <text class="fim-fig-tenue" x="200" y="384">biapoyada</text>
+</svg>
+```

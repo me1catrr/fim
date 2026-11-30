@@ -1,0 +1,26 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-maxwell" viewBox="0 0 400 330">
+  <title>Reciprocidad de Maxwell en una viga biapoyada</title>
+  <desc>Dos veces la misma viga biapoyada, con dos puntos marcados, 1 y 2. Arriba, una carga unidad en 1 hace bajar el punto 2 una flecha f₂₁. Abajo, la carga unidad se aplica en 2 y el punto 1 baja f₁₂. Las dos flechas son iguales, f₁₂ = f₂₁ (teorema de reciprocidad de Maxwell). Deformadas exageradas y en discontinuo.</desc>
+  <rect class="fim-fig-cuerpo" x="40" y="84" width="320" height="12"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(40,90)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(360,90)"/>
+  <path class="fim-fig-deformada" fill="none" d="M40.0,90.0 L53.3,94.4 L66.7,98.8 L80.0,102.9 L93.3,106.8 L106.7,110.4 L120.0,113.4 L133.3,116.0 L146.7,117.9 L160.0,119.1 L173.3,119.8 L186.7,120.0 L200.0,119.6 L213.3,118.8 L226.7,117.5 L240.0,115.9 L253.3,113.9 L266.7,111.6 L280.0,109.0 L293.3,106.2 L306.7,103.2 L320.0,100.0 L333.3,96.8 L346.7,93.4 L360.0,90.0"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(136,84)"/>
+  <text class="fim-fig-carga" x="146" y="44">1 N</text>
+  <text x="114" y="60">1</text><text x="270" y="76">2</text>
+  <path class="fim-fig-guia" d="M264,90 V112"/>
+  <text class="fim-fig-mat fim-fig-desplazamiento fim-fig-halo" x="272" y="140">f<tspan class="fim-fig-sub" dy="5">21</tspan></text>
+
+  <rect class="fim-fig-cuerpo" x="40" y="244" width="320" height="12"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(40,250)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(360,250)"/>
+  <path class="fim-fig-deformada" fill="none" d="M40.0,250.0 L53.3,253.4 L66.7,256.8 L80.0,260.0 L93.3,263.2 L106.7,266.2 L120.0,269.0 L133.3,271.6 L146.7,273.9 L160.0,275.9 L173.3,277.5 L186.7,278.8 L200.0,279.6 L213.3,280.0 L226.7,279.8 L240.0,279.1 L253.3,277.9 L266.7,276.0 L280.0,273.4 L293.3,270.4 L306.7,266.8 L320.0,262.9 L333.3,258.8 L346.7,254.4 L360.0,250.0"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(264,244)"/>
+  <text class="fim-fig-carga" x="274" y="204">1 N</text>
+  <text x="128" y="236">1</text><text x="242" y="220">2</text>
+  <path class="fim-fig-guia" d="M136,250 V272"/>
+  <text class="fim-fig-mat fim-fig-desplazamiento fim-fig-halo" x="100" y="300">f<tspan class="fim-fig-sub" dy="5">12</tspan></text>
+  <text class="fim-fig-mat" x="200" y="324" text-anchor="middle">f<tspan class="fim-fig-sub" dy="5">12</tspan><tspan dy="-5"> = f</tspan><tspan class="fim-fig-sub" dy="5">21</tspan></text>
+</svg>
+```
