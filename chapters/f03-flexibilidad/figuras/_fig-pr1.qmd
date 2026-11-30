@@ -1,0 +1,27 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-pr1" viewBox="0 0 400 400">
+  <title>Problema resuelto 1: viga empotrada y apoyada con carga uniforme, cortantes y flectores</title>
+  <desc>Arriba, la viga de longitud L = {{< num f03 pr1.L dec=0 >}} m, empotrada en A (izquierda) y con apoyo deslizante en B (derecha), con carga uniforme w = {{< num f03 pr1.w_kN dec=0 >}} kN/m hacia abajo. En medio, el diagrama de cortantes, lineal (ADR-010: V positivo según +ȳ en la cara de normal +x̄, dibujado por encima del eje): −{{< num f03 pr1.R_A_kN dec=1 >}} kN en A y +{{< num f03 pr1.X_kN dec=1 >}} kN en B, con el cero en x = {{< num f03 pr1.x_max dec=2 >}} m. Abajo, el diagrama de flectores, del lado traccionado: {{< num f03 pr1.M_A_kNm dec=1 >}} kN·m en A (tracciona la fibra superior), cero a un cuarto de la luz y máximo positivo de {{< num f03 pr1.M_max_kNm dec=2 >}} kN·m en x = {{< num f03 pr1.x_max dec=2 >}} m, donde V = 0.</desc>
+  <g transform="translate(40,10)"><rect width="300" height="44" fill="url(#fim-p-carga-distribuida)"/><path class="fim-fig-carga" d="M0,0 H300"/></g>
+  <rect class="fim-fig-cuerpo" x="40" y="54" width="300" height="12"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(40,60)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(340,60)"/>
+  <text class="fim-fig-mat fim-fig-carga" x="350" y="30">w</text>
+  <text x="48" y="92">A</text><text x="312" y="92">B</text>
+  <path class="fim-fig-cota" d="M40,116 H340" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>
+  <text class="fim-fig-mat fim-fig-halo" x="190" y="110" text-anchor="middle">L</text>
+  <!-- V -->
+  <path class="fim-fig-diagrama" d="M40,170 L40,220 L340,140 L340,170 Z"/>
+  <path class="fim-fig-trazo" d="M40,170 H340"/>
+  <text class="fim-fig-mat" x="6" y="176">V</text>
+  <text class="fim-fig-esfuerzo" x="48" y="242">−{{< num f03 pr1.R_A_kN dec=1 unidad=kN >}} en A</text>
+  <text class="fim-fig-esfuerzo" x="270" y="132">+{{< num f03 pr1.X_kN dec=1 unidad=kN >}}</text>
+  <!-- M -->
+  <path class="fim-fig-diagrama" d="M40.0,320.0 L40.0,270.0 L52.5,280.1 L65.0,289.4 L77.5,298.1 L90.0,306.1 L102.5,313.4 L115.0,320.0 L127.5,325.9 L140.0,331.1 L152.5,335.6 L165.0,339.4 L177.5,342.6 L190.0,345.0 L202.5,346.7 L215.0,347.8 L227.5,348.1 L240.0,347.8 L252.5,346.7 L265.0,345.0 L277.5,342.6 L290.0,339.4 L302.5,335.6 L315.0,331.1 L327.5,325.9 L340.0,320.0 Z"/>
+  <path class="fim-fig-trazo" d="M40,320 H340"/>
+  <text class="fim-fig-mat" x="6" y="326">M</text>
+  <text class="fim-fig-esfuerzo" x="124" y="300">{{< num f03 pr1.M_A_kNm dec=1 unidad=kN·m >}} en A</text>
+  <path class="fim-fig-guia" d="M227.5,142 V362"/>
+  <text class="fim-fig-esfuerzo" x="100" y="386">+{{< num f03 pr1.M_max_kNm dec=2 unidad=kN·m >}} en x = {{< num f03 pr1.x_max dec=2 unidad=m >}}</text>
+</svg>
+```

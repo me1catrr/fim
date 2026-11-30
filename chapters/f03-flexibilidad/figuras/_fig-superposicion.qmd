@@ -1,0 +1,25 @@
+```{=html}
+<svg class="fim-fig" id="svg-f03-superposicion" viewBox="0 0 400 400">
+  <title>Momentos flectores por superposición en la viga empotrada y apoyada</title>
+  <desc>Tres diagramas de momentos flectores a la misma escala, sobre la viga de longitud L con A a la izquierda (empotramiento) y B a la derecha. Cada diagrama se dibuja del lado de la fibra traccionada (ADR-010): los momentos negativos, que traccionan la fibra superior, quedan encima del eje. Arriba, M₀ de la base con la carga w: parábola negativa, de {{< num f03 pr1.M0_A_kNm dec=0 >}} kN·m en A a cero en B. En medio, X·m₁, la redundante por el diagrama de X = 1: recta positiva, de {{< num f03 pr1.Xm1_A_kNm dec=0 >}} kN·m en A a cero en B. Abajo, la suma M = M₀ + X·m₁: {{< num f03 pr1.M_A_kNm dec=0 >}} kN·m en A, se anula a un cuarto de la luz y alcanza el máximo positivo, {{< num f03 pr1.M_max_kNm dec=2 >}} kN·m, en x = {{< num f03 pr1.x_max dec=2 >}} m.</desc>
+  <path class="fim-fig-diagrama" d="M40.0,95.0 L40.0,35.0 L52.5,39.9 L65.0,44.6 L77.5,49.1 L90.0,53.3 L102.5,57.4 L115.0,61.2 L127.5,64.9 L140.0,68.3 L152.5,71.6 L165.0,74.6 L177.5,77.4 L190.0,80.0 L202.5,82.4 L215.0,84.6 L227.5,86.6 L240.0,88.3 L252.5,89.9 L265.0,91.2 L277.5,92.4 L290.0,93.3 L302.5,94.1 L315.0,94.6 L327.5,94.9 L340.0,95.0 Z"/>
+  <path class="fim-fig-trazo" d="M40,95 H340"/>
+  <text class="fim-fig-mat" x="230" y="40">M<tspan class="fim-fig-sub" dy="5">0</tspan><tspan dy="-5"> (base con w)</tspan></text>
+  <text class="fim-fig-esfuerzo" x="48" y="27">{{< num f03 pr1.M0_A_kNm dec=0 unidad=kN·m >}}</text>
+  <text class="fim-fig-esfuerzo" x="110" y="86">−</text>
+
+  <path class="fim-fig-diagrama" d="M40.0,215.0 L40.0,260.0 L52.5,258.1 L65.0,256.2 L77.5,254.4 L90.0,252.5 L102.5,250.6 L115.0,248.8 L127.5,246.9 L140.0,245.0 L152.5,243.1 L165.0,241.2 L177.5,239.4 L190.0,237.5 L202.5,235.6 L215.0,233.8 L227.5,231.9 L240.0,230.0 L252.5,228.1 L265.0,226.2 L277.5,224.4 L290.0,222.5 L302.5,220.6 L315.0,218.8 L327.5,216.9 L340.0,215.0 Z"/>
+  <path class="fim-fig-trazo" d="M40,215 H340"/>
+  <text class="fim-fig-mat" x="180" y="196">X·m<tspan class="fim-fig-sub" dy="5">1</tspan><tspan dy="-5"> (redundante)</tspan></text>
+  <text class="fim-fig-esfuerzo" x="48" y="282">+{{< num f03 pr1.Xm1_A_kNm dec=0 unidad=kN·m >}}</text>
+  <text class="fim-fig-esfuerzo" x="110" y="240">+</text>
+
+  <path class="fim-fig-diagrama" d="M40.0,335.0 L40.0,320.0 L52.5,323.0 L65.0,325.8 L77.5,328.4 L90.0,330.8 L102.5,333.0 L115.0,335.0 L127.5,336.8 L140.0,338.3 L152.5,339.7 L165.0,340.8 L177.5,341.8 L190.0,342.5 L202.5,343.0 L215.0,343.3 L227.5,343.4 L240.0,343.3 L252.5,343.0 L265.0,342.5 L277.5,341.8 L290.0,340.8 L302.5,339.7 L315.0,338.3 L327.5,336.8 L340.0,335.0 Z"/>
+  <path class="fim-fig-trazo" d="M40,335 H340"/>
+  <text class="fim-fig-mat" x="190" y="312">M = M<tspan class="fim-fig-sub" dy="5">0</tspan><tspan dy="-5"> + X·m</tspan><tspan class="fim-fig-sub" dy="5">1</tspan></text>
+  <text class="fim-fig-esfuerzo" x="48" y="312">{{< num f03 pr1.M_A_kNm dec=0 unidad=kN·m >}}</text>
+  <path class="fim-fig-guia" d="M227.5,343 V360"/>
+  <text class="fim-fig-esfuerzo" x="120" y="384">+{{< num f03 pr1.M_max_kNm dec=2 unidad=kN·m >}} en x = {{< num f03 pr1.x_max dec=2 unidad=m >}}</text>
+  <text x="34" y="362">A</text><text x="340" y="362">B</text>
+</svg>
+```
