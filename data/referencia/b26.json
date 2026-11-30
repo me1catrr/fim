@@ -1,0 +1,261 @@
+{
+  "metadatos": {
+    "esquema": 2,
+    "generador": "code/julia/referencia/generar_b26.jl",
+    "fecha": "2026-11-29",
+    "estado": "borrador-ia",
+    "fim_jl": "0.1.0",
+    "julia": "1.12.3",
+    "condicion": 475340.61962126946,
+    "huellas": {
+      "code/julia/referencia/generar_b26.jl": "sha256:46490054c26f038eafcea05bd3b034e8c6520d51b426f8ef8f150ec24c504f1d",
+      "code/julia/FIM.jl/analiticas/integracion.jl": "sha256:73a455fb68e4e5f98aaca53227c0dbc32e1911ddbaf5d3ce9a9494e1e39554a7",
+      "code/julia/FIM.jl/analiticas/benchmarks_distribuidas.jl": "sha256:4a1171686ecef30eb16f5cb58f9c3d2cb8380d20077c00caeba50e9277c1fad4",
+      "code/julia/FIM.jl/ejemplos/integracion.jl": "sha256:0e94cc32fddd0cf8041bd3767c5e4fd77133324e4a02b74be280d713eae47414",
+      "code/julia/FIM.jl/ejemplos/benchmarks_distribuidas.jl": "sha256:89368a428661594d84458e5ece953066b060c81676fcf121c45f5330c0ac4e28",
+      "code/julia/FIM.jl/ejemplos/benchmarks_basicos.jl": "sha256:c422852db8a9df9bda9c60f5cfaffc41f73bfa6ae209e470404b5517743b4680",
+      "code/julia/FIM.jl/src/FIM.jl": "sha256:73b37b2e478a98e3f2a0717fc1f04bcd1d23f888dae0efe017780215d906aa80",
+      "code/julia/FIM.jl/src/colector.jl": "sha256:0c7e9a274a6648e1667464144aa2750177b923ec227c8e9964a2240ebf3deab5",
+      "code/julia/FIM.jl/src/elementos.jl": "sha256:821e8ef7a3a001320ab519de9683ae02037bc0ed5b61151f8a98fc8526ce607f",
+      "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:8bc48953e2e6755427b2a5d744b93cf5637681a62de8eb3be870c8488f35580d",
+      "code/julia/FIM.jl/src/integracion.jl": "sha256:fda5dfd05a6813b498cafb8001624fe8b6b1e8ea2da6db3c07171bd39b9bffef",
+      "code/julia/FIM.jl/src/referencia.jl": "sha256:047232640ac9647d8fde617f13bf96c3e18f3458a60b5f06cfe225a37572fdf3",
+      "code/julia/FIM.jl/src/resolucion.jl": "sha256:38ca105e6b766eb5a52ab5143cd23452aa7865e669d4703e9ca30b60ce6c305a",
+      "code/julia/FIM.jl/src/secciones.jl": "sha256:a0e5c8ff32539d4242b183519ae5def37a43c1c051c7de25b1fc4934ab5e3727",
+      "code/julia/FIM.jl/src/sistemas.jl": "sha256:fd9c493af4103f8ba6ed446ca4ac909be3fe3649b7f5daebbd022f280e7e8b84",
+      "code/julia/FIM.jl/src/tensiones.jl": "sha256:79ebfcbaed27eaa568914201da75c46c9b83dc45b40652a9d321e903b2559433",
+      "code/julia/FIM.jl/src/topologia.jl": "sha256:fe3c3c14163c13782f172e02139e32525cbc6cf0a4ecee1b12098661909bec32",
+      "code/julia/FIM.jl/src/verificacion.jl": "sha256:ba98d2d489747318263dd48dfed835ef684fe03e4a714bbacb0a232e9e51be41",
+      "code/julia/FIM.jl/Manifest.toml": "sha256:127c7ca04c3bc4372ba3630a6e974ec95f1c1c930e28a902698e5f7db950af61"
+    },
+    "convenciones": {
+      "unidades": {
+        "documento": "especificación del colector §2: SI coherente (N, m, Pa, kg, s, rad)",
+        "longitud": "m",
+        "masa": "kg",
+        "tiempo": "s",
+        "fuerza": "N",
+        "momento": "N·m",
+        "carga_distribuida": "N/m",
+        "tension": "Pa",
+        "modulo_elastico": "Pa",
+        "deformacion": "adimensional (m/m)",
+        "area": "m²",
+        "inercia": "m⁴",
+        "densidad": "kg/m³",
+        "aceleracion": "m/s²",
+        "angulo": "rad (en el texto y en los interactivos, grados)",
+        "giro": "rad",
+        "energia": "J",
+        "densidad_energia": "J/m³",
+        "rigidez_traslacion": "N/m",
+        "rigidez_giro": "N·m/rad"
+      },
+      "tensiones": {
+        "documento": "planificacion/convenio-signos.md §1",
+        "signo": "tracción positiva",
+        "indices": "σ_ij: componente en la dirección j sobre el plano de normal i; positiva si apunta en el sentido positivo del eje j en la cara de normal exterior positiva",
+        "deformaciones": "ε_ij = (∂u_i/∂x_j + ∂u_j/∂x_i)/2, alargamiento positivo; distorsión ingenieril γ_ij = 2ε_ij (i ≠ j), positiva si el ángulo recto entre las fibras disminuye",
+        "voigt": "[εx, εy, εz, γxy, γxz, γyz] y [σx, σy, σz, τxy, τxz, τyz] (orden de hooke de CALFEM); estados planos [εx, εy, γxy] y [σx, σy, τxy]",
+        "principales": "λ₁ ≥ λ₂ ≥ λ₃; v₃ = v₁ × v₂ (base dextrógira)",
+        "cambio_de_base": "Q con los vectores de la nueva base por filas; A' = Q A Qᵀ",
+        "ejes": "(x, y, z) del punto material, declarados en cada problema; no se mezclan con los sistemas de ADR-012 sin declarar la transformación"
+      },
+      "signos": {
+        "documento": "ADR-010 (planificacion/convenio-signos.md)",
+        "axil": "N > 0 a tracción",
+        "flector": "M > 0 si tracciona la fibra inferior (ȳ < 0)",
+        "cortante": "V > 0 según +ȳ en la cara de normal +x̄",
+        "equilibrio": "dN/dx̄ = −q_x̄; dV/dx̄ = −q_ȳ; dM/dx̄ = −V",
+        "sentido_del_elemento": "el signo de M depende del sentido i→j: al invertirlo, M cambia de signo y N y V se conservan; los diagramas de M se dibujan del lado traccionado y los brazos se orientan alejándose del eje de seguimiento (ADR-012 §4)",
+        "acciones_nodales": "fuerzas y desplazamientos positivos según los ejes del sistema en que se expresan (X₂D, Y₂D en globales; x̄, ȳ en locales), en ambos extremos; giros y momentos antihorarios positivos (alrededor de +x físico)",
+        "calfem": "coincide con CALFEM en N, V y M (sin conversión)"
+      },
+      "sistemas": {
+        "documento": "ADR-012",
+        "global_fisico": "triedro dextrógiro; x: eje de seguimiento; y: vertical hacia arriba; z: hacia la izquierda en la sección; gravedad (0, −g, 0)",
+        "computacional_2d": "X₂D = −z, Y₂D = y; φ = θ_x, antihorario positivo; u_X = −u_z, u_Y = u_y; gravedad (0, −g)",
+        "local_barra": "x̄ de i a j; ȳ = x̄ girado +90° en el plano X₂D–Y₂D",
+        "gdl": "barra articulada: (u_X, u_Y) por nodo; viga-pórtico: (u_X, u_Y, φ) por nodo; numeración nodo a nodo, base 1"
+      }
+    }
+  },
+  "benchmark": "B-26",
+  "titulo": "Barra de sección variable A(x) = A₀(1 − c x/L) (B-26)",
+  "catalogo": "planificacion/benchmarks.md",
+  "aviso": "Datos sintéticos de prueba (clase SIN, ADR-007); no son datos del colector.",
+  "clases_de_dato": {
+    "datos": "SIN",
+    "analitica": "NUM",
+    "matricial": "NUM"
+  },
+  "hipotesis": ["pequeños desplazamientos", "material elástico lineal", "Euler–Bernoulli (vigas)", "sección variable continua según la ley indicada", "datos sintéticos (SIN)"],
+  "modelo": {
+    "geometria": "barra en el eje X₂D, empotrada en x = 0, carga P de tracción en x = L",
+    "elementos": "n_el elementos lineales iguales (mallas [2, 4, 8, 16, 32, 64])",
+    "variantes": {
+      "integrada": "rigidez_local_barra2d_integrada con 1 punto de Gauss (exacta: B constante, A lineal)",
+      "prismatica": "rigidez_local_barra2d con A en el centro del elemento (coincide con la integrada)",
+      "extremo": "rigidez_local_barra2d con A en el nudo inicial (pendiente 1)"
+    }
+  },
+  "datos": {
+    "L": 2.0,
+    "E": 2.1e11,
+    "A0": 0.004,
+    "c": 0.5,
+    "P": 1000.0
+  },
+  "unidades": {
+    "L": "m",
+    "E": "Pa",
+    "A0": "m²",
+    "c": "adimensional",
+    "P": "N",
+    "h": "m",
+    "u_L": "m",
+    "u_h": "m",
+    "error": "m",
+    "U": "J",
+    "U_h": "J"
+  },
+  "analitica": {
+    "u_L": 3.300700859809263e-6,
+    "U": 0.0016503504299046315
+  },
+  "matricial": {
+    "integrada": {
+      "n_el": [2, 4, 8, 16, 32, 64],
+      "h": [1.0, 0.5, 0.25, 0.125, 0.0625, 0.03125],
+      "u_h": [3.2653061224489794e-6, 3.2915232915232924e-6, 3.298383590681926e-6, 3.300120068242732e-6, 3.300555569036e-6, 3.3006645312990295e-6],
+      "error": [3.539473736028375e-8, 9.177568285970816e-9, 2.3172691273372455e-9, 5.807915665311376e-10, 1.4529077326312612e-10, 3.6328510233655153e-11],
+      "U_h": [0.0016326530612244896, 0.0016457616457616461, 0.001649191795340963, 0.001650060034121366, 0.001650277784518, 0.0016503322656495148],
+      "kappa": [4.641704769261381, 19.530055012503425, 79.17907728968609, 317.79974817797665, 1272.2886135718916, 5090.245622787225],
+      "rama_asintotica": [8, 16, 32, 64],
+      "pendiente": 1.9984616197946974,
+      "residuo_ajuste": 0.0006162595233248743,
+      "no_comparar_valor": ["pendiente", "residuo_ajuste"],
+      "nota_no_comparar_valor": "pendiente y residuo_ajuste se recalculan a partir de los errores guardados (rama_asintotica); comprobar_referencias no los compara en valor y los vigila un test"
+    },
+    "prismatica": {
+      "n_el": [2, 4, 8, 16, 32, 64],
+      "h": [1.0, 0.5, 0.25, 0.125, 0.0625, 0.03125],
+      "u_h": [3.2653061224489794e-6, 3.2915232915232924e-6, 3.298383590681926e-6, 3.300120068242732e-6, 3.300555569036e-6, 3.3006645312990295e-6],
+      "error": [3.539473736028375e-8, 9.177568285970816e-9, 2.3172691273372455e-9, 5.807915665311376e-10, 1.4529077326312612e-10, 3.6328510233655153e-11],
+      "U_h": [0.0016326530612244896, 0.0016457616457616461, 0.001649191795340963, 0.001650060034121366, 0.001650277784518, 0.0016503322656495148],
+      "kappa": [4.641704769261381, 19.530055012503425, 79.17907728968609, 317.79974817797665, 1272.2886135718916, 5090.245622787225],
+      "rama_asintotica": [8, 16, 32, 64],
+      "pendiente": 1.9984616197946974,
+      "residuo_ajuste": 0.0006162595233248743,
+      "no_comparar_valor": ["pendiente", "residuo_ajuste"],
+      "nota_no_comparar_valor": "pendiente y residuo_ajuste se recalculan a partir de los errores guardados (rama_asintotica); comprobar_referencias no los compara en valor y los vigila un test"
+    },
+    "extremo": {
+      "n_el": [2, 4, 8, 16, 32, 64],
+      "h": [1.0, 0.5, 0.25, 0.125, 0.0625, 0.03125],
+      "u_h": [2.7777777777777775e-6, 3.0215419501133785e-6, 3.1565326208183333e-6, 3.2274581057501133e-6, 3.263789086996433e-6, 3.282172328016279e-6],
+      "error": [5.229230820314857e-7, 2.791589096958847e-7, 1.4416823899092988e-7, 7.324275405914987e-8, 3.691177281283013e-8, 1.852853179298437e-8],
+      "U_h": [0.0013888888888888887, 0.0015107709750566893, 0.0015782663104091667, 0.0016137290528750567, 0.0016318945434982165, 0.0016410861640081395],
+      "kappa": [4.791287847477919, 19.919608787778763, 80.01898824345352, 319.52637703691823, 1275.7816368574622, 5097.267853937424],
+      "rama_asintotica": [8, 16, 32, 64],
+      "pendiente": 0.986840369560542,
+      "residuo_ajuste": 0.0030386665164843793,
+      "no_comparar_valor": ["pendiente", "residuo_ajuste"],
+      "nota_no_comparar_valor": "pendiente y residuo_ajuste se recalculan a partir de los errores guardados (rama_asintotica); comprobar_referencias no los compara en valor y los vigila un test"
+    }
+  },
+  "tolerancias": {
+    "criterio": "|a − b| ≤ atol + rtol·|b| (b: referencia analítica)",
+    "condicion": 5097.267853937424,
+    "rtol": 1.1329310498492226e-11,
+    "atol_desplazamiento": 2.697454880593387e-17,
+    "pendiente": "± 0,1 (contrato N4 §5)",
+    "amplificacion_errores": 93.25400062193886,
+    "justificacion": "rtol = 10·κ·eps + 50·eps (rtol_resolucion), con κ el número de condición de la rigidez reducida escalada; atol = rtol × magnitud característica"
+  },
+  "reproducibilidad": {
+    "condicion_declarada": 475340.61962126946,
+    "nota": "metadatos.condicion fija solo la tolerancia de reproducibilidad del JSON (rtol = 100·κ·eps en scripts/comprobar_referencias.jl)"
+  },
+  "comprobaciones": [
+    {
+      "nombre": "pendiente de convergencia: u(L) con integración exacta (1 punto) ∝ h² (rama asintótica n ≥ 8)",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "error de la malla más fina por encima del suelo de redondeo: u(L) con integración exacta (1 punto) ∝ h² (rama asintótica n ≥ 8)",
+      "categoria": "residuo",
+      "cumple": true
+    },
+    {
+      "nombre": "pendiente de convergencia: u(L) con A en el extremo del elemento ∝ h (rama asintótica n ≥ 8)",
+      "categoria": "verificacion_independiente",
+      "cumple": true
+    },
+    {
+      "nombre": "error de la malla más fina por encima del suelo de redondeo: u(L) con A en el extremo del elemento ∝ h (rama asintótica n ≥ 8)",
+      "categoria": "residuo",
+      "cumple": true
+    },
+    {
+      "nombre": "reacción en el empotramiento = −P (estática; malla más fina)",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "K simétrica bit a bit",
+      "categoria": "rigidez",
+      "cumple": true
+    },
+    {
+      "nombre": "K reducida de rango completo",
+      "categoria": "rigidez",
+      "cumple": true
+    },
+    {
+      "nombre": "desplazamientos prescritos exactamente nulos",
+      "categoria": "contorno",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de fuerzas X (= Σ(Ku)_X)",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de fuerzas Y (= Σ(Ku)_Y)",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "suma de momentos en el origen",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "Clapeyron: ½uᵀKu = ½fᵀu",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "integración exacta = elementos prismáticos con A en el centro (n_gauss = 1)",
+      "categoria": "consistencia_interna",
+      "cumple": true
+    },
+    {
+      "nombre": "u_h(L) ≤ u(L) con integración exacta (el MEF es más rígido)",
+      "categoria": "signos",
+      "cumple": true
+    }
+  ],
+  "resumen_comprobaciones": {
+    "verificacion_independiente": 2,
+    "residuo": 2,
+    "consistencia_interna": 6,
+    "rigidez": 2,
+    "contorno": 1,
+    "signos": 1
+  },
+  "contrato": "planificacion/contrato-n4.md (autorizado el 2026-11-29)"
+}

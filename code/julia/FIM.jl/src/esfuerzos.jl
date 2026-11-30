@@ -26,6 +26,8 @@ qx (L/2 − x̄), que es exacta.
 Correspondencia con CALFEM: `bar2s(ex, ey, [E A], ed)` (ADR-011).
 """
 function esfuerzos_barra2d(ex, ey, ue; E, A, qx = 0.0, n::Union{Nothing,Integer} = nothing)
+    (qx isa Real) ||
+        throw(ArgumentError("con una carga axial que es función de x̄ solo se dan desplazamientos nodales (contrato N4 §7): esta función solo suma la solución particular de la carga uniforme. El axil en los extremos sale de las acciones de extremo (acciones nodales locales) S̄ = K̄ū − f̄: N(0) = −S̄₁, N(L) = S̄₃ (ADR-010). No omita la carga: N saldría erróneo"))
     length(ue) == 4 || throw(DimensionMismatch("ue debe tener 4 componentes (u_Xi, u_Yi, u_Xj, u_Yj)"))
     isfinite(qx) || throw(ArgumentError("qx debe ser finita"))
     L, _, _ = geometria_barra2d(ex, ey)
@@ -85,6 +87,8 @@ cambia (ADR-012 §4).
 Correspondencia con CALFEM: `beam2s(ex, ey, [E A I], ed, eq, n)` (ADR-011).
 """
 function esfuerzos_viga2d(ex, ey, ue; E, A, I, n::Integer = 2, qx = 0.0, qy = 0.0)
+    (qx isa Real && qy isa Real) ||
+        throw(ArgumentError("con cargas repartidas que son función de x̄ solo se dan desplazamientos nodales (contrato N4 §7): esta función solo suma la solución particular de la carga uniforme. Los esfuerzos en los extremos salen de las acciones de extremo (acciones nodales locales) S̄ = K̄ū − f̄ (ADR-010): N(0) = −S̄₁, V(0) = −S̄₂, M(0) = −S̄₃; N(L) = S̄₄, V(L) = S̄₅, M(L) = S̄₆. No omita la carga: M y V saldrían erróneos incluso en los nudos"))
     length(ue) == 6 || throw(DimensionMismatch("ue debe tener 6 componentes (u_Xi, u_Yi, φ_i, u_Xj, u_Yj, φ_j)"))
     n >= 2 || throw(ArgumentError("n debe ser al menos 2"))
     (isfinite(qx) && isfinite(qy)) || throw(ArgumentError("qx y qy deben ser finitas"))

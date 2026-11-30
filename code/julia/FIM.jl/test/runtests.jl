@@ -21,4 +21,5 @@ using Test
     include("test_benchmarks_porticos.jl")
     include("test_referencias_calfem.jl")
     include("test_colector.jl")
+    include("test_integracion.jl")
 end

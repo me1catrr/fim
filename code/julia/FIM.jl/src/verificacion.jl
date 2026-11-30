@@ -68,3 +68,26 @@ function rtol_resolucion(condicion::Real; operaciones::Integer = 50)
         throw(ArgumentError("condicion debe ser finita y ≥ 1 (recibida: $condicion)"))
     return 10 * condicion * eps(Float64) + operaciones * eps(Float64)
 end
+
+"""
+    pendiente_convergencia(h, e) -> (pendiente, residuo)
+
+Pendiente p del ajuste por mínimos cuadrados de log e = a + p·log h (orden
+de convergencia observado) y residuo del ajuste (raíz cuadrática media de
+los residuos en log, adimensional). Se aplica a los refinamientos de la
+rama asintótica que elija quien llama: la función no los selecciona. Exige
+al menos 3 puntos, h y e positivos y finitos, y h no todos iguales.
+"""
+function pendiente_convergencia(h, e)
+    length(h) == length(e) || throw(DimensionMismatch("h y e deben tener la misma longitud"))
+    length(h) >= 3 || throw(ArgumentError("se necesitan al menos 3 refinamientos (recibidos: $(length(h)))"))
+    all(x -> isfinite(x) && x > 0, h) && all(x -> isfinite(x) && x > 0, e) ||
+        throw(ArgumentError("h y e deben ser positivos y finitos (un error nulo no tiene logaritmo)"))
+    x = log.(Float64.(h)); y = log.(Float64.(e))
+    xm, ym = sum(x) / length(x), sum(y) / length(y)
+    sxx = sum((x .- xm) .^ 2)
+    sxx > 0 || throw(ArgumentError("los h deben ser distintos"))
+    p = sum((x .- xm) .* (y .- ym)) / sxx
+    r = y .- (ym .+ p .* (x .- xm))
+    return (p, sqrt(sum(r .^ 2) / length(r)))
+end
