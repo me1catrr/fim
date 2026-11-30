@@ -31,5 +31,23 @@
 | `extraer_desplazamientos` | `extract_ed` (`extract_eldisp` en Python) | Desplazamientos elementales |
 | `matriz_constitutiva` | `hooke` | Matriz constitutiva |
 
+**Funciones de N4** (integración numérica y convergencia, #46,
+2026-11-30). No tienen equivalente directo en las funciones de CALFEM que
+usa FIM: `bar2e` y `beam2e` dan expresiones cerradas.
+
+| `FIM.jl` | CALFEM | Función |
+|:--|:--|:--|
+| `puntos_gauss_legendre` | — | Puntos y pesos de Gauss–Legendre, n = 1–5, en forma cerrada |
+| `integrar_gauss` | — | Integración de funciones escalares o matriciales en [a, b] |
+| `funciones_forma_barra`, `derivadas_forma_barra` | — | Funciones de forma lineales de barra y sus derivadas, en x̄ |
+| `funciones_forma_hermite`, `curvatura_forma_hermite` | — | Funciones de forma de Hermite de viga y sus curvaturas, en x̄ |
+| `rigidez_local_barra2d_integrada`, `rigidez_local_viga2d_integrada` | — | Rigidez local integrada; A e I pueden ser funciones de x̄ |
+| `energia_deformacion` | — | ½ uᵀ K u |
+| `pendiente_convergencia` | — | Pendiente log–log del error frente a h y residuo del ajuste |
+
+Las cargas repartidas que son función de x̄ se integran en las
+`cargas_nodales_equivalentes_*` existentes (argumento `n_gauss`); con cargas
+constantes, el resultado es igual bit a bit que el de N2.
+
 Tabla completa y diferencias de API (topología, numeración, ensamblaje en el
 sitio): [estudio de CALFEM](../estudio-calfem-y-referencias.md), §4.

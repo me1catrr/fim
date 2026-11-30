@@ -4,14 +4,16 @@ Especificación de los casos de verificación que deberán superar el núcleo
 Julia mínimo (Fase 2), `FIM.jl` (Fase 3) y los módulos JavaScript de los
 interactivos.
 
-**Estado de implementación** (actualizado el 2026-11-28; el detalle de cada
+**Estado de implementación** (actualizado el 2026-11-30; el detalle de cada
 caso está en `code/julia/FIM.jl/` y en `data/referencia/`):
 
 | Estado | Benchmarks |
 |:--|:--|
 | Implementado en `main`, con solución analítica independiente | B-01 y B-02 (N1b), B-03, B-04, B-06 y B-08 (N2a), B-05 y B-09 a B-12 (N2b), B-13 (N1), B-14 y B-21 a B-23 (N2c). B-18 queda cubierto en la práctica por B-09–B-12 con n = 1, 2 y 4 |
-| Contraste externo preliminar (datos de CALFEM 3.6.16 en `data/externos/calfem/`, 44/44 coincidencias) | B-07 y B-24: tests definitivos de Núcleo en N2d (#34, en revisión) |
-| Especificado, sin implementar | B-15 a B-17, B-19 y B-20; B-26 y B-27 (N4, autorizado el 2026-11-29) |
+| Implementado en `main`, con contraste externo (datos de CALFEM 3.6.16 en `data/externos/calfem/`) | B-07 y B-24 (N2d, #34) |
+| Implementado en `main` (N3, #36) | B-25 (g = 9,81 m/s², HIP) |
+| Implementado en `main` (N4, #46) | B-17, B-26 y B-27. B-27 es sintético y su uso en E05 sigue pendiente de D2. En B-27 la pendiente se ajusta con n_el = 8 a 16: con n_el = 32 el error relativo (≈ 8·10⁻⁸) cae bajo el suelo de redondeo del contrato (10³·rtol_resolucion(κ), κ ≈ 1,7·10⁶) |
+| Especificado, sin implementar | B-15, B-16, B-19 y B-20 |
 
 **Alcance de B-07 y B-24 (N2d):** se contrastan desplazamientos, reacciones
 y esfuerzos N, V y M en los extremos y puntos de `beam2s`. **No** se
