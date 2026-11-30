@@ -28,6 +28,8 @@ include("resolucion.jl")
 include("esfuerzos.jl")
 include("verificacion.jl")
 include("sistemas.jl")
+include("secciones.jl")
+include("colector.jl")
 
 # Referencias JSON (ADR-002)
 export escribir_referencia, leer_referencia, diferencias_referencia, CONVENCIONES
@@ -35,7 +37,8 @@ export escribir_referencia, leer_referencia, diferencias_referencia, CONVENCIONE
 export geometria_barra2d, transformacion_barra2d, transformacion_viga2d,
        rigidez_local_barra2d, rigidez_local_viga2d, rigidez_barra2d, rigidez_viga2d,
        rigidez_muelle, fuerza_muelle,
-       cargas_nodales_equivalentes_barra2d, cargas_nodales_equivalentes_viga2d
+       cargas_nodales_equivalentes_barra2d, cargas_nodales_equivalentes_viga2d,
+       gravedad_local
 # Topología, ensamblaje y extracción
 export numerar_gdl, gdl_elemento, coordenadas_elemento, ensamblar!, extraer_desplazamientos
 # Resolución
@@ -46,6 +49,9 @@ export esfuerzos_barra2d, esfuerzos_viga2d
 export concuerda, cota_residuo, rtol_resolucion
 # Sistemas de referencia (ADR-012)
 export coordenadas_2d, coordenadas_fisicas, desplazamientos_2d, desplazamientos_fisicos
+# Secciones, masas y geometría del colector (N3; especificación §3–§5)
+export CLASES_DATO, propiedades_seccion, centroide_geometrico, centro_gravedad, par_gravitatorio,
+       longitud_arco_parabola, geometria_colector
 
 # Tensiones, deformaciones y constitutivas (F01, N1b; ADR-011)
 export es_tensor_simetrico, vector_unitario, vector_tension, componentes_plano,
