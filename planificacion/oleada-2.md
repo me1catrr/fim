@@ -105,12 +105,45 @@ normas comunes, la propiedad de ficheros y las directivas de la oleada 1
 
 Nunca hay más de un capítulo esperando la revisión científica del profesor.
 
-## 6. Tablero
+## 6. Tablero (actualizado el 2026-11-30)
 
 | Línea | Rama | Estado | Siguiente acción |
 |:--|:--|:--|:--|
-| F04 | `feat/f04-rigidez` | Sesión lanzada | Capítulo y laboratorio |
-| F03 | `feat/f03-flexibilidad` | Sesión lanzada | Capítulo y laboratorio |
-| F02 | `feat/f02-energia` | Sesión lanzada | Teoría y métodos; E02 en forma simbólica hasta N3 |
-| F05 | `prep/f05-guion` | Sesión lanzada (preparación) | Guion y dependencias |
-| Núcleo | `feat/nucleo-fimjl-n2c` | N2c en el #18 | N2d y después N3 |
+| F04 | `feat/f04-rigidez` | En `main` (#35) y en Pages, `borrador-ia` | H13 (coordenadas de la deformada desde el JSON); decisión del profesor sobre los 45 min de docencia |
+| F03 | `feat/f03-flexibilidad` | En `main` (#31), `borrador-ia` | Revisión docente |
+| F02 | `feat/f02-energia` | En `main` (#32), `borrador-ia` | Revisión docente; ficha H-xx de Timoshenko pendiente de verificar sus DOI |
+| F05 | `prep/f05-guion` | Preparación en el #30 (borrador) | Retirar `chapters/f05-proyecto/contrato-n4.md`; el desarrollo completo no está autorizado |
+| Núcleo | `feat/nucleo-fimjl-n4` | N2d (#34), N3 (#36) y N4 (#46) en `main` | Ninguna autorizada; B-27 en E05 pendiente de D2; k_φ (especificación §11.6) |
+| Visual | `visual/cobertura-figuras` | #40 abierto; espera al #45 | Tras fusionar el #45, añadir la detección a 375 px (respaldo en `visual/deteccion-movil`, sin PR) |
+| Coordinación | `coord/criterio-ia`, `coord/css-movil` | #44 y #45 abiertos, pendientes de aprobación | Fusionar el #45 antes de que el #40 añada su detección |
+
+## 7. Relevo: trabajar desde otro equipo
+
+Todo el trabajo está en GitHub: `main`, las ramas de los PR abiertos y la
+rama de respaldo `visual/deteccion-movil`. Los informes de las revisiones
+científicas están como comentarios en cada PR.
+
+**No está en GitHub, por diseño:**
+
+- `privado/` (guías docentes y fotografías FOT-xx) y sus derivados en
+  `assets/fotos-privadas/`. Sin ellos el libro se construye igual y muestra
+  la alternativa textual de cada foto. No se suben a ningún repositorio ni
+  servicio externo (véase `AGENTS.md`, «Privacidad»).
+- `.claude/launch.json` (servidores de vista previa locales).
+- Las sesiones de Claude Code, sus worktrees y su memoria local. En otro
+  equipo se abre una sesión nueva desde la raíz del repositorio: lee
+  `AGENTS.md` y `CLAUDE.md`, y el estado está en este documento. Los
+  subagentes `revisor-cientifico` y `verificador-tecnico` sí están
+  versionados en `.claude/agents/`.
+
+**Puesta en marcha:** clonar y comprobar con los comandos de «Requisitos» y
+«Desarrollo local» del `README.md`. Julia instala el entorno de `FIM.jl`
+desde su `Manifest.toml` versionado (solo biblioteca estándar).
+
+**Decisiones pendientes del profesor:**
+
+- fusionar el #44 (reparto IA–estudiante), el #45 (CSS móvil) y el #40
+  (revisión de las páginas interactivas en el navegador);
+- los 45 min de docencia de F04;
+- D2 (B-27 en E05) y el valor de k_φ;
+- cada publicación nueva en Pages requiere autorización expresa.
