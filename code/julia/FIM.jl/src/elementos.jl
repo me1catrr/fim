@@ -334,3 +334,36 @@ function cargas_nodales_equivalentes_viga2d(ex, ey; qx = 0.0, qy = 0.0, n_gauss:
     fl = [fa[1], ft[1], ft[2], fa[2], ft[3], ft[4]]
     return transpose(transformacion_viga2d(ex, ey)) * fl
 end
+
+"""
+    gravedad_local(ex, ey; q) -> (qx, qy)
+
+Componentes en **ejes locales** (x̄, ȳ) de una carga vertical uniforme
+dirigida hacia abajo, de valor `q` ≥ 0 [N/m] por unidad de longitud del
+elemento (por ejemplo, el peso propio q = ρ g A). En el sistema
+computacional 2D la carga es (0, −q), porque la gravedad física
+(0, −g, 0) es (0, −g) en 2D (ADR-012). Con β el ángulo de x̄ respecto de
+X₂D (de i a j):
+
+    qx = −q sen β,   qy = −q cos β
+
+(proyecciones de (0, −q) sobre x̄ = (cos β, sen β) e ȳ = (−sen β, cos β)).
+
+Comprobaciones inmediatas: en un elemento horizontal de i a j, (0, −q); en
+un brazo ascendente (sen β > 0) el peso tiene componente axial hacia i
+(qx < 0); en uno descendente, hacia j; en una barra vertical ascendente,
+(−q, 0), solo axil.
+
+Su resultado se pasa como `qx`, `qy` a
+[`cargas_nodales_equivalentes_viga2d`](@ref) y a
+[`esfuerzos_viga2d`](@ref) (o `qx` a las funciones de barra articulada).
+Si la carga está dada por unidad de longitud **proyectada en horizontal**
+(nieve, por ejemplo), multiplíquese antes por |cos β|: esta función no lo
+hace.
+"""
+function gravedad_local(ex, ey; q)
+    _, c, s = geometria_barra2d(ex, ey)
+    w = Float64(q)
+    (isfinite(w) && w >= 0) || throw(ArgumentError("q debe ser un número real finito y no negativo (recibido: $q)"))
+    return (-w * s, -w * c)
+end

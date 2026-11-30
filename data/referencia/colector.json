@@ -1,0 +1,405 @@
+{
+  "metadatos": {
+    "esquema": 2,
+    "generador": "code/julia/referencia/generar_colector.jl",
+    "fecha": "2026-11-29",
+    "estado": "borrador-ia",
+    "fim_jl": "0.1.0",
+    "julia": "1.12.3",
+    "condicion": 1000.0,
+    "huellas": {
+      "code/julia/referencia/generar_colector.jl": "sha256:e68fabf1679f0079a535f46d226a4404e9f7c3c6baf0442ce085113df462d3dd",
+      "code/julia/FIM.jl/src/FIM.jl": "sha256:73b37b2e478a98e3f2a0717fc1f04bcd1d23f888dae0efe017780215d906aa80",
+      "code/julia/FIM.jl/src/colector.jl": "sha256:0c7e9a274a6648e1667464144aa2750177b923ec227c8e9964a2240ebf3deab5",
+      "code/julia/FIM.jl/src/elementos.jl": "sha256:821e8ef7a3a001320ab519de9683ae02037bc0ed5b61151f8a98fc8526ce607f",
+      "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:8bc48953e2e6755427b2a5d744b93cf5637681a62de8eb3be870c8488f35580d",
+      "code/julia/FIM.jl/src/integracion.jl": "sha256:fda5dfd05a6813b498cafb8001624fe8b6b1e8ea2da6db3c07171bd39b9bffef",
+      "code/julia/FIM.jl/src/referencia.jl": "sha256:047232640ac9647d8fde617f13bf96c3e18f3458a60b5f06cfe225a37572fdf3",
+      "code/julia/FIM.jl/src/resolucion.jl": "sha256:38ca105e6b766eb5a52ab5143cd23452aa7865e669d4703e9ca30b60ce6c305a",
+      "code/julia/FIM.jl/src/secciones.jl": "sha256:a0e5c8ff32539d4242b183519ae5def37a43c1c051c7de25b1fc4934ab5e3727",
+      "code/julia/FIM.jl/src/sistemas.jl": "sha256:fd9c493af4103f8ba6ed446ca4ac909be3fe3649b7f5daebbd022f280e7e8b84",
+      "code/julia/FIM.jl/src/tensiones.jl": "sha256:79ebfcbaed27eaa568914201da75c46c9b83dc45b40652a9d321e903b2559433",
+      "code/julia/FIM.jl/src/topologia.jl": "sha256:fe3c3c14163c13782f172e02139e32525cbc6cf0a4ecee1b12098661909bec32",
+      "code/julia/FIM.jl/src/verificacion.jl": "sha256:ba98d2d489747318263dd48dfed835ef684fe03e4a714bbacb0a232e9e51be41",
+      "code/julia/FIM.jl/Manifest.toml": "sha256:127c7ca04c3bc4372ba3630a6e974ec95f1c1c930e28a902698e5f7db950af61"
+    },
+    "convenciones": {
+      "unidades": {
+        "documento": "especificación del colector §2: SI coherente (N, m, Pa, kg, s, rad)",
+        "longitud": "m",
+        "masa": "kg",
+        "tiempo": "s",
+        "fuerza": "N",
+        "momento": "N·m",
+        "carga_distribuida": "N/m",
+        "tension": "Pa",
+        "modulo_elastico": "Pa",
+        "deformacion": "adimensional (m/m)",
+        "area": "m²",
+        "inercia": "m⁴",
+        "densidad": "kg/m³",
+        "aceleracion": "m/s²",
+        "angulo": "rad (en el texto y en los interactivos, grados)",
+        "giro": "rad",
+        "energia": "J",
+        "densidad_energia": "J/m³",
+        "rigidez_traslacion": "N/m",
+        "rigidez_giro": "N·m/rad"
+      },
+      "tensiones": {
+        "documento": "planificacion/convenio-signos.md §1",
+        "signo": "tracción positiva",
+        "indices": "σ_ij: componente en la dirección j sobre el plano de normal i; positiva si apunta en el sentido positivo del eje j en la cara de normal exterior positiva",
+        "deformaciones": "ε_ij = (∂u_i/∂x_j + ∂u_j/∂x_i)/2, alargamiento positivo; distorsión ingenieril γ_ij = 2ε_ij (i ≠ j), positiva si el ángulo recto entre las fibras disminuye",
+        "voigt": "[εx, εy, εz, γxy, γxz, γyz] y [σx, σy, σz, τxy, τxz, τyz] (orden de hooke de CALFEM); estados planos [εx, εy, γxy] y [σx, σy, τxy]",
+        "principales": "λ₁ ≥ λ₂ ≥ λ₃; v₃ = v₁ × v₂ (base dextrógira)",
+        "cambio_de_base": "Q con los vectores de la nueva base por filas; A' = Q A Qᵀ",
+        "ejes": "(x, y, z) del punto material, declarados en cada problema; no se mezclan con los sistemas de ADR-012 sin declarar la transformación"
+      },
+      "signos": {
+        "documento": "ADR-010 (planificacion/convenio-signos.md)",
+        "axil": "N > 0 a tracción",
+        "flector": "M > 0 si tracciona la fibra inferior (ȳ < 0)",
+        "cortante": "V > 0 según +ȳ en la cara de normal +x̄",
+        "equilibrio": "dN/dx̄ = −q_x̄; dV/dx̄ = −q_ȳ; dM/dx̄ = −V",
+        "sentido_del_elemento": "el signo de M depende del sentido i→j: al invertirlo, M cambia de signo y N y V se conservan; los diagramas de M se dibujan del lado traccionado y los brazos se orientan alejándose del eje de seguimiento (ADR-012 §4)",
+        "acciones_nodales": "fuerzas y desplazamientos positivos según los ejes del sistema en que se expresan (X₂D, Y₂D en globales; x̄, ȳ en locales), en ambos extremos; giros y momentos antihorarios positivos (alrededor de +x físico)",
+        "calfem": "coincide con CALFEM en N, V y M (sin conversión)"
+      },
+      "sistemas": {
+        "documento": "ADR-012",
+        "global_fisico": "triedro dextrógiro; x: eje de seguimiento; y: vertical hacia arriba; z: hacia la izquierda en la sección; gravedad (0, −g, 0)",
+        "computacional_2d": "X₂D = −z, Y₂D = y; φ = θ_x, antihorario positivo; u_X = −u_z, u_Y = u_y; gravedad (0, −g)",
+        "local_barra": "x̄ de i a j; ȳ = x̄ girado +90° en el plano X₂D–Y₂D",
+        "gdl": "barra articulada: (u_X, u_Y) por nodo; viga-pórtico: (u_X, u_Y, φ) por nodo; numeración nodo a nodo, base 1"
+      }
+    }
+  },
+  "titulo": "Geometría de la costilla transversal del colector docente (e_g = −0,30 m)",
+  "aviso": "Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles. Ningún valor se atribuye a La Africana.",
+  "clase_documento": "HIP: la más débil de sus entradas (e_g, n_e, posición de los apoyos, topología y nudo central son hipótesis docentes; W y f son DOC-OP y los resultados, NUM)",
+  "clases": {
+    "W": "DOC-OP",
+    "f": "DOC-OP",
+    "phi_r": "DOC-OP (derivada de W y f)",
+    "h_p": "DOC-OP (derivada de W y f)",
+    "e_g": "HIP: valor base −0,30 m aprobado por el profesor (especificación §3.2; PR #47). El radio del tubo de torsión usado para justificarlo (0,20 m, SIN) no interviene en este JSON",
+    "n_e": "HIP",
+    "posicion_apoyos": "HIP",
+    "theta": "HIP",
+    "topologia": "HIP",
+    "nudo_central": "HIP (nudo rígido en el eje del tubo de torsión)",
+    "cargas_espejos": "HIP (modelo concentrado en los apoyos)",
+    "resultados": "NUM (geometria_colector, FIM.jl)"
+  },
+  "parametros": {
+    "W": 5.76,
+    "f": 1.71,
+    "phi_r": 1.3997857394384874,
+    "h_p": 1.2126315789473683,
+    "e_g": -0.3,
+    "theta": 0.0,
+    "n_e": [1, 2, 3, 4]
+  },
+  "hipotesis": ["ejes propios (ξ, η) con origen en el vértice; eje de seguimiento en (0, e_g), detrás del vértice", "apoyos de espejo en los centros de franja, ξ_k = (k − ½)·W/(2n_e), sobre la parábola", "nudo central rígido en el eje del tubo de torsión", "cargas de espejos concentradas en los apoyos: P_k = m_e g b_k s_c (m_e SIN, s_c HIP); con n_e pequeño, Δη_G no es despreciable", "θ = 0 (apertura al cénit); para otro θ, r(θ) = R(θ)·(p − (0, e_g))"],
+  "convenios": {
+    "sistema_2d": "X₂D = −z, Y₂D = y (ADR-012); físicos (y, z) = (Y, −X)",
+    "numeracion": "nudo 1: eje; 2 … n_e + 1: apoyos con ξ > 0 (de dentro afuera); n_e + 2 … 2n_e + 1: con ξ < 0",
+    "conectividad": "base 1, sin columna de número de elemento; cada elemento va del nudo más cercano al eje al más alejado",
+    "alfa": "inclinación del brazo radial sobre la horizontal con θ = 0"
+  },
+  "unidades": {
+    "W": "m",
+    "f": "m",
+    "phi_r": "rad",
+    "h_p": "m",
+    "e_g": "m",
+    "theta": "rad",
+    "nudos_propios": "m (ξ, η)",
+    "nudos_2d": "m (X₂D, Y₂D)",
+    "nudos_fisicos": "m (y, z)",
+    "arco_tributario": "m",
+    "centroides_franja": "m (ξ̄, η̄)",
+    "delta_eta_franja": "m",
+    "delta_eta_G_espejos": "m",
+    "L": "m",
+    "alfa": "rad",
+    "foco_2d": "m"
+  },
+  "casos": [
+    {
+      "n_e": 1,
+      "nudos_propios": [
+        [0.0, -0.3],
+        [1.44, 0.30315789473684207],
+        [-1.44, 0.30315789473684207]
+      ],
+      "nudos_2d": [
+        [0.0, 0.0],
+        [1.44, 0.6031578947368421],
+        [-1.44, 0.6031578947368421]
+      ],
+      "nudos_fisicos": [
+        [0.0, 0.0],
+        [0.6031578947368421, -1.44],
+        [0.6031578947368421, 1.44]
+      ],
+      "topologia_radial": [
+        [1, 2],
+        [1, 3]
+      ],
+      "topologia_cadena": [
+        [1, 2],
+        [1, 3]
+      ],
+      "arco_tributario": [0.0, 3.19108124966421, 3.19108124966421],
+      "centroides_franja": [
+        [1.508203367133339, 0.43460008497141284],
+        [-1.508203367133339, 0.43460008497141284]
+      ],
+      "delta_eta_franja": [0.13144219023457077, 0.13144219023457077],
+      "delta_eta_G_espejos": 0.13144219023457077,
+      "brazos_radiales": {
+        "L": [1.5612172962093969, 1.5612172962093969],
+        "alfa": [0.3966582406046059, 0.3966582406046059]
+      },
+      "foco_2d": [0.0, 2.01]
+    },
+    {
+      "n_e": 2,
+      "nudos_propios": [
+        [0.0, -0.3],
+        [0.72, 0.07578947368421052],
+        [2.16, 0.6821052631578948],
+        [-0.72, 0.07578947368421052],
+        [-2.16, 0.6821052631578948]
+      ],
+      "nudos_2d": [
+        [0.0, 0.0],
+        [0.72, 0.3757894736842105],
+        [2.16, 0.9821052631578948],
+        [-0.72, 0.3757894736842105],
+        [-2.16, 0.9821052631578948]
+      ],
+      "nudos_fisicos": [
+        [0.0, 0.0],
+        [0.3757894736842105, -0.72],
+        [0.9821052631578948, -2.16],
+        [0.3757894736842105, 0.72],
+        [0.9821052631578948, 2.16]
+      ],
+      "topologia_radial": [
+        [1, 2],
+        [1, 3],
+        [1, 4],
+        [1, 5]
+      ],
+      "topologia_cadena": [
+        [1, 2],
+        [2, 3],
+        [1, 4],
+        [4, 5]
+      ],
+      "arco_tributario": [0.0, 1.481483024468065, 1.7095982251961448, 1.481483024468065, 1.7095982251961448],
+      "centroides_franja": [
+        [0.7299966093205549, 0.10329218974362865],
+        [2.1825723997133166, 0.7217008876151997],
+        [-0.7299966093205549, 0.10329218974362865],
+        [-2.1825723997133166, 0.7217008876151997]
+      ],
+      "delta_eta_franja": [0.027502716059418134, 0.03959562445730491, 0.027502716059418134, 0.03959562445730491],
+      "delta_eta_G_espejos": 0.03398140247226402,
+      "brazos_radiales": {
+        "L": [0.8121685345615501, 2.3727896552207146, 0.8121685345615501, 2.3727896552207146],
+        "alfa": [0.4810371602901367, 0.4267376374154493, 0.4810371602901367, 0.4267376374154493]
+      },
+      "foco_2d": [0.0, 2.01]
+    },
+    {
+      "n_e": 3,
+      "nudos_propios": [
+        [0.0, -0.3],
+        [0.48, 0.03368421052631579],
+        [1.44, 0.30315789473684207],
+        [2.4, 0.8421052631578947],
+        [-0.48, 0.03368421052631579],
+        [-1.44, 0.30315789473684207],
+        [-2.4, 0.8421052631578947]
+      ],
+      "nudos_2d": [
+        [0.0, 0.0],
+        [0.48, 0.3336842105263158],
+        [1.44, 0.6031578947368421],
+        [2.4, 1.1421052631578947],
+        [-0.48, 0.3336842105263158],
+        [-1.44, 0.6031578947368421],
+        [-2.4, 1.1421052631578947]
+      ],
+      "nudos_fisicos": [
+        [0.0, 0.0],
+        [0.3336842105263158, -0.48],
+        [0.6031578947368421, -1.44],
+        [1.1421052631578947, -2.4],
+        [0.3336842105263158, 0.48],
+        [0.6031578947368421, 1.44],
+        [1.1421052631578947, 2.4]
+      ],
+      "topologia_radial": [
+        [1, 2],
+        [1, 3],
+        [1, 4],
+        [1, 5],
+        [1, 6],
+        [1, 7]
+      ],
+      "topologia_cadena": [
+        [1, 2],
+        [2, 3],
+        [3, 4],
+        [1, 5],
+        [5, 6],
+        [6, 7]
+      ],
+      "arco_tributario": [0.0, 0.9724619933992571, 1.044092463745232, 1.1745267925197207, 0.9724619933992571, 1.044092463745232, 1.1745267925197207],
+      "centroides_franja": [
+        [0.48306381063601894, 0.04537045673033033],
+        [1.4479784404680391, 0.31776651589843896],
+        [2.4105153922265163, 0.8607257998878067],
+        [-0.48306381063601894, 0.04537045673033033],
+        [-1.4479784404680391, 0.31776651589843896],
+        [-2.4105153922265163, 0.8607257998878067]
+      ],
+      "delta_eta_franja": [0.011686246204014539, 0.01460862116159689, 0.01862053672991204, 0.011686246204014539, 0.01460862116159689, 0.01862053672991204],
+      "delta_eta_G_espejos": 0.015194693279879467,
+      "brazos_radiales": {
+        "L": [0.5845897299427785, 1.5612172962093969, 2.6578947368421053, 0.5845897299427785, 1.5612172962093969, 2.6578947368421053],
+        "alfa": [0.6074806593640951, 0.3966582406046059, 0.4441638038109604, 0.6074806593640951, 0.3966582406046059, 0.4441638038109604]
+      },
+      "foco_2d": [0.0, 2.01]
+    },
+    {
+      "n_e": 4,
+      "nudos_propios": [
+        [0.0, -0.3],
+        [0.36, 0.01894736842105263],
+        [1.08, 0.1705263157894737],
+        [1.7999999999999998, 0.4736842105263157],
+        [2.52, 0.928421052631579],
+        [-0.36, 0.01894736842105263],
+        [-1.08, 0.1705263157894737],
+        [-1.7999999999999998, 0.4736842105263157],
+        [-2.52, 0.928421052631579]
+      ],
+      "nudos_2d": [
+        [0.0, 0.0],
+        [0.36, 0.31894736842105265],
+        [1.08, 0.4705263157894737],
+        [1.7999999999999998, 0.7736842105263158],
+        [2.52, 1.228421052631579],
+        [-0.36, 0.31894736842105265],
+        [-1.08, 0.4705263157894737],
+        [-1.7999999999999998, 0.7736842105263158],
+        [-2.52, 1.228421052631579]
+      ],
+      "nudos_fisicos": [
+        [0.0, 0.0],
+        [0.31894736842105265, -0.36],
+        [0.4705263157894737, -1.08],
+        [0.7736842105263158, -1.7999999999999998],
+        [1.228421052631579, -2.52],
+        [0.31894736842105265, 0.36],
+        [0.4705263157894737, 1.08],
+        [0.7736842105263158, 1.7999999999999998],
+        [1.228421052631579, 2.52]
+      ],
+      "topologia_radial": [
+        [1, 2],
+        [1, 3],
+        [1, 4],
+        [1, 5],
+        [1, 6],
+        [1, 7],
+        [1, 8],
+        [1, 9]
+      ],
+      "topologia_cadena": [
+        [1, 2],
+        [2, 3],
+        [3, 4],
+        [4, 5],
+        [1, 6],
+        [6, 7],
+        [7, 8],
+        [8, 9]
+      ],
+      "arco_tributario": [0.0, 0.7252837486479006, 0.7561992758201644, 0.814555992665414, 0.8950422325307308, 0.7252837486479006, 0.7561992758201644, 0.814555992665414, 0.8950422325307308],
+      "centroides_franja": [
+        [0.3613084566333347, 0.025409981014002464],
+        [1.083611766083346, 0.17799035741793215],
+        [1.8051896085906924, 0.48273708911593505],
+        [2.526019225868728, 0.9391759821113506],
+        [-0.3613084566333347, 0.025409981014002464],
+        [-1.083611766083346, 0.17799035741793215],
+        [-1.8051896085906924, 0.48273708911593505],
+        [-2.526019225868728, 0.9391759821113506]
+      ],
+      "delta_eta_franja": [0.006462612592949835, 0.0074640416284584565, 0.00905287858961934, 0.010754929479771524, 0.006462612592949835, 0.0074640416284584565, 0.00905287858961934, 0.010754929479771524],
+      "delta_eta_G_espejos": 0.008565035240896426,
+      "brazos_radiales": {
+        "L": [0.48096509626241557, 1.1780471186885588, 1.9592312925271809, 2.803465405983901, 0.48096509626241557, 1.1780471186885588, 1.9592312925271809, 2.803465405983901],
+        "alfa": [0.7250065733293458, 0.41087552338606687, 0.40594998694829726, 0.4535723831766663, 0.7250065733293458, 0.41087552338606687, 0.40594998694829726, 0.4535723831766663]
+      },
+      "foco_2d": [0.0, 2.01]
+    }
+  ],
+  "comprobaciones": [
+    {
+      "nombre": "n_e = 1: Σ b_k = arco total 2·s(W/2)",
+      "cumple": true
+    },
+    {
+      "nombre": "n_e = 1: nudo 1 en el eje de seguimiento, (0, 0) en 2D",
+      "cumple": true
+    },
+    {
+      "nombre": "n_e = 1: Δη_G > 0 (el centroide de cada franja queda por encima de su apoyo)",
+      "cumple": true
+    },
+    {
+      "nombre": "n_e = 2: Σ b_k = arco total 2·s(W/2)",
+      "cumple": true
+    },
+    {
+      "nombre": "n_e = 2: nudo 1 en el eje de seguimiento, (0, 0) en 2D",
+      "cumple": true
+    },
+    {
+      "nombre": "n_e = 2: Δη_G > 0 (el centroide de cada franja queda por encima de su apoyo)",
+      "cumple": true
+    },
+    {
+      "nombre": "n_e = 3: Σ b_k = arco total 2·s(W/2)",
+      "cumple": true
+    },
+    {
+      "nombre": "n_e = 3: nudo 1 en el eje de seguimiento, (0, 0) en 2D",
+      "cumple": true
+    },
+    {
+      "nombre": "n_e = 3: Δη_G > 0 (el centroide de cada franja queda por encima de su apoyo)",
+      "cumple": true
+    },
+    {
+      "nombre": "n_e = 4: Σ b_k = arco total 2·s(W/2)",
+      "cumple": true
+    },
+    {
+      "nombre": "n_e = 4: nudo 1 en el eje de seguimiento, (0, 0) en 2D",
+      "cumple": true
+    },
+    {
+      "nombre": "n_e = 4: Δη_G > 0 (el centroide de cada franja queda por encima de su apoyo)",
+      "cumple": true
+    }
+  ]
+}
