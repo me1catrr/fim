@@ -110,8 +110,8 @@ Nunca hay más de un capítulo esperando la revisión científica del profesor.
 | Línea | Rama | Estado | Siguiente acción |
 |:--|:--|:--|:--|
 | F04 | `feat/f04-rigidez` | En `main` (#35) y en Pages, `borrador-ia` | H13 (coordenadas de la deformada desde el JSON); decisión del profesor sobre los 45 min de docencia |
-| F03 | `feat/f03-flexibilidad` | En `main` (#31), `borrador-ia` | Revisión docente |
-| F02 | `feat/f02-energia` | En `main` (#32), `borrador-ia` | Revisión docente; ficha H-xx de Timoshenko pendiente de verificar sus DOI |
+| F03 | `feat/f03-flexibilidad` | En `main` (#31) y en Pages, `borrador-ia` | Revisión docente |
+| F02 | `feat/f02-energia` | En `main` (#32) y en Pages, `borrador-ia` | Revisión docente; ficha H-xx de Timoshenko pendiente de verificar sus DOI |
 | F05 | `prep/f05-guion` | Preparación en el #30 (borrador) | Retirar `chapters/f05-proyecto/contrato-n4.md`; el desarrollo completo no está autorizado |
 | Núcleo | `feat/nucleo-fimjl-n4` | N2d (#34), N3 (#36) y N4 (#46) en `main` | Ninguna autorizada; B-27 en E05 pendiente de D2; k_φ (especificación §11.6) |
 | Visual | `visual/cobertura-figuras` | #40 abierto; espera al #45 | Tras fusionar el #45, añadir la detección a 375 px (respaldo en `visual/deteccion-movil`, sin PR) |
@@ -122,6 +122,11 @@ Nunca hay más de un capítulo esperando la revisión científica del profesor.
 Todo el trabajo está en GitHub: `main`, las ramas de los PR abiertos y la
 rama de respaldo `visual/deteccion-movil`. Los informes de las revisiones
 científicas están como comentarios en cada PR.
+
+**Pages** publica F00–F04 desde `main` en `cad2856`, con la ejecución
+46501992471 del 2026-11-30, tras la batería completa sobre ese mismo commit.
+A 375 px, F01 se ensancha hasta unos 503 px por el código en línea de dos
+ejercicios y por una URL larga; lo corrige el #45, pendiente de aprobación.
 
 **No está en GitHub, por diseño:**
 
