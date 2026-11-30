@@ -20,4 +20,5 @@ using Test
     include("test_benchmarks_distribuidas.jl")
     include("test_benchmarks_porticos.jl")
     include("test_referencias_calfem.jl")
+    include("test_colector.jl")
 end

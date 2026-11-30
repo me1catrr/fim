@@ -1,0 +1,468 @@
+{
+  "metadatos": {
+    "esquema": 2,
+    "generador": "code/julia/referencia/generar_d09.jl",
+    "fecha": "2026-11-28",
+    "estado": "borrador-ia",
+    "fim_jl": "0.1.0",
+    "julia": "1.12.3",
+    "condicion": 1.0,
+    "huellas": {
+      "code/julia/referencia/generar_d09.jl": "sha256:88f3ea50379d14d2d8660483ea603f84aaf2248841eaae8c43b8e11cc3c76293",
+      "code/julia/FIM.jl/src/FIM.jl": "sha256:724e759f1111d894186b65e35730066b2ed2a4f32ca755fa71a7f97b70234d2a",
+      "code/julia/FIM.jl/src/colector.jl": "sha256:0c7e9a274a6648e1667464144aa2750177b923ec227c8e9964a2240ebf3deab5",
+      "code/julia/FIM.jl/src/elementos.jl": "sha256:0d49109c95e91ee7c1f2241ec691d3a1b861167e5651e81e3f99f71ac2bdf4af",
+      "code/julia/FIM.jl/src/esfuerzos.jl": "sha256:dfa01b2f194c8487c5f421fff6a8cbd5e97114b8b273ab9bf7425a983f079c32",
+      "code/julia/FIM.jl/src/referencia.jl": "sha256:85f5ed1c0ca7c635adb02abc5cbaaf0e96665045c7f194f6ca6157290037a9f5",
+      "code/julia/FIM.jl/src/resolucion.jl": "sha256:38ca105e6b766eb5a52ab5143cd23452aa7865e669d4703e9ca30b60ce6c305a",
+      "code/julia/FIM.jl/src/secciones.jl": "sha256:a0e5c8ff32539d4242b183519ae5def37a43c1c051c7de25b1fc4934ab5e3727",
+      "code/julia/FIM.jl/src/sistemas.jl": "sha256:fd9c493af4103f8ba6ed446ca4ac909be3fe3649b7f5daebbd022f280e7e8b84",
+      "code/julia/FIM.jl/src/tensiones.jl": "sha256:79ebfcbaed27eaa568914201da75c46c9b83dc45b40652a9d321e903b2559433",
+      "code/julia/FIM.jl/src/topologia.jl": "sha256:fe3c3c14163c13782f172e02139e32525cbc6cf0a4ecee1b12098661909bec32",
+      "code/julia/FIM.jl/src/verificacion.jl": "sha256:95bb4b539c246f4f8017dce2a5a1ecb78e70ccc3082ddec430a3b78541f61642",
+      "code/julia/FIM.jl/Manifest.toml": "sha256:127c7ca04c3bc4372ba3630a6e974ec95f1c1c930e28a902698e5f7db950af61"
+    },
+    "convenciones": {
+      "unidades": {
+        "documento": "especificación del colector §2: SI coherente (N, m, Pa, kg, s, rad)",
+        "longitud": "m",
+        "masa": "kg",
+        "tiempo": "s",
+        "fuerza": "N",
+        "momento": "N·m",
+        "carga_distribuida": "N/m",
+        "tension": "Pa",
+        "modulo_elastico": "Pa",
+        "deformacion": "adimensional (m/m)",
+        "area": "m²",
+        "inercia": "m⁴",
+        "densidad": "kg/m³",
+        "aceleracion": "m/s²",
+        "angulo": "rad (en el texto y en los interactivos, grados)",
+        "giro": "rad",
+        "energia": "J",
+        "densidad_energia": "J/m³",
+        "rigidez_traslacion": "N/m",
+        "rigidez_giro": "N·m/rad"
+      },
+      "tensiones": {
+        "documento": "planificacion/convenio-signos.md §1",
+        "signo": "tracción positiva",
+        "indices": "σ_ij: componente en la dirección j sobre el plano de normal i; positiva si apunta en el sentido positivo del eje j en la cara de normal exterior positiva",
+        "deformaciones": "ε_ij = (∂u_i/∂x_j + ∂u_j/∂x_i)/2, alargamiento positivo; distorsión ingenieril γ_ij = 2ε_ij (i ≠ j), positiva si el ángulo recto entre las fibras disminuye",
+        "voigt": "[εx, εy, εz, γxy, γxz, γyz] y [σx, σy, σz, τxy, τxz, τyz] (orden de hooke de CALFEM); estados planos [εx, εy, γxy] y [σx, σy, τxy]",
+        "principales": "λ₁ ≥ λ₂ ≥ λ₃; v₃ = v₁ × v₂ (base dextrógira)",
+        "cambio_de_base": "Q con los vectores de la nueva base por filas; A' = Q A Qᵀ",
+        "ejes": "(x, y, z) del punto material, declarados en cada problema; no se mezclan con los sistemas de ADR-012 sin declarar la transformación"
+      },
+      "signos": {
+        "documento": "ADR-010 (planificacion/convenio-signos.md)",
+        "axil": "N > 0 a tracción",
+        "flector": "M > 0 si tracciona la fibra inferior (ȳ < 0)",
+        "cortante": "V > 0 según +ȳ en la cara de normal +x̄",
+        "equilibrio": "dN/dx̄ = −q_x̄; dV/dx̄ = −q_ȳ; dM/dx̄ = −V",
+        "sentido_del_elemento": "el signo de M depende del sentido i→j: al invertirlo, M cambia de signo y N y V se conservan; los diagramas de M se dibujan del lado traccionado y los brazos se orientan alejándose del eje de seguimiento (ADR-012 §4)",
+        "acciones_nodales": "fuerzas y desplazamientos positivos según los ejes del sistema en que se expresan (X₂D, Y₂D en globales; x̄, ȳ en locales), en ambos extremos; giros y momentos antihorarios positivos (alrededor de +x físico)",
+        "calfem": "coincide con CALFEM en N, V y M (sin conversión)"
+      },
+      "sistemas": {
+        "documento": "ADR-012",
+        "global_fisico": "triedro dextrógiro; x: eje de seguimiento; y: vertical hacia arriba; z: hacia la izquierda en la sección; gravedad (0, −g, 0)",
+        "computacional_2d": "X₂D = −z, Y₂D = y; φ = θ_x, antihorario positivo; u_X = −u_z, u_Y = u_y; gravedad (0, −g)",
+        "local_barra": "x̄ de i a j; ȳ = x̄ girado +90° en el plano X₂D–Y₂D",
+        "gdl": "barra articulada: (u_X, u_Y) por nodo; viga-pórtico: (u_X, u_Y, φ) por nodo; numeración nodo a nodo, base 1"
+      }
+    }
+  },
+  "ficha": "D-09",
+  "titulo": "Perfiles IPE: dimensiones nominales y propiedades calculadas con FIM.jl",
+  "aviso": "Hipótesis de diseño o de estudio paramétrico: estos perfiles no son la sección real documentada del colector.",
+  "clases_de_dato": {
+    "dimensiones": "NOR (dimensiones nominales normalizadas, leídas en el catálogo del fabricante)",
+    "eleccion_del_perfil": "HIP",
+    "material": "NOR (E y ρ: CTE DB SE-A 4.2, D-07)",
+    "propiedades": "NUM (calculadas con FIM.jl a partir de las dimensiones)"
+  },
+  "fuente": {
+    "editor": "ArcelorMittal Commercial Sections S.A.",
+    "documento": "Programme de Vente / Sales Programme / Verkaufsprogramm — Sections and Merchant Bars",
+    "edicion": "2026-V3 (según la página de catálogos; el campo Title de los metadatos del PDF dice «Sales programme 2023-4»)",
+    "url": "https://sections.arcelormittal.com/repo/Sections/Sections_MB_ArcelorMittal_FR_EN_DE_V2026-3.pdf",
+    "pagina_indice": "https://sections.arcelormittal.com/products_and_solutions/Product_catalogues/EN",
+    "consulta": "2026-11-28",
+    "norma_dimensiones": "EN 10365:2017, según indica el propio catálogo para los IPE. Existe EN 10365:2026, que la sustituye; no se ha consultado y queda pendiente comprobar que las dimensiones de estos IPE no cambian",
+    "norma_tolerancias": "EN 10034:1993, según el catálogo",
+    "derechos": "Dimensiones nominales normalizadas citadas como datos técnicos, con atribución. No se reproduce ni se versiona el catálogo ni sus tablas de propiedades (sin licencia abierta; términos de uso del sitio). Que un dato normativo sea accesible no significa que sea libre",
+    "registro": "D-09 en planificacion/fuentes-historia-datos.md y RT-01 en planificacion/procedencia.md (alta de la coordinadora, PR #39)"
+  },
+  "material": {
+    "E": 2.1e11,
+    "rho": 7850.0
+  },
+  "modelos": {
+    "tres_rectangulos": "Sección idealizada: dos alas b × t_f y alma t_w × (h − 2t_f), sin acuerdos",
+    "con_acuerdos": "Añade las cuatro enjutas de radio r entre alma y alas (alas de espesor constante); geometría exacta de la sección nominal",
+    "catalogo": "Propiedades nominales del catálogo: solo contraste local, no se publican"
+  },
+  "aproximaciones": {
+    "I_t": "Suma de los tres rectángulos con la serie de Saint-Venant, sin la contribución de las uniones alma–ala ni de los acuerdos: cota inferior rigurosa (la función de Prandtl de cada rectángulo, extendida con cero, es admisible; principio de la energía complementaria), del orden de un 23–32 % por debajo de los valores nominales de catálogo en estos seis IPE (contraste local); sirve como orden de magnitud (k_φ ≈ GJ/ℓ se da como dato, especificación §7)",
+    "acuerdos": "El efecto de r se da en `efecto_acuerdos` (aumento relativo de A, I_y e I_z respecto de la sección de tres rectángulos)",
+    "catalogo": "No se exige coincidencia exacta con el catálogo: las propiedades nominales publicadas están redondeadas a 3–4 cifras"
+  },
+  "hipotesis": ["sección prismática y homogénea", "dimensiones nominales, sin tolerancias de laminación (EN 10034)", "flexión en el plano del modelo respecto del eje fuerte (alma en el plano)", "material elástico lineal"],
+  "interactivo": {
+    "uso": "Elegir un IPE, dibujar su geometría con dimensiones_mm y comparar A, I_y, I_z y EI_y entre perfiles y entre modelos",
+    "unidades_dibujo": "mm",
+    "origen_dibujo": "centro de la fibra inferior; y hacia arriba, z hacia la izquierda (ADR-010)"
+  },
+  "unidades": {
+    "dimensiones_mm": "mm",
+    "A": "m²",
+    "I_y": "m⁴",
+    "I_z": "m⁴",
+    "W_el_y": "m³",
+    "W_el_z": "m³",
+    "masa_lineal": "kg/m",
+    "EI_y": "N·m²",
+    "EI_z": "N·m²",
+    "EA": "N",
+    "I_t": "m⁴",
+    "E": "Pa",
+    "rho": "kg/m³",
+    "efecto_acuerdos": "adimensional"
+  },
+  "perfiles": [
+    {
+      "denominacion": "IPE 120",
+      "dimensiones_mm": {
+        "h": 120.0,
+        "b": 64.0,
+        "t_w": 4.4,
+        "t_f": 6.3,
+        "r": 7.0
+      },
+      "tres_rectangulos": {
+        "modelo": "doble T idealizada de tres rectángulos (sin acuerdos)",
+        "A": 0.00127896,
+        "I_y": 3.0631283207999995e-6,
+        "I_z": 2.7601359680000003e-7,
+        "W_el_y": 5.105213867999999e-5,
+        "W_el_z": 8.6254249e-6,
+        "masa_lineal": 10.039836,
+        "EI_y": 643256.9473679999,
+        "EI_z": 57962.855328000005,
+        "EA": 2.685816e8,
+        "I_t": 1.2977632359033656e-8,
+        "metodo_I_t": "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
+      },
+      "con_acuerdos": {
+        "modelo": "doble T con acuerdos interiores",
+        "A": 0.0013210219599741006,
+        "I_y": 3.177533887697598e-6,
+        "I_z": 2.766818467685572e-7,
+        "W_el_y": 5.295889812829329e-5,
+        "W_el_z": 8.646307711517411e-6,
+        "masa_lineal": 10.37002238579669,
+        "EI_y": 667282.1164164955,
+        "EI_z": 58103.18782139701,
+        "EA": 2.774146115945611e8,
+        "I_t": 1.2977632359033656e-8,
+        "metodo_I_t": "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
+      },
+      "efecto_acuerdos": {
+        "A": 0.03288762742705065,
+        "I_y": 0.03734925700654923,
+        "I_z": 0.0024210762669107933
+      }
+    },
+    {
+      "denominacion": "IPE 160",
+      "dimensiones_mm": {
+        "h": 160.0,
+        "b": 82.0,
+        "t_w": 5.0,
+        "t_f": 7.4,
+        "r": 9.0
+      },
+      "tres_rectangulos": {
+        "modelo": "doble T idealizada de tres rectángulos (sin acuerdos)",
+        "A": 0.0019395999999999999,
+        "I_y": 8.346264965333336e-6,
+        "I_z": 6.815330333333335e-7,
+        "W_el_y": 0.00010432831206666668,
+        "W_el_z": 1.662275691056911e-5,
+        "masa_lineal": 15.225859999999999,
+        "EI_y": 1.7527156427200006e6,
+        "EI_z": 143121.93700000003,
+        "EA": 4.07316e8,
+        "I_t": 2.6811009762267505e-8,
+        "metodo_I_t": "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
+      },
+      "con_acuerdos": {
+        "modelo": "doble T con acuerdos interiores",
+        "A": 0.002009130995059226,
+        "I_y": 8.692929261758055e-6,
+        "I_z": 6.831455100798657e-7,
+        "W_el_y": 0.00010866161577197563,
+        "W_el_z": 1.666208561170404e-5,
+        "masa_lineal": 15.771678311214924,
+        "EI_y": 1.8255151449691916e6,
+        "EI_z": 143460.5571167718,
+        "EA": 4.2191750896243745e8,
+        "I_t": 2.6811009762267505e-8,
+        "metodo_I_t": "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
+      },
+      "efecto_acuerdos": {
+        "A": 0.035848110465676486,
+        "I_y": 0.041535261325228445,
+        "I_z": 0.0023659553795150057
+      }
+    },
+    {
+      "denominacion": "IPE 200",
+      "dimensiones_mm": {
+        "h": 200.0,
+        "b": 100.0,
+        "t_w": 5.6,
+        "t_f": 8.5,
+        "r": 12.0
+      },
+      "tres_rectangulos": {
+        "modelo": "doble T idealizada de tres rectángulos (sin acuerdos)",
+        "A": 0.0027248000000000003,
+        "I_y": 1.845590226666667e-5,
+        "I_z": 1.4193448106666673e-6,
+        "W_el_y": 0.00018455902266666666,
+        "W_el_z": 2.8386896213333345e-5,
+        "masa_lineal": 21.389680000000002,
+        "EI_y": 3.8757394760000007e6,
+        "EI_z": 298062.4102400001,
+        "EA": 5.722080000000001e8,
+        "I_t": 4.9254344315068406e-8,
+        "metodo_I_t": "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
+      },
+      "con_acuerdos": {
+        "modelo": "doble T con acuerdos interiores",
+        "A": 0.002848410657883071,
+        "I_y": 1.9431682510835938e-5,
+        "I_z": 1.4236832728531654e-6,
+        "W_el_y": 0.0001943168251083593,
+        "W_el_z": 2.8473665457063307e-5,
+        "masa_lineal": 22.36002366438211,
+        "EI_y": 4.0806533272755467e6,
+        "EI_z": 298973.4872991647,
+        "EA": 5.981662381554449e8,
+        "I_t": 4.9254344315068406e-8,
+        "metodo_I_t": "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
+      },
+      "efecto_acuerdos": {
+        "A": 0.045365038859024764,
+        "I_y": 0.05287090438984565,
+        "I_z": 0.003056665409204129
+      }
+    },
+    {
+      "denominacion": "IPE 240",
+      "dimensiones_mm": {
+        "h": 240.0,
+        "b": 120.0,
+        "t_w": 6.2,
+        "t_f": 9.8,
+        "r": 15.0
+      },
+      "tres_rectangulos": {
+        "modelo": "doble T idealizada de tres rectángulos (sin acuerdos)",
+        "A": 0.0037184800000000006,
+        "I_y": 3.670967261973333e-5,
+        "I_z": 2.826777290933334e-6,
+        "W_el_y": 0.00030591393849777775,
+        "W_el_z": 4.71129548488889e-5,
+        "masa_lineal": 29.190068000000004,
+        "EI_y": 7.709031250143999e6,
+        "EI_z": 593623.2310960002,
+        "EA": 7.808808000000001e8,
+        "I_t": 8.861862145228023e-8,
+        "metodo_I_t": "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
+      },
+      "con_acuerdos": {
+        "modelo": "doble T con acuerdos interiores",
+        "A": 0.003911621652942297,
+        "I_y": 3.89162623639935e-5,
+        "I_z": 2.836341645831764e-6,
+        "W_el_y": 0.0003243021863666125,
+        "W_el_z": 4.727236076386274e-5,
+        "masa_lineal": 30.706229975597033,
+        "EI_y": 8.172415096438634e6,
+        "EI_z": 595631.7456246704,
+        "EA": 8.214405471178824e8,
+        "I_t": 8.861862145228023e-8,
+        "metodo_I_t": "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
+      },
+      "efecto_acuerdos": {
+        "A": 0.0519410223914869,
+        "I_y": 0.0601092188186394,
+        "I_z": 0.003383483703900847
+      }
+    },
+    {
+      "denominacion": "IPE 270",
+      "dimensiones_mm": {
+        "h": 270.0,
+        "b": 135.0,
+        "t_w": 6.6,
+        "t_f": 10.2,
+        "r": 15.0
+      },
+      "tres_rectangulos": {
+        "modelo": "doble T idealizada de tres rectángulos (sin acuerdos)",
+        "A": 0.00440136,
+        "I_y": 5.504746668480001e-5,
+        "I_z": 4.188617416799999e-6,
+        "W_el_y": 0.00040775901248000005,
+        "W_el_z": 6.205359135999999e-5,
+        "masa_lineal": 34.550676,
+        "EI_y": 1.1559968003808003e7,
+        "EI_z": 879609.6575279998,
+        "EA": 9.242856e8,
+        "I_t": 1.144817493153172e-7,
+        "metodo_I_t": "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
+      },
+      "con_acuerdos": {
+        "modelo": "doble T con acuerdos interiores",
+        "A": 0.004594501652942295,
+        "I_y": 5.789782939631648e-5,
+        "I_z": 4.19868784293185e-6,
+        "W_el_y": 0.00042887281034308496,
+        "W_el_z": 6.220278285824962e-5,
+        "masa_lineal": 36.06683797559701,
+        "EI_y": 1.215854417322646e7,
+        "EI_z": 881724.4470156884,
+        "EA": 9.648453471178819e8,
+        "I_t": 1.144817493153172e-7,
+        "metodo_I_t": "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
+      },
+      "efecto_acuerdos": {
+        "A": 0.04388226660448025,
+        "I_y": 0.05178008877025264,
+        "I_z": 0.002404236321861042
+      }
+    },
+    {
+      "denominacion": "IPE 300",
+      "dimensiones_mm": {
+        "h": 300.0,
+        "b": 150.0,
+        "t_w": 7.1,
+        "t_f": 10.7,
+        "r": 15.0
+      },
+      "tres_rectangulos": {
+        "modelo": "doble T idealizada de tres rectángulos (sin acuerdos)",
+        "A": 0.0051880599999999995,
+        "I_y": 7.998986946313334e-5,
+        "I_z": 6.027059500383333e-6,
+        "W_el_y": 0.0005332657964208889,
+        "W_el_z": 8.036079333844444e-5,
+        "masa_lineal": 40.726271,
+        "EI_y": 1.6797872587258e7,
+        "EI_z": 1.2656824950805e6,
+        "EA": 1.0894926e9,
+        "I_t": 1.4970092733790976e-7,
+        "metodo_I_t": "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
+      },
+      "con_acuerdos": {
+        "modelo": "doble T con acuerdos interiores",
+        "A": 0.005381201652942294,
+        "I_y": 8.356109185847976e-5,
+        "I_z": 6.037784243992912e-6,
+        "W_el_y": 0.0005570739457231982,
+        "W_el_z": 8.05037899199055e-5,
+        "masa_lineal": 42.24243297559701,
+        "EI_y": 1.754782929028075e7,
+        "EI_z": 1.2679346912385116e6,
+        "EA": 1.1300523471178818e9,
+        "I_t": 1.4970092733790976e-7,
+        "metodo_I_t": "suma de tres rectángulos (Saint-Venant) sin uniones ni acuerdos: cota inferior rigurosa (función de Prandtl admisible), aproximación por defecto"
+      },
+      "efecto_acuerdos": {
+        "A": 0.03722810702696089,
+        "I_y": 0.04464593353277535,
+        "I_z": 0.0017794321773159094
+      }
+    }
+  ],
+  "comprobaciones": [
+    {
+      "nombre": "IPE 120, doble T idealizada de tres rectángulos (sin acuerdos): masa lineal = ρA, W_el = 2I/h, W_z = 2I_z/b, y_G = h/2",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 120, doble T con acuerdos interiores: masa lineal = ρA, W_el = 2I/h, W_z = 2I_z/b, y_G = h/2",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 120: los acuerdos aumentan A, I_y e I_z",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 160, doble T idealizada de tres rectángulos (sin acuerdos): masa lineal = ρA, W_el = 2I/h, W_z = 2I_z/b, y_G = h/2",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 160, doble T con acuerdos interiores: masa lineal = ρA, W_el = 2I/h, W_z = 2I_z/b, y_G = h/2",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 160: los acuerdos aumentan A, I_y e I_z",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 200, doble T idealizada de tres rectángulos (sin acuerdos): masa lineal = ρA, W_el = 2I/h, W_z = 2I_z/b, y_G = h/2",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 200, doble T con acuerdos interiores: masa lineal = ρA, W_el = 2I/h, W_z = 2I_z/b, y_G = h/2",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 200: los acuerdos aumentan A, I_y e I_z",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 240, doble T idealizada de tres rectángulos (sin acuerdos): masa lineal = ρA, W_el = 2I/h, W_z = 2I_z/b, y_G = h/2",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 240, doble T con acuerdos interiores: masa lineal = ρA, W_el = 2I/h, W_z = 2I_z/b, y_G = h/2",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 240: los acuerdos aumentan A, I_y e I_z",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 270, doble T idealizada de tres rectángulos (sin acuerdos): masa lineal = ρA, W_el = 2I/h, W_z = 2I_z/b, y_G = h/2",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 270, doble T con acuerdos interiores: masa lineal = ρA, W_el = 2I/h, W_z = 2I_z/b, y_G = h/2",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 270: los acuerdos aumentan A, I_y e I_z",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 300, doble T idealizada de tres rectángulos (sin acuerdos): masa lineal = ρA, W_el = 2I/h, W_z = 2I_z/b, y_G = h/2",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 300, doble T con acuerdos interiores: masa lineal = ρA, W_el = 2I/h, W_z = 2I_z/b, y_G = h/2",
+      "cumple": true
+    },
+    {
+      "nombre": "IPE 300: los acuerdos aumentan A, I_y e I_z",
+      "cumple": true
+    }
+  ]
+}
