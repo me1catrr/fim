@@ -41,5 +41,5 @@
 </svg>
 ```
 
-Pórtico del problema resuelto 2 (adaptado de `exs_beam2` de CALFEM). Las flechas finas indican el sentido $i \to j$ de cada elemento, que fija el eje $\bar y$ y, con él, el signo de $M$ (ADR-012 §4): los pilares van de la cabeza a la base, como en el original.
+Pórtico del problema resuelto 2 (adaptado de `exs_beam2` de CALFEM). Las flechas finas indican el sentido $i \to j$ de cada elemento, que fija el eje $\bar y$ y, con él, el signo de $M$: los pilares van de la cabeza a la base, como en el original.
 :::

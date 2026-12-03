@@ -1,5 +1,5 @@
 <!-- Generado por scripts/compilar_tikz.py desde f04-costilla-esfuerzos.tex (ADR-014). No editar a mano. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 269.031 127.402">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 269.031 126.671">
 <defs>
 <g>
 <g id="fimtk-f04-costilla-esfuerzos-glyph-0-0">
@@ -90,251 +90,214 @@
 <path d="M 9.4375 0 L 9.4375 -0.34375 C 8.84375 -0.34375 8.546875 -0.34375 8.53125 -0.703125 L 8.53125 -2.890625 C 8.53125 -4 8.53125 -4.328125 8.265625 -4.71875 C 7.921875 -5.171875 7.359375 -5.25 6.953125 -5.25 C 5.96875 -5.25 5.46875 -4.53125 5.28125 -4.078125 C 5.109375 -4.984375 4.46875 -5.25 3.71875 -5.25 C 2.5625 -5.25 2.109375 -4.265625 2.015625 -4.03125 L 2 -4.03125 L 2 -5.25 L 0.375 -5.125 L 0.375 -4.78125 C 1.1875 -4.78125 1.28125 -4.6875 1.28125 -4.109375 L 1.28125 -0.875 C 1.28125 -0.34375 1.15625 -0.34375 0.375 -0.34375 L 0.375 0 C 0.6875 -0.03125 1.328125 -0.03125 1.671875 -0.03125 C 2.015625 -0.03125 2.65625 -0.03125 2.96875 0 L 2.96875 -0.34375 C 2.203125 -0.34375 2.0625 -0.34375 2.0625 -0.875 L 2.0625 -3.09375 C 2.0625 -4.34375 2.875 -5.015625 3.625 -5.015625 C 4.359375 -5.015625 4.53125 -4.40625 4.53125 -3.671875 L 4.53125 -0.875 C 4.53125 -0.34375 4.390625 -0.34375 3.625 -0.34375 L 3.625 0 C 3.921875 -0.03125 4.578125 -0.03125 4.90625 -0.03125 C 5.25 -0.03125 5.890625 -0.03125 6.203125 0 L 6.203125 -0.34375 C 5.4375 -0.34375 5.296875 -0.34375 5.296875 -0.875 L 5.296875 -3.09375 C 5.296875 -4.34375 6.125 -5.015625 6.859375 -5.015625 C 7.59375 -5.015625 7.765625 -4.40625 7.765625 -3.671875 L 7.765625 -0.875 C 7.765625 -0.34375 7.625 -0.34375 6.859375 -0.34375 L 6.859375 0 C 7.171875 -0.03125 7.8125 -0.03125 8.140625 -0.03125 C 8.484375 -0.03125 9.125 -0.03125 9.4375 0 Z M 9.4375 0 "/>
 </g>
 <g id="fimtk-f04-costilla-esfuerzos-glyph-3-18">
-<path d="M 3.875 2.890625 C 3.875 2.859375 3.875 2.828125 3.671875 2.625 C 2.46875 1.421875 1.8125 -0.53125 1.8125 -2.96875 C 1.8125 -5.28125 2.375 -7.265625 3.75 -8.671875 C 3.875 -8.78125 3.875 -8.796875 3.875 -8.828125 C 3.875 -8.90625 3.8125 -8.921875 3.765625 -8.921875 C 3.609375 -8.921875 2.625 -8.078125 2.046875 -6.90625 C 1.4375 -5.703125 1.171875 -4.421875 1.171875 -2.96875 C 1.171875 -1.90625 1.328125 -0.484375 1.953125 0.78125 C 2.65625 2.21875 3.625 2.984375 3.765625 2.984375 C 3.8125 2.984375 3.875 2.96875 3.875 2.890625 Z M 3.875 2.890625 "/>
-</g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-19">
-<path d="M 8.359375 0 L 8.359375 -0.34375 C 7.578125 -0.34375 7.375 -0.34375 7.203125 -0.828125 L 4.609375 -8.28125 C 4.5625 -8.421875 4.53125 -8.5 4.375 -8.5 C 4.203125 -8.5 4.171875 -8.46875 4.125 -8.28125 L 1.625 -1.15625 C 1.46875 -0.671875 1.125 -0.359375 0.375 -0.34375 L 0.375 0 L 1.515625 -0.03125 C 1.84375 -0.03125 2.421875 -0.03125 2.71875 0 L 2.71875 -0.34375 C 2.21875 -0.359375 1.921875 -0.609375 1.921875 -0.9375 C 1.921875 -1.015625 1.921875 -1.03125 1.984375 -1.1875 L 2.53125 -2.78125 L 5.53125 -2.78125 L 6.1875 -0.90625 C 6.25 -0.765625 6.25 -0.734375 6.25 -0.703125 C 6.25 -0.34375 5.640625 -0.34375 5.34375 -0.34375 L 5.34375 0 C 5.625 -0.03125 6.5625 -0.03125 6.890625 -0.03125 C 7.234375 -0.03125 8.078125 -0.03125 8.359375 0 Z M 5.421875 -3.125 L 2.65625 -3.125 L 4.03125 -7.078125 Z M 5.421875 -3.125 "/>
-</g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-20">
-<path d="M 8.25 -3.984375 C 8.25 -6.28125 6.640625 -8.125 4.671875 -8.125 L 0.5 -8.125 L 0.5 -7.78125 L 0.734375 -7.78125 C 1.59375 -7.78125 1.625 -7.671875 1.625 -7.234375 L 1.625 -0.90625 C 1.625 -0.46875 1.59375 -0.34375 0.734375 -0.34375 L 0.5 -0.34375 L 0.5 0 L 4.671875 0 C 6.65625 0 8.25 -1.78125 8.25 -3.984375 Z M 7.171875 -4 C 7.171875 -3.328125 7.15625 -2.21875 6.484375 -1.328125 C 6.078125 -0.828125 5.375 -0.34375 4.375 -0.34375 L 3.125 -0.34375 C 2.59375 -0.34375 2.578125 -0.421875 2.578125 -0.828125 L 2.578125 -7.3125 C 2.578125 -7.703125 2.59375 -7.78125 3.125 -7.78125 L 4.375 -7.78125 C 5.359375 -7.78125 6.140625 -7.3125 6.625 -6.53125 C 7.171875 -5.671875 7.171875 -4.484375 7.171875 -4 Z M 7.171875 -4 "/>
-</g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-21">
-<path d="M 8.53125 -1.03125 C 8.53125 -1.109375 8.53125 -1.21875 8.40625 -1.21875 C 8.28125 -1.21875 8.28125 -1.140625 8.28125 -1.03125 C 8.21875 -0.3125 7.875 0.015625 7.484375 0.015625 C 6.9375 0.015625 6.828125 -0.546875 6.734375 -1.171875 L 6.609375 -2.078125 C 6.53125 -2.671875 6.484375 -3.046875 6.125 -3.421875 C 5.984375 -3.546875 5.671875 -3.875 5.03125 -4.046875 C 6.203125 -4.328125 7.125 -5.078125 7.125 -5.984375 C 7.125 -7.140625 5.78125 -8.125 4.0625 -8.125 L 0.5 -8.125 L 0.5 -7.78125 L 0.734375 -7.78125 C 1.59375 -7.78125 1.625 -7.671875 1.625 -7.234375 L 1.625 -0.90625 C 1.625 -0.46875 1.59375 -0.34375 0.734375 -0.34375 L 0.5 -0.34375 L 0.5 0 C 0.78125 -0.03125 1.75 -0.03125 2.09375 -0.03125 C 2.4375 -0.03125 3.421875 -0.03125 3.703125 0 L 3.703125 -0.34375 L 3.46875 -0.34375 C 2.609375 -0.34375 2.578125 -0.46875 2.578125 -0.90625 L 2.578125 -3.953125 L 3.953125 -3.953125 C 4.421875 -3.953125 4.859375 -3.828125 5.171875 -3.484375 C 5.578125 -3.03125 5.578125 -2.78125 5.578125 -1.96875 C 5.578125 -1.03125 5.578125 -0.71875 6.109375 -0.203125 C 6.28125 -0.03125 6.78125 0.25 7.453125 0.25 C 8.375 0.25 8.53125 -0.78125 8.53125 -1.03125 Z M 6.015625 -5.984375 C 6.015625 -4.953125 5.453125 -4.1875 3.90625 -4.1875 L 2.578125 -4.1875 L 2.578125 -7.3125 C 2.578125 -7.578125 2.578125 -7.734375 2.828125 -7.78125 C 2.921875 -7.78125 3.28125 -7.78125 3.53125 -7.78125 C 4.484375 -7.78125 6.015625 -7.78125 6.015625 -5.984375 Z M 6.015625 -5.984375 "/>
-</g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-22">
-<path d="M 3.234375 -2.25 L 3.234375 -2.890625 L 0.125 -2.890625 L 0.125 -2.25 Z M 3.234375 -2.25 "/>
-</g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-23">
-<path d="M 5.328125 -3.8125 C 5.328125 -4.796875 5.28125 -5.765625 4.84375 -6.671875 C 4.359375 -7.65625 3.5 -7.921875 2.921875 -7.921875 C 2.21875 -7.921875 1.375 -7.578125 0.9375 -6.578125 C 0.609375 -5.828125 0.484375 -5.09375 0.484375 -3.8125 C 0.484375 -2.65625 0.578125 -1.78125 1 -0.9375 C 1.46875 -0.03125 2.28125 0.25 2.90625 0.25 C 3.9375 0.25 4.53125 -0.375 4.875 -1.0625 C 5.3125 -1.953125 5.328125 -3.125 5.328125 -3.8125 Z M 4.421875 -3.953125 C 4.421875 -3.15625 4.421875 -2.25 4.296875 -1.53125 C 4.078125 -0.21875 3.328125 0.015625 2.90625 0.015625 C 2.53125 0.015625 1.75 -0.203125 1.53125 -1.5 C 1.390625 -2.21875 1.390625 -3.125 1.390625 -3.953125 C 1.390625 -4.921875 1.390625 -5.8125 1.578125 -6.515625 C 1.78125 -7.3125 2.390625 -7.671875 2.90625 -7.671875 C 3.359375 -7.671875 4.046875 -7.40625 4.28125 -6.375 C 4.421875 -5.703125 4.421875 -4.765625 4.421875 -3.953125 Z M 4.421875 -3.953125 "/>
-</g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-24">
-<path d="M 4.875 0 L 4.875 -0.34375 L 4.515625 -0.34375 C 3.46875 -0.34375 3.421875 -0.484375 3.421875 -0.921875 L 3.421875 -7.625 C 3.421875 -7.90625 3.421875 -7.921875 3.1875 -7.921875 C 2.90625 -7.59375 2.3125 -7.15625 1.078125 -7.15625 L 1.078125 -6.8125 C 1.359375 -6.8125 1.953125 -6.8125 2.609375 -7.125 L 2.609375 -0.921875 C 2.609375 -0.484375 2.578125 -0.34375 1.53125 -0.34375 L 1.15625 -0.34375 L 1.15625 0 C 1.46875 -0.03125 2.625 -0.03125 3.03125 -0.03125 C 3.421875 -0.03125 4.5625 -0.03125 4.875 0 Z M 4.875 0 "/>
-</g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-25">
-<path d="M 3.359375 -2.96875 C 3.359375 -3.875 3.234375 -5.34375 2.578125 -6.734375 C 1.875 -8.15625 0.890625 -8.921875 0.765625 -8.921875 C 0.71875 -8.921875 0.65625 -8.90625 0.65625 -8.828125 C 0.65625 -8.796875 0.65625 -8.78125 0.859375 -8.578125 C 2.046875 -7.375 2.71875 -5.40625 2.71875 -2.96875 C 2.71875 -0.671875 2.15625 1.328125 0.78125 2.71875 C 0.65625 2.828125 0.65625 2.859375 0.65625 2.890625 C 0.65625 2.96875 0.71875 2.984375 0.765625 2.984375 C 0.921875 2.984375 1.890625 2.125 2.46875 0.96875 C 3.078125 -0.25 3.359375 -1.53125 3.359375 -2.96875 Z M 3.359375 -2.96875 "/>
-</g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-26">
 <path d="M 2.328125 0.046875 C 2.328125 -0.6875 2.078125 -1.15625 1.609375 -1.15625 C 1.265625 -1.15625 1.03125 -0.890625 1.03125 -0.578125 C 1.03125 -0.265625 1.265625 0 1.625 0 C 1.796875 0 1.921875 -0.078125 2 -0.140625 C 2.03125 -0.171875 2.0625 -0.171875 2.0625 -0.171875 C 2.0625 -0.171875 2.078125 -0.015625 2.078125 0.046875 C 2.078125 0.8125 1.78125 1.53125 1.25 2.078125 C 1.203125 2.109375 1.1875 2.125 1.1875 2.171875 C 1.1875 2.234375 1.25 2.296875 1.3125 2.296875 C 1.421875 2.296875 2.328125 1.421875 2.328125 0.046875 Z M 2.328125 0.046875 "/>
 </g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-27">
+<g id="fimtk-f04-costilla-esfuerzos-glyph-3-19">
 <path d="M 2.953125 0 L 2.953125 -0.34375 C 2.1875 -0.34375 2.046875 -0.34375 2.046875 -0.875 L 2.046875 -8.265625 L 0.390625 -8.125 L 0.390625 -7.78125 C 1.203125 -7.78125 1.296875 -7.703125 1.296875 -7.125 L 1.296875 -0.875 C 1.296875 -0.34375 1.171875 -0.34375 0.390625 -0.34375 L 0.390625 0 C 0.71875 -0.03125 1.3125 -0.03125 1.671875 -0.03125 C 2.03125 -0.03125 2.625 -0.03125 2.953125 0 Z M 2.953125 0 "/>
 </g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-28">
+<g id="fimtk-f04-costilla-esfuerzos-glyph-3-20">
 <path d="M 3.875 -1.46875 L 3.875 -2.15625 L 3.625 -2.15625 L 3.625 -1.5 C 3.625 -0.640625 3.28125 -0.140625 2.8125 -0.140625 C 2 -0.140625 2 -1.25 2 -1.453125 L 2 -4.78125 L 3.671875 -4.78125 L 3.671875 -5.125 L 2 -5.125 L 2 -7.328125 L 1.734375 -7.328125 C 1.71875 -6.203125 1.296875 -5.0625 0.21875 -5.03125 L 0.21875 -4.78125 L 1.21875 -4.78125 L 1.21875 -1.46875 C 1.21875 -0.15625 2.109375 0.125 2.734375 0.125 C 3.484375 0.125 3.875 -0.625 3.875 -1.46875 Z M 3.875 -1.46875 "/>
 </g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-29">
+<g id="fimtk-f04-costilla-esfuerzos-glyph-3-21">
 <path d="M 6.125 0 L 6.125 -0.34375 C 5.375 -0.34375 5.234375 -0.34375 5.234375 -0.875 L 5.234375 -5.265625 L 3.78125 -5.171875 C 3.71875 -5.171875 3.59375 -5.15625 3.578125 -5.140625 C 3.546875 -5.125 3.53125 -5.125 3.359375 -5.125 L 1.96875 -5.125 L 1.96875 -6.484375 C 1.96875 -7.6875 3 -8.140625 3.703125 -8.140625 C 3.828125 -8.140625 4.390625 -8.125 4.75 -7.734375 C 4.25 -7.734375 4.21875 -7.359375 4.21875 -7.234375 C 4.21875 -6.875 4.5 -6.734375 4.703125 -6.734375 C 4.921875 -6.734375 5.203125 -6.875 5.203125 -7.234375 C 5.203125 -7.84375 4.640625 -8.375 3.734375 -8.375 C 2.640625 -8.375 1.234375 -7.78125 1.234375 -6.5 L 1.234375 -5.125 L 0.3125 -5.125 L 0.3125 -4.78125 L 1.234375 -4.78125 L 1.234375 -0.875 C 1.234375 -0.34375 1.109375 -0.34375 0.328125 -0.34375 L 0.328125 0 C 0.671875 -0.03125 1.25 -0.03125 1.609375 -0.03125 C 1.96875 -0.03125 2.5625 -0.03125 2.890625 0 L 2.890625 -0.34375 C 2.125 -0.34375 1.984375 -0.34375 1.984375 -0.875 L 1.984375 -4.78125 L 3.859375 -4.78125 C 4.40625 -4.78125 4.484375 -4.625 4.484375 -4.140625 L 4.484375 -0.875 C 4.484375 -0.34375 4.34375 -0.34375 3.578125 -0.34375 L 3.578125 0 C 3.90625 -0.03125 4.484375 -0.03125 4.84375 -0.03125 C 5.203125 -0.03125 5.796875 -0.03125 6.125 0 Z M 6.125 0 "/>
 </g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-30">
+<g id="fimtk-f04-costilla-esfuerzos-glyph-3-22">
 <path d="M 4.1875 -1.515625 C 4.1875 -2.15625 3.796875 -2.53125 3.6875 -2.640625 C 3.265625 -3.015625 2.9375 -3.078125 2.15625 -3.234375 C 1.796875 -3.296875 0.921875 -3.46875 0.921875 -4.171875 C 0.921875 -4.546875 1.171875 -5.09375 2.25 -5.09375 C 3.546875 -5.09375 3.625 -3.984375 3.640625 -3.625 C 3.65625 -3.53125 3.734375 -3.53125 3.78125 -3.53125 C 3.90625 -3.53125 3.90625 -3.578125 3.90625 -3.796875 L 3.90625 -5.03125 C 3.90625 -5.25 3.90625 -5.3125 3.78125 -5.3125 C 3.6875 -5.3125 3.46875 -5.046875 3.375 -4.9375 C 3.015625 -5.234375 2.640625 -5.3125 2.265625 -5.3125 C 0.828125 -5.3125 0.390625 -4.53125 0.390625 -3.875 C 0.390625 -3.734375 0.390625 -3.328125 0.84375 -2.90625 C 1.21875 -2.578125 1.625 -2.484375 2.171875 -2.375 C 2.828125 -2.25 2.984375 -2.21875 3.28125 -1.96875 C 3.5 -1.796875 3.65625 -1.53125 3.65625 -1.203125 C 3.65625 -0.6875 3.359375 -0.125 2.3125 -0.125 C 1.53125 -0.125 0.953125 -0.578125 0.6875 -1.765625 C 0.640625 -1.96875 0.625 -2 0.625 -2 C 0.609375 -2.046875 0.5625 -2.046875 0.53125 -2.046875 C 0.390625 -2.046875 0.390625 -1.984375 0.390625 -1.78125 L 0.390625 -0.15625 C 0.390625 0.0625 0.390625 0.125 0.515625 0.125 C 0.578125 0.125 0.578125 0.109375 0.78125 -0.140625 C 0.84375 -0.21875 0.84375 -0.25 1.03125 -0.4375 C 1.46875 0.125 2.125 0.125 2.328125 0.125 C 3.578125 0.125 4.1875 -0.578125 4.1875 -1.515625 Z M 4.1875 -1.515625 "/>
 </g>
-<g id="fimtk-f04-costilla-esfuerzos-glyph-3-31">
+<g id="fimtk-f04-costilla-esfuerzos-glyph-3-23">
 <path d="M 6.046875 -2.578125 C 6.046875 -4.078125 4.921875 -5.25 3.625 -5.25 C 2.578125 -5.25 2.03125 -4.5 1.984375 -4.453125 L 1.984375 -5.25 L 0.328125 -5.125 L 0.328125 -4.78125 C 1.171875 -4.78125 1.234375 -4.6875 1.234375 -4.171875 L 1.234375 1.421875 C 1.234375 1.96875 1.109375 1.96875 0.328125 1.96875 L 0.328125 2.3125 C 0.640625 2.28125 1.28125 2.28125 1.625 2.28125 C 1.96875 2.28125 2.609375 2.28125 2.921875 2.3125 L 2.921875 1.96875 C 2.15625 1.96875 2.015625 1.96875 2.015625 1.421875 L 2.015625 -0.640625 C 2.21875 -0.34375 2.71875 0.125 3.484375 0.125 C 4.84375 0.125 6.046875 -1.03125 6.046875 -2.578125 Z M 5.140625 -2.578125 C 5.140625 -1.15625 4.328125 -0.125 3.421875 -0.125 C 3.046875 -0.125 2.703125 -0.28125 2.46875 -0.5 C 2.1875 -0.78125 2.015625 -1.015625 2.015625 -1.34375 L 2.015625 -3.796875 C 2.015625 -4.03125 2.015625 -4.03125 2.140625 -4.234375 C 2.5 -4.765625 3.078125 -4.984375 3.53125 -4.984375 C 4.421875 -4.984375 5.140625 -3.90625 5.140625 -2.578125 Z M 5.140625 -2.578125 "/>
 </g>
 </g>
 </defs>
-<path fill-rule="nonzero" fill-opacity="0.16" stroke-width="1.0959" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00140161 0.00184383 L -9.295941 19.938737 L 54.447172 33.48248 L 115.093786 53.670546 Z M 0.00140161 0.00184383 " transform="matrix(0.995328, 0, 0, -0.995328, 134.033761, 57.384648)" style="fill:var(--fim-fig-esfuerzo,#5B3FA8);stroke:var(--fim-fig-esfuerzo,#5B3FA8)"/>
-<path fill-rule="nonzero" fill-opacity="0.16" stroke-width="1.0959" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00140161 0.00184383 L 9.298744 19.938737 L -54.448293 33.48248 L -115.094908 53.670546 Z M 0.00140161 0.00184383 " transform="matrix(0.995328, 0, 0, -0.995328, 134.033761, 57.384648)" style="fill:var(--fim-fig-esfuerzo,#5B3FA8);stroke:var(--fim-fig-esfuerzo,#5B3FA8)"/>
-<path fill="none" stroke-width="1.59404" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M -115.094908 53.670546 L 0.00140161 0.00184383 L 115.093786 53.670546 " transform="matrix(0.995328, 0, 0, -0.995328, 134.033761, 57.384648)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
-<path fill-rule="nonzero" fill-opacity="1" d="M 136.015625 57.382812 C 136.015625 56.289062 135.128906 55.402344 134.035156 55.402344 C 132.9375 55.402344 132.050781 56.289062 132.050781 57.382812 C 132.050781 58.480469 132.9375 59.367188 134.035156 59.367188 C 135.128906 59.367188 136.015625 58.480469 136.015625 57.382812 Z M 193.296875 30.675781 C 193.296875 29.578125 192.40625 28.691406 191.3125 28.691406 C 190.21875 28.691406 189.328125 29.578125 189.328125 30.675781 C 189.328125 31.769531 190.21875 32.660156 191.3125 32.660156 C 192.40625 32.660156 193.296875 31.769531 193.296875 30.675781 Z M 250.574219 3.964844 C 250.574219 2.871094 249.6875 1.980469 248.589844 1.980469 C 247.496094 1.980469 246.609375 2.871094 246.609375 3.964844 C 246.609375 5.058594 247.496094 5.949219 248.589844 5.949219 C 249.6875 5.949219 250.574219 5.058594 250.574219 3.964844 Z M 78.738281 30.675781 C 78.738281 29.578125 77.851562 28.691406 76.753906 28.691406 C 75.660156 28.691406 74.773438 29.578125 74.773438 30.675781 C 74.773438 31.769531 75.660156 32.660156 76.753906 32.660156 C 77.851562 32.660156 78.738281 31.769531 78.738281 30.675781 Z M 21.460938 3.964844 C 21.460938 2.871094 20.570312 1.980469 19.476562 1.980469 C 18.378906 1.980469 17.492188 2.871094 17.492188 3.964844 C 17.492188 5.058594 18.378906 5.949219 19.476562 5.949219 C 20.570312 5.949219 21.460938 5.058594 21.460938 3.964844 Z M 21.460938 3.964844 " style="fill:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="0.16" stroke-width="1.0959" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00192614 -0.00124256 L -9.297072 19.941423 L 54.447325 33.482207 L 115.094669 53.671853 Z M 0.00192614 -0.00124256 " transform="matrix(0.996411, 0, 0, -0.996411, 134.033237, 57.510481)" style="fill:var(--fim-fig-esfuerzo,#5B3FA8);stroke:var(--fim-fig-esfuerzo,#5B3FA8)"/>
+<path fill-rule="nonzero" fill-opacity="0.16" stroke-width="1.0959" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00192614 -0.00124256 L 9.297004 19.941423 L -54.447393 33.482207 L -115.094737 53.671853 Z M 0.00192614 -0.00124256 " transform="matrix(0.996411, 0, 0, -0.996411, 134.033237, 57.510481)" style="fill:var(--fim-fig-esfuerzo,#5B3FA8);stroke:var(--fim-fig-esfuerzo,#5B3FA8)"/>
+<path fill="none" stroke-width="1.59404" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="1" stroke-miterlimit="10" d="M -115.094737 53.671853 L 0.00192614 -0.00124256 L 115.094669 53.671853 " transform="matrix(0.996411, 0, 0, -0.996411, 134.033237, 57.510481)" style="stroke:var(--fim-fig-trazo,#0F2233)"/>
+<path fill-rule="nonzero" fill-opacity="1" d="M 136.019531 57.511719 C 136.019531 56.414062 135.128906 55.523438 134.035156 55.523438 C 132.9375 55.523438 132.046875 56.414062 132.046875 57.511719 C 132.046875 58.605469 132.9375 59.496094 134.035156 59.496094 C 135.128906 59.496094 136.019531 58.605469 136.019531 57.511719 Z M 193.359375 30.773438 C 193.359375 29.675781 192.472656 28.785156 191.375 28.785156 C 190.277344 28.785156 189.390625 29.675781 189.390625 30.773438 C 189.390625 31.867188 190.277344 32.757812 191.375 32.757812 C 192.472656 32.757812 193.359375 31.867188 193.359375 30.773438 Z M 250.703125 4.03125 C 250.703125 2.9375 249.8125 2.046875 248.714844 2.046875 C 247.621094 2.046875 246.730469 2.9375 246.730469 4.03125 C 246.730469 5.128906 247.621094 6.019531 248.714844 6.019531 C 249.8125 6.019531 250.703125 5.128906 250.703125 4.03125 Z M 78.675781 30.773438 C 78.675781 29.675781 77.789062 28.785156 76.691406 28.785156 C 75.59375 28.785156 74.707031 29.675781 74.707031 30.773438 C 74.707031 31.867188 75.59375 32.757812 76.691406 32.757812 C 77.789062 32.757812 78.675781 31.867188 78.675781 30.773438 Z M 21.335938 4.03125 C 21.335938 2.9375 20.445312 2.046875 19.351562 2.046875 C 18.253906 2.046875 17.363281 2.9375 17.363281 4.03125 C 17.363281 5.128906 18.253906 6.019531 19.351562 6.019531 C 20.445312 6.019531 21.335938 5.128906 21.335938 4.03125 Z M 21.335938 4.03125 " style="fill:var(--fim-fig-trazo,#0F2233)"/>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-0-0" x="153.273454" y="16.762321"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-0-0" x="153.293864" y="16.843954"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-0" x="162.528766" y="16.762321"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-0" x="162.559491" y="16.843954"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-0" x="168.354686" y="16.762321"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-0" x="168.391485" y="16.843954"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-1" x="171.591308" y="16.762321"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-2" x="177.417229" y="16.762321"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-1" x="171.631814" y="16.843954"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-2" x="177.464073" y="16.843954"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-3" x="84.824739" y="16.762321"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-0" x="93.887281" y="16.762321"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-3" x="84.770672" y="16.843954"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-0" x="93.843075" y="16.843954"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-0" x="99.713201" y="16.762321"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-0" x="99.674989" y="16.843954"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-1" x="102.949824" y="16.762321"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-2" x="108.775744" y="16.762321"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-1" x="102.914322" y="16.843954"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-2" x="108.746581" y="16.843954"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-texto,#1D2B36)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-1" x="129.41942" y="73.20937"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-1" x="129.413875" y="73.352421"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="6.012667" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-1" x="11.191263" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="5.872847" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-1" x="11.057077" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-1" x="21.543695" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-1" x="21.424832" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-2" x="30.781157" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-2" x="30.662559" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-3" x="39.193996" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="45.66724" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="50.198512" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-6" x="56.024432" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="61.203027" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-3" x="39.084551" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="45.564839" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="50.101041" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-6" x="55.9333" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="61.11753" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-8" x="70.908135" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="77.381379" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="82.559975" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="87.091246" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-9" x="92.269842" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-8" x="70.833197" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="77.313485" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="82.497716" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="87.033917" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-9" x="92.218148" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-10" x="97.127155" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="103.6004" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-10" x="97.080746" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="103.561034" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-0-0" x="113.305507" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-0-0" x="113.282976" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-4" x="122.560819" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-4" x="122.547606" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-0" x="128.38674" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-0" x="128.3796" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-1" x="131.623362" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-5" x="137.449282" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-1" x="131.619929" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-5" x="137.452189" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-11" x="143.275202" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-11" x="143.283918" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-3" x="150.391012" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="156.864256" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="161.395528" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-6" x="167.221448" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="172.400043" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-3" x="150.40747" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="156.887758" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="161.423959" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-6" x="167.256218" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="172.440449" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-12" x="182.11705" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-6" x="185.353672" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-13" x="190.532268" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-14" x="196.681851" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-12" x="203.155095" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="206.391718" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="211.570313" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-8" x="216.101585" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="222.574829" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-12" x="182.168028" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-6" x="185.408172" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-13" x="190.592403" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-14" x="196.748676" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-12" x="203.228964" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="206.469108" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="211.653339" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-8" x="216.18954" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="222.669828" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-3" x="232.279936" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-4" x="241.342479" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-3" x="232.384992" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-4" x="241.457395" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-0" x="247.168399" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-0" x="247.28931" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-esfuerzo,#5B3FA8)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-1" x="250.405021" y="85.463849"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-5" x="256.230942" y="85.463849"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-1" x="250.528642" y="85.620234"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-1-5" x="256.360901" y="85.620234"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-2" x="17.221057" y="104.247682"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-2-2" x="47.383334" y="103.696128"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="33.621927" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-1" x="38.800523" y="104.247682"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="63.800203" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-1" x="68.984434" y="103.696128"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-15" x="49.152954" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-16" x="55.302537" y="104.247682"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-15" x="79.34813" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-16" x="85.504403" y="103.696128"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-0-1" x="64.036657" y="104.247682"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-0-1" x="94.251523" y="103.696128"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-17" x="67.342296" y="104.247682"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-17" x="97.560605" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-18" x="107.281037" y="103.696128"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-18" x="80.943249" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-19" x="85.47452" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-20" x="94.208641" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-21" x="103.106973" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-22" x="111.681642" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-23" x="115.565589" y="104.247682"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-8" x="114.404589" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="120.884877" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-19" x="126.069107" y="103.696128"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-24" x="121.379609" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-23" x="127.20553" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-25" x="133.03145" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-26" x="137.562721" y="104.247682"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-19" x="133.204571" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="136.444715" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-8" x="142.276974" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="148.757262" y="103.696128"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-8" x="144.69043" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="151.163674" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-27" x="156.34227" y="104.247682"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-20" x="158.472929" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="163.009131" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="167.545333" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-9" x="173.377592" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-9" x="178.561822" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-12" x="183.746053" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="186.986197" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-1" x="192.818456" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="199.298744" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-8" x="205.131003" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="211.611291" y="103.696128"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-2" x="217.44355" y="103.696128"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-27" x="163.45808" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="166.694702" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-8" x="172.520622" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="178.993867" y="104.247682"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-19" x="48.204377" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="51.444521" y="118.090283"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-28" x="188.698974" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="193.230245" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="197.761517" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-9" x="203.587437" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-9" x="208.766032" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-12" x="213.944628" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="217.181251" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-1" x="223.007171" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="229.480415" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-8" x="235.306336" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="241.77958" y="104.247682"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-2" x="247.6055" y="104.247682"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-21" x="61.160188" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-3" x="67.640476" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="74.120764" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="78.656965" y="118.090283"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-27" x="48.298187" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="51.534809" y="118.626192"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-22" x="88.384545" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-14" x="92.985073" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-23" x="99.465361" y="118.090283"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-29" x="61.239917" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-3" x="67.713161" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="74.186406" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="78.717677" y="118.626192"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="106.267281" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="111.451511" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-12" x="115.987713" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="119.227857" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="125.060116" y="118.090283"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-30" x="88.434684" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-14" x="93.030212" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-31" x="99.503456" y="118.626192"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="133.479725" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-1" x="138.663956" y="118.090283"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="106.297983" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="111.476579" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-12" x="116.00785" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="119.244473" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="125.070393" y="118.626192"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-19" x="149.039564" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="152.279708" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-22" x="158.111967" y="118.090283"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-0" x="133.480851" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-1" x="138.659447" y="118.626192"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-8" x="166.595903" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="173.076191" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-22" x="178.90845" y="118.090283"/>
 </g>
 <g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-27" x="149.023778" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="152.2604" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-30" x="158.08632" y="118.626192"/>
-</g>
-<g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-8" x="166.561035" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="173.03428" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-30" x="178.8602" y="118.626192"/>
-</g>
-<g fill-opacity="1" style="fill:var(--fim-fig-tenue,#546673)">
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-3" x="187.334915" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="193.80816" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="198.339431" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-6" x="204.165351" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="209.343947" y="118.626192"/>
-<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-30" x="215.169867" y="118.626192"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-3" x="187.392386" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-4" x="193.872674" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-5" x="198.408876" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-6" x="204.241135" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-7" x="209.425365" y="118.090283"/>
+<use href="#fimtk-f04-costilla-esfuerzos-glyph-3-22" x="215.257624" y="118.090283"/>
 </g>
 </svg>
