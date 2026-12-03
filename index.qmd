@@ -20,7 +20,7 @@ Profesor: Rafael Castro Triguero.
 [[{{< temario total sesiones >}}]{.fim-cifra-valor} [sesiones presenciales de {{< temario F01 sesion >}}]{.fim-cifra-etiqueta}]{.fim-cifra}
 [[{{< temario total presencial >}}]{.fim-cifra-valor} [de clase, descansos incluidos]{.fim-cifra-etiqueta}]{.fim-cifra}
 [[1]{.fim-cifra-valor} [ejercicio estructural acumulativo]{.fim-cifra-etiqueta}]{.fim-cifra}
-[[Julia]{.fim-cifra-valor} [lenguaje de programación del curso]{.fim-cifra-etiqueta}]{.fim-cifra}
+[[Julia + IA]{.fim-cifra-valor} [Julia, con Claude como asistente opcional]{.fim-cifra-etiqueta}]{.fim-cifra}
 :::
 :::
 
@@ -37,10 +37,11 @@ colector cilindroparabólico:
     apoya en cuatro apoyos de espejo, sobre dos brazos que salen del tubo de
     torsión. El eje del tubo es el eje de seguimiento x, hacia el lector. En la
     vista técnica: los ejes de la sección con origen en el eje de seguimiento
-    (y hacia arriba, z hacia la izquierda, x hacia el lector; ADR-012), el giro
-    de seguimiento θ, positivo alrededor de +x, y la gravedad g hacia abajo. La
-    parábola está a escala (proporción de la especificación, §4); brazos, tubo
-    y receptor son esquemáticos.</desc>
+    (y hacia arriba, z hacia la izquierda y x, el eje del colector, hacia el
+    lector; es el convenio de ejes de todo el curso), el giro de seguimiento θ,
+    positivo alrededor de +x, y la gravedad g hacia abajo. La parábola está a
+    escala, con las proporciones del colector de referencia del curso; brazos,
+    tubo y receptor son esquemáticos.</desc>
   <path class="fim-fig-guia" d="M90,26 V196 L200,141"/>
   <path class="fim-fig-guia" d="M310,26 V196 L200,141"/>
   <path class="fim-fig-trazo" style="stroke-width:4" d="M200,276 L70,182.5"/>
@@ -73,9 +74,10 @@ colector cilindroparabólico:
 ```
 
 Las piezas del colector que se calculan en el curso, en la sección transversal.
-La parábola está a escala (proporción de la especificación, §4); brazos, tubo y
-receptor son esquemáticos. La vista técnica añade los ejes de la sección
-(ADR-012), el giro de seguimiento θ y la gravedad.
+La parábola está a escala, con las proporciones del colector de referencia del
+curso; brazos, tubo y receptor son esquemáticos. La vista técnica añade los ejes
+de la sección (y hacia arriba, z hacia la izquierda y x, el eje del colector,
+hacia el lector), el giro de seguimiento θ y la gravedad.
 :::
 
 ## Propósito
@@ -97,7 +99,8 @@ A lo largo del curso se calcula, paso a paso, el soporte estructural de un
 de cada sesión se incorpora a un único informe técnico reproducible.
 
 Cada entregable añade un modelo al anterior y reutiliza su código, desde la
-geometría hasta el modelo de elementos finitos:
+geometría hasta el modelo de elementos finitos. Los entregables se elaboran en
+grupo y **se defienden en público en las clases presenciales**:
 
 ::: {#fig-portada-recorrido}
 ```{=html}
@@ -113,7 +116,7 @@ geometría hasta el modelo de elementos finitos:
     articulado (traslaciones impedidas) y con el muelle de giro kφ. E05, modelo
     integrador: la costilla discretizada en elementos, con sus nudos, y en trazo
     discontinuo la misma costilla girada el ángulo de seguimiento θ. Las
-    parábolas siguen la proporción de la especificación (§4).</desc>
+    parábolas tienen las proporciones del colector de referencia del curso.</desc>
   <rect class="fim-fig-tenue" style="stroke-width:1" x="2" y="2" width="191" height="144" rx="8"/>
   <text x="12" y="120" style="font-weight:700">E00</text>
   <text class="fim-fig-nota" x="12" y="140">geometría y datos</text>
@@ -187,7 +190,7 @@ geometría hasta el modelo de elementos finitos:
 ```
 
 Recorrido del ejercicio vertebrador: un modelo por entregable, del dato a la
-estructura completa.
+estructura completa. Cada entregable se defiende en clase.
 :::
 
 ::: {.fim-ruta}
@@ -197,9 +200,9 @@ estructura completa.
 ::: {.fim-etapa-cuerpo}
 ### Preparación autónoma {.unnumbered}
 
-[Diagnóstico, entorno Julia y primer contacto con el colector.]{.fim-pregunta}
+[Clase de arranque presencial y trabajo autónomo: diagnóstico, entorno Julia y primer contacto con el colector.]{.fim-pregunta}
 
-[[Sin sesión presencial]{.fim-chip} [{{< temario F00 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E00 · Geometría y datos, simbólico (se completa en F02) · {{< temario F00 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F00 >}}]{.fim-meta}
+[[Presencial: 4 dic 2026, 11:00–13:00]{.fim-chip}[{{< temario F00 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E00 · Geometría y datos, simbólico (se completa en F02) · {{< temario F00 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F00 >}}]{.fim-meta}
 :::
 :::
 
@@ -276,18 +279,43 @@ provisional.
 ::: {#fig-portada-horas}
 {{< temario grafico >}}
 
-Reparto de las horas del bloque, leído de la planificación del curso
-(`temario.toml`): el número de cada parte enlaza la barra con la leyenda.
+Reparto de las horas del bloque. La anchura de cada tramo es proporcional a sus
+horas, y su número lo enlaza con la leyenda.
 :::
 
 ::: {.callout-warning title="Modelos docentes idealizados"}
 Secuencia de modelos docentes idealizados; no es un cálculo industrial
 certificado ni reproduce planos constructivos no disponibles. El colector del
-curso está **inspirado** en la planta termosolar La Africana. Cada dato
-declara su clase (ADR-007): documentado (La Africana u otras plantas),
-medido, resultado numérico, geometría idealizada, parámetro sintético o
-hipótesis docente.
+curso está **inspirado** en la planta termosolar La Africana.
+
+Para que distingas lo que procede de una planta real de lo que se supone en el
+curso, cada dato lleva una etiqueta escrita con su **clase de dato** (por
+ejemplo, «Clase de dato · Parámetro sintético»), sin depender del color:
+
+- **Documentado** (La Africana u otras plantas): procede de una fuente
+  identificada sobre una planta real.
+- **Medido**: procede de una medida.
+- **Resultado numérico**: se calcula en el curso, con Julia.
+- **Geometría idealizada**: forma simplificada para poder modelizar.
+- **Parámetro sintético**: valor elegido para que el ejercicio sea manejable.
+- **Hipótesis docente**: suposición declarada del modelo.
 :::
+
+## Evaluación
+
+El bloque **no tiene examen** y cuenta **un tercio de la nota de FIM**. Se
+evalúa de forma continua sobre el informe técnico reproducible del colector:
+
+| Instrumento | Qué se evalúa | Peso en FIM |
+|:--|:--|--:|
+| Medios de ejecución práctica | Las secciones E00–E05 del informe | 16 % |
+| Medios orales | La presentación y defensa pública de esas secciones en las clases presenciales | 17 % |
+
+- Hace falta una **nota mínima de 5 en cada instrumento**.
+- **Los entregables E00–E05 se elaboran y se defienden en grupo.** Los grupos
+  los forma el propio alumnado; su tamaño lo fija el profesor. En la defensa
+  se pregunta a cada integrante.
+- La ponderación interna de cada sección queda a criterio del profesor.
 
 ## Cómo se aprenderá
 
@@ -360,7 +388,7 @@ color: cada familia tiene su trazo, su punta y siempre un rótulo.
 </svg>
 ```
 
-Cómo leer las figuras del libro (ADR-014). Los colores cambian con el modo claro
+Cómo leer las figuras del libro. Los colores cambian con el modo claro
 u oscuro, pero el trazo y el rótulo bastan para distinguir cada familia.
 :::
 
