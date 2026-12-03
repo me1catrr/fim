@@ -73,8 +73,16 @@ descanso**. Un único libro Quarto, cinco sesiones y un ejercicio vertebrador.
 | F04 | Método directo de rigidez (prioritario) | ¿Cómo programar un ordenador para resolver una estructura de muchas barras? |
 | F05 | Introducción al MEF | ¿Cómo obtener la matriz de rigidez sin una expresión analítica previa? |
 
-- F00 es preparación autónoma, no una sexta sesión. La asociación F01–F05 ↔
-  sesiones 1–5 es provisional; no presentarla como oficial.
+- **Sesión N = F0N** (decisión del profesor, 2026-12-03): F01–F05 son las
+  sesiones presenciales 1–5. F00 se rotula «Sesión 0», pero sigue siendo
+  preparación autónoma, sin clase presencial: no cuenta entre las cinco
+  sesiones ni en las 20 h presenciales. Los identificadores F00–F05 y los
+  títulos de página «F0x · …» no cambian.
+- **Navegación del libro** (2026-12-03, sustituye a las tres partes del
+  2026-11-28): lista plana, sin `part:`: «Presentación», «Sesión 0 · …» a
+  «Sesión 5 · …» y «Bibliografía» al final. Cada capítulo entra en
+  `book.chapters` con `href:` y `text: "Sesión N · tema"`, donde el tema es
+  su título sin «F0N · ». Lo comprueba `tests/test_portada.py`.
 - Distribución presencial orientativa y carga del bloque: **20 h presenciales y
   30 h autónomas**, confirmadas el 2026-11-28 con la presencialidad del 40 %
   de la guía de FIM. Reparto: F00 3 h, preparación 5 × 30 min, trabajo
