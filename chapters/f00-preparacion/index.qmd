@@ -415,17 +415,17 @@ Al plantear el equilibrio de una estructura obtienes una matriz de rigidez
 **singular** (determinante nulo). ¿Qué significa físicamente?
 
 ::: opciones
-1. Que la estructura es muy rígida.
+1. Que la estructura es tan rígida que apenas se deforma con las cargas.
    - Al contrario: la singularidad indica que existe al menos un movimiento
      que no encuentra ninguna rigidez.
 2. Que hay un error de redondeo y basta con usar más decimales.
    - Un determinante exactamente nulo no es un problema de redondeo, sino de
      modelo. Repasa el [apartado 2.5](#sec-rec-algebra).
-3. Que la estructura admite un movimiento sin deformarse: es un mecanismo o
-   faltan condiciones de apoyo.
+3. Que puede moverse sin deformarse: es un mecanismo o le faltan apoyos.
    - Correcto: hay soluciones no nulas de $\mathbf{K}\,\mathbf{u} = \mathbf{0}$,
-     es decir, movimientos de sólido rígido o mecanismos.
-4. Que la estructura es hiperestática.
+     es decir, movimientos de sólido rígido o mecanismos que las
+     condiciones de apoyo no impiden.
+4. Que es hiperestática: tiene más apoyos de los estrictamente necesarios.
    - La hiperestaticidad no hace singular la matriz de rigidez; al contrario,
      suele añadir rigidez.
 :::
@@ -638,13 +638,12 @@ de FIM. ¿Cómo trabajan las fibras de la sección?
 1. La fibra superior a tracción y la inferior a compresión.
    - Es justo al revés: el convenio de FIM define como positivo el momento
      que tracciona la fibra inferior.
-2. La fibra inferior a tracción, la superior a compresión y la fibra neutra
-   sin tensión normal.
+2. La fibra inferior a tracción y la superior a compresión.
    - Correcto: la tensión varía linealmente con la distancia a la fibra
-     neutra, donde se anula.
-3. Toda la sección a tracción uniforme.
+     neutra, donde se anula, y es máxima en las fibras extremas.
+3. Toda la sección a tracción, con la misma tensión en cada fibra.
    - Una tensión uniforme corresponde a un axil, no a un momento flector.
-4. La tensión máxima aparece en la fibra neutra.
+4. La tensión normal máxima en la fibra neutra y nula en los bordes.
    - En la fibra neutra la tensión normal es nula; es máxima en las fibras
      extremas.
 :::
@@ -888,15 +887,16 @@ necesita Julia 1.10 o posterior.
 ¿Qué hace `julia --project=.` al arrancar en la carpeta de tu informe?
 
 ::: opciones
-1. Instala todos los paquetes registrados de Julia.
+1. Instala en la carpeta todos los paquetes registrados de Julia.
    - No instala nada por sí mismo: solo elige qué entorno se activa.
-2. Activa el entorno de proyecto de esa carpeta (`Project.toml` y
-   `Manifest.toml`), de modo que se usan exactamente sus paquetes y versiones.
-   - Correcto: es la base de la reproducibilidad del informe.
-3. Ejecuta todos los ficheros `.jl` de la carpeta.
+2. Activa el entorno de la carpeta: sus `Project.toml` y `Manifest.toml`.
+   - Correcto: Julia usa los paquetes y las versiones que fijan esos
+     ficheros (tras `Pkg.instantiate()` si aún no están instalados). Es la
+     base de la reproducibilidad del informe.
+3. Ejecuta uno tras otro todos los ficheros `.jl` de la carpeta.
    - Arrancar con un proyecto no ejecuta ficheros; para eso se usa
      `include` o se pasa el fichero como argumento.
-4. Crea un repositorio Git.
+4. Crea en la carpeta un repositorio Git con su primer *commit*.
    - Julia y Git son herramientas independientes.
 :::
 
@@ -926,17 +926,16 @@ Vas a pedir a un asistente de IA que modifique tu código. ¿Qué te permite
 revisar exactamente lo que ha cambiado y deshacerlo si no te convence?
 
 ::: opciones
-1. Haber confirmado antes tu trabajo con `git commit` y revisar después los
-   cambios con `git diff`.
+1. Hacer `git commit` antes y revisar después los cambios con `git diff`.
    - Correcto: el último *commit* es tu punto de retorno y `git diff` te
      muestra línea a línea lo que ha cambiado.
-2. Guardar el fichero con otro nombre de vez en cuando.
+2. Guardar de vez en cuando una copia del fichero con otro nombre.
    - Funciona a medias, pero no te dice qué ha cambiado ni escala a varios
      ficheros. Git está hecho para esto.
-3. Pedir al asistente que recuerde la versión anterior.
+3. Pedir al asistente que recuerde y restaure la versión anterior.
    - El asistente no es un sistema de control de versiones; la
      responsabilidad de tu código es tuya.
-4. Nada: los asistentes no modifican ficheros.
+4. Nada: un asistente de IA no puede modificar tus ficheros.
    - Claude Code y herramientas similares sí editan ficheros de tu
      proyecto, por eso conviene versionar antes.
 :::
