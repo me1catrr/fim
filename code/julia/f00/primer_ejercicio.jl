@@ -51,7 +51,7 @@ end
 """
     esfuerzos_nudo(nudo, extremos, fuerza) -> Vector{Float64}
 
-Axiles N (N; positivos a tracción, ADR-010) de las dos barras que concurren en
+Axiles N (N; positivos a tracción, según el convenio de signos del curso) de las dos barras que concurren en
 `nudo`, cargado con la fuerza exterior `fuerza` = (F_X, F_Y) en N. Resuelve
 A · N = −F con `\\` (sin calcular la inversa). Lanza un error razonado si las
 barras son colineales (mecanismo).
@@ -83,7 +83,7 @@ tension_normal(N, area) = N / area
 """
     datos_primer_ejercicio() -> NamedTuple
 
-Datos SINTÉTICOS (clase SIN, ADR-007) del primer ejercicio, en SI. Un brazo
+Datos SINTÉTICOS (clase SIN: inventados para el ejercicio) del primer ejercicio, en SI. Un brazo
 horizontal (barra 1, de C a A) y un tirante inclinado (barra 2, de C a B),
 ambos anclados en una pared vertical; carga vertical P hacia abajo en C.
 """
