@@ -3,9 +3,10 @@
 # borrador-ia → revision-cientifica → revision-computacional →
 # revision-tecnologica → aprobado-docente (solo el profesor).
 versiones:
+  # Aprobado por el profesor el 2026-12-03 para la clase de arranque del 4.
   F00:
-    version: "0.1"
-    estado: borrador-ia
+    version: "1.0"
+    estado: aprobado-docente
   F01:
     version: "0.1"
     estado: borrador-ia
