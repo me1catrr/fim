@@ -28,8 +28,10 @@ def comprobar(datos):
     for u, e in zip(unidades, entregables):
         if u.get("id") and e != "E" + u["id"][1:]:
             errores.append(f"{u.get('id')}: entregable {e} no corresponde (debe ser E{u['id'][1:]})")
-    if [u.get("id") for u in unidades if u.get("grupo")] != ["F05"]:
-        errores.append("solo E05 (F05) se hace en grupo")
+    # E00–E05 se elaboran y se defienden en grupo (decisión del 2026-12-03).
+    individuales = [u.get("id") for u in unidades if u.get("grupo") is not True]
+    if individuales:
+        errores.append(f"todas las secciones E00–E05 se hacen en grupo (individuales: {individuales})")
 
     presencial = 0
     autonomo = 0

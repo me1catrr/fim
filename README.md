@@ -50,15 +50,16 @@ colector cilindroparabólico inspirado en la planta termosolar La Africana.
 
 | Unidad | Ámbito | Paso del ejercicio |
 |:--|:--|:--|
-| F00 | Preparación autónoma | E00 · Geometría y datos |
+| F00 | Clase de arranque y preparación | E00 · Geometría y datos |
 | F01 | Elasticidad y Mecánica del Medio Continuo | E01 · Material |
 | F02 | Modelos estructurales y métodos energéticos | E02 · Brazo aislado |
 | F03 | Hiperestaticidad, flexibilidad y equilibrio | E03 · Brazo reforzado |
 | F04 | Método directo de rigidez | E04 · Estructura transversal |
-| F05 | Introducción al MEF | E05 · Análisis, verificación e informe (en grupo) |
+| F05 | Introducción al MEF | E05 · Análisis, verificación e informe |
 
-Cada unidad F0N corresponde a la Sesión N; F00 es la «Sesión 0», de
-preparación autónoma. Las dedicaciones son orientativas.
+Cada unidad F0N corresponde a la Sesión N; F00 es la «Sesión 0», con una
+clase de arranque de 2 h y preparación autónoma. Las secciones E00–E05 se
+elaboran y se defienden en grupo. Las dedicaciones son orientativas.
 
 ## Documentación del proyecto
 

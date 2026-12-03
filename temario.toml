@@ -19,9 +19,9 @@ horas_autonomas = 30
 
 [[unidad]]
 id = "F00"
-titulo = "Preparación autónoma"
+titulo = "Clase de arranque y preparación"
 entregable = "E00"
-grupo = false
+grupo = true
 autonomo = [
   { actividad = "Diagnóstico", minutos = 20 },
   { actividad = "Recuperación personalizada", minutos = 60 },
@@ -37,7 +37,7 @@ autonomo = [
 id = "F01"
 titulo = "Elasticidad y Mecánica del Medio Continuo"
 entregable = "E01"
-grupo = false
+grupo = true
 antes_minutos = 30
 despues_minutos = 210
 sesion = [
@@ -53,7 +53,7 @@ sesion = [
 id = "F02"
 titulo = "Modelos estructurales y métodos energéticos"
 entregable = "E02"
-grupo = false
+grupo = true
 antes_minutos = 30
 despues_minutos = 270
 # Reparto orientativo del trabajo posterior (debe sumar despues_minutos).
@@ -74,7 +74,7 @@ sesion = [
 id = "F03"
 titulo = "Hiperestaticidad, flexibilidad y equilibrio"
 entregable = "E03"
-grupo = false
+grupo = true
 antes_minutos = 30
 despues_minutos = 270
 sesion = [
@@ -90,7 +90,7 @@ sesion = [
 id = "F04"
 titulo = "Método directo de rigidez"
 entregable = "E04"
-grupo = false
+grupo = true
 antes_minutos = 30
 despues_minutos = 360
 sesion = [

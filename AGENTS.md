@@ -40,11 +40,12 @@ herramienta ni sustituyas el criterio del profesor.
   - Su presentación y defensa en clase (preguntas sobre código, resultados y
     verificación) son los **medios orales**.
   - Nota mínima 5 en cada instrumento.
-  - **E00–E04 son individuales; E05 se hace y se presenta en grupo**, como
-    prevé la metodología oficial (exposición de trabajos en grupo). El tamaño
-    de los grupos lo fija el profesor.
+  - **E00–E05 se elaboran y se defienden en grupo** (decisión del profesor
+    del 2026-12-03, que sustituye a «E00–E04 individuales y E05 en grupo»
+    del 2026-11-28). Los grupos los forma el alumnado y su tamaño lo fija
+    el profesor.
 
-  Decisiones del 2026-11-28.
+  Decisiones del 2026-11-28, salvo la modalidad en grupo (2026-12-03).
 
 **Estado actual:**
 
@@ -75,8 +76,11 @@ descanso**. Un único libro Quarto, cinco sesiones y un ejercicio vertebrador.
 
 - **Correspondencia oficial de unidades y sesiones** (decisión del profesor
   del 2026-12-03): F0N ↔ Sesión N.
-  - F00 es preparación autónoma, no una de las cinco sesiones presenciales.
-    En la navegación se rotula «Sesión 0 · Preparación autónoma».
+  - F00 no es una de las cinco sesiones presenciales de 240 min. En la
+    navegación se rotula «Sesión 0 · Clase de arranque y preparación»: una
+    clase de arranque de 2 h, sin descanso (2026-12-04), y la preparación
+    autónoma. La carga oficial del bloque **no cambia**: 20 h presenciales y
+    30 h autónomas (decisión del profesor del 2026-12-03).
   - F01–F05 se corresponden con las sesiones 1–5.
   - La barra lateral es plana, sin partes: «Sesión N · tema». Los títulos de
     página y los identificadores siguen siendo F00–F05 (`_quarto.yml`).
