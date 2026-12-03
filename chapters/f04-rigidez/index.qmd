@@ -885,7 +885,7 @@ Como mínimo: (1) el **sistema de referencia** (computacional 2D: $X_{2D} = -z$,
 ## 07 · Trabajo posterior
 
 ::: despues
-**6 h de trabajo autónomo obligatorio.** Es la sección **E04** del informe Quarto reproducible (medios de ejecución práctica, 16 %), que defenderás en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). E04 es **individual**.
+**6 h de trabajo autónomo obligatorio.** Es la sección **E04** del informe Quarto reproducible de tu grupo (medios de ejecución práctica, 16 %), que defenderéis en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). E04 se elabora y se defiende **en grupo**: los grupos los forma el alumnado y su tamaño lo fija el profesor.
 :::
 
 ::: {.table-responsive}
