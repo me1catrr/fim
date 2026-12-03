@@ -197,9 +197,51 @@ Libros de texto que los capítulos citan como lectura de apoyo. Se registran
 solo los datos comprobados en una fuente fiable. Se citan, no se copian, y
 su convenio de signos puede no coincidir con ADR-010.
 
+**Ampliación del 2026-12-03 (BD-02 a BD-09 y actualización de BD-01).**
+Propuesta de la sesión «Bibliografía», integrada por la coordinadora con la
+aprobación del profesor. Consultas directas: página del autor
+(https://cervera.rmee.upc.edu/, sección «Teaching Books») y fichas de la
+librería de CIMNE (https://books.cimne.com/). Consultas secundarias:
+catálogos de biblioteca y resultados de búsqueda que citan páginas de
+créditos, sin abrir la ficha original. No se pudieron consultar
+ResearchGate (HTTP 403), los PDF del autor (se sirven como descarga) ni
+DataCite o Crossref (bloqueados en el entorno de trabajo), así que **los DOI
+`10.13140/RG.*` proceden de la página del autor y no se han resuelto**.
+Ningún convenio de signos se ha contrastado con ADR-010. Todos los manuales
+son de derechos reservados: se citan y se enlazan, nunca se copian texto ni
+figuras.
+
 | ID | Entrada | Año | Fuente (URL) | Estado | Notas / capítulo |
 |---|---|---|---|---|---|
-| BD-01 | M. Cervera y E. Blanco, *Resistencia de Materiales*, Ediciones CIMNE. | febrero de 2015 | Página del autor, sección «Teaching Books»: https://cervera.rmee.upc.edu/#books (enlaza https://www.researchgate.net/publication/309763299_Resistencia_de_Materiales) | verificado (página del autor, texto literal, 2026-11-28) | F00 (recuperación de ERM-I). La misma página lista *Strength of Materials* (CIMNE, julio de 2023) y *Mecánica de Estructuras. Libro 1: Resistencia de Materiales* (Ediciones UPC, Politex, septiembre de 2002, DOI 10.13140/RG.2.1.4664.1763). **Pendientes:** ISBN, licencia, índice y convenio de V y M. |
+| BD-01 | M. Cervera y E. Blanco, *Resistencia de Materiales*, Barcelona, Ediciones CIMNE. ISBN 978-84-944244-4-1, 302 pp. | febrero de 2015 | Página del autor, sección «Teaching Books»: https://cervera.rmee.upc.edu/#books (enlaza https://www.researchgate.net/publication/309763299_Resistencia_de_Materiales) · Librería: https://books.cimne.com/product/resistencia-de-materiales-digital/ | verificado (título, autores y año en la página del autor, texto literal, 2026-11-28; editorial, ISBN y páginas en la librería, 2026-12-03) | F00 (recuperación de ERM-I) y F01. La librería da «Year of publication: 2021» para la versión digital; el autor, febrero de 2015. © CIMNE 2015 y DL B-19106-2015: verificado (sec.). Número de edición: no consta. La misma página del autor lista *Strength of Materials* (CIMNE, julio de 2023) y el Libro 1 de UPC (BD-03). **Licencia:** no abierta (© CIMNE). **Pendientes:** índice y convenio de V y M. |
+| BD-02 | E. Blanco, M. Cervera y B. Suárez, *Análisis Matricial de Estructuras*, 2.ª ed., Barcelona, Ediciones CIMNE. DOI 10.13140/RG.2.1.1391.8564. | junio de 2015 | https://cervera.rmee.upc.edu/ («2ª edición, Junio, 2015», con el DOI) | verificado (autores, edición, mes, año y DOI, 2026-12-03); ISBN 978-84-944244-5-8: verificado (sec.) | 1.ª ed.: CIMNE, 2007, ISBN 978-84-96736-07-5, 223 pp. (https://books.cimne.com/product/analisis-matricial-de-estructuras/, verificado). Índice de 2007: método de rigidez, tipologías de barras, matrices de rigidez y equilibrio, subestructuras. Candidato principal para F04, y para F03 en el paso de flexibilidad a rigidez. **Pendientes:** licencia y convenio de signos. |
+| BD-03 | M. Cervera y E. Blanco, *Mecánica de Estructuras. Libro 1: Resistencia de Materiales*, Barcelona, Edicions UPC (col. Politex). DOI 10.13140/RG.2.1.4664.1763. | septiembre de 2002 | https://cervera.rmee.upc.edu/ | verificado (autores, colección, mes, año y DOI, 2026-12-03) | ISBN en catálogos (sec.): 84-8301-622-2 (registro de una ed. de 2001) y 978-84-8301-622-0 (librería, 2002). F00 y F01. **Pendientes:** edición e ISBN de la impresión citada. |
+| BD-04 | M. Cervera y E. Blanco, *Mecánica de Estructuras. Libro 2: Métodos de Análisis*, Barcelona, Edicions UPC (col. Politex). DOI 10.13140/RG.2.1.1530.7362. | enero de 2003 | https://cervera.rmee.upc.edu/ | verificado (autores, colección, mes, año y DOI, 2026-12-03) | ISBN 84-8301-635-4 / 978-84-8301-635-0: verificado (sec., librerías). Una guía de la UPC asocia el ISBN 84-8301-623-0 a una «2.ª ed., 2002» de *Mecánica de estructuras*: sin resolver. La guía docente de FIM fecha este volumen en 2002; el autor, en enero de 2003. F02 y F03. **Pendientes:** edición e ISBN de la impresión citada. |
+| BD-05 | M. Cervera y E. Blanco, *Mecánica de Estructuras*, Barcelona, Ediciones CIMNE. ISBN 978-84-942844-8-9, 430 pp. | julio de 2014 | Autor: https://cervera.rmee.upc.edu/ · Librería: https://books.cimne.com/product/mecanica-de-estructuras/ | verificado (2026-12-03) | **No figura en la guía docente de FIM.** Índice según la librería: equilibrio y compatibilidad; esfuerzos y movimientos; trabajo virtual; energía de deformación; métodos de flexibilidad y de rigidez; estructuras articuladas y reticuladas. Que sea la versión CIMNE posterior a BD-03 y BD-04 es una inferencia, no un dato verificado. Candidato para F02–F04, a decisión del profesor. **Pendientes:** licencia y convenio de signos. |
+| BD-06 | M. Cervera y J. M. González, *Mecánica Avanzada de Estructuras*, Barcelona, Ediciones CIMNE. ISBN 978-84-121101-3-5, 335 pp. | septiembre de 2020 (autor); 2021 (librería) | Autor: https://cervera.rmee.upc.edu/ · Librería: https://books.cimne.com/product/mecanica-avanzada-de-estructuras-digital/ | verificado (2026-12-03) | Según la descripción del editor, leída solo en parte: líneas de influencia y envolventes; arcos y cables; pandeo y análisis de segundo orden, también matricial. Supone conocida *Mecánica de Estructuras*. Fuera del núcleo: «Para profundizar» en F04 y F05 (pandeo). La guía docente de FIM la fecha en 2020. |
+| BD-07 | R. Aguiar Falconí, *Análisis matricial de estructuras: con CEINCI-LAB*, 4.ª ed., Sangolquí (Ecuador), Universidad de las Fuerzas Armadas–ESPE. ISBN 978-9942-9927-4-1, 676 pp. | 2014 (prefacio de septiembre de 2014) | Catálogo ULEAM: https://biblio.uleam.edu.ec/cgi-bin/koha/opac-detail.pl?biblionumber=7850 | verificado (sec.) | Hay otro ISBN, 978-9978-301-27-2, aparentemente de una versión digital: sin aclarar. **No usar como fuente** los sitios de descarga que aparecen en las búsquedas, porque no son del autor ni del editor. Incluye código propio (CEINCI-LAB, MATLAB), que se trata como documentación según ADR-001. F04. |
+| BD-08 | S. P. Timoshenko y J. N. Goodier, *Theory of Elasticity*, 3.ª ed., Nueva York, McGraw-Hill. xxiv + 567 pp. ISBN 0-07-064720-8. | 1970 | Catálogos de biblioteca, p. ej. https://nantilus.univ-nantes.fr/vufind/Record/PPN014193566/Description | verificado (sec.) | Algún registro la fecha en 1969 con © 1970. Hay otras impresiones con otro ISBN (p. ej. 0-07-085805-5, serie internacional): se citará la que tenga el profesor. F01 la cita hoy sin registro BD. **Pendientes:** impresión concreta y convenio de signos (texto de elasticidad; probablemente no afecte a V y M). |
+| BD-09 | J. M. Gere y S. P. Timoshenko, *Mechanics of Materials*. | **pendiente** | Ediciones localizadas (sec.): 3.ª ed., Boston, PWS-Kent, 1990, ISBN 0-534-92174-4; 4.ª ed., PWS, 1996 o 1997 (año discrepante), ISBN 0-534-93429-3 | pendiente | F02 cita hoy «Timoshenko y Gere», sin edición, año ni páginas. En las ediciones localizadas **Gere es el primer autor**; desde la 7.ª ed. el coautor es Goodno, no Timoshenko. **El profesor debe fijar la edición** que tiene. Mientras tanto, no citarla con datos concretos; alternativa propuesta: BD-04 o BD-05. |
+
+### F.1 Bibliografía complementaria de la guía docente (no citada en el libro)
+
+| Obra | Estado | Datos |
+|---|---|---|
+| J. M. Iglesias Rodríguez, *Análisis matricial de estructuras de barras*, Lleida, Edicions de la Universitat de Lleida, col. Eines 16, 1997 | verificado (sec.) | e-ISBN 978-84-8409-711-2; 147 pp. (catálogo de biblioteca). ISBN impreso: pendiente |
+| M. Durán Lillo, *Análisis matricial de estructuras*, La Serena, Ed. Universidad de La Serena, 2019 | verificado (sec.) | Libro electrónico (catálogo de biblioteca). ISBN: no localizado |
+| J. C. Molina Villegas, *Análisis estructural: métodos clásicos y matriciales*, Bogotá, Ecoe Ediciones | verificado (sec.) | 1.ª ed. de octubre de 2021 (la guía dice 2022); ISBN 978-958-503-118-0, e-ISBN 978-958-503-119-7 |
+| «Análisis matricial de estructuras» (2020), *Formación Universitaria* 13(2), DOI 10.4067/S0718-500620200001 | pendiente (no localizado) | El DOI parece incompleto: más bien identifica un número en SciELO que un artículo. No usar sin aclarar |
+
+### F.2 Discrepancias con la guía docente de FIM
+
+No afectan al libro; se anotan para una posible corrección de la guía, que
+decide el profesor.
+
+1. El Libro 2 de Cervera y Blanco (BD-04) es de enero de 2003, no de 2002.
+2. *Mecánica Avanzada de Estructuras* (BD-06): el autor da 2020 y la
+   librería 2021. Ambas fechas son defendibles; conviene unificar.
+3. Molina Villegas: 2021, no 2022.
+4. La entrada de *Formación Universitaria* no se localiza.
 
 ---
 
@@ -210,3 +252,14 @@ su convenio de signos puede no coincidir con ADR-010.
 3. Año de la 1.ª edición de Müller-Breslau y de Mariotte.
 4. Tamaño total y estabilidad de las URL de D-02 tras el cambio de dominio de NREL.
 5. Zona eólica de Posadas en el CTE y vigencia del DB SE-A.
+6. Convenio de signos de BD-01 a BD-08 frente a ADR-010: requiere los
+   ejemplares del profesor.
+7. Edición de *Mechanics of Materials* (BD-09) que cita F02, y registro de
+   BD-08 en la cita de F01.
+8. Manual de referencia de F03 y F04 (candidatos: BD-02, BD-04 y BD-05), a
+   decisión del profesor.
+9. Manual de MEF verificado para F05: ninguno de la guía lo es. La librería
+   de CIMNE ofrece una traducción del vol. 2 de Zienkiewicz y Taylor, *El
+   método de los elementos finitos*, con datos sin verificar.
+10. ISBN y edición de las impresiones de BD-03 y BD-04; resolución de los DOI
+    `10.13140/RG.*` de BD-02 a BD-04.
