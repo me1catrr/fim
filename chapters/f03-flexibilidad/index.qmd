@@ -864,7 +864,7 @@ Como mínimo: (1) el **convenio de signos** de la redundante (tracción positiva
 ## 07 · Trabajo posterior
 
 ::: despues
-**4 h 30 min de trabajo autónomo obligatorio.** Es la sección **E03** del informe Quarto reproducible (medios de ejecución práctica, 16 %), que defenderás en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). E03 es **individual**.
+**4 h 30 min de trabajo autónomo obligatorio.** Es la sección **E03** del informe Quarto reproducible (medios de ejecución práctica, 16 %), que tu grupo defenderá en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). E03 se elabora y se defiende **en grupo**: los grupos los forma el alumnado y su tamaño lo fija el profesor.
 :::
 
 ::: {#fig-f03-configuraciones}
