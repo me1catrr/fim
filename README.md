@@ -57,7 +57,8 @@ colector cilindroparabólico inspirado en la planta termosolar La Africana.
 | F04 | Método directo de rigidez | E04 · Estructura transversal |
 | F05 | Introducción al MEF | E05 · Análisis, verificación e informe (en grupo) |
 
-La asociación con las sesiones 1–5 y las dedicaciones son provisionales.
+Cada unidad F0N corresponde a la Sesión N; F00 es la «Sesión 0», de
+preparación autónoma. Las dedicaciones son orientativas.
 
 ## Documentación del proyecto
 

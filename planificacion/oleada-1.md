@@ -48,7 +48,9 @@ Cada fichero tiene un único escritor.
 | F00 | `chapters/f00-preparacion/**`, `code/julia/f00/**` (con `test/runtests.jl`), `code/julia/referencia/generar_f00.jl`, `data/referencia/f00.json` |
 
 **Excepción controlada:** cada línea de capítulo puede añadir **una sola
-línea** con su capítulo en `book.chapters` (`_quarto.yml`). La coordinadora
+entrada** con su capítulo en `book.chapters` (`_quarto.yml`): dos líneas,
+`href:` y `text: "Sesión N · tema"`, sin parte (navegación plana desde el
+2026-12-03). La coordinadora
 resuelve ese conflicto al integrar.
 
 **Excepción controlada de regeneración** (decisión de la coordinadora del

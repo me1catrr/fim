@@ -269,9 +269,9 @@ sesiones de {{< temario F01 sesion >}}) incluyen los descansos. El trabajo
 autónomo suma **{{< temario total autonomo >}}**: {{< temario F00 autonomo >}}
 de preparación F00, {{< temario total antes >}} de preparación antes de las
 sesiones ({{< temario F01 antes >}} antes de cada una) y
-{{< temario total despues >}} de trabajo posterior. Las dedicaciones por
-capítulo son orientativas, y la asociación de unidades y sesiones es
-provisional.
+{{< temario total despues >}} de trabajo posterior. Cada unidad F0N
+corresponde a la Sesión N; F00 es la Sesión 0, de preparación autónoma. Las
+dedicaciones por capítulo son orientativas.
 
 ::: {#fig-portada-horas}
 {{< temario grafico >}}

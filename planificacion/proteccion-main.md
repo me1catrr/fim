@@ -62,4 +62,6 @@ Para retirarla: Settings → Rules → Rulesets → «Proteger main» → Delete
   siendo por PR con la aprobación del profesor.
 - Si cambian los nombres de los trabajos de CI (por ejemplo, otra versión de
   Julia), hay que actualizar la regla a la vez.
-- No afecta a GitHub Pages, que sigue desactivado.
+- No afecta a GitHub Pages: la publicación se lanza a mano desde `main`
+  (`.github/workflows/publish.yml`, con `ENABLE_PAGES = "true"`) y solo con
+  autorización expresa del profesor.

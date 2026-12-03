@@ -169,7 +169,8 @@ versiones:
 - **Etiqueta:** muestra el estado científico y editorial y la versión,
   leídos de `_versiones.yml`, que asigna el profesor; nunca se teclean.
 - **Enlace:** añade «Abrir F01 →» solo si existe `chapters/f01-*/index.qmd`
-  **y** está en `book.chapters`, de modo que el enlace funcione en el libro
+  **y** está en `book.chapters`, como ruta o como entrada `href:` (con su
+  rótulo `text:`), de modo que el enlace funcione en el libro
   publicado.
 - **Sin entrada en `_versiones.yml`:** muestra «En preparación», con borde
   discontinuo.
