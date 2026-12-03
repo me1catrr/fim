@@ -1,5 +1,5 @@
 ---
-title: "F00 · Preparación autónoma"
+title: "F00 · Clase de arranque y preparación"
 capitulo-id: F00
 # Cifras y respuestas: data/referencia/f00.json, generado por
 # code/julia/referencia/generar_f00.jl (ADR-002).
