@@ -317,7 +317,7 @@ representa la estructura central hasta el accionamiento (especificación §7);
 """
 function resolver_costilla(; θ = 0.0, kφ = Inf)
     #region costilla_datos
-    L, α, P = 2.8, deg2rad(25), 1200.0       # m, rad, N (SIN, datos de la verificación de ADR-012)
+    L, α, P = 2.8, deg2rad(25), 1200.0       # m, rad, N (SIN, datos del brazo de B-22)
     E, A, I = 210e9, 4e-3, 2e-5              # Pa (NOR), m², m⁴ (SIN)
     R = [cos(θ) -sin(θ); sin(θ) cos(θ)]      # giro de seguimiento θ alrededor de +x
     der = [cos(α), sin(α)]                   # brazo derecho, alejándose del eje
@@ -365,7 +365,7 @@ function resolver_costilla(; θ = 0.0, kφ = Inf)
         nodos = conect[e, :]
         ex, ey = coordenadas_elemento(coord, nodos)
         ue = extraer_desplazamientos(gdl_elemento(gdl, nodos), u)
-        esfuerzos_viga2d(ex, ey, ue; E = E, A = A, I = I, n = 2)   # N, V, M (ADR-010)
+        esfuerzos_viga2d(ex, ey, ue; E = E, A = A, I = I, n = 2)   # N, V, M (convenio de signos del curso)
     end
     #endregion
     return merge(base, (; mecanismo = false, u, r, esf))

@@ -19,7 +19,7 @@ Al terminar la sesión y el trabajo posterior serás capaz de:
 2. **Deducir e interpretar** la matriz de rigidez de la barra articulada y del elemento viga-pórtico en ejes locales, y **transformarla** a globales con $\mathbf K_e = \mathbf T^{\mathsf T}\bar{\mathbf K}_e\mathbf T$.
 3. **Ensamblar** la matriz de rigidez y el vector de cargas globales, incluidas las cargas nodales equivalentes y los muelles.
 4. **Imponer** las condiciones de contorno por partición, **resolver** sin calcular inversas y **obtener** las reacciones.
-5. **Recuperar** los esfuerzos $N$, $V$ y $M$ de cada elemento con el convenio de ADR-010 y **dibujarlos** del lado traccionado.
+5. **Recuperar** los esfuerzos $N$, $V$ y $M$ de cada elemento con el convenio de signos del curso y **dibujarlos** del lado traccionado.
 6. **Detectar** mecanismos antes de resolver y **verificar** el resultado con equilibrio, energía, simetría y referencias independientes.
 7. **Programar** en Julia, con `FIM.jl`, el primer modelo matricial de la costilla del colector (E04).
 
@@ -85,9 +85,9 @@ En todo el capítulo:
 :::
 
 ::: convenio
-**Tres sistemas de referencia (ADR-012).** Los modelos del colector se calculan en el **sistema computacional 2D**: $X_{2D} = -z$ (a la derecha en el dibujo), $Y_{2D} = y$ (hacia arriba) y giro $\varphi = \theta_x$, antihorario positivo. Cada elemento tiene sus **ejes locales**: $\bar x$ del nudo $i$ al $j$ e $\bar y$ = $\bar x$ girado $+90°$.
+**Tres sistemas de referencia.** En el sistema **global**, la sección transversal se dibuja con $y$ hacia arriba y $z$ hacia la izquierda, y $x$ (el eje de seguimiento) apunta hacia el lector. Los modelos del colector se calculan en el **sistema computacional 2D**: $X_{2D} = -z$ (a la derecha en el dibujo), $Y_{2D} = y$ (hacia arriba) y giro $\varphi = \theta_x$, antihorario positivo. Cada elemento tiene sus **ejes locales**: $\bar x$ del nudo $i$ al $j$ e $\bar y$ = $\bar x$ girado $+90°$.
 
-**Dos tipos de signo (ADR-010).** Las **acciones nodales** (fuerzas, momentos, desplazamientos y giros de los extremos) son positivas según los ejes del sistema en que se expresan. Los **esfuerzos internos** siguen el convenio de ERM: $N > 0$ a tracción, $M > 0$ si tracciona la fibra $\bar y < 0$ y $V > 0$ según $+\bar y$ en la cara de normal $+\bar x$, con $\mathrm dM/\mathrm d\bar x = -V$. Coincide con CALFEM en $N$, $V$ y $M$.
+**Dos tipos de signo.** Las **acciones nodales** (fuerzas, momentos, desplazamientos y giros de los extremos) son positivas según los ejes del sistema en que se expresan. Los **esfuerzos internos** siguen el convenio de ERM: $N > 0$ a tracción, $M > 0$ si tracciona la fibra $\bar y < 0$ y $V > 0$ según $+\bar y$ en la cara de normal $+\bar x$, con $\mathrm dM/\mathrm d\bar x = -V$. Coincide con CALFEM en $N$, $V$ y $M$.
 :::
 
 ### 3.0 · Punto de partida
@@ -338,11 +338,11 @@ Con $\mathbf u$ conocido, se recorren otra vez los elementos:
 1. desplazamientos del elemento: $\mathbf u_e = \mathbf u[\text{topología}]$ (`extraer_desplazamientos`);
 2. a ejes locales: $\bar{\mathbf u}_e = \mathbf T\mathbf u_e$;
 3. **acciones en los extremos**: $\bar{\mathbf f}_e = \bar{\mathbf K}_e\bar{\mathbf u}_e - \bar{\mathbf f}_e^{\,\text{eq}}$;
-4. **esfuerzos internos** con el convenio de ADR-010 (@fig-f04-viga-gdl): en el extremo $i$, $N = -\bar f_1$, $V = -\bar f_2$ y $M = -\bar f_3$; en el extremo $j$, $N = \bar f_4$, $V = \bar f_5$ y $M = \bar f_6$.
+4. **esfuerzos internos** con el convenio de signos del curso (@fig-f04-viga-gdl): en el extremo $i$, $N = -\bar f_1$, $V = -\bar f_2$ y $M = -\bar f_3$; en el extremo $j$, $N = \bar f_4$, $V = \bar f_5$ y $M = \bar f_6$.
 
 En la barra articulada basta con $N = \dfrac{EA}{L}\big(c\,(u_{Xj} - u_{Xi}) + s\,(u_{Yj} - u_{Yi})\big)$ (`esfuerzos_barra2d`). En la viga, `esfuerzos_viga2d` evalúa $N$, $V$ y $M$ a lo largo del elemento a partir de la interpolación de Hermite, más la solución particular si hay carga en el vano (`beam2s` en CALFEM).
 
-**Cuidado con el signo de $M$.** Depende del sentido $i \to j$: si se invierte, $\bar y$ cambia de sentido y $M$ cambia de signo, mientras $N$ y $V$ se conservan (ADR-012 §4). Por eso los diagramas se dibujan **del lado de la fibra traccionada**, que no depende del sentido; y por eso, en el colector, los brazos se orientan siempre alejándose del eje de seguimiento.
+**Cuidado con el signo de $M$.** Depende del sentido $i \to j$: si se invierte, $\bar y$ cambia de sentido y $M$ cambia de signo, mientras $N$ y $V$ se conservan. Por eso los diagramas se dibujan **del lado de la fibra traccionada**, que no depende del sentido; y por eso, en el colector, los brazos se orientan siempre alejándose del eje de seguimiento.
 
 {{< include figuras/_fig-celosia-deformada.qmd >}}
 
@@ -686,7 +686,7 @@ con $K_{55} = k_1 + c_3^2\,k_3$, $K_{56} = c_3 s_3\,k_3$ y $K_{66} = k_2 + s_3^2
 ::: {#fig-f04-portico-m}
 {{< tikz f04-portico-esfuerzos titulo="Diagrama de momentos flectores del pórtico" desc="Pórtico rectangular con el diagrama de momentos dibujado del lado traccionado. Pilar izquierdo: momento lineal, mayor en la cabeza que en la base, por fuera. Pilar derecho: lineal, desde su valor en la cabeza hasta cero en la articulación de la base, por fuera. Dintel: momentos negativos en los dos extremos, que traccionan la cara superior, y una parábola que tracciona la cara inferior, con el máximo algo a la izquierda del centro. Los valores, en kN·m, son los del problema resuelto 2 y llevan el signo de cada barra según su sentido i a j: en la esquina izquierda, el pilar da un valor positivo y el dintel, el mismo negativo." >}}
 
-Momentos flectores del pórtico (kN·m), dibujados del lado traccionado. Cada valor lleva el signo de ADR-010 en su barra: en la esquina del nudo 2, el pilar da un valor positivo y el dintel, el mismo negativo, porque sus fibras $\bar y < 0$ están en caras opuestas.
+Momentos flectores del pórtico (kN·m), dibujados del lado traccionado. Cada valor lleva el signo del convenio del curso en su barra: en la esquina del nudo 2, el pilar da un valor positivo y el dintel, el mismo negativo, porque sus fibras $\bar y < 0$ están en caras opuestas.
 :::
 
 ::: {#f04-pr2-mmax .ejercicio tipo="numerico" nivel="3" clase="si" duracion="4" fuente="f04 portico.M_max_dintel_kNm" tolrel="0.001" unidad="kN·m"}
@@ -701,7 +701,7 @@ Has calculado $M$ en el **centro** del dintel. Como los momentos de extremo son 
 :::
 
 ::: {.diagnostico caso="signo"}
-El máximo positivo tracciona la fibra inferior del dintel: $M > 0$ con el convenio de ADR-010 y el dintel orientado de 2 a 3.
+El máximo positivo tracciona la fibra inferior del dintel: $M > 0$ con el convenio de signos del curso y el dintel orientado de 2 a 3.
 :::
 
 ::: {.diagnostico caso="otro"}
@@ -720,7 +720,7 @@ $x_{\max} =$ {{< num f04 portico.x_M_max_dintel dec=3 unidad=m >}} y $M_{\max} =
 En la práctica guiada programarás el **primer modelo matricial del colector**: la costilla transversal, con los dos brazos unidos al tubo de torsión. Se trabaja en VS Code con la extensión de Julia y la biblioteca docente `FIM.jl`; Claude Code u otro asistente es opcional y siempre hay una vía equivalente sin servicios de pago (la plantilla y los tests bastan). El programa sigue el esquema de CALFEM:
 
 ::: {#fig-f04-flujo}
-{{< tikz f04-flujo titulo="Esquema de un programa de cálculo matricial" desc="Ocho cajas en columna unidas por flechas. 1, datos: nudos, conectividad, E, A, I y cargas. 2, numeración de los gdl. 3, para cada elemento: Ke, fe y ensamblar, con una flecha de retorno marcada bucle. 4, contorno: gdl prescritos y muelles. 5, ¿mecanismo?, rango de K LL, con una flecha de vuelta al paso 4 marcada sí. 6, resolver: u L y reacciones r = K u − f. 7, esfuerzos N, V, M (ADR-010). 8, verificar: equilibrio, energía, simetría y referencias." >}}
+{{< tikz f04-flujo titulo="Esquema de un programa de cálculo matricial" desc="Ocho cajas en columna unidas por flechas. 1, datos: nudos, conectividad, E, A, I y cargas. 2, numeración de los gdl. 3, para cada elemento: Ke, fe y ensamblar, con una flecha de retorno marcada bucle. 4, contorno: gdl prescritos y muelles. 5, ¿mecanismo?, rango de K LL, con una flecha de vuelta al paso 4 marcada sí. 6, resolver: u L y reacciones r = K u − f. 7, esfuerzos N, V, M con el convenio de signos del curso. 8, verificar: equilibrio, energía, simetría y referencias." >}}
 
 Esquema de un programa de cálculo matricial: los pasos de CALFEM con las funciones de `FIM.jl`. Solo el paso 3 depende del tipo de elemento; en F05 cambiará la forma de calcular $\mathbf K_e$, no el esquema.
 :::
@@ -732,14 +732,14 @@ Esquema de un programa de cálculo matricial: los pasos de CALFEM con las funcio
 {{< include figuras/_fig-costilla.qmd >}}
 
 ::: {.clase-dato clase="SIN"}
-**Geometría y propiedades sintéticas.** La función `geometria_colector`, que leerá la geometría común de E00, todavía no existe (hito N3 de `FIM.jl`). Mientras tanto, la costilla se forma con **dos brazos como el de B-22** (datos de la verificación de ADR-012): $L =$ {{< num f04 e04.L dec=1 unidad=m >}}, $\alpha =$ {{< num f04 e04.alpha_grados dec=0 >}}°, pesos $P =$ {{< num f04 e04.P dec=0 unidad=N >}} en $L/2$ y en $L$ (apoyos de espejo), $A =$ {{< num f04 e04.A_cm2 dec=0 >}}&nbsp;cm² e $I =$ {{< num f04 e04.I_cm4 dec=0 >}}&nbsp;cm⁴. No son dimensiones del colector real ni de La Africana. $E =$ {{< num f04 e04.E_GPa dec=0 unidad=GPa >}} es NOR (especificación §5).
+**Geometría y propiedades sintéticas.** La función `geometria_colector`, que leerá la geometría común de E00, todavía no existe (hito N3 de `FIM.jl`). Mientras tanto, la costilla se forma con **dos brazos como el de B-22** (los datos con los que se comprobó el sistema computacional 2D): $L =$ {{< num f04 e04.L dec=1 unidad=m >}}, $\alpha =$ {{< num f04 e04.alpha_grados dec=0 >}}°, pesos $P =$ {{< num f04 e04.P dec=0 unidad=N >}} en $L/2$ y en $L$ (apoyos de espejo), $A =$ {{< num f04 e04.A_cm2 dec=0 >}}&nbsp;cm² e $I =$ {{< num f04 e04.I_cm4 dec=0 >}}&nbsp;cm⁴. No son dimensiones del colector real ni de La Africana. $E =$ {{< num f04 e04.E_GPa dec=0 unidad=GPa >}} es NOR (valor normativo del acero, CTE DB SE-A).
 :::
 
 ::: {.clase-dato clase="HIP"}
-**Modelo** (especificación §3.2, §6 y §7): brazos como vigas-pórtico de Euler–Bernoulli, unidos rígidamente en $O$, que es el **eje del tubo de torsión** (el eje de seguimiento); estructura central idealizada como un nudo; en $O$, $u_X = u_Y = 0$ y el giro restringido por el muelle $k_\varphi$ de la estructura central hasta el accionamiento. **Caso base:** $k_\varphi \to \infty$ (giro impedido, sección del accionamiento). Los espejos cargan, pero no rigidizan.
+**Modelo** (hipótesis comunes a todos los modelos del colector): brazos como vigas-pórtico de Euler–Bernoulli, unidos rígidamente en $O$, que es el **eje del tubo de torsión** (el eje de seguimiento); estructura central idealizada como un nudo; en $O$, $u_X = u_Y = 0$ y el giro restringido por el muelle $k_\varphi$ de la estructura central hasta el accionamiento. **Caso base:** $k_\varphi \to \infty$ (giro impedido, sección del accionamiento). Los espejos cargan, pero no rigidizan.
 :::
 
-**Especificación del programa.** Entradas en SI: nudos en el sistema computacional 2D, conectividad orientada desde $O$ (ADR-012 §4), $E$, $A$, $I$, cargas y $k_\varphi$. Salidas: $\mathbf u$ (m, rad), reacciones (N, N·m) y $N$, $V$, $M$ por elemento (ADR-010). Comprobaciones: las del apartado 3.8.
+**Especificación del programa.** Entradas en SI: nudos en el sistema computacional 2D, conectividad orientada desde $O$ hacia fuera, $E$, $A$, $I$, cargas y $k_\varphi$. Salidas: $\mathbf u$ (m, rad), reacciones (N, N·m) y $N$, $V$, $M$ por elemento, con el convenio de signos del curso. Comprobaciones: las del apartado 3.8.
 
 ::: {#f04-jl-prediccion .ejercicio tipo="opcion" nivel="2" clase="si" duracion="3" respuesta="3"}
 **Predice antes de ejecutar.** Con $\theta = 0$ (estructura y carga simétricas), ¿qué esperas en $O$?
@@ -760,7 +760,7 @@ Por simetría, los momentos de los dos brazos se equilibran en el nudo $O$ y el 
 
 ### 6.2 · Implementación con la biblioteca del curso
 
-Las funciones de `FIM.jl` siguen la metodología de CALFEM con nombres en español (correspondencia en ADR-011): `numerar_gdl` ≈ `create_dofs`, `rigidez_barra2d` ≈ `bar2e`, `rigidez_viga2d` ≈ `beam2e`, `ensamblar!` ≈ `assem`, `resolver` ≈ `solveq`, `extraer_desplazamientos` ≈ `extract_ed`, `esfuerzos_viga2d` ≈ `beam2s`. Este es el código que genera las cifras del capítulo (`code/julia/referencia/generar_f04.jl`). En el generador, las regiones están dentro de funciones cuyos argumentos permiten las variantes (P04, orientación, muelle); para ejecutarlas en un fichero propio, define antes `barras = [1, 2, 3]` y `prescritos = [1, 2, 3, 4, 7, 8]` (celosía), y `θ = 0.0` y `kφ = Inf` (costilla, caso base). Primero, la celosía del problema resuelto 1:
+Las funciones de `FIM.jl` siguen la metodología de CALFEM con nombres en español: `numerar_gdl` ≈ `create_dofs`, `rigidez_barra2d` ≈ `bar2e`, `rigidez_viga2d` ≈ `beam2e`, `ensamblar!` ≈ `assem`, `resolver` ≈ `solveq`, `extraer_desplazamientos` ≈ `extract_ed`, `esfuerzos_viga2d` ≈ `beam2s`. Este es el código que genera las cifras del capítulo (`code/julia/referencia/generar_f04.jl`). En el generador, las regiones están dentro de funciones cuyos argumentos permiten las variantes (P04, orientación, muelle); para ejecutarlas en un fichero propio, define antes `barras = [1, 2, 3]` y `prescritos = [1, 2, 3, 4, 7, 8]` (celosía), y `θ = 0.0` y `kφ = Inf` (costilla, caso base). Primero, la celosía del problema resuelto 1:
 
 {{< codigo archivo="code/julia/referencia/generar_f04.jl" region="celosia_datos" lang="julia" >}}
 
@@ -796,15 +796,15 @@ Y la costilla de E04, que completarás en clase paso a paso:
 | $u_Y$ de la punta (mm) | {{< num f04 e04.punta.uY_mm dec=3 >}} | {{< num f04 e04.u_mm.14 dec=3 >}} |
 | $\varphi$ de la punta (mrad) | {{< num f04 e04.punta.phi_mrad dec=3 >}} | {{< num f04 e04.u_mm.15 dec=3 >}} |
 
-: E04, caso base: esfuerzos (ADR-010) y movimientos de la punta en el sistema 2D (NUM; Julia, `f04.json`). Los desplazamientos de la punta izquierda en mm y su giro en mrad. {.striped}
+: E04, caso base: esfuerzos (convenio de signos del curso) y movimientos de la punta en el sistema 2D (NUM; Julia, `f04.json`). Los desplazamientos de la punta izquierda en mm y su giro en mrad. {.striped}
 :::
 
 La reacción en $O$ es $R_Y =$ {{< num f04 e04.reacciones.RY_kN dec=2 unidad=kN >}} hacia arriba, con $R_X = 0$ y momento nulo.
 
 ::: {#fig-f04-costilla-m}
-{{< tikz f04-costilla-esfuerzos titulo="E04: momentos flectores de la costilla" desc="La costilla en V con el diagrama de momentos de cada brazo dibujado del lado traccionado, la fibra superior, que en los dos brazos mira hacia el interior de la V. El momento crece linealmente desde cero en las puntas, cambia de pendiente en los nudos de mitad y es máximo en O. En el brazo derecho los valores son negativos y en el izquierdo, los mismos positivos: M en kN·m según ADR-010, del lado traccionado. Los valores son los de la tabla de resultados del caso base." >}}
+{{< tikz f04-costilla-esfuerzos titulo="E04: momentos flectores de la costilla" desc="La costilla en V con el diagrama de momentos de cada brazo dibujado del lado traccionado, la fibra superior, que en los dos brazos mira hacia el interior de la V. El momento crece linealmente desde cero en las puntas, cambia de pendiente en los nudos de mitad y es máximo en O. En el brazo derecho los valores son negativos y en el izquierdo, los mismos positivos: M en kN·m con el convenio de signos del curso, del lado traccionado. Los valores son los de la tabla de resultados del caso base." >}}
 
-E04, caso base: momentos flectores (kN·m) del lado traccionado. Los dos brazos tienen la fibra superior traccionada, pero sus $M$ tienen signo opuesto porque el $\bar y$ del brazo izquierdo, orientado desde $O$ hacia fuera, apunta hacia abajo (ADR-012 §4).
+E04, caso base: momentos flectores (kN·m) del lado traccionado. Los dos brazos tienen la fibra superior traccionada, pero sus $M$ tienen signo opuesto porque el $\bar y$ del brazo izquierdo, orientado desde $O$ hacia fuera, apunta hacia abajo.
 :::
 
 ::: {#f04-jl-flecha .ejercicio tipo="numerico" nivel="2" clase="si" duracion="4" fuente="f04 e04.flecha_normal_mm" tolrel="0.005" unidad="mm"}
@@ -847,7 +847,7 @@ El generador `generar_f04.jl` se detiene sin escribir nada si alguna de estas co
 Tolerancias: $10\,\kappa\,\varepsilon + 50\,\varepsilon$ en desplazamientos, con $\kappa$ el número de condición escalado de cada resolución (en el caso base de E04, $\kappa =$ {{< num f04 e04.condicion dec=0 >}}), multiplicada por el factor de amplificación del redondeo en $M$ y $V$, que se recuperan con cancelación.
 :::
 
-**El mecanismo de $k_\varphi = 0$.** Sin muelle de giro, la costilla puede girar alrededor de $O$ (@fig-f04-costilla-mecanismo). La matriz reducida, de {{< num f04 e04.mecanismo.n_libres dec=0 >}}×{{< num f04 e04.mecanismo.n_libres dec=0 >}}, tiene rango {{< num f04 e04.mecanismo.rango dec=0 >}}, y `resolver` lo explica antes de intentar factorizar. Su diagnóstico reconoce el modo como un *giro rígido de los nudos 1, 2, 3, 4, 5 alrededor del nudo 1 (0.0, 0.0)* y propone la solución: un empotramiento, un muelle de giro con rigidez positiva o un elemento que triangule la estructura. Con carga simétrica, el momento de las cargas respecto de $O$ es nulo: la carga no activa el mecanismo, pero la matriz sigue sin poder factorizarse (especificación §7). **Mecanismo y carga compatible son cosas distintas.** Si la costilla se gira ($\theta \neq 0$), las cargas tienen momento respecto de $O$ y, sin muelle, sí activan el mecanismo.
+**El mecanismo de $k_\varphi = 0$.** Sin muelle de giro, la costilla puede girar alrededor de $O$ (@fig-f04-costilla-mecanismo). La matriz reducida, de {{< num f04 e04.mecanismo.n_libres dec=0 >}}×{{< num f04 e04.mecanismo.n_libres dec=0 >}}, tiene rango {{< num f04 e04.mecanismo.rango dec=0 >}}, y `resolver` lo explica antes de intentar factorizar. Su diagnóstico reconoce el modo como un *giro rígido de los nudos 1, 2, 3, 4, 5 alrededor del nudo 1 (0.0, 0.0)* y propone la solución: un empotramiento, un muelle de giro con rigidez positiva o un elemento que triangule la estructura. Con carga simétrica, el momento de las cargas respecto de $O$ es nulo: la carga no activa el mecanismo, pero la matriz sigue sin poder factorizarse. **Mecanismo y carga compatible son cosas distintas.** Si la costilla se gira ($\theta \neq 0$), las cargas tienen momento respecto de $O$ y, sin muelle, sí activan el mecanismo.
 
 {{< include figuras/_fig-costilla-mecanismo.qmd >}}
 
@@ -856,7 +856,7 @@ Tolerancias: $10\,\kappa\,\varepsilon + 50\,\varepsilon$ en desplazamientos, con
 
 ::: pasos
 1. `coord` con los nudos en el sistema 2D y la conectividad `[1 2; 2 3; 1 4; 4 5]`
-   - Correcto: brazos orientados desde $O$ hacia fuera (ADR-012 §4).
+   - Correcto: brazos orientados desde $O$ hacia fuera, como fija el convenio del curso.
 2. Para cada elemento, `Ke` se calcula con `rigidez_local_viga2d(E, A, I, L)` y se suma con `ensamblar!`
    - **Aquí está el error**: ensambla la matriz **local**, sin transformar, así que las direcciones $\bar x$ e $\bar y$ de cada elemento se suman como si fueran $X$ e $Y$. Cada matriz colocada sin girar sigue equilibrando fuerzas ($\sum F_X = \sum F_Y = 0$), pero no momentos con la geometría real: por eso $R_Y$ cuadra y el momento en $O$ no. Hay que usar `rigidez_viga2d(ex, ey; E, A, I)`, que calcula $\mathbf T^{\mathsf T}\bar{\mathbf K}\mathbf T$.
 3. `prescritos = gdl[1, :]` (giro de $O$ impedido)
@@ -872,13 +872,13 @@ Paso 2. Dos lecciones. (1) El **equilibrio de momentos con la geometría real** 
 
 ### 6.4 · Registro del uso de IA {.sin-figura motivo="registro textual del uso de IA en el informe; no hay geometría ni resultados que representar"}
 
-Si usas un asistente de IA, registra en la sección E04 del informe el **prompt razonado** (con la especificación, el sistema de referencia y el convenio de signos), qué parte del código propuso, qué **tests** escribiste tú y qué errores detectaste. Un error típico de los asistentes es mezclar convenios: numeración desde 0, ejes locales de otro texto o el signo de $M$ cambiado. Un código que no pasa los tests independientes no se entrega.
+Si usas un asistente de IA, registra en la sección E04 del informe el **prompt razonado** (con la especificación del programa del apartado 6.1, el sistema de referencia y el convenio de signos), qué parte del código propuso, qué **tests** escribiste tú y qué errores detectaste. Un error típico de los asistentes es mezclar convenios: numeración desde 0, ejes locales de otro texto o el signo de $M$ cambiado. Un código que no pasa los tests independientes no se entrega.
 
 ::: {#f04-ia .ejercicio tipo="reflexion" nivel="2" clase="si" duracion="2"}
 Escribe el prompt que darías a un asistente para obtener la función que ensambla la costilla. ¿Qué cuatro datos tienes que incluir para que el resultado sea comprobable?
 
 ::: solucion
-Como mínimo: (1) el **sistema de referencia** (computacional 2D de ADR-012) y el orden de los gdl por nudo $(u_X, u_Y, \varphi)$, numerados desde 1; (2) la **orientación** de cada elemento ($\bar x$ de $i$ a $j$, brazos desde $O$ hacia fuera) y el convenio de $N$, $V$, $M$ (ADR-010); (3) las **unidades** (SI) y el contorno, incluido el muelle $k_\varphi$; (4) que use las funciones de `FIM.jl` en lugar de reescribirlas, y que entregue **tests** contra B-22 y contra el mecanismo con $k_\varphi = 0$.
+Como mínimo: (1) el **sistema de referencia** (computacional 2D: $X_{2D} = -z$, $Y_{2D} = y$ y giro antihorario positivo) y el orden de los gdl por nudo $(u_X, u_Y, \varphi)$, numerados desde 1; (2) la **orientación** de cada elemento ($\bar x$ de $i$ a $j$, brazos desde $O$ hacia fuera) y el convenio de $N$, $V$, $M$ del curso; (3) las **unidades** (SI) y el contorno, incluido el muelle $k_\varphi$; (4) que use las funciones de `FIM.jl` en lugar de reescribirlas, y que entregue **tests** contra B-22 y contra el mecanismo con $k_\varphi = 0$.
 :::
 :::
 
@@ -902,7 +902,7 @@ Como mínimo: (1) el **sistema de referencia** (computacional 2D de ADR-012) y e
 : Trabajo posterior de F04 (minutos orientativos; total de `temario.toml`). {.striped}
 :::
 
-**Valores para comprobar la tarea 3** (θ = {{< num f04 e04.orientacion.theta_grados dec=0 >}}°, SIN). Las cuatro cargas, de peso total $mg = 4P$, tienen su centro de gravedad a una altura $\eta_G - e_g = 3L\sin\alpha/4 =$ {{< num f04 e04.orientacion.d_G dec=3 unidad=m >}} sobre $O$ (con $\theta = 0$). Su momento gravitatorio respecto del eje es $M_g = mg\,(\eta_G - e_g)\sin\theta =$ {{< num f04 e04.orientacion.M_g_kNm dec=3 unidad=kN·m >}} (especificación §3.2): una **acción**, distinta de la rigidez $k_\varphi$ y del par del accionamiento. Con el giro impedido, la reacción es $-M_g$; con $k_\varphi =$ {{< num f04 e04.muelle.kphi_kNm_rad dec=0 >}}&nbsp;kN·m/rad, la sección gira $\varphi_O = M_g/k_\varphi =$ {{< num f04 e04.orientacion.phiO_muelle_mrad dec=2 >}}&nbsp;mrad. Y con $\theta \neq 0$ y $k_\varphi = 0$, la carga **sí** activa el mecanismo de giro: no hay equilibrio posible sin un apoyo que resista $M_g$.
+**Valores para comprobar la tarea 3** (θ = {{< num f04 e04.orientacion.theta_grados dec=0 >}}°, SIN). Las cuatro cargas, de peso total $mg = 4P$, tienen su centro de gravedad a una altura $\eta_G - e_g = 3L\sin\alpha/4 =$ {{< num f04 e04.orientacion.d_G dec=3 unidad=m >}} sobre $O$ (con $\theta = 0$). Su momento gravitatorio respecto del eje es $M_g = mg\,(\eta_G - e_g)\sin\theta =$ {{< num f04 e04.orientacion.M_g_kNm dec=3 unidad=kN·m >}}: una **acción**, distinta de la rigidez $k_\varphi$ y del par del accionamiento. Con el giro impedido, la reacción es $-M_g$; con $k_\varphi =$ {{< num f04 e04.muelle.kphi_kNm_rad dec=0 >}}&nbsp;kN·m/rad, la sección gira $\varphi_O = M_g/k_\varphi =$ {{< num f04 e04.orientacion.phiO_muelle_mrad dec=2 >}}&nbsp;mrad. Y con $\theta \neq 0$ y $k_\varphi = 0$, la carga **sí** activa el mecanismo de giro: no hay equilibrio posible sin un apoyo que resista $M_g$.
 
 {{< include figuras/_fig-costilla-tirantes.qmd >}}
 
@@ -933,7 +933,7 @@ En una estructura de $n$ nudos, cada fila de $\mathbf K$ tiene solo los término
 :::
 
 ::: {.profundizar titulo="Propiedades de K y verificación formal (Lean 4)"}
-La matriz ensamblada es simétrica y semidefinida positiva porque cada $\mathbf K_e$ lo es y $\mathbf A_e^{\mathsf T}\mathbf K_e\mathbf A_e$ conserva ambas propiedades; es definida positiva tras imponer el contorno si y solo si no hay mecanismos. Un enunciado formal del ensamblaje en Lean 4 es una profundización prevista en `planificacion/lean-formalizaciones.md`; todavía no está implementado.
+La matriz ensamblada es simétrica y semidefinida positiva porque cada $\mathbf K_e$ lo es y $\mathbf A_e^{\mathsf T}\mathbf K_e\mathbf A_e$ conserva ambas propiedades; es definida positiva tras imponer el contorno si y solo si no hay mecanismos. Un enunciado formal del ensamblaje en Lean 4 es una profundización prevista para una versión futura del libro; todavía no está implementado.
 :::
 
 ::: {.profundizar titulo="Del método directo de rigidez a los elementos finitos"}
@@ -941,7 +941,7 @@ Clough usó por primera vez el término *elemento finito* en 1960, en un trabajo
 :::
 
 ::: {.sabias titulo="CALFEM, un programa pensado para aprender"}
-El nombre CALFEM es el acrónimo de *Computer Aided Learning of the Finite Element Method*. Lo desarrolla la División de Mecánica Estructural de la Universidad de Lund desde finales de los años setenta, primero en FORTRAN y después en MATLAB; hoy tiene también versión en Python. Como en `FIM.jl`, el programa no es una caja cerrada: el usuario escribe el ensamblaje con funciones pequeñas y visibles (`bar2e`, `assem`, `solveq`…), que son las que adapta `FIM.jl` (ADR-011).
+El nombre CALFEM es el acrónimo de *Computer Aided Learning of the Finite Element Method*. Lo desarrolla la División de Mecánica Estructural de la Universidad de Lund desde finales de los años setenta, primero en FORTRAN y después en MATLAB; hoy tiene también versión en Python. Como en `FIM.jl`, el programa no es una caja cerrada: el usuario escribe el ensamblaje con funciones pequeñas y visibles (`bar2e`, `assem`, `solveq`…), que son las que adapta `FIM.jl` con nombres en español (apartado 6.2).
 
 ::: fuentes
 - CALFEM for MATLAB, manual: <https://calfem-matlab-manual.readthedocs.io> (consultado el 28/11/2026). Registro H-26; la fecha de origen («finales de los setenta») es imprecisa en las fuentes.
@@ -951,7 +951,7 @@ El nombre CALFEM es el acrónimo de *Computer Aided Learning of the Finite Eleme
 
 ## 10 · Referencias
 
-**Fuentes históricas** (registros de `planificacion/fuentes-historia-datos.md`):
+**Fuentes históricas** (entre paréntesis, su identificador en el registro de fuentes del curso):
 
 - Turner, M. J., Clough, R. W., Martin, H. C. y Topp, L. J. (1956). Stiffness and deflection analysis of complex structures. *Journal of the Aeronautical Sciences*, 23(9), 805–823. <https://doi.org/10.2514/8.3664> (H-23).
 - Argyris, J. H. (1954–1955). Energy theorems and structural analysis. *Aircraft Engineering*, serie; parte de febrero de 1955: 27(2), 42–58. <https://doi.org/10.1108/eb032525> (H-22).
@@ -959,15 +959,15 @@ El nombre CALFEM es el acrónimo de *Computer Aided Learning of the Finite Eleme
 
 **Software y referencias numéricas:**
 
-- CALFEM Python 3.6.16 (Division of Structural Mechanics, Lund University; licencia MIT): ejemplos `exs_bar2` y `exs_beam2`, cuyos datos se adaptan en los problemas resueltos. <https://github.com/CALFEM/calfem-python>. Metodología y nombres de funciones leídos como documentación (ADR-001); correspondencia en ADR-011.
+- CALFEM Python 3.6.16 (Division of Structural Mechanics, Lund University; licencia MIT): ejemplos `exs_bar2` y `exs_beam2`, cuyos datos se adaptan en los problemas resueltos. <https://github.com/CALFEM/calfem-python>. Metodología y nombres de funciones leídos como documentación y adaptados a Julia; la correspondencia de nombres está en el apartado 6.2.
 - Julia (la versión con la que se generó `f04.json` consta en sus metadatos) y la biblioteca docente `FIM.jl` (`code/julia/FIM.jl/`, solo biblioteca estándar).
-- Quarto con Observable JS; el runtime OJS de Quarto carga Observable Inputs desde jsdelivr (interactivo P04; ADR-013, con la tabla equivalente sin JavaScript ni red).
+- Quarto con Observable JS; el runtime OJS de Quarto carga Observable Inputs desde jsdelivr (interactivo P04, con la tabla equivalente sin JavaScript ni red).
 
 **Datos** (clase de dato entre paréntesis):
 
-- Acero: $E =$ {{< num f04 e04.E_GPa dec=0 unidad=GPa >}} (NOR; especificación del colector §5, CTE DB SE-A, registro D-07).
+- Acero: $E =$ {{< num f04 e04.E_GPa dec=0 unidad=GPa >}} (NOR; CTE DB SE-A, registro D-07).
 - Celosía y pórtico (SIN): adaptados de CALFEM, como se indica arriba.
-- Costilla de E04 (SIN/IDE): dos brazos de B-22 (datos de la verificación de ADR-012); $k_\varphi$ y $\theta$ sintéticos.
+- Costilla de E04 (SIN/IDE): dos brazos de B-22 (los datos con los que se comprobó el sistema computacional 2D); $k_\varphi$ y $\theta$ sintéticos.
 
 ## Guion de la sesión (240 min)
 

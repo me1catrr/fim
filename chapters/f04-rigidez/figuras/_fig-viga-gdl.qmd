@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f04-viga-gdl" viewBox="0 0 400 370" data-niveles="tecnica">
   <title>Elemento viga-pórtico: grados de libertad locales y esfuerzos positivos</title>
-  <desc>Arriba, un elemento viga-pórtico horizontal del nudo i (izquierda) al j (derecha), con el eje local x barra hacia la derecha. En cada extremo, tres grados de libertad locales positivos: u barra según x barra, v barra según y barra (hacia arriba) y el giro φ antihorario. Abajo, una rebanada del elemento con los esfuerzos internos positivos según ADR-010: N hacia fuera en las dos caras (tracción), dibujado debajo; V a lo largo de cada cara, hacia arriba en la derecha, de normal +x barra, y hacia abajo en la izquierda; M como arco antihorario junto a la cara derecha y horario junto a la izquierda, que traccionan la fibra inferior, ȳ negativa, marcada con un trazo grueso.</desc>
+  <desc>Arriba, un elemento viga-pórtico horizontal del nudo i (izquierda) al j (derecha), con el eje local x barra hacia la derecha. En cada extremo, tres grados de libertad locales positivos: u barra según x barra, v barra según y barra (hacia arriba) y el giro φ antihorario. Abajo, una rebanada del elemento con los esfuerzos internos positivos según el convenio de signos del curso: N hacia fuera en las dos caras (tracción), dibujado debajo; V a lo largo de cada cara, hacia arriba en la derecha, de normal +x barra, y hacia abajo en la izquierda; M como arco antihorario junto a la cara derecha y horario junto a la izquierda, que traccionan la fibra inferior, ȳ negativa, marcada con un trazo grueso.</desc>
   <rect class="fim-fig-cuerpo" x="80" y="102" width="240" height="16"/>
   <circle class="fim-fig-punto" cx="80" cy="110" r="5"/>
   <circle class="fim-fig-punto" cx="320" cy="110" r="5"/>
@@ -40,7 +40,7 @@
     <path class="fim-fig-eje" d="M170,150 V108" marker-end="url(#fim-m-eje)" style="display:none"/>
     <text class="fim-fig-eje fim-fig-mat" x="228" y="156">x̄</text>
     <text class="fim-fig-tenue" x="200" y="354" text-anchor="middle">trazo grueso: fibra ȳ &lt; 0, traccionada si M &gt; 0</text>
-    <text class="fim-fig-tenue" x="200" y="212" text-anchor="middle">esfuerzos positivos (ADR-010)</text>
+    <text class="fim-fig-tenue" x="200" y="212" text-anchor="middle">esfuerzos internos positivos</text>
     <text class="fim-fig-tenue" x="200" y="46" text-anchor="middle">gdl locales positivos</text>
   </g>
   <g class="fim-fig-solo-conceptual">
@@ -50,5 +50,5 @@
 </svg>
 ```
 
-Arriba, los seis gdl locales del elemento viga-pórtico, que son **acciones nodales** positivas según $\bar x$, $\bar y$ y el giro antihorario. Abajo, los **esfuerzos internos** positivos de ADR-010: $N$ a tracción, $V$ según $+\bar y$ en la cara de normal $+\bar x$ y $M$ que tracciona la fibra $\bar y < 0$, con $\mathrm dM/\mathrm d\bar x = -V$. En el extremo $i$, acción y esfuerzo tienen signos opuestos: $\bar f_1 = -N$, $\bar f_2 = -V$, $\bar f_3 = -M$; en $j$ coinciden.
+Arriba, los seis gdl locales del elemento viga-pórtico, que son **acciones nodales** positivas según $\bar x$, $\bar y$ y el giro antihorario. Abajo, los **esfuerzos internos** positivos del convenio del curso: $N$ a tracción, $V$ según $+\bar y$ en la cara de normal $+\bar x$ y $M$ que tracciona la fibra $\bar y < 0$, con $\mathrm dM/\mathrm d\bar x = -V$. En el extremo $i$, acción y esfuerzo tienen signos opuestos: $\bar f_1 = -N$, $\bar f_2 = -V$, $\bar f_3 = -M$; en $j$ coinciden.
 :::

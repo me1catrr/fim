@@ -49,5 +49,5 @@
 </svg>
 ```
 
-Costilla sintética de E04 (clases SIN e IDE): dos brazos como el de B-22, unidos en el eje de seguimiento $O$ y orientados desde el eje hacia fuera (ADR-012 §4). Se calcula en el sistema computacional 2D: $X_{2D} = -z$, $Y_{2D} = y$ y $\varphi = \theta_x$. No reproduce la geometría del colector real.
+Costilla sintética de E04 (clases SIN e IDE): dos brazos como el de B-22, unidos en el eje de seguimiento $O$ y orientados desde el eje hacia fuera. Se calcula en el sistema computacional 2D: $X_{2D} = -z$, $Y_{2D} = y$ y $\varphi = \theta_x$. No reproduce la geometría del colector real.
 :::

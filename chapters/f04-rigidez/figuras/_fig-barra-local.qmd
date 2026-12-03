@@ -30,5 +30,5 @@
 </svg>
 ```
 
-Una barra en el plano tiene dos gdl por nudo en globales $(u_X, u_Y)$, pero solo trabaja según su eje: el desplazamiento axil local es la proyección $\bar u = c\,u_X + s\,u_Y$, con $c = \cos\beta$ y $s = \sin\beta$. Ejes locales de ADR-012: $\bar x$ de $i$ a $j$ e $\bar y$ = $\bar x$ girado $+90°$.
+Una barra en el plano tiene dos gdl por nudo en globales $(u_X, u_Y)$, pero solo trabaja según su eje: el desplazamiento axil local es la proyección $\bar u = c\,u_X + s\,u_Y$, con $c = \cos\beta$ y $s = \sin\beta$. Ejes locales: $\bar x$ de $i$ a $j$ e $\bar y$ = $\bar x$ girado $+90°$.
 :::
