@@ -200,7 +200,7 @@ estructura completa. Cada entregable se defiende en clase.
 
 La ruta del curso tiene una tarjeta por sesión. Cada tarjeta indica la
 dedicación (preparación antes de clase, clase presencial y trabajo posterior),
-el entregable que se trabaja y si es individual o en grupo, y el estado de
+el entregable que se trabaja, que se elabora en grupo, y el estado de
 revisión del capítulo, con el enlace para abrirlo cuando ya está publicado.
 
 ::: {.fim-ruta}
@@ -280,10 +280,11 @@ revisión del capítulo, con el enlace para abrirlo cuando ya está publicado.
 Las **{{< temario total presencial >}} presenciales** ({{< temario total sesiones >}}
 sesiones de {{< temario F01 sesion >}}) incluyen los descansos. El trabajo
 autónomo suma **{{< temario total autonomo >}}**: {{< temario F00 autonomo >}}
-de preparación de la sesión 0, {{< temario total antes >}} de preparación antes de las
+de preparación F00, {{< temario total antes >}} de preparación antes de las
 sesiones ({{< temario F01 antes >}} antes de cada una) y
-{{< temario total despues >}} de trabajo posterior. Las dedicaciones de cada
-sesión son orientativas.
+{{< temario total despues >}} de trabajo posterior. Las dedicaciones por
+capítulo son orientativas, y la asociación de unidades y sesiones es
+provisional.
 
 ::: {#fig-portada-horas}
 {{< temario grafico >}}
@@ -330,7 +331,9 @@ evalúa de forma continua sobre el informe técnico reproducible del colector:
 
 El capítulo de cada sesión distingue qué preparar **antes** de clase, qué se trabaja
 **durante** la sesión, qué se consolida **después** y qué es ampliación
-voluntaria para **profundizar**.
+voluntaria para **profundizar**. Los manuales recomendados para cada sesión y
+las fuentes de las fichas de historia están en la
+[Bibliografía](references.qmd).
 
 ::: {.fim-cards}
 ::: {.fim-card}
