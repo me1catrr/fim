@@ -431,6 +431,16 @@ científicos separados.
   `planificacion/oleada-1.md` (contratos, propietarios, hitos y tablero).
   - Una sesión coordinadora integra y no escribe capítulos.
   - Cada línea de producción trabaja en su worktree y su rama.
+- **Push centralizados en la Coordinadora** (decisión del profesor del
+  2026-12-03).
+  - Las líneas hacen commit en su rama, solo cuando se pide, y no hacen
+    push.
+  - Al terminar, avisan a la Coordinadora con la rama y el hash.
+  - La Coordinadora comprueba el commit, hace el push y abre o actualiza el
+    PR.
+  - Si su configuración de permisos no le permite el push, prepara la orden
+    exacta y la ejecuta el profesor. Nadie cambia los permisos salvo el
+    profesor.
 - **Propietario único por fichero.** Los compartidos (`_quarto.yml`,
   `_versiones.yml`, `temario.toml`, `_extensions/fim/`, `assets/css/`,
   `AGENTS.md`, `planificacion/`) solo los escribe la coordinadora; las
@@ -449,7 +459,8 @@ científicos separados.
 - Rama principal `main`. Commits pequeños y descriptivos, **solo cuando se
   soliciten**. No sobrescribir trabajo ni reescribir historia.
 - No hacer push, publicar, activar workflows ni desplegar sin autorización
-  expresa.
+  expresa. Los push los centraliza la Coordinadora (véase «Trabajo paralelo
+  y oleadas»).
 - **GitHub Pages está activado** desde el 2026-11-28, por autorización expresa
   del profesor: <https://me1catrr.github.io/fim/>.
   - Origen: GitHub Actions; variable `ENABLE_PAGES = true`.
