@@ -53,7 +53,7 @@ En 1864, James Clerk Maxwell publicó en el *Philosophical Magazine* una nota de
 :::
 
 ::: fuentes
-- J. C. Maxwell, «On the calculation of the equilibrium and stiffness of frames», *Philosophical Magazine*, serie 4, 27 (182), 294–299, 1864. [DOI 10.1080/14786446408643668](https://doi.org/10.1080/14786446408643668) (metadatos verificados en Crossref; registro H-13 de `planificacion/fuentes-historia-datos.md`).
+- J. C. Maxwell, «On the calculation of the equilibrium and stiffness of frames», *Philosophical Magazine*, serie 4, 27 (182), 294–299, 1864. [DOI 10.1080/14786446408643668](https://doi.org/10.1080/14786446408643668) (metadatos verificados en Crossref; registro H-13).
 - Sobre Mohr y los trabajos virtuales: registro H-16, solo en fuente secundaria; la obra de 1874 (título y contenido) está **pendiente** de comprobar en el original.
 - El contexto que no figura en el título ni en los metadatos del artículo de Maxwell se ha reducido a lo registrado en H-13; el contenido del artículo está pendiente de leer en el original.
 :::
@@ -90,11 +90,11 @@ En todo el capítulo:
 :::
 
 ::: convenio
-**Signos (ADR-010):** $N$ positivo a tracción; $M$ positivo si tracciona la fibra inferior; $V$ positivo según $+\bar y$ en la cara de normal $+\bar x$, con $\mathrm dM/\mathrm d\bar x = -V$. Los diagramas de $M$ se dibujan del **lado traccionado**.
+**Signos** (convenio de todo el curso): $N$ positivo a tracción; $M$ positivo si tracciona la fibra inferior; $V$ positivo según $+\bar y$ en la cara de normal $+\bar x$, con $\mathrm dM/\mathrm d\bar x = -V$. Los diagramas de $M$ se dibujan del **lado traccionado**.
 
 **Redundantes y desplazamientos:** cada redundante $X_i$ tiene un sentido positivo elegido; el desplazamiento $\delta_i$ que se le asocia se mide en el **mismo punto, la misma dirección y el mismo sentido**. Así, $f_{ii} > 0$ siempre. Si la redundante es un esfuerzo **interno** (se corta una pieza), $\delta_i$ es el desplazamiento **relativo** entre los dos labios del corte, medido en el sentido de la pareja de esfuerzos $X_i$.
 
-**Ejes (ADR-012):** los modelos planos se dibujan en el sistema computacional 2D, con $X_{2D} = -z$ hacia la derecha e $Y_{2D} = y$ hacia arriba; los giros antihorarios son positivos.
+**Ejes:** los modelos planos se dibujan en el sistema computacional 2D, con $X_{2D} = -z$ hacia la derecha e $Y_{2D} = y$ hacia arriba; los giros antihorarios son positivos.
 :::
 
 ### 3.0 · Punto de partida
@@ -349,7 +349,7 @@ El máximo está donde $V = -\mathrm dM/\mathrm dx = 0$, es decir, a una distanc
 :::
 
 ::: {.diagnostico caso="signo"}
-El flector máximo del vano tracciona la fibra inferior: es positivo con ADR-010. El negativo es el del empotramiento.
+El flector máximo del vano tracciona la fibra inferior: es positivo con el convenio de signos del curso. El negativo es el del empotramiento.
 :::
 
 ::: {.diagnostico caso="otro"}
@@ -415,7 +415,7 @@ En E03 (brazo con tirante, figura del problema resuelto 2), ¿cuántas incógnit
 :::
 
 ::: solucion
-Una frente a tres: GH = 1 y tres grados de libertad libres. Es el modelo de `FIM.jl` para B-13 (numeración en la ficha del benchmark).
+Una frente a tres: GH = 1 y tres grados de libertad libres. Es el modelo de `FIM.jl` para B-13 (numeración de los grados de libertad en `b13.json`).
 :::
 :::
 
@@ -564,14 +564,14 @@ Datos del benchmark B-11: $L =$ {{< num f03 pr1.L dec=0 unidad=m >}}, $w =$ {{< 
 :::
 
 ::: {#f03-pr1-Mreac .ejercicio tipo="numerico" nivel="2" clase="si" duracion="4" fuente="f03 pr1.M_A_reac_kNm" tolrel="0.005" unidad="kN·m"}
-Antes de abrir la resolución: calcula el **momento de reacción** del empotramiento, $M_A^{\text{reac}}$, en kN·m, positivo si es antihorario (ADR-012).
+Antes de abrir la resolución: calcula el **momento de reacción** del empotramiento, $M_A^{\text{reac}}$, en kN·m, positivo si es antihorario (giro alrededor de $+x$, el eje que apunta hacia el lector).
 
 ::: pista
 Primero, la redundante por compatibilidad; después, momentos respecto de A de las fuerzas que actúan sobre la viga (la carga $wL$ en el centro del vano y $R_B$ en B).
 :::
 
 ::: {.diagnostico caso="signo"}
-Has dado el **flector** en A, que es negativo porque tracciona la fibra superior (ADR-010). El momento de **reacción** que ejerce el empotramiento sobre la viga es antihorario y, por tanto, positivo: tiene el mismo módulo y signo contrario.
+Has dado el **flector** en A, que es negativo porque tracciona la fibra superior. El momento de **reacción** que ejerce el empotramiento sobre la viga es antihorario y, por tanto, positivo: tiene el mismo módulo y signo contrario.
 :::
 
 ::: {.diagnostico caso="valor" fuente="f03 pr1.M_reac_voladizo_kNm"}
@@ -602,7 +602,7 @@ $R_B = 3wL/8$ y $M_A^{\text{reac}} = wL^2/2 - R_B L = wL^2/8 =$ {{< num f03 pr1.
 ::: {#fig-f03-pr1}
 {{< include figuras/_fig-pr1.qmd >}}
 
-Problema resuelto 1: viga, cortantes y flectores (ADR-010). La guía vertical une el cero del cortante con el máximo del flector.
+Problema resuelto 1: viga, cortantes y flectores, con el convenio de signos del curso. La guía vertical une el cero del cortante con el máximo del flector.
 :::
 
 ### Problema resuelto 2 · E03: brazo reforzado con tirante
@@ -611,20 +611,20 @@ Problema resuelto 1: viga, cortantes y flectores (ADR-010). La guía vertical un
 **Aviso fijo del ejercicio vertebrador.** Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles.
 :::
 
-**Enunciado.** El brazo del colector, que en E02 se modela como un voladizo, se refuerza con un tirante articulado entre su extremo B y un anclaje C situado por encima del empotramiento (especificación del colector, §7 y §10, modelo E03). Calcula el esfuerzo del tirante, la flecha de B y los esfuerzos del brazo; compáralos con el voladizo de referencia sin tirante (B-08/B-13) y verifica el resultado con el motor de rigidez.
+**Enunciado.** El brazo del colector, que en E02 se modela como un voladizo, se refuerza con un tirante articulado entre su extremo B y un anclaje C situado por encima del empotramiento (modelo E03 del ejercicio vertebrador). Calcula el esfuerzo del tirante, la flecha de B y los esfuerzos del brazo; compáralos con el voladizo de referencia sin tirante (B-08/B-13) y verifica el resultado con el motor de rigidez.
 
 ::: {#fig-f03-e03}
 {{< include figuras/_fig-e03.qmd >}}
 
-E03: brazo AB empotrado en A y tirante CB articulado, con la carga $P$ en B (sistema computacional 2D de ADR-012).
+E03: brazo AB empotrado en A y tirante CB articulado, con la carga $P$ en B (sistema computacional 2D: $X_{2D}$ hacia la derecha, $Y_{2D}$ hacia arriba).
 :::
 
 ::: {.clase-dato clase="SIN"}
-Datos del benchmark B-13 (verificado en `FIM.jl`): $L =$ {{< num f03 e03.datos.L dec=0 unidad=m >}}, $h =$ {{< num f03 e03.datos.h dec=0 unidad=m >}}, brazo con $E =$ {{< num f03 e03.E_GPa dec=0 unidad=GPa >}}, $A =$ {{< num f03 e03.A_cm2 dec=0 >}}&nbsp;cm² e $I =$ {{< num f03 e03.I_cm4 dec=0 >}}&nbsp;cm⁴; tirante con $E_t =$ {{< num f03 e03.Et_GPa dec=0 unidad=GPa >}} y $A_t =$ {{< num f03 e03.At_cm2 dec=0 >}}&nbsp;cm²; $P =$ {{< num f03 e03.P_kN dec=0 unidad=kN >}}. Son parámetros sintéticos: los valores ligados al colector quedan pendientes de los datos de perfiles con fuente verificada (línea Núcleo, hito N3).
+Datos del benchmark B-13 (verificado en `FIM.jl`): $L =$ {{< num f03 e03.datos.L dec=0 unidad=m >}}, $h =$ {{< num f03 e03.datos.h dec=0 unidad=m >}}, brazo con $E =$ {{< num f03 e03.E_GPa dec=0 unidad=GPa >}}, $A =$ {{< num f03 e03.A_cm2 dec=0 >}}&nbsp;cm² e $I =$ {{< num f03 e03.I_cm4 dec=0 >}}&nbsp;cm⁴; tirante con $E_t =$ {{< num f03 e03.Et_GPa dec=0 unidad=GPa >}} y $A_t =$ {{< num f03 e03.At_cm2 dec=0 >}}&nbsp;cm²; $P =$ {{< num f03 e03.P_kN dec=0 unidad=kN >}}. Son parámetros sintéticos: los valores ligados al colector quedan pendientes de los datos de perfiles con fuente verificada.
 :::
 
 ::: {.clase-dato clase="HIP"}
-**Modelo.** Brazo de Euler–Bernoulli **con deformación axil**; tirante articulado en sus dos extremos, solo a axil; uniones ideales; sin pandeo del brazo comprimido (en B-13, $N/P_{cr} =$ {{< num f03 e03.N_Pcr_pct dec=1 >}}&nbsp;% con la carga crítica del voladizo, $K = 2$; ficha del benchmark).
+**Modelo.** Brazo de Euler–Bernoulli **con deformación axil**; tirante articulado en sus dos extremos, solo a axil; uniones ideales; sin pandeo del brazo comprimido (en B-13, $N/P_{cr} =$ {{< num f03 e03.N_Pcr_pct dec=1 >}}&nbsp;% con la carga crítica del voladizo, $K = 2$).
 :::
 
 ::: {.resolucion titulo="Resolución"}
@@ -660,9 +660,9 @@ $$
 
 **5. Superposición.** El brazo es el voladizo con una carga vertical neta $F = P - X\sin\alpha =$ {{< num f03 e03.F_kN dec=3 unidad=kN >}} y un axil $N = -X\cos\alpha =$ {{< num f03 e03.N_brazo_kN dec=3 unidad=kN >}} (compresión). Por tanto, $V = -F$, $M_A = -FL =$ {{< num f03 e03.M_A_kNm dec=3 unidad=kN·m >}} y la flecha es $\delta = FL^3/(3EI) =$ {{< num f03 e03.delta_mm dec=3 unidad=mm >}}.
 
-**6. Comparación con el voladizo de referencia sin tirante (B-08/B-13).** La comparación con el E02 de la especificación, con peso propio y espejos, llegará con los datos del colector (hito N3). Sin tirante, $\delta_0 =$ {{< num f03 e03.delta0_mm dec=2 unidad=mm >}} y $M_A = -PL =$ {{< num f03 e03.M0_A_kNm dec=1 unidad=kN·m >}}: el tirante reduce la flecha y el flector del empotramiento {{< num f03 e03.reduccion dec=2 >}} veces, a cambio de comprimir el brazo y de transmitir al anclaje C una fuerza de {{< num f03 e03.X_kN dec=2 unidad=kN >}}.
+**6. Comparación con el voladizo de referencia sin tirante (B-08/B-13).** La comparación con el brazo de E02 con sus cargas propias (peso propio y espejos) llegará cuando estén los datos del colector. Sin tirante, $\delta_0 =$ {{< num f03 e03.delta0_mm dec=2 unidad=mm >}} y $M_A = -PL =$ {{< num f03 e03.M0_A_kNm dec=1 unidad=kN·m >}}: el tirante reduce la flecha y el flector del empotramiento {{< num f03 e03.reduccion dec=2 >}} veces, a cambio de comprimir el brazo y de transmitir al anclaje C una fuerza de {{< num f03 e03.X_kN dec=2 unidad=kN >}}.
 
-**7. Verificación.** (a) **Contraste con el motor de rigidez** (`FIM.jl`, un elemento de pórtico y una barra; B-13): $X$ coincide con tolerancia relativa de $10^{-12}$ y $\delta$, de $10^{-11}$. (b) **Menabrea**: la energía $U(X)$ es mínima en la solución (el generador lo comprueba). (c) **Igualdad de trabajo y energía**: $\tfrac12P\delta = U$ (ficha de B-13). (d) **Casos límite**: con $A_t \to 0$ se recupera el voladizo sin tirante; con el brazo axialmente rígido, $\delta = P/(k_b + k_t)$ (3.6). (e) **Signos** (ADR-010): tirante traccionado, brazo comprimido, $V < 0$ y $M_A < 0$ (tracciona la fibra superior).
+**7. Verificación.** (a) **Contraste con el motor de rigidez** (`FIM.jl`, un elemento de pórtico y una barra; B-13): $X$ coincide con tolerancia relativa de $10^{-12}$ y $\delta$, de $10^{-11}$. (b) **Menabrea**: la energía $U(X)$ es mínima en la solución (el generador lo comprueba). (c) **Igualdad de trabajo y energía**: $\tfrac12P\delta = U$ (comprobada en `b13.json`). (d) **Casos límite**: con $A_t \to 0$ se recupera el voladizo sin tirante; con el brazo axialmente rígido, $\delta = P/(k_b + k_t)$ (3.6). (e) **Signos**: tirante traccionado, brazo comprimido, $V < 0$ y $M_A < 0$ (tracciona la fibra superior).
 :::
 
 ::: {#fig-f03-e03-diagramas}
@@ -691,7 +691,7 @@ Has tomado $X = P$, sin proyectar: solo la componente vertical del esfuerzo del 
 :::
 
 ::: {.diagnostico caso="signo"}
-Un tirante que sostiene el extremo del brazo está **traccionado**: $X > 0$ con el convenio de ADR-010.
+Un tirante que sostiene el extremo del brazo está **traccionado**: $X > 0$ con el convenio de signos del curso (tracción positiva).
 :::
 
 ::: solucion
@@ -705,7 +705,7 @@ $X = P\sin\alpha\,\dfrac{L^3/(3EI)}{f_{11}} =$ {{< num f03 e03.X_kN dec=3 unidad
 
 En la práctica guiada programarás el método de flexibilidad como funciones pequeñas y transparentes, y lo contrastarás con el motor de rigidez de `FIM.jl`. Se trabaja en VS Code con la extensión de Julia; Claude Code u otro asistente es opcional, y siempre hay una vía equivalente sin servicios de pago (la plantilla y los tests bastan).
 
-**Especificación.** Entradas en SI: geometría (m), $E$ (Pa), $A$ (m²), $I$ (m⁴), cargas (N, N/m). Salidas: $\mathbf F$ (m/N), $\boldsymbol\delta_0$ (m), $\mathbf X$ (N) y los esfuerzos por superposición. Convenio: redundantes y desplazamientos en el mismo sentido; ADR-010 en los esfuerzos.
+**Especificación.** Entradas en SI: geometría (m), $E$ (Pa), $A$ (m²), $I$ (m⁴), cargas (N, N/m). Salidas: $\mathbf F$ (m/N), $\boldsymbol\delta_0$ (m), $\mathbf X$ (N) y los esfuerzos por superposición. Convenio: redundantes y desplazamientos en el mismo sentido; en los esfuerzos, el convenio de signos del curso ($N$ positivo a tracción, $M$ positivo si tracciona la fibra inferior).
 
 ::: {#fig-f03-flujo}
 {{< include figuras/_fig-flujo.qmd >}}
@@ -845,7 +845,7 @@ Tolerancias relativas: $10^{-10}$ entre fórmulas cerradas; $10^{-9}$ frente a `
 :::
 
 ::: solucion
-Paso 2: el signo del término de carga. Un test de signo (tirante traccionado, ADR-010) y el caso límite $A_t \to 0$ lo detectan.
+Paso 2: el signo del término de carga. Un test de signo (tirante traccionado, $X > 0$) y el caso límite $A_t \to 0$ lo detectan.
 :::
 :::
 
@@ -919,11 +919,11 @@ Contenido voluntario; no computa en la carga.
 Reciprocidad de Maxwell en una viga biapoyada: $f_{12} = f_{21}$, aunque las deformadas sean distintas.
 :::
 
-**Betti (1872; registro H-14, verificado en fuente secundaria)** lo generalizó: si un sistema de cargas $\mathbf P^{(1)}$ produce desplazamientos $\mathbf u^{(1)}$ y otro $\mathbf P^{(2)}$ produce $\mathbf u^{(2)}$, entonces $\mathbf P^{(1)}\cdot\mathbf u^{(2)} = \mathbf P^{(2)}\cdot\mathbf u^{(1)}$. La demostración es un argumento de energía: aplicar los dos sistemas en orden distinto debe dar el mismo trabajo total. En forma matricial es la simetría de $\mathbf F$ y de $\mathbf K$. Un enunciado formal en Lean 4 es una profundización prevista en `planificacion/lean-formalizaciones.md`; todavía no está implementado.
+**Betti (1872; registro H-14, verificado en fuente secundaria)** lo generalizó: si un sistema de cargas $\mathbf P^{(1)}$ produce desplazamientos $\mathbf u^{(1)}$ y otro $\mathbf P^{(2)}$ produce $\mathbf u^{(2)}$, entonces $\mathbf P^{(1)}\cdot\mathbf u^{(2)} = \mathbf P^{(2)}\cdot\mathbf u^{(1)}$. La demostración es un argumento de energía: aplicar los dos sistemas en orden distinto debe dar el mismo trabajo total. En forma matricial es la simetría de $\mathbf F$ y de $\mathbf K$. Un enunciado formal en Lean 4 es una profundización prevista; todavía no está implementado.
 :::
 
 ::: {.profundizar titulo="Apoyos elásticos, movimientos impuestos y efectos térmicos"}
-- **Apoyo elástico** de rigidez $k$ en el punto de la redundante: el vínculo cede $\Delta = -X/k$, y la ecuación pasa a $(f_{11} + 1/k)X + \delta_{10} = 0$. El muelle se suma en **serie** con la estructura. En el colector, el giro de la estructura central se modela así, con el muelle $k_\varphi$ de E04 (especificación §7). $k_\varphi$ es una **rigidez** (N·m/rad): no es el par gravitatorio $M_g(\theta)$ ni el par del accionamiento, que son magnitudes distintas (especificación §3.2).
+- **Apoyo elástico** de rigidez $k$ en el punto de la redundante: el vínculo cede $\Delta = -X/k$, y la ecuación pasa a $(f_{11} + 1/k)X + \delta_{10} = 0$. El muelle se suma en **serie** con la estructura. En el colector, el giro de la estructura central se modela así, con el muelle $k_\varphi$ de E04, que representa la rigidez a torsión de la estructura central hasta el accionamiento. $k_\varphi$ es una **rigidez** (N·m/rad): no es el par gravitatorio $M_g(\theta)$ ni el par del accionamiento, que son magnitudes distintas.
 - **Movimiento impuesto** (asiento $\Delta_1$ de un apoyo): $f_{11}X + \delta_{10} = \Delta_1$. En una isostática un asiento no produce esfuerzos; en una hiperestática, sí.
 - **Efecto térmico**: un incremento uniforme $\Delta T$ alarga una barra libre $\alpha\,\Delta T\,L$; si la barra es un tirante de una hiperestática, ese término entra en $\delta_{10}$. Con el acero del colector, $\alpha =$ {{< num f01 material.alpha_micro dec=1 >}}·10⁻⁶&nbsp;K⁻¹ (CTE DB SE-A, registro D-07; véase F01). En el tirante de E03 un calentamiento lo alarga y **descarga** parte de su esfuerzo: compruébalo con tu función de E03.
 :::
@@ -949,7 +949,7 @@ Reciprocidad de Maxwell en una viga biapoyada: $f_{12} = f_{21}$, aunque las def
 
 ## 10 · Referencias
 
-**Fuentes históricas** (registros de `planificacion/fuentes-historia-datos.md`):
+**Fuentes históricas** (entre paréntesis, el número de registro de cada fuente):
 
 - Maxwell, J. C. (1864). On the calculation of the equilibrium and stiffness of frames. *Philosophical Magazine*, 27, 294–299. [DOI 10.1080/14786446408643668](https://doi.org/10.1080/14786446408643668) (H-13).
 - Menabrea, L. F. (1858). Nouveau principe sur la distribution des tensions dans les systèmes élastiques. *Comptes rendus de l'Académie des sciences*, 46, 1056 (H-12).
@@ -961,18 +961,18 @@ Reciprocidad de Maxwell en una viga biapoyada: $f_{12} = f_{21}$, aunque las def
 - Müller-Breslau, H. *Die neueren Methoden der Festigkeitslehre und der Statik der Baukonstruktionen* (H-17; año de la 1.ª ed. pendiente).
 - Cross, H. (1932). Analysis of continuous frames by distributing fixed-end moments. *Transactions of the ASCE*, 96, 1–10. [DOI 10.1061/TACEAT.0004333](https://doi.org/10.1061/TACEAT.0004333) (H-20).
 
-**Bibliografía científica:** la referencia general de texto para el método de flexibilidad está pendiente de elegir y registrar en `planificacion/fuentes-historia-datos.md`. Mientras tanto, las fórmulas de la estructura base son las del voladizo y la viga biapoyada de F02, y cada resultado se contrasta con el motor de `FIM.jl`.
+**Bibliografía científica:** la referencia general de texto para el método de flexibilidad está pendiente de elegir. Mientras tanto, las fórmulas de la estructura base son las del voladizo y la viga biapoyada de F02, y cada resultado se contrasta con el motor de `FIM.jl`.
 
 **Datos** (clase de dato entre paréntesis):
 
-- Benchmarks B-11 y B-13 de `planificacion/benchmarks.md`, con sus fichas y JSON (`data/referencia/b11.json` y `b13.json`) (SIN; resultados NUM).
+- Benchmarks B-11 y B-13, con sus JSON (`data/referencia/b11.json` y `b13.json`) (SIN; resultados NUM).
 - Viga de tres vanos del apartado 3.4 (SIN): datos elegidos para este capítulo, con la sección de B-11.
-- Especificación del colector, §7 y §10: modelo E03 (HIP).
+- Modelo E03 del ejercicio vertebrador: brazo empotrado reforzado con un tirante articulado anclado a un punto fijo (HIP).
 
 **Software:**
 
 - Julia (la versión con la que se generó `f03.json` consta en sus metadatos) y la biblioteca docente `FIM.jl` (`code/julia/FIM.jl/`, solo biblioteca estándar): `rigidez_viga2d`, `cargas_nodales_equivalentes_viga2d`, `ensamblar!`, `resolver`, `esfuerzos_viga2d` y el ejemplo de B-13.
-- Quarto con Observable JS; el runtime OJS de Quarto carga Observable Plot, Inputs y d3 desde jsdelivr (interactivo del apartado 04; ADR-013, con la alternativa de las tablas sin JavaScript).
+- Quarto con Observable JS; el runtime OJS de Quarto carga Observable Plot, Inputs y d3 desde jsdelivr (interactivo del apartado 04, con la alternativa de las tablas sin JavaScript).
 - CALFEM (`beam2e`, `bar2e`), como documentación de la metodología: <https://github.com/CALFEM/calfem-matlab> (licencia MIT).
 
 ## Guion de la sesión (240 min)

@@ -1,7 +1,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f03-e03" viewBox="0 0 400 380" data-niveles="tecnica">
   <title>E03: brazo reforzado con un tirante (benchmark B-13)</title>
-  <desc>Sistema computacional 2D de ADR-012, con X₂D hacia la derecha (X₂D = −z) e Y₂D hacia arriba. El brazo AB es horizontal, de longitud L, empotrado en A y unido en su extremo B, mediante una articulación, a un tirante que sube hasta el anclaje articulado C, situado en la vertical de A a una altura h. El tirante forma con el brazo el ángulo α en B, con tan α = h/L. Una carga P vertical hacia abajo actúa en B. Datos sintéticos de B-13: L = {{< num f03 e03.datos.L dec=0 >}} m, h = {{< num f03 e03.datos.h dec=0 >}} m, P = {{< num f03 e03.P_kN dec=0 >}} kN, α = {{< num f03 e03.alfa_deg dec=1 >}}°.</desc>
+  <desc>Sistema computacional 2D, con X₂D hacia la derecha (X₂D = −z) e Y₂D hacia arriba. El brazo AB es horizontal, de longitud L, empotrado en A y unido en su extremo B, mediante una articulación, a un tirante que sube hasta el anclaje articulado C, situado en la vertical de A a una altura h. El tirante forma con el brazo el ángulo α en B, con tan α = h/L. Una carga P vertical hacia abajo actúa en B. Datos sintéticos de B-13: L = {{< num f03 e03.datos.L dec=0 >}} m, h = {{< num f03 e03.datos.h dec=0 >}} m, P = {{< num f03 e03.P_kN dec=0 >}} kN, α = {{< num f03 e03.alfa_deg dec=1 >}}°.</desc>
   <path class="fim-fig-trazo" d="M70,100 L330,230"/>
   <rect class="fim-fig-cuerpo" x="70" y="224" width="260" height="12"/>
   <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(70,230)"/>
