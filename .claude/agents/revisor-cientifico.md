@@ -35,7 +35,10 @@ que corresponde solo al profesor.
    (no un valor universal).
 5. **Ejercicios:** cada solución es correcta; cada respuesta numérica sale del
    JSON; los distractores y diagnósticos responden a errores reales; la
-   retroalimentación explica.
+   retroalimentación explica. En las preguntas tipo test, la opción correcta
+   no se delata por su forma: longitud, estructura y detalle comparables a
+   los distractores, y la explicación en la retroalimentación, no en la
+   opción (`AGENTS.md`, «Opciones equilibradas»).
 6. **Datos y clases de dato:** nada atribuido a La Africana sin fuente;
    clases ADR-007 visibles.
 7. **Historia y fuentes:** fechas, atribuciones y citas contrastadas con
