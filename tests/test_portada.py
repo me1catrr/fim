@@ -45,21 +45,25 @@ class ShortcodeEstado(unittest.TestCase):
             shutil.copytree(RAIZ / "_extensions", tmp / "_extensions")
             (tmp / "data").mkdir()
             shutil.copy(RAIZ / "data" / "fotos.yml", tmp / "data" / "fotos.yml")
-            for cap in ("f00-suelto", "f01-prueba"):  # F00 existe, pero NO está en book.chapters
+            for cap in ("f00-suelto", "f01-prueba", "f02-plana"):  # F00 existe, pero NO está en book.chapters
                 (tmp / "chapters" / cap).mkdir(parents=True)
                 (tmp / "chapters" / cap / "index.qmd").write_text(f"---\ntitle: {cap}\n---\n\nx\n", encoding="utf-8")
             (tmp / "_quarto.yml").write_text(
                 "project:\n  type: book\nbook:\n  title: t\n  chapters:\n    - index.qmd\n"
                 '    - part: "Parte"\n      chapters:\n        - chapters/f01-prueba/index.qmd\n'
+                '    - href: chapters/f02-plana/index.qmd\n      text: "Sesión 2 · Plana"\n'
                 "filters:\n  - fim\n", encoding="utf-8")
-            versiones = VERSIONES + '  F00:\n    version: "0.1"\n    estado: borrador-ia\n'
+            versiones = (VERSIONES + '  F00:\n    version: "0.1"\n    estado: borrador-ia\n'
+                         '  F02:\n    version: "0.1"\n    estado: borrador-ia\n')
             (tmp / "index.qmd").write_text(f"---\ntitle: p\n{versiones}---\n\n[{{{{< estado F00 >}}}}]\n\n"
-                                           "[{{< estado F01 >}}]\n\n[{{< estado F02 >}}]\n", encoding="utf-8")
+                                           "[{{< estado F01 >}}]\n\n[{{< estado F02 >}}]\n\n[{{< estado F03 >}}]\n",
+                                           encoding="utf-8")
             r = subprocess.run([QUARTO, "render"], cwd=tmp, capture_output=True, text=True, timeout=240)
             self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-1500:])
             html = (tmp / "_book/index.html").read_text(encoding="utf-8")
             enlaces = re.findall(r'<a href="([^"]+)" class="fim-chip fim-chip-enlace">Abrir (F0\d)', html)
-            self.assertEqual([e[1] for e in enlaces], ["F01"], "F00 tiene fichero pero no está en el libro")
+            self.assertEqual([e[1] for e in enlaces], ["F01", "F02"],
+                             "F00 tiene fichero pero no está en el libro; F02 entra con `href:`/`text:`")
             destino = (tmp / "_book" / enlaces[0][0]).resolve()
             if destino.is_dir():
                 destino = destino / "index.html"
@@ -84,60 +88,73 @@ def duracion(minutos):
     return f"{m}\u00a0min" if h == 0 else (f"{h}\u00a0h" if m == 0 else f"{h}\u00a0h {m}\u00a0min")
 
 
-ORDEN_PARTES = {"Preparación": ["F00"], "Del sólido deformable a la estructura": ["F01", "F02", "F03"],
-                "Del cálculo matricial al MEF": ["F04", "F05"]}
-
-
 def capitulos_del_libro():
-    """[(parte o None, ruta)] de book.chapters en _quarto.yml (sin PyYAML)."""
+    """[(ruta, rótulo o None)] de book.chapters en _quarto.yml (sin PyYAML).
+
+    Lista plana (decisión del profesor, 2026-12-03): rutas sueltas o entradas
+    `href:` con su `text:`. Las partes (`part:`) se devuelven como (None, parte)
+    para que el test pueda rechazarlas.
+    """
     texto = (RAIZ / "_quarto.yml").read_text(encoding="utf-8")
     bloque = texto[texto.index("  chapters:"):texto.index("  search:")]
-    lista, parte = [], None
+    lista = []
     for linea in bloque.splitlines():
         if linea.strip().startswith("#"):
             continue
-        m = re.match(r'\s*- part:\s*"([^"]+)"', linea)
+        m = re.match(r'\s*- part:\s*"?([^"]+)"?\s*$', linea)
         if m:
-            parte = m.group(1)
-            lista.append((parte, None))
+            lista.append((None, m.group(1)))
             continue
-        m = re.match(r"\s*- (\S+\.qmd)\s*$", linea)
+        m = re.match(r"\s*- (?:href:\s*)?(\S+\.qmd)\s*$", linea)
         if m:
-            lista.append((parte if linea.startswith("        ") else None, m.group(1)))
+            lista.append((m.group(1), None))
+            continue
+        m = re.match(r'\s+text:\s*"([^"]+)"\s*$', linea)
+        if m and lista and lista[-1][1] is None:
+            lista[-1] = (lista[-1][0], m.group(1))
     return lista
 
 
-class Navegacion(unittest.TestCase):
-    def test_partes_del_libro(self):
-        lista = capitulos_del_libro()
-        self.assertEqual(lista[0], (None, "index.qmd"))
-        partes = [p for p, r in lista if r is None]
-        self.assertTrue(set(partes) <= set(ORDEN_PARTES), partes)
-        self.assertEqual(partes, [p for p in ORDEN_PARTES if p in partes], "en el orden de la decisión")
-        for parte in partes:
-            capitulos = [r for p, r in lista if p == parte and r]
-            self.assertTrue(capitulos, f"la parte «{parte}» no puede quedar vacía")
-            for ruta in capitulos:
-                self.assertTrue((RAIZ / ruta).is_file(), f"{ruta} no existe")
-                uid = re.match(r"chapters/(f0\d)-", ruta).group(1).upper()
-                self.assertIn(uid, ORDEN_PARTES[parte], f"{uid} no va en «{parte}»")
+def titulo(ruta):
+    cabecera = (RAIZ / ruta).read_text(encoding="utf-8").split("---")[1]
+    return re.search(r'(?m)^title:\s*"([^"]+)"', cabecera).group(1)
 
-    def test_cada_capitulo_con_pagina_esta_en_su_parte(self):
+
+class Navegacion(unittest.TestCase):
+    def test_lista_plana_sin_partes(self):
         lista = capitulos_del_libro()
+        self.assertEqual(lista[0], ("index.qmd", None), "empieza por la presentación")
+        self.assertFalse([p for r, p in lista if r is None], "sin `part:` (decisión del 2026-12-03)")
+        otras = [(r, t) for r, t in lista[1:] if not r.startswith("chapters/")]
+        self.assertEqual(otras, [("references.qmd", "Bibliografía")], "solo la bibliografía, además de las sesiones")
+        self.assertEqual(lista[-1], ("references.qmd", "Bibliografía"), "la bibliografía va al final")
+        self.assertTrue((RAIZ / "references.qmd").is_file())
+
+    def test_rotulo_sesion_n_y_titulo_f0n(self):
+        capitulos = [(r, t) for r, t in capitulos_del_libro() if r and r.startswith("chapters/")]
+        self.assertTrue(capitulos)
+        uids = [re.match(r"chapters/(f0\d)-", r).group(1).upper() for r, _ in capitulos]
+        self.assertEqual(uids, sorted(uids), "en el orden F00, F01, …")
+        for (ruta, rotulo), uid in zip(capitulos, uids):
+            with self.subTest(uid):
+                self.assertTrue((RAIZ / ruta).is_file(), f"{ruta} no existe")
+                m = re.fullmatch(rf"{uid} · (.+)", titulo(ruta))
+                self.assertIsNotNone(m, f"el título de la página sigue siendo «{uid} · …»")
+                self.assertEqual(rotulo, f"Sesión {int(uid[1:])} · {m.group(1)}",
+                                 "la barra lateral dice «Sesión N · tema» con el tema del título")
+
+    def test_cada_capitulo_con_pagina_esta_en_el_libro(self):
+        rutas = [r for r, _ in capitulos_del_libro()]
         for indice in sorted((RAIZ / "chapters").glob("f0*/index.qmd")):
             ruta = str(indice.relative_to(RAIZ))
-            uid = indice.parent.name[:3].upper()
-            partes = [p for p, r in lista if r == ruta]
-            self.assertEqual(len(partes), 1, f"{ruta} debe estar una vez en book.chapters")
-            self.assertIsNotNone(partes[0], f"{ruta} debe ir dentro de una parte")
-            self.assertIn(uid, ORDEN_PARTES[partes[0]], f"{uid} no va en «{partes[0]}»")
+            self.assertEqual(rutas.count(ruta), 1, f"{ruta} debe estar una vez en book.chapters")
 
     def test_enlaces_abrir_del_libro_publicado(self):
         indice = RAIZ / "_book" / "index.html"
         if not indice.is_file():
             self.skipTest("sin _book/: ejecuta quarto render")
         html = indice.read_text(encoding="utf-8")
-        en_libro = {re.match(r"chapters/(f0\d)-", r).group(1).upper() for _, r in capitulos_del_libro()
+        en_libro = {re.match(r"chapters/(f0\d)-", r).group(1).upper() for r, _ in capitulos_del_libro()
                     if r and r.startswith("chapters/")}
         enlaces = re.findall(r'<a href="([^"]+)" class="fim-chip fim-chip-enlace">Abrir (F0\d)', html)
         self.assertEqual({e[1] for e in enlaces}, en_libro, "un enlace por capítulo del libro, y solo esos")

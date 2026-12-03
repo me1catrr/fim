@@ -388,6 +388,12 @@ a.fim-chip-enlace:hover { background: var(--fim-accent-soft); }
   font-weight: 600;
 }
 
+/* En móvil Quarto no parte las líneas del menú lateral y los rótulos largos
+   («Sesión 1 · Elasticidad y Mecánica del Medio Continuo») se cortan a 375 px. */
+#quarto-sidebar .sidebar-menu-container {
+  white-space: normal;
+}
+
 :focus-visible {
   outline: 3px solid var(--fim-accent);
   outline-offset: 3px;
