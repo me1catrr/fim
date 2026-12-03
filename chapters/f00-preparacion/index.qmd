@@ -122,17 +122,19 @@ móvil) en el otro. ¿Cuál es su grado de hiperestaticidad externa?
 
 ::: opciones
 1. Cero: es isostática.
-   - Cuenta las reacciones: el empotramiento da tres y el apoyo móvil una;
-     el equilibrio plano solo aporta tres ecuaciones. Repasa el
+   - Cuenta las reacciones: el empotramiento da tres y el apoyo móvil una,
+     y el equilibrio plano solo aporta tres ecuaciones. Repasa el
      [apartado 2.1](#sec-rec-equilibrio).
 2. Uno.
-   - Correcto: cuatro reacciones y tres ecuaciones de equilibrio.
+   - Correcto: cuatro reacciones y tres ecuaciones. La redundante puede ser
+     la reacción del apoyo móvil o el momento del empotramiento.
 3. Dos.
    - El apoyo móvil solo impide un desplazamiento: aporta una reacción, no
-     dos. Repasa el [apartado 2.1](#sec-rec-equilibrio).
+     dos, y sobra una sola incógnita. Repasa el
+     [apartado 2.1](#sec-rec-equilibrio).
 4. Tres.
-   - Hay cuatro reacciones y tres ecuaciones: solo sobra una incógnita, y
-     cualquiera de las cuatro puede tomarse como redundante. Repasa el
+   - Sobra una sola incógnita, y no cualquiera: liberar la reacción
+     horizontal dejaría un mecanismo. Repasa el
      [apartado 2.1](#sec-rec-equilibrio).
 :::
 
@@ -313,7 +315,8 @@ operar. Repasa el [apartado 2.3](#sec-rec-flexion).
 :::
 
 ::: pista
-Ley de Navier: $\sigma = M\,y/I$, con $I = b\,h^3/12$.
+Ley de Navier en módulo: $|\sigma| = |M|\,|y|/I$, con $I = b\,h^3/12$ y
+$|y|_\text{máx} = h/2$.
 :::
 
 ::: solucion
@@ -623,7 +626,8 @@ matriz de rigidez de F04.
 ### 2.3 · Flexión simple {#sec-rec-flexion}
 
 Hipótesis de Navier (secciones planas), fibra neutra, ley
-$\sigma = M y / I$ y momento de inercia de secciones sencillas.
+$\sigma = -M\,y/I$ (con $y$ hacia arriba y $M$ positivo si tracciona la fibra
+inferior, convenio de FIM) y momento de inercia de secciones sencillas.
 
 - **Tus apuntes de ERM-I** (flexión de secciones simétricas).
 - Cervera y Blanco (2015, registro BD-01) u otro texto de Resistencia de
@@ -953,7 +957,7 @@ Claude Code es un asistente que trabaja en la terminal y en VS Code sobre los
 ficheros de tu proyecto. Su uso en el curso es **opcional** y está sujeto a
 las condiciones del servicio, que pueden requerir una suscripción de pago.
 Para empezar a usarlo con criterio bastan estos apartados de ClaudeDo (unos
-5 minutos):
+6 minutos):
 
 - [C4.1 Qué es Claude Code y cómo funciona](https://me1catrr.github.io/claudedo/c4-claude-code/index.html#c4-1)
   y [C4.3 Permisos, modos y confirmaciones](https://me1catrr.github.io/claudedo/c4-claude-code/index.html#c4-3);
@@ -1427,12 +1431,14 @@ tipología de tubo de torsión con brazos está documentada para La Africana
 
 ::: {.mundo-real titulo="De los primeros campos comerciales a La Africana"}
 Las centrales SEGS I a IX, construidas por la empresa Luz en el desierto de
-Mojave (California) entre 1985 y 1991, sumaron 354 MW y demostraron la
+Mojave (California), que entraron en servicio entre 1985 (SEGS I) y 1991
+(SEGS IX), sumaron 354 MW y demostraron la
 tecnología cilindroparabólica a escala comercial. Dos décadas después, La
 Africana (Posadas, Córdoba) entró en servicio en 2012 con 50 MW, colectores
 SENERtrough de Sener (que se encargó del campo solar) y almacenamiento
 térmico en dos tanques de sales fundidas para 7,5 horas. *(Clase de dato:
-DOC-LA para La Africana y DOC-OP para las SEGS, con las fuentes indicadas.)*
+DOC-LA para La Africana, registros T-10 y T-11, y DOC-OP para las SEGS,
+registro T-03, con las fuentes indicadas.)*
 
 **Conexión con el curso.** La estructura de un colector no solo debe resistir:
 debe ser **rígida**. Si la estructura se deforma, cambia la pendiente de los
@@ -1543,9 +1549,13 @@ largo del colector:
 
 - **$e_g$**: distancia del vértice $V$ al eje de seguimiento $O_g$, medida
   según $\eta$ y positiva hacia el foco. $O_g$ es el eje del tubo de torsión,
-  en el que se empotran los brazos (ADR-012). Es una hipótesis docente (HIP)
-  que **se fija en F02**, a partir del centro de gravedad del conjunto
-  giratorio.
+  en el que se empotran los brazos (ADR-012). Es una hipótesis docente (HIP):
+  el tubo queda **detrás del vértice** ($e_g < 0$), con valor base
+  $e_g =$ {{< num colector parametros.e_g dec=2 unidad=m >}}. No coincide con
+  el centro de gravedad del conjunto giratorio: el reflector, el receptor y
+  los brazos quedan por encima del eje, de modo que el peso produce un par
+  respecto de él que solo se anula con la apertura al cénit ($\theta = 0$).
+  Ese par se estudia en F02.
 - **$L_m$**: longitud de un módulo del colector a lo largo de $x$.
 - **$s_c$**: separación entre dos costillas (estructuras transversales)
   consecutivas, a lo largo de $x$.
@@ -1554,7 +1564,7 @@ largo del colector:
 ```{=html}
 <svg class="fim-fig" id="f00-parabola" viewBox="0 0 400 334">
   <title>Parábola del reflector en ejes propios</title>
-  <desc>Parábola de vértice V con el eje óptico η vertical hacia el foco F y el eje ξ horizontal hacia la derecha (+X2D = −z cuando θ = 0). Se acotan la apertura W entre los bordes, la distancia focal f del vértice al foco y la profundidad h_p del vértice al plano de los bordes. El ángulo de borde φ_r se mide en el foco entre el eje óptico, hacia el vértice, y la recta que va al borde. En el eje óptico está O_g, el eje de seguimiento, que coincide con el eje del tubo de torsión (dibujado como un círculo) y es el origen de los ejes globales; el sentido positivo del giro de seguimiento θ es antihorario, alrededor de +x. La distancia e_g de V a O_g se mide según η, positiva hacia el foco; es una hipótesis docente que se fija en F02, y en el esquema O_g aparece, a título ilustrativo, por debajo del vértice (e_g negativa). Esquema sin escala y sin valores.</desc>
+  <desc>Parábola de vértice V con el eje óptico η vertical hacia el foco F y el eje ξ horizontal hacia la derecha (+X2D = −z cuando θ = 0). Se acotan la apertura W entre los bordes, la distancia focal f del vértice al foco y la profundidad h_p del vértice al plano de los bordes. El ángulo de borde φ_r se mide en el foco entre el eje óptico, hacia el vértice, y la recta que va al borde. En el eje óptico está O_g, el eje de seguimiento, que coincide con el eje del tubo de torsión (dibujado como un círculo) y es el origen de los ejes globales; el sentido positivo del giro de seguimiento θ es antihorario, alrededor de +x. La distancia e_g de V a O_g se mide según η, positiva hacia el foco; es una hipótesis docente con el eje detrás del vértice (e_g negativa), y en el esquema O_g aparece por debajo del vértice a una distancia ilustrativa. Esquema sin escala y sin valores.</desc>
   <text class="fim-fig-nota" x="8" y="24">posición de O<tspan dy="4">g</tspan><tspan dy="-4"> ilustrativa</tspan></text>
   <path class="fim-fig-eje" d="M30,250 H385" marker-end="url(#fim-m-eje)"/>
   <path class="fim-fig-eje" d="M200,318 V40" marker-end="url(#fim-m-eje)"/>
@@ -1587,7 +1597,7 @@ largo del colector:
 </svg>
 ```
 
-Geometría del reflector en ejes propios $(\xi, \eta)$: $W$, $f$, $h_p$, $\varphi_r$ y el eje de seguimiento $O_g$ (eje del tubo de torsión) con el giro $\theta$. Esquema sin valores: la posición de $O_g$ es ilustrativa, porque $e_g$ es una hipótesis docente que se fija en F02.
+Geometría del reflector en ejes propios $(\xi, \eta)$: $W$, $f$, $h_p$, $\varphi_r$ y el eje de seguimiento $O_g$ (eje del tubo de torsión) con el giro $\theta$. Esquema sin valores: $O_g$ está detrás del vértice ($e_g < 0$, hipótesis docente), a una distancia ilustrativa.
 :::
 
 ::: {.clase-dato clase="DOC-OP"}
@@ -1690,9 +1700,11 @@ costilla, que leerán todos los modelos posteriores. En F00 no hay valores
 numéricos ni se trabaja con secciones, masas o centros de gravedad: no hay
 que suponer masas, áreas ni secciones.
 
-**Tareas en F00 (unos 10 minutos con la cuestión final):**
+**Tareas en F00: parte simbólica de E00 (unos 10 minutos con la cuestión
+final).** Se identifican con letras para no confundirlas con las tareas 3 y 4
+de E00, que se resuelven en F02.
 
-1. **Clase de dato** (3 min). Completa la columna de clase de la tabla de
+a) **Clase de dato** (3 min). Completa la columna de clase de la tabla de
    parámetros de la plantilla con las clases de ADR-007 (las magnitudes
    derivadas heredan la clase de sus datos). La tabla siguiente reproduce esa
    tabla con la definición y la fuente de cada parámetro.
@@ -1705,27 +1717,30 @@ que suponer masas, áreas ni secciones.
    | Ángulo de borde $\varphi_r$ | En el foco, del eje óptico al borde · derivado de $W$ y $f$ | … |
    | Longitud de módulo $L_m$ | Módulo del colector a lo largo de $x$ · Price *et al.* (2002), tabla 2 | … |
    | Separación entre costillas $s_c$ | Entre costillas consecutivas, a lo largo de $x$ · sin fuente | … |
-   | Eje de seguimiento $e_g$ | De $V$ a $O_g$ según $\eta$, positiva hacia el foco · se fija en F02 | … |
+   | Eje de seguimiento $e_g$ | De $V$ a $O_g$ según $\eta$, positiva hacia el foco · eje del tubo de torsión, detrás del vértice | … |
 
-2. **Ejes** (2 min). Sobre un esbozo de la sección de la @fig-f00-colector,
+b) **Ejes** (2 min). Sobre un esbozo de la sección de la @fig-f00-colector,
    marca los ejes globales $(x, y, z)$ con origen en $O_g$, los ejes propios
    $(\xi, \eta)$, el foco $F$ y el sentido positivo de $\theta$.
-3. **Nudos y conectividad, en forma simbólica** (2 min). En el mismo esbozo,
+c) **Nudos y conectividad, en forma simbólica** (2 min). En el mismo esbozo,
    numera los nudos de la costilla ($O_g$ y los apoyos de espejo de cada
    brazo, de dentro afuera) y escribe la lista de barras como pares de nudos.
    Las coordenadas llegarán con `geometria_colector`.
-4. **Comprobación simbólica** (1 min). Comprueba que $h_p = W^2/(16f)$ y
+d) **Comprobación simbólica** (1 min). Comprueba que $h_p = W^2/(16f)$ y
    $\tan(\varphi_r/2) = W/(4f)$ son dimensionalmente coherentes y que juntas
    dan $\tan(\varphi_r/2) = 4\,h_p/W$. Las comprobaciones numéricas, con sus
    tolerancias, se harán cuando haya valores.
-5. **Registro del uso de IA**, si lo has usado.
+e) **Registro del uso de IA**, si lo has usado.
 
-**Lo que se resuelve en F02, junto con E02.** Las secciones y masas de los
-elementos, la diferencia entre centroide y centro de masas, el centro de
-gravedad del conjunto giratorio, la elección de $e_g$ (hipótesis docente:
-el eje de seguimiento en ese centro de gravedad, que anula el par
-gravitatorio para cualquier $\theta$) y el peso propio. Forman parte de E00,
-pero necesitan datos que en F00 todavía no existen.
+**Lo que se resuelve en F02, junto con E02: tareas 3 y 4 de E00.** Las
+secciones y masas de los elementos, la diferencia entre centroide y centro de
+masas, el centro de gravedad $G$ del conjunto giratorio, el par gravitatorio
+respecto del eje del tubo, $M_g = m g\,(\eta_G - e_g)\sin\theta$ (con $G$
+sobre el eje óptico), y el peso propio. Como el eje está detrás del vértice y
+$G$ por encima de él, ese par no se anula salvo con la apertura al cénit. Son
+las tareas 3 y 4 de E00, porque necesitan datos que en F00 todavía no
+existen; las tareas a–e anteriores son la parte simbólica de E00 que se
+hace en F00.
 
 ::: {#f00-col-clase .ejercicio tipo="opcion" nivel="1" respuesta="2" duracion="2"}
 En tu tabla de E00, ¿qué clase de dato corresponde a la apertura $W$ del
