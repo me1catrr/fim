@@ -23,6 +23,11 @@ project:
 
 lang: es
 
+# En un libro, Quarto rellena el ::: {#refs} de references.qmd con la
+# bibliografía del proyecto: declararla solo en la cabecera de la página la
+# deja vacía. La lista incluye todas las entradas (nocite: @* en la página).
+bibliography: references/fim.bib
+
 # Estado científico y editorial de los capítulos (lo asigna el profesor).
 metadata-files:
   - _versiones.yml
@@ -33,24 +38,28 @@ book:
   author: "Rafael Castro Triguero"
   description: "Máster Universitario en Ingeniería Industrial · Universidad de Córdoba"
   favicon: assets/figures/favicon.svg
-  # Navegación en tres partes (decisión del profesor, 2026-11-28):
-  #   «Preparación» (F00) · «Del sólido deformable a la estructura» (F01–F03) ·
-  #   «Del cálculo matricial al MEF» (F04–F05).
-  # Solo se listan capítulos que existen y una parte aparece cuando tiene al
-  # menos uno (lo comprueba tests/test_portada.py).
+  # Navegación plana, sin partes (decisión del profesor, 2026-12-03; sustituye
+  # a las tres partes del 2026-11-28): «Presentación», «Sesión 0 · …»,
+  # «Sesión 1 · …», … y, al final, «Bibliografía» (references.qmd, con
+  # references/fim.bib).
+  # `text` solo cambia el rótulo de la barra lateral y de los botones
+  # anterior/siguiente: el título de cada página sigue siendo «F0x · …».
+  # Sesión 0 = F00, preparación autónoma sin clase presencial; Sesión N = F0N.
+  # Solo se listan capítulos que existen (lo comprueba tests/test_portada.py).
   chapters:
     - index.qmd
-    - part: "Preparación"
-      chapters:
-        - chapters/f00-preparacion/index.qmd
-    - part: "Del sólido deformable a la estructura"
-      chapters:
-        - chapters/f01-elasticidad/index.qmd
-        - chapters/f02-resistencia-energia/index.qmd
-        - chapters/f03-flexibilidad/index.qmd
-    - part: "Del cálculo matricial al MEF"
-      chapters:
-        - chapters/f04-rigidez/index.qmd
+    - href: chapters/f00-preparacion/index.qmd
+      text: "Sesión 0 · Preparación autónoma"
+    - href: chapters/f01-elasticidad/index.qmd
+      text: "Sesión 1 · Elasticidad y Mecánica del Medio Continuo"
+    - href: chapters/f02-resistencia-energia/index.qmd
+      text: "Sesión 2 · Modelos estructurales y métodos energéticos"
+    - href: chapters/f03-flexibilidad/index.qmd
+      text: "Sesión 3 · Hiperestaticidad, flexibilidad y equilibrio"
+    - href: chapters/f04-rigidez/index.qmd
+      text: "Sesión 4 · Método directo de rigidez"
+    - href: references.qmd
+      text: "Bibliografía"
   search: true
   sidebar:
     title: "FIM · Bloque III"
