@@ -61,12 +61,9 @@ normas comunes, la propiedad de ficheros y las directivas de la oleada 1
 - **`FIM.jl` y la API:** las líneas de capítulo **proponen** a Núcleo, nunca
   escriben.
 - **Símbolos y componentes comunes:** se proponen a la Visual.
-- **Índice:** cada capítulo añade una sola entrada en `book.chapters`, sin
-  parte (navegación plana, decisión del profesor del 2026-12-03): las dos
-  líneas `- href: chapters/f0N-…/index.qmd` y `text: "Sesión N · tema"`, con
-  el tema igual al título del capítulo sin «F0N · », antes de la
-  «Bibliografía», que va siempre al final. Lo comprueba
-  `tests/test_portada.py`.
+- **Índice:** cada capítulo añade una sola entrada en `book.chapters`: dos
+  líneas, `href:` y `text: "Sesión N · tema"`, sin parte (navegación plana
+  desde el 2026-12-03).
 - **Al terminar:** los ficheros `tikz/sellos.json` y `procedencia.md` se
   integran como en la oleada 1.
 

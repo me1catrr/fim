@@ -20,7 +20,7 @@ Profesor: Rafael Castro Triguero.
 [[{{< temario total sesiones >}}]{.fim-cifra-valor} [sesiones presenciales de {{< temario F01 sesion >}}]{.fim-cifra-etiqueta}]{.fim-cifra}
 [[{{< temario total presencial >}}]{.fim-cifra-valor} [de clase, descansos incluidos]{.fim-cifra-etiqueta}]{.fim-cifra}
 [[1]{.fim-cifra-valor} [ejercicio estructural acumulativo]{.fim-cifra-etiqueta}]{.fim-cifra}
-[[Julia]{.fim-cifra-valor} [lenguaje de programación del curso]{.fim-cifra-etiqueta}]{.fim-cifra}
+[[Julia + IA]{.fim-cifra-valor} [Julia, con Claude como asistente opcional]{.fim-cifra-etiqueta}]{.fim-cifra}
 :::
 :::
 
@@ -37,10 +37,11 @@ colector cilindroparabólico:
     apoya en cuatro apoyos de espejo, sobre dos brazos que salen del tubo de
     torsión. El eje del tubo es el eje de seguimiento x, hacia el lector. En la
     vista técnica: los ejes de la sección con origen en el eje de seguimiento
-    (y hacia arriba, z hacia la izquierda, x hacia el lector; ADR-012), el giro
-    de seguimiento θ, positivo alrededor de +x, y la gravedad g hacia abajo. La
-    parábola está a escala (proporción de la especificación, §4); brazos, tubo
-    y receptor son esquemáticos.</desc>
+    (y hacia arriba, z hacia la izquierda y x, el eje del colector, hacia el
+    lector; es el convenio de ejes de todo el curso), el giro de seguimiento θ,
+    positivo alrededor de +x, y la gravedad g hacia abajo. La parábola está a
+    escala, con las proporciones del colector de referencia del curso; brazos,
+    tubo y receptor son esquemáticos.</desc>
   <path class="fim-fig-guia" d="M90,26 V196 L200,141"/>
   <path class="fim-fig-guia" d="M310,26 V196 L200,141"/>
   <path class="fim-fig-trazo" style="stroke-width:4" d="M200,276 L70,182.5"/>
@@ -73,9 +74,10 @@ colector cilindroparabólico:
 ```
 
 Las piezas del colector que se calculan en el curso, en la sección transversal.
-La parábola está a escala (proporción de la especificación, §4); brazos, tubo y
-receptor son esquemáticos. La vista técnica añade los ejes de la sección
-(ADR-012), el giro de seguimiento θ y la gravedad.
+La parábola está a escala, con las proporciones del colector de referencia del
+curso; brazos, tubo y receptor son esquemáticos. La vista técnica añade los ejes
+de la sección (y hacia arriba, z hacia la izquierda y x, el eje del colector,
+hacia el lector), el giro de seguimiento θ y la gravedad.
 :::
 
 ## Propósito
@@ -86,18 +88,24 @@ a través de la formulación tensorial, energética y matricial, hasta la
 asignatura de **Cálculo Avanzado de Estructuras**, centrada en el Método de
 los Elementos Finitos.
 
-Un libro, {{< temario total sesiones >}} sesiones presenciales de {{< temario F01 sesion >}} y **un único ejercicio
-estructural que evoluciona durante todo el curso**.
+Un libro, una clase de arranque, {{< temario total sesiones >}} sesiones presenciales de
+{{< temario F01 sesion >}} y **un único ejercicio estructural que evoluciona durante todo
+el curso**. Cada sesión tiene su capítulo en el libro, de la sesión 0 (la clase
+de arranque y la preparación) a la sesión 5.
 
 ## El ejercicio que conecta todas las sesiones
 
 A lo largo del curso se calcula, paso a paso, el soporte estructural de un
 **colector cilindroparabólico inspirado en la planta termosolar La Africana**
 (Córdoba). Cada sesión añade un modelo más completo, y el trabajo posterior
-de cada sesión se incorpora a un único informe técnico reproducible.
+de cada sesión se incorpora a un único informe técnico reproducible: un
+documento con el planteamiento, el código Julia, los resultados y sus
+comprobaciones, que cualquiera puede volver a generar. El informe se divide en
+seis **entregables**, de E00 a E05, uno por sesión.
 
 Cada entregable añade un modelo al anterior y reutiliza su código, desde la
-geometría hasta el modelo de elementos finitos:
+geometría hasta el modelo de elementos finitos. Los entregables se elaboran en
+grupo y **se defienden en público en las clases presenciales**:
 
 ::: {#fig-portada-recorrido}
 ```{=html}
@@ -113,7 +121,7 @@ geometría hasta el modelo de elementos finitos:
     articulado (traslaciones impedidas) y con el muelle de giro kφ. E05, modelo
     integrador: la costilla discretizada en elementos, con sus nudos, y en trazo
     discontinuo la misma costilla girada el ángulo de seguimiento θ. Las
-    parábolas siguen la proporción de la especificación (§4).</desc>
+    parábolas tienen las proporciones del colector de referencia del curso.</desc>
   <rect class="fim-fig-tenue" style="stroke-width:1" x="2" y="2" width="191" height="144" rx="8"/>
   <text x="12" y="120" style="font-weight:700">E00</text>
   <text class="fim-fig-nota" x="12" y="140">geometría y datos</text>
@@ -187,27 +195,32 @@ geometría hasta el modelo de elementos finitos:
 ```
 
 Recorrido del ejercicio vertebrador: un modelo por entregable, del dato a la
-estructura completa.
+estructura completa. Cada entregable se defiende en clase.
 :::
+
+La ruta del curso tiene una tarjeta por sesión. Cada tarjeta indica la
+dedicación (preparación antes de clase, clase presencial y trabajo posterior),
+el entregable que se trabaja, que se elabora en grupo, y el estado de
+revisión del capítulo, con el enlace para abrirlo cuando ya está publicado.
 
 ::: {.fim-ruta}
 ::: {.fim-etapa .fim-etapa-previa}
-[F00]{.fim-codigo}
+[0]{.fim-codigo aria-hidden="true"}
 
 ::: {.fim-etapa-cuerpo}
-### Preparación autónoma {.unnumbered}
+### Sesión 0 · Clase de arranque y preparación {.unnumbered}
 
-[Diagnóstico, entorno Julia y primer contacto con el colector.]{.fim-pregunta}
+[Diagnóstico, entorno Julia y primer contacto con el colector: una clase presencial y trabajo en casa.]{.fim-pregunta}
 
-[[Sin sesión presencial]{.fim-chip} [{{< temario F00 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E00 · Geometría y datos, simbólico (se completa en F02) · {{< temario F00 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F00 >}}]{.fim-meta}
+[[Presencial: 4 dic 2026, 11:00–13:00]{.fim-chip} [{{< temario F00 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E00 · Geometría y datos, simbólico (se completa en la sesión 2) · {{< temario F00 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F00 >}}]{.fim-meta}
 :::
 :::
 
 ::: {.fim-etapa}
-[F01]{.fim-codigo}
+[1]{.fim-codigo aria-hidden="true"}
 
 ::: {.fim-etapa-cuerpo}
-### Elasticidad y Mecánica del Medio Continuo {.unnumbered}
+### Sesión 1 · Elasticidad y Mecánica del Medio Continuo {.unnumbered}
 
 [¿Cómo describir la deformación de un sólido y relacionarla con su estado tensional?]{.fim-pregunta}
 
@@ -216,10 +229,10 @@ estructura completa.
 :::
 
 ::: {.fim-etapa}
-[F02]{.fim-codigo}
+[2]{.fim-codigo aria-hidden="true"}
 
 ::: {.fim-etapa-cuerpo}
-### Modelos estructurales y métodos energéticos {.unnumbered}
+### Sesión 2 · Modelos estructurales y métodos energéticos {.unnumbered}
 
 [¿Cómo calcular desplazamientos sin resolver todas las ecuaciones diferenciales?]{.fim-pregunta}
 
@@ -228,10 +241,10 @@ estructura completa.
 :::
 
 ::: {.fim-etapa}
-[F03]{.fim-codigo}
+[3]{.fim-codigo aria-hidden="true"}
 
 ::: {.fim-etapa-cuerpo}
-### Hiperestaticidad, flexibilidad y equilibrio {.unnumbered}
+### Sesión 3 · Hiperestaticidad, flexibilidad y equilibrio {.unnumbered}
 
 [¿Qué ocurre cuando el equilibrio no basta?]{.fim-pregunta}
 
@@ -240,10 +253,10 @@ estructura completa.
 :::
 
 ::: {.fim-etapa}
-[F04]{.fim-codigo}
+[4]{.fim-codigo aria-hidden="true"}
 
 ::: {.fim-etapa-cuerpo}
-### Método directo de rigidez {.unnumbered}
+### Sesión 4 · Método directo de rigidez {.unnumbered}
 
 [¿Cómo programar un ordenador para resolver una estructura de muchas barras?]{.fim-pregunta}
 
@@ -252,10 +265,10 @@ estructura completa.
 :::
 
 ::: {.fim-etapa}
-[F05]{.fim-codigo}
+[5]{.fim-codigo aria-hidden="true"}
 
 ::: {.fim-etapa-cuerpo}
-### Introducción al Método de los Elementos Finitos {.unnumbered}
+### Sesión 5 · Introducción al Método de los Elementos Finitos {.unnumbered}
 
 [¿Cómo obtener la matriz de rigidez sin una expresión analítica previa?]{.fim-pregunta}
 
@@ -269,31 +282,58 @@ sesiones de {{< temario F01 sesion >}}) incluyen los descansos. El trabajo
 autónomo suma **{{< temario total autonomo >}}**: {{< temario F00 autonomo >}}
 de preparación F00, {{< temario total antes >}} de preparación antes de las
 sesiones ({{< temario F01 antes >}} antes de cada una) y
-{{< temario total despues >}} de trabajo posterior. Las dedicaciones por
-capítulo son orientativas, y la asociación de unidades y sesiones es
-provisional.
+{{< temario total despues >}} de trabajo posterior. Cada unidad F0N
+corresponde a la Sesión N; F00 es la Sesión 0, de arranque y preparación. Las
+dedicaciones por capítulo son orientativas.
 
 ::: {#fig-portada-horas}
 {{< temario grafico >}}
 
-Reparto de las horas del bloque, leído de la planificación del curso
-(`temario.toml`): el número de cada parte enlaza la barra con la leyenda.
+Reparto de las horas del bloque. La anchura de cada tramo es proporcional a sus
+horas, y su número lo enlaza con la leyenda.
 :::
 
 ::: {.callout-warning title="Modelos docentes idealizados"}
 Secuencia de modelos docentes idealizados; no es un cálculo industrial
 certificado ni reproduce planos constructivos no disponibles. El colector del
-curso está **inspirado** en la planta termosolar La Africana. Cada dato
-declara su clase (ADR-007): documentado (La Africana u otras plantas),
-medido, resultado numérico, geometría idealizada, parámetro sintético o
-hipótesis docente.
+curso está **inspirado** en la planta termosolar La Africana.
+
+Para que distingas lo que procede de una planta real de lo que se supone en el
+curso, cada dato lleva una etiqueta escrita con su **clase de dato** (por
+ejemplo, «Clase de dato · Parámetro sintético»), sin depender del color:
+
+- **Documentado** (La Africana u otras plantas): procede de una fuente
+  identificada sobre una planta real.
+- **Medido**: procede de una medida.
+- **Resultado numérico**: se calcula en el curso, con Julia.
+- **Geometría idealizada**: forma simplificada para poder modelizar.
+- **Parámetro sintético**: valor elegido para que el ejercicio sea manejable.
+- **Hipótesis docente**: suposición declarada del modelo.
 :::
+
+## Evaluación
+
+El bloque **no tiene examen** y cuenta **un tercio de la nota de FIM**. Se
+evalúa de forma continua sobre el informe técnico reproducible del colector:
+
+| Instrumento | Qué se evalúa | Peso en FIM |
+|:--|:--|--:|
+| Medios de ejecución práctica | Las secciones E00–E05 del informe | 16 % |
+| Medios orales | La presentación y defensa pública de esas secciones en las clases presenciales | 17 % |
+
+- Hace falta una **nota mínima de 5 en cada instrumento**.
+- **Los entregables E00–E05 se elaboran y se defienden en grupo.** Los grupos
+  los forma el propio alumnado; su tamaño lo fija el profesor. En la defensa
+  se pregunta a cada integrante.
+- La ponderación interna de cada sección queda a criterio del profesor.
 
 ## Cómo se aprenderá
 
-Cada capítulo distingue qué preparar **antes** de clase, qué se trabaja
+El capítulo de cada sesión distingue qué preparar **antes** de clase, qué se trabaja
 **durante** la sesión, qué se consolida **después** y qué es ampliación
-voluntaria para **profundizar**.
+voluntaria para **profundizar**. Los manuales recomendados para cada sesión y
+las fuentes de las fichas de historia están en la
+[Bibliografía](references.qmd).
 
 ::: {.fim-cards}
 ::: {.fim-card}
@@ -360,14 +400,48 @@ color: cada familia tiene su trazo, su punta y siempre un rótulo.
 </svg>
 ```
 
-Cómo leer las figuras del libro (ADR-014). Los colores cambian con el modo claro
+Cómo leer las figuras del libro. Los colores cambian con el modo claro
 u oscuro, pero el trazo y el rótulo bastan para distinguir cada familia.
 :::
 
-::: {.callout-note title="Estado del proyecto"}
-La planificación del libro está cerrada y los capítulos se desarrollan por
-fases. El estado de cada capítulo aparece en su tarjeta de la ruta: lo asigna
-el profesor, y cada capítulo disponible se abre desde ella. El código se distribuye con
-licencia MIT y el contenido original, con CC BY-SA 4.0. Los borradores generados con IA requieren revisión
-del profesorado. Este material no sustituye a la guía docente oficial.
+::: {.callout-note title="Estado del proyecto y licencias"}
+**Un libro que se publica por capítulos.** La planificación del curso está
+cerrada, pero los capítulos se escriben y se publican uno a uno, a medida que
+se terminan. La tarjeta de cada sesión, en la ruta de esta página, muestra el
+estado de su capítulo y, cuando está publicado, el enlace para abrirlo.
+
+**Estados de un capítulo.** Los asigna siempre el profesor. Junto al estado
+aparece la versión del capítulo (por ejemplo, «v0.1»).
+
+- *En preparación*: el capítulo aún no está publicado.
+- *Borrador generado con IA*: texto redactado con ayuda de IA que el
+  profesor todavía no ha revisado.
+- *En revisión científica*, *computacional* o *tecnológica*: se están
+  comprobando, respectivamente, la mecánica (hipótesis, ecuaciones, signos y
+  unidades), el código y sus resultados, o el funcionamiento de la página
+  (interactivos, accesibilidad y lectura en móvil).
+- *Aprobado por el profesor*: revisión terminada.
+
+**Licencias.** Puedes reutilizar este material si respetas su licencia:
+
+- **Código** (Julia y demás programas): licencia
+  [MIT](https://opensource.org/license/mit)
+  ([texto en el repositorio](https://github.com/me1catrr/fim/blob/main/LICENSE)).
+  Permite usar, copiar, modificar y distribuir el código, también con fines
+  comerciales, siempre que se conserve el aviso de autoría y de licencia. Se
+  ofrece sin garantía.
+- **Contenido original** (textos, ejercicios y figuras): licencia Creative
+  Commons
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es)
+  ([texto en el repositorio](https://github.com/me1catrr/fim/blob/main/LICENSE-CONTENIDO)).
+  Permite compartirlo y adaptarlo para cualquier fin, también comercial, con
+  dos condiciones: **BY** (reconocimiento), citar al autor, enlazar la
+  licencia e indicar si has hecho cambios; y **SA** (compartir igual),
+  distribuir lo que hagas a partir de él con la misma licencia.
+- **Material de terceros** (datos, documentos, normas y figuras ajenas):
+  conserva su propia licencia o sus derechos, indicados junto a él.
+- **Fotografías de la central La Africana:** no se publican con estas
+  licencias ni se distribuyen con el libro.
+
+Este material no sustituye a la guía docente oficial de la asignatura.
 :::

@@ -1,48 +1,71 @@
 ---
-title: "F00 · Preparación autónoma"
+title: "F00 · Clase de arranque y preparación"
 capitulo-id: F00
 # Cifras y respuestas: data/referencia/f00.json, generado por
 # code/julia/referencia/generar_f00.jl (ADR-002).
 ---
 
-*F00 · Preparación autónoma — sin sesión presencial · 3 h de trabajo
-autónomo antes de la primera sesión* (cifras de `temario.toml`).
+*Sesión 0 · Clase de arranque y preparación — clase presencial de arranque
+de 2 h, sin descanso, y 3 h de preparación autónoma antes de F01.*
 
 ::: antes
-Esta unidad se trabaja **por tu cuenta antes de la sesión F01**. No hay clase
-asociada: es la puerta de entrada al bloque. En unas tres horas
-compruebas qué recuerdas de Elasticidad y Resistencia de Materiales I y de
-álgebra matricial, repasas solo lo que necesitas, preparas tu ordenador,
-escribes y verificas tu primer programa en Julia y conoces el colector
-cilindroparabólico que vas a calcular durante todo el curso.
+La Sesión 0 es la puerta de entrada al bloque. **Todo se trabaja en la clase
+presencial de 2 horas**: la presentación del bloque y de su evaluación, la
+preparación guiada de tu ordenador (Julia, VS Code, Git, Quarto y, si
+quieres, Claude Code), el diagnóstico de conocimientos previos, tu primer
+programa en Julia y el colector cilindroparabólico que vas a calcular durante
+todo el curso. **Trae tu portátil.**
+
+Después, **en casa y antes de F01 (unas tres horas)**, profundizas en lo
+que necesites: repasas solo los apartados que señale tu diagnóstico,
+terminas y verificas el primer ejercicio, completas la parte simbólica de
+E00 y generas tu primer informe en PDF y tus primeras diapositivas.
 :::
 
 ## Objetivos y ruta de trabajo
 
-Al terminar F00 deberías ser capaz de:
+Al terminar la Sesión 0 deberías ser capaz de:
 
-1. **Diagnosticar** tus conocimientos previos de equilibrio, esfuerzos,
-   tensión, flexión y álgebra matricial, e identificar qué repasar.
-2. **Instalar y comprobar** un entorno reproducible con Julia, VS Code y Git,
+1. **Instalar y comprobar** un entorno reproducible con Julia, VS Code y Git,
    con Claude Code como apoyo opcional.
-3. **Plantear, programar y verificar** el equilibrio de un nudo con dos barras
+2. **Generar con Quarto**, desde un mismo tipo de fichero `.qmd`, el informe
+   en PDF con Typst y las diapositivas de la defensa con Reveal.js.
+3. **Diagnosticar** tus conocimientos previos de equilibrio, esfuerzos,
+   tensión, flexión y álgebra matricial, e identificar qué repasar.
+4. **Plantear, programar y verificar** el equilibrio de un nudo con dos barras
    articuladas en Julia, resolviendo un sistema lineal sin calcular inversas.
-4. **Describir** la tipología estructural de un colector cilindroparabólico,
+5. **Describir** la tipología estructural de un colector cilindroparabólico,
    sus ejes de referencia y las clases de dato que usa el curso.
-5. **Plantear en forma simbólica** la sección E00 del informe técnico:
+6. **Plantear en forma simbólica** la sección E00 del informe técnico:
    geometría del colector, ejes, parámetros y clases de dato.
 
-| Paso | Actividad | Reparto interno (min) | min |
-|:--|:--|:--|--:|
-| 1 | [Diagnóstico de conocimientos previos](#sec-diagnostico) | 8 cuestiones (suma de sus duraciones) | 20 |
-| 2 | [Recuperación personalizada](#sec-recuperacion) | 2.1: 15 · 2.2: 10 · 2.3: 10 · 2.4: 10 · 2.5: 15 (lectura + cuestión) | 60 |
-| 3 | [Entorno: Julia, VS Code y Claude Code](#sec-entorno) | 3.1: 22 · 3.2: 10 · 3.3: 8 | 40 |
-| 4 | [Primer ejercicio en Julia](#sec-primer-ejercicio) | 4.1: 10 · 4.2: 23 · 4.3: 7 | 40 |
-| 5 | [Introducción al proyecto, tipologías y E00 simbólico (geometría, ejes y parámetros)](#sec-colector) | 5.1: 5 · 5.2: 5 · 5.3: 10 | 20 |
-| | **Total** | | **180** |
+**En clase (120 min, sin descanso).** El profesor guía cada bloque; los
+números remiten a los pasos de este capítulo.
 
-Los tiempos son orientativos. Si el diagnóstico sale bien, dedica parte de los
-60 minutos de recuperación a adelantar el entorno o el primer ejercicio; si sale
+| Paso | Actividad en clase | min |
+|:--|:--|--:|
+| — | Presentación del bloque, de su evaluación (informe E00–E05, elaborado y defendido en grupo) y de la ruta del curso | 10 |
+| 1 | [Entorno guiado: Julia, VS Code, Git, Claude Code y Quarto (Typst y Reveal.js)](#sec-entorno) | 35 |
+| 2 | [Diagnóstico de conocimientos previos](#sec-diagnostico) (8 cuestiones) | 20 |
+| 3 | [Primer ejercicio en Julia](#sec-primer-ejercicio): planteamiento, predicción, implementación y verificación | 30 |
+| 4 | [El colector, sus tipologías y E00 simbólico](#sec-colector) (tareas a–e) | 20 |
+| 5 | Cierre: tu [mapa de recuperación](#sec-mapa-recuperacion) y el trabajo para casa | 5 |
+| | **Total** | **120** |
+
+**En casa, antes de F01 (180 min).** Es la preparación autónoma de la
+Sesión 0: profundizas en lo que cada uno necesita.
+
+| Paso | Preparación autónoma | min |
+|:--|:--|--:|
+| 5 | [Recuperación personalizada](#sec-recuperacion): solo los apartados 5.1–5.5 que señale tu diagnóstico | 60 |
+| 1 | [Entorno](#sec-entorno) en tu ordenador: comprobar lo instalado en clase, primer PDF con Typst y primeras diapositivas con Reveal.js ([apartado 1.4](#sec-entorno-quarto)) | 40 |
+| 3 | [Primer ejercicio](#sec-primer-ejercicio) completo: verificación, tests y «detecta el error» | 40 |
+| 4 | [E00 simbólico](#sec-colector): tareas a–e en tu plantilla del informe | 20 |
+| 2 | Repetir las cuestiones del [diagnóstico](#sec-diagnostico) que fallaste, después de repasar | 20 |
+| | **Total** | **180** |
+
+Los tiempos son orientativos. Si el diagnóstico sale bien, dedica parte de la
+recuperación a profundizar en el entorno o en el primer ejercicio; si sale
 mal, prioriza la recuperación: el resto del curso se apoya en ella.
 
 ::: {.advertencia titulo="Cómo funcionan las cuestiones"}
@@ -53,14 +76,307 @@ aceptan coma o punto decimal y unidades equivalentes (por ejemplo, `12 mm` o
 SIN), elegidos para que las cuentas sean sencillas.
 :::
 
-## 1 · Diagnóstico de conocimientos previos (20 min) {#sec-diagnostico}
+## 1 · Entorno: Julia, VS Code, Claude Code y Quarto {#sec-entorno}
+
+El curso usa **Julia** como único lenguaje científico, **VS Code** como
+editor, **Git** para versionar el informe, **Quarto** para escribirlo y
+presentarlo y, de forma opcional, **Claude Code** como asistente de
+programación. Todo lo obligatorio se puede hacer con
+herramientas gratuitas.
+
+::: {#fig-f00-entorno}
+```{=html}
+<svg class="fim-fig" id="f00-entorno" viewBox="0 0 400 360">
+  <title>Ciclo de trabajo del curso</title>
+  <desc>Ciclo de cinco pasos: 1, editar el código y el informe en VS Code; 2, ejecutar el código en el REPL de Julia; 3, probarlo con tests y residuos; 4, renderizar con Quarto el informe en PDF o las diapositivas de la defensa; 5, confirmar el trabajo con git commit, y vuelta a editar. Encima, en un recuadro discontinuo, un asistente de IA opcional que propone cambios al paso de edición; la vía sin IA de pago recorre el ciclo completo sin él.</desc>
+  <rect class="fim-fig-guia" x="15" y="10" width="160" height="58" rx="8"/>
+  <text x="95" y="34" text-anchor="middle">asistente de IA</text>
+  <text class="fim-fig-nota" x="95" y="57" text-anchor="middle">opcional</text>
+  <text class="fim-fig-nota" x="200" y="34">la vía sin IA de pago</text>
+  <text class="fim-fig-nota" x="200" y="57">recorre todo el ciclo</text>
+  <path class="fim-fig-guia" d="M95,68 V106" marker-end="url(#fim-m-trazo)"/>
+  <rect class="fim-fig-cuerpo" x="15" y="110" width="160" height="60" rx="8"/>
+  <text x="95" y="136" text-anchor="middle">1 · editar</text>
+  <text class="fim-fig-nota" x="95" y="159" text-anchor="middle">VS Code</text>
+  <rect class="fim-fig-cuerpo" x="225" y="110" width="160" height="60" rx="8"/>
+  <text x="305" y="136" text-anchor="middle">2 · ejecutar</text>
+  <text class="fim-fig-nota" x="305" y="159" text-anchor="middle">REPL de Julia</text>
+  <rect class="fim-fig-cuerpo" x="225" y="200" width="160" height="60" rx="8"/>
+  <text x="305" y="226" text-anchor="middle">3 · probar</text>
+  <text class="fim-fig-nota" x="305" y="249" text-anchor="middle">tests y residuos</text>
+  <rect class="fim-fig-cuerpo" x="225" y="290" width="160" height="60" rx="8"/>
+  <text x="305" y="316" text-anchor="middle">4 · renderizar</text>
+  <text class="fim-fig-nota" x="305" y="339" text-anchor="middle">quarto render</text>
+  <rect class="fim-fig-cuerpo" x="15" y="290" width="160" height="60" rx="8"/>
+  <text x="95" y="316" text-anchor="middle">5 · confirmar</text>
+  <text class="fim-fig-nota" x="95" y="339" text-anchor="middle">git commit</text>
+  <path class="fim-fig-trazo" d="M175,140 H221" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M305,170 V196" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M305,260 V286" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M225,320 H179" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M95,290 V174" marker-end="url(#fim-m-trazo)"/>
+</svg>
+```
+
+Ciclo de trabajo: editar, ejecutar, probar, renderizar con Quarto y confirmar. El asistente de IA es opcional y entra solo en la edición; lo que propone se prueba y se revisa con `git diff` antes de confirmarlo.
+:::
+
+### 1.1 · Julia y VS Code
+
+Sigue estos apartados de la unidad J1.1 de *JuliaDo*, el libro abierto del
+profesor sobre Julia, que se abre en otra web (unos 20 minutos con la
+instalación):
+
+- [J1.1.1 Instalar Julia con `juliaup`](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html#j1-1-1);
+- [J1.1.2 Los cuatro modos del REPL](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html#j1-1-2);
+- [J1.1.3 Scripts y `--project=.`](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html#j1-1-3);
+- [J1.1.4 VS Code con la extensión de Julia](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html#j1-1-4).
+
+Pluto y la práctica guiada de la unidad quedan para «Para profundizar».
+
+Comprueba la instalación con estas órdenes en una terminal:
+
+```sh
+julia --version
+julia -e 'using LinearAlgebra; println([2 1; 1 3] \ [3, 5])'
+```
+
+La primera muestra la versión instalada; el código del curso necesita
+Julia 1.10 o posterior. La segunda resuelve un sistema 2 × 2 y debe imprimir
+`[0.8, 1.4]`. En Windows, usa PowerShell o la terminal de VS Code; si la
+segunda orden da problemas con las comillas, abre `julia` y escribe en el
+REPL `using LinearAlgebra; [2 1; 1 3] \ [3, 5]`, que da el mismo resultado.
+
+::: {#f00-entorno-project .ejercicio tipo="opcion" nivel="1" respuesta="2" duracion="2"}
+¿Qué hace `julia --project=.` al arrancar en la carpeta de tu informe?
+
+::: opciones
+1. Instala en la carpeta todos los paquetes registrados de Julia.
+   - No instala nada por sí mismo: solo elige qué entorno se activa.
+2. Activa el entorno de la carpeta: sus `Project.toml` y `Manifest.toml`.
+   - Correcto: Julia usa los paquetes y las versiones que fijan esos
+     ficheros (tras `Pkg.instantiate()` si aún no están instalados). Es la
+     base de la reproducibilidad del informe.
+3. Ejecuta uno tras otro todos los ficheros `.jl` de la carpeta.
+   - Arrancar con un proyecto no ejecuta ficheros; para eso se usa
+     `include` o se pasa el fichero como argumento.
+4. Crea en la carpeta un repositorio Git con su primer *commit*.
+   - Julia y Git son herramientas independientes.
+:::
+
+::: solucion
+`--project=.` activa el entorno descrito por `Project.toml` (y fijado por
+`Manifest.toml`) en la carpeta actual. Así cualquiera que reproduzca el
+informe usa las mismas versiones de los paquetes.
+:::
+:::
+
+### 1.2 · Terminal y Git
+
+El informe del curso es un proyecto versionado con Git. Si no has trabajado
+con la terminal o con Git, lee solo estos apartados de *ClaudeDo*, el libro
+abierto del profesor sobre terminal, Git y programación asistida, que se
+abre en otra web (unos
+8 minutos):
+
+- [C2.1 Terminal, shell y sistema operativo](https://me1catrr.github.io/claudedo/c2-terminal/index.html#c2-1)
+  y [C2.2 Rutas absolutas y relativas](https://me1catrr.github.io/claudedo/c2-terminal/index.html#c2-2);
+- [C3.2 Repositorio, área de preparación y commits](https://me1catrr.github.io/claudedo/c3-git/index.html#c3-2)
+  y [C3.3 Flujo básico](https://me1catrr.github.io/claudedo/c3-git/index.html#c3-3)
+  (`git status`, `git add`, `git commit` y `git diff`).
+
+El resto de C2 y C3 (ramas, GitHub, worktrees) no hace falta para empezar.
+
+::: {#f00-entorno-git .ejercicio tipo="opcion" nivel="1" respuesta="1" duracion="2"}
+Vas a pedir a un asistente de IA que modifique tu código. ¿Qué te permite
+revisar exactamente lo que ha cambiado y deshacerlo si no te convence?
+
+::: opciones
+1. Hacer `git commit` antes y revisar después los cambios con `git diff`.
+   - Correcto: el último *commit* es tu punto de retorno y `git diff` te
+     muestra línea a línea lo que ha cambiado.
+2. Guardar de vez en cuando una copia del fichero con otro nombre.
+   - Funciona a medias, pero no te dice qué ha cambiado ni escala a varios
+     ficheros. Git está hecho para esto.
+3. Pedir al asistente que recuerde y restaure la versión anterior.
+   - El asistente no es un sistema de control de versiones; la
+     responsabilidad de tu código es tuya.
+4. Nada: un asistente de IA no puede modificar tus ficheros.
+   - Claude Code y herramientas similares sí editan ficheros de tu
+     proyecto, por eso conviene versionar antes.
+:::
+
+::: solucion
+Confirma tu trabajo (`git commit`) antes de cualquier cambio asistido y
+revisa después `git diff`. Si el cambio no te convence, vuelves al último
+*commit*.
+:::
+:::
+
+### 1.3 · Claude Code y la vía sin IA de pago
+
+Claude Code es un asistente que trabaja en la terminal y en VS Code sobre los
+ficheros de tu proyecto. Su uso en el curso es **opcional** y está sujeto a
+las condiciones del servicio, que pueden requerir una suscripción de pago.
+Para empezar a usarlo con criterio bastan estos apartados de *ClaudeDo* (unos
+6 minutos):
+
+- [C4.1 Qué es Claude Code y cómo funciona](https://me1catrr.github.io/claudedo/c4-claude-code/index.html#c4-1)
+  y [C4.3 Permisos, modos y confirmaciones](https://me1catrr.github.io/claudedo/c4-claude-code/index.html#c4-3);
+- [C5.3 Tests como contrato](https://me1catrr.github.io/claudedo/c5-programar/index.html#c5-3)
+  y [C5.9 Cuándo confiar y cuándo verificar a mano](https://me1catrr.github.io/claudedo/c5-programar/index.html#c5-9).
+
+::: idea-clave
+**Vía sin IA de pago.** Todos los laboratorios se pueden hacer con Julia, VS
+Code, Git, la documentación de Julia y este libro, que son gratuitos. Las
+actividades del curso indican siempre la especificación, las comprobaciones y
+los tests, de modo que se pueden completar sin asistente. Si usas IA,
+**declara su uso** en el informe: qué pediste, qué aceptaste y cómo lo
+verificaste.
+:::
+
+::: {#f00-entorno-ia .ejercicio tipo="vf" nivel="1" razonado="si" respuesta="f" duracion="2"}
+Si el código que ha generado un asistente de IA pasa todos los tests, el
+modelo mecánico que implementa es correcto.
+
+::: razonamiento
+Los tests solo comprueban lo que alguien decidió comprobar. Un modelo puede
+pasar tests y tener mal las hipótesis, las unidades, el convenio de signos o
+las condiciones de contorno. Hacen falta comprobaciones independientes:
+equilibrio, casos límite, soluciones manuales y juicio de ingeniero.
+:::
+
+::: solucion
+Falso. Pasar los tests es necesario, no suficiente. La validación mecánica
+exige contrastar con soluciones independientes y revisar hipótesis, unidades
+y signos; en este curso, el profesor aprueba el modelo, no los tests.
+:::
+:::
+
+### 1.4 · Quarto: informe en PDF con Typst y diapositivas con Reveal.js {#sec-entorno-quarto}
+
+Tu informe E00–E05 es un fichero **Quarto** (`.qmd`): texto en Markdown,
+ecuaciones, tablas, figuras y código Julia en un solo documento. Quarto lo
+convierte en varios formatos de salida, y dos de ellos te sirven para la
+evaluación del bloque sin instalar nada más:
+
+- **Typst** (`format: typst`): un sistema de composición tipográfica de
+  código abierto que genera **PDF** con rapidez. Quarto incluye su programa
+  de línea de órdenes, así que no hace falta instalar LaTeX. Lo usarás para
+  el **PDF del informe** (ejecución práctica).
+- **Reveal.js** (`format: revealjs`): **presentaciones** en HTML que se ven
+  en cualquier navegador. Cada título de nivel 2 (`##`) abre una
+  diapositiva. Lo usarás para la **defensa** de cada sección del informe
+  (medios orales).
+
+::: {#fig-f00-quarto}
+```{=html}
+<svg class="fim-fig" id="f00-quarto" viewBox="0 0 400 250">
+  <title>Un fichero Quarto, varias salidas</title>
+  <desc>A la izquierda, un recuadro con un fichero .qmd que contiene Markdown, ecuaciones y código Julia. Tres flechas salen de él hacia la derecha, rotuladas con el formato de Quarto: html lleva a una página web de consulta; typst, a un informe en PDF para entregar; revealjs, a diapositivas para la defensa oral. Esquema sin escala.</desc>
+  <rect class="fim-fig-cuerpo" x="6" y="72" width="128" height="106" rx="8"/>
+  <text x="70" y="100" text-anchor="middle">informe.qmd</text>
+  <text class="fim-fig-nota" x="70" y="124" text-anchor="middle">Markdown</text>
+  <text class="fim-fig-nota" x="70" y="144" text-anchor="middle">ecuaciones</text>
+  <text class="fim-fig-nota" x="70" y="164" text-anchor="middle">código Julia</text>
+  <path class="fim-fig-trazo" d="M136,104 L240,40" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M136,125 H240" marker-end="url(#fim-m-trazo)"/>
+  <path class="fim-fig-trazo" d="M136,146 L240,210" marker-end="url(#fim-m-trazo)"/>
+  <text class="fim-fig-nota fim-fig-halo" x="150" y="68">html</text>
+  <text class="fim-fig-nota fim-fig-halo" x="166" y="116">typst</text>
+  <text class="fim-fig-nota fim-fig-halo" x="146" y="200">revealjs</text>
+  <rect class="fim-fig-cuerpo" x="246" y="14" width="148" height="52" rx="6"/>
+  <text x="320" y="36" text-anchor="middle">Página web</text>
+  <text class="fim-fig-nota" x="320" y="56" text-anchor="middle">consulta</text>
+  <rect class="fim-fig-cuerpo" x="246" y="99" width="148" height="52" rx="6"/>
+  <text x="320" y="121" text-anchor="middle">Informe PDF</text>
+  <text class="fim-fig-nota" x="320" y="141" text-anchor="middle">entrega</text>
+  <rect class="fim-fig-cuerpo" x="246" y="184" width="148" height="52" rx="6"/>
+  <text x="320" y="206" text-anchor="middle">Diapositivas</text>
+  <text class="fim-fig-nota" x="320" y="226" text-anchor="middle">defensa oral</text>
+</svg>
+```
+
+Un mismo tipo de fichero Quarto produce la página web, el PDF del informe (Typst) y las diapositivas de la defensa (Reveal.js).
+:::
+
+**Informe en PDF con Typst.** En la cabecera YAML de tu informe, añade el
+formato `typst` junto al que ya tengas y elige papel A4 (el predeterminado de
+Typst en Quarto es el tamaño carta estadounidense):
+
+```yaml
+format:
+  typst:
+    papersize: a4
+    toc: true
+    number-sections: true
+```
+
+**Diapositivas con Reveal.js.** Para la defensa, crea un fichero aparte, por
+ejemplo `defensa-e00.qmd`:
+
+```markdown
+---
+title: "Defensa de E00"
+author: "Nombre y apellidos"
+lang: es
+format: revealjs
+---
+
+## Geometría del colector
+
+- Apertura $W$ y distancia focal $f$ (DOC-OP)
+- Eje de seguimiento $e_g$ (HIP)
+
+## Verificación
+
+$\tan(\varphi_r/2) = 4\,h_p/W$
+```
+
+Desde la terminal, en la carpeta del proyecto:
+
+```sh
+quarto render informe.qmd --to typst   # crea informe.pdf
+quarto render defensa-e00.qmd          # crea defensa-e00.html
+```
+
+Abre `defensa-e00.html` en el navegador y pasa de diapositiva con las
+flechas del teclado. Los dos ejemplos se han comprobado con Quarto 1.10.
+
+::: {#f00-entorno-quarto .ejercicio tipo="opcion" nivel="1" respuesta="3" duracion="2"}
+Quieres el PDF de tu informe sin instalar LaTeX y unas diapositivas para la
+defensa. ¿Qué formatos de Quarto eliges?
+
+::: opciones
+1. `pdf` para el informe y `html` para la defensa.
+   - El formato `pdf` de Quarto compone con LaTeX, que tendrías que
+     instalar, y `html` da una página con desplazamiento, no diapositivas.
+2. `revealjs` para el informe y `typst` para la defensa.
+   - Están intercambiados: `revealjs` produce diapositivas en HTML y
+     `typst` produce un documento PDF.
+3. `typst` para el informe y `revealjs` para la defensa.
+   - Correcto: Typst compone el PDF sin LaTeX, porque Quarto lo incluye, y
+     Reveal.js convierte cada `##` en una diapositiva.
+4. `typst` para el informe y `html` para la defensa.
+   - El informe es correcto, pero `html` da una página con desplazamiento;
+     para diapositivas, el formato es `revealjs`.
+:::
+
+::: solucion
+`typst` para el PDF del informe y `revealjs` para las diapositivas de la
+defensa. Los dos vienen con Quarto: no hay que instalar LaTeX ni otro
+programa de presentaciones.
+:::
+:::
+
+## 2 · Diagnóstico de conocimientos previos {#sec-diagnostico}
 
 Responde sin consultar nada: el objetivo es saber qué recuerdas, no acertar.
 Cada fallo te dirige a un apartado concreto de la
 [recuperación](#sec-recuperacion).
 
 ::: convenio
-**Convenio de signos de FIM** (ADR-010), el mismo de ERM-I y ERM-II:
+**Convenio de signos del curso**, el mismo de ERM-I y ERM-II:
 axil $N$ positivo a tracción; momento flector $M$ positivo si tracciona la
 fibra inferior; cortante $V$ positivo según $+\bar y$ en la cara de normal
 $+\bar x$, con $\mathrm{d}M/\mathrm{d}x = -V$.
@@ -70,7 +386,7 @@ $+\bar x$, con $\mathrm{d}M/\mathrm{d}x = -V$.
 ```{=html}
 <svg class="fim-fig" id="f00-convenio" viewBox="0 0 400 262">
   <title>Esfuerzos internos positivos según el convenio de FIM</title>
-  <desc>Tres trozos de barra, cada uno entre dos cortes, con los esfuerzos internos positivos de ADR-010 dibujados en sus dos caras. Fila N: el axil positivo sale de las dos caras (tracción). Fila V: en la cara derecha, de normal +x̄, el cortante positivo va hacia +ȳ (arriba); en la cara izquierda, hacia abajo; se cumple dM/dx̄ = −V. Fila M: el momento positivo es antihorario en la cara derecha y horario en la izquierda, y tracciona la fibra inferior. Ejes locales: x̄ hacia la derecha, ȳ hacia arriba.</desc>
+  <desc>Tres trozos de barra, cada uno entre dos cortes, con los esfuerzos internos positivos del convenio del curso dibujados en sus dos caras. Fila N: el axil positivo sale de las dos caras (tracción). Fila V: en la cara derecha, de normal +x̄, el cortante positivo va hacia +ȳ (arriba); en la cara izquierda, hacia abajo; se cumple dM/dx̄ = −V. Fila M: el momento positivo es antihorario en la cara derecha y horario en la izquierda, y tracciona la fibra inferior. Ejes locales: x̄ hacia la derecha, ȳ hacia arriba.</desc>
   <text class="fim-fig-mat" x="40" y="47" text-anchor="middle">N</text>
   <rect class="fim-fig-cuerpo" x="170" y="30" width="80" height="20"/>
   <path class="fim-fig-esfuerzo" d="M170,40 H118" marker-end="url(#fim-m-esfuerzo)"/>
@@ -92,10 +408,10 @@ $+\bar x$, con $\mathrm{d}M/\mathrm{d}x = -V$.
 </svg>
 ```
 
-Esfuerzos internos positivos según el convenio de FIM (ADR-010), en las dos caras de un trozo de barra. Ejes locales $\bar x$ (de $i$ a $j$) e $\bar y$.
+Esfuerzos internos positivos según el convenio de signos del curso, en las dos caras de un trozo de barra. Ejes locales $\bar x$ (de $i$ a $j$) e $\bar y$.
 :::
 
-### 1.1 · Equilibrio, enlaces y esfuerzos
+### 2.1 · Equilibrio, enlaces y esfuerzos
 
 ::: {#fig-f00-hiperestatica}
 ```{=html}
@@ -122,18 +438,20 @@ móvil) en el otro. ¿Cuál es su grado de hiperestaticidad externa?
 
 ::: opciones
 1. Cero: es isostática.
-   - Cuenta las reacciones: el empotramiento da tres y el apoyo móvil una;
-     el equilibrio plano solo aporta tres ecuaciones. Repasa el
-     [apartado 2.1](#sec-rec-equilibrio).
+   - Cuenta las reacciones: el empotramiento da tres y el apoyo móvil una,
+     y el equilibrio plano solo aporta tres ecuaciones. Repasa el
+     [apartado 5.1](#sec-rec-equilibrio).
 2. Uno.
-   - Correcto: cuatro reacciones y tres ecuaciones de equilibrio.
+   - Correcto: cuatro reacciones y tres ecuaciones. La redundante puede ser
+     la reacción del apoyo móvil o el momento del empotramiento.
 3. Dos.
    - El apoyo móvil solo impide un desplazamiento: aporta una reacción, no
-     dos. Repasa el [apartado 2.1](#sec-rec-equilibrio).
+     dos, y sobra una sola incógnita. Repasa el
+     [apartado 5.1](#sec-rec-equilibrio).
 4. Tres.
-   - Hay cuatro reacciones y tres ecuaciones: solo sobra una incógnita, y
-     cualquiera de las cuatro puede tomarse como redundante. Repasa el
-     [apartado 2.1](#sec-rec-equilibrio).
+   - Sobra una sola incógnita, y no cualquiera: liberar la reacción
+     horizontal dejaría un mecanismo. Repasa el
+     [apartado 5.1](#sec-rec-equilibrio).
 :::
 
 ::: solucion
@@ -173,7 +491,7 @@ signo** según el convenio de FIM?
 El valor absoluto es correcto, pero el signo no. En una ménsula con carga hacia
 abajo, la fibra **superior** está traccionada; con el convenio de FIM
 (M positivo si tracciona la fibra inferior) el momento es negativo. Repasa el
-[apartado 2.1](#sec-rec-equilibrio).
+[apartado 5.1](#sec-rec-equilibrio).
 :::
 
 ::: {.diagnostico caso="unidades"}
@@ -184,7 +502,7 @@ El orden de magnitud no cuadra: comprueba que expresas el resultado en kN·m
 ::: {.diagnostico caso="otro"}
 Corta la ménsula por la sección del empotramiento y plantea el equilibrio de
 momentos del trozo libre: $M + P\,L = 0$. Repasa el
-[apartado 2.1](#sec-rec-equilibrio).
+[apartado 5.1](#sec-rec-equilibrio).
 :::
 
 ::: solucion
@@ -195,7 +513,7 @@ vertical vale {{< num f00 diagnostico.mensula.R_kN dec=0 unidad=kN >}}, hacia ar
 :::
 :::
 
-### 1.2 · Tensión, deformación y ley de Hooke
+### 2.2 · Tensión, deformación y ley de Hooke
 
 ::: {#fig-f00-barra}
 ```{=html}
@@ -227,7 +545,7 @@ está sometida a un axil de tracción $N =$ {{< num f00 diagnostico.barra.N_kN d
 ::: {.diagnostico caso="unidades"}
 Revisa las unidades: 1 MPa = 1 N/mm². Pasa el axil a N y divide entre el área
 en mm², o trabaja todo en SI (N y m²) y convierte el resultado. Repasa el
-[apartado 2.2](#sec-rec-tension).
+[apartado 5.2](#sec-rec-tension).
 :::
 
 ::: {.diagnostico caso="signo"}
@@ -246,18 +564,18 @@ $\sigma = N/A =$ {{< num f00 diagnostico.barra.sigma_MPa dec=0 unidad=MPa >}}, d
 ::: {#f00-diag-alargamiento .ejercicio tipo="numerico" nivel="2" fuente="f00 diagnostico.barra.alargamiento_mm" tolrel="0.01" unidad="mm" duracion="3"}
 La barra anterior mide $L =$ {{< num f00 diagnostico.barra.L_m dec=0 unidad=m >}}
 y su módulo de Young es $E =$ {{< num f00 diagnostico.barra.E_GPa dec=0 unidad=GPa >}}
-(valor sintético del ejercicio; en E01 se usará el de la especificación).
+(valor sintético del ejercicio; en E01 se usará el del colector docente).
 ¿Cuánto se alarga?
 
 ::: {.diagnostico caso="unidades"}
 El orden de magnitud no cuadra. Lo más seguro es trabajar en SI (N, m, Pa) y
 convertir al final: 1 GPa = 10⁹ Pa y 1 mm² = 10⁻⁶ m². Repasa el
-[apartado 2.2](#sec-rec-tension).
+[apartado 5.2](#sec-rec-tension).
 :::
 
 ::: {.diagnostico caso="otro"}
 Combina la ley de Hooke, $\varepsilon = \sigma/E$, con $\Delta L = \varepsilon L$.
-Repasa el [apartado 2.2](#sec-rec-tension).
+Repasa el [apartado 5.2](#sec-rec-tension).
 :::
 
 ::: solucion
@@ -267,13 +585,13 @@ deformaciones que se supone en todo el curso.
 :::
 :::
 
-### 1.3 · Flexión simple
+### 2.3 · Flexión simple
 
 ::: {#fig-f00-seccion}
 ```{=html}
 <svg class="fim-fig" id="f00-seccion" viewBox="0 0 400 228">
   <title>Sección rectangular de ancho b y canto h</title>
-  <desc>Sección rectangular vista con el eje de la pieza x hacia el lector: ancho b horizontal y canto h vertical. Ejes de la sección de ADR-010: y hacia arriba, z hacia la izquierda. La fibra neutra es la recta horizontal que pasa por el centro de la sección, según z: el momento flector actúa alrededor de ese eje.</desc>
+  <desc>Sección rectangular vista con el eje de la pieza x hacia el lector: ancho b horizontal y canto h vertical. Ejes de la sección del convenio del curso: y hacia arriba, z hacia la izquierda. La fibra neutra es la recta horizontal que pasa por el centro de la sección, según z: el momento flector actúa alrededor de ese eje.</desc>
   <rect class="fim-fig-cuerpo" x="165" y="40" width="70" height="140"/>
   <path class="fim-fig-guia" d="M20,110 H285"/>
   <use href="#fim-s-ejes-seccion" class="fim-fig-eje" transform="translate(200,110)"/>
@@ -304,26 +622,28 @@ fibra extrema a la fibra neutra, $y = h/2$; (2) intercambiar $b$ y $h$, es
 decir, flexionar alrededor del eje equivocado ($I = h\,b^3/12$). Revisa cuál
 has cometido: el momento actúa alrededor del eje paralelo al **ancho**, así
 que el canto $h$ es la dimensión que se eleva al cubo. Repasa el
-[apartado 2.3](#sec-rec-flexion).
+[apartado 5.3](#sec-rec-flexion).
 :::
 
 ::: {.diagnostico caso="unidades"}
 Revisa las unidades: pasa $b$ y $h$ a metros (o el momento a N·mm) antes de
-operar. Repasa el [apartado 2.3](#sec-rec-flexion).
+operar. Repasa el [apartado 5.3](#sec-rec-flexion).
 :::
 
 ::: pista
-Ley de Navier: $\sigma = M\,y/I$, con $I = b\,h^3/12$.
+Ley de Navier en módulo: $|\sigma| = |M|\,|y|/I$, con $I = b\,h^3/12$ y
+$|y|_\text{máx} = h/2$.
 :::
 
 ::: solucion
 $\sigma_\text{máx} = \dfrac{M\,(h/2)}{b\,h^3/12} = \dfrac{6\,M}{b\,h^2} =$
-{{< num f00 diagnostico.flexion.sigma_max_MPa dec=0 unidad=MPa >}}, de tracción en una
-fibra extrema y de compresión en la opuesta.
+{{< num f00 diagnostico.flexion.sigma_max_MPa dec=0 unidad=MPa >}} en valor absoluto. Con
+$\sigma = -M\,y/I$ y $M > 0$, la fibra inferior ($y = -h/2$) trabaja a
+tracción y la superior ($y = +h/2$), a compresión.
 :::
 :::
 
-### 1.4 · Álgebra matricial
+### 2.4 · Álgebra matricial
 
 ::: {#fig-f00-muelles}
 ```{=html}
@@ -369,18 +689,18 @@ Resuélvelo. ¿Cuánto vale el desplazamiento del extremo libre, $u_2$?
 ::: {.diagnostico caso="valor" fuente="f00 diagnostico.muelles.F_sobre_k2_mm"}
 Ese es el alargamiento del muelle 2 solo, $F/k_2$. El extremo libre se
 desplaza además lo que se alarga el muelle 1: en serie, las
-**flexibilidades** se suman. Repasa el [apartado 2.5](#sec-rec-algebra).
+**flexibilidades** se suman. Repasa el [apartado 5.5](#sec-rec-algebra).
 :::
 
 ::: {.diagnostico caso="valor" fuente="f00 diagnostico.muelles.F_sobre_k1_mm"}
 Ese es $u_1 = F/k_1$, el desplazamiento del nudo intermedio. Te falta sumar el
-alargamiento del muelle 2. Repasa el [apartado 2.5](#sec-rec-algebra).
+alargamiento del muelle 2. Repasa el [apartado 5.5](#sec-rec-algebra).
 :::
 
 ::: {.diagnostico caso="otro"}
 Despeja $u_1$ de la primera ecuación y sustitúyelo en la segunda, o suma las
 flexibilidades: $u_2 = F\,(1/k_1 + 1/k_2)$. Repasa el
-[apartado 2.5](#sec-rec-algebra).
+[apartado 5.5](#sec-rec-algebra).
 :::
 
 ::: solucion
@@ -401,7 +721,7 @@ $\mathbf{u} = \mathbf{K}^{-1}\mathbf{f}$.
 Calcular la inversa cuesta más operaciones y acumula más error de redondeo
 que factorizar la matriz y resolver (en Julia, `K \ f`). La inversa casi
 nunca hace falta: lo que se necesita es la solución. Si dudas, repasa el
-[apartado 2.5](#sec-rec-algebra).
+[apartado 5.5](#sec-rec-algebra).
 :::
 
 ::: solucion
@@ -415,17 +735,17 @@ Al plantear el equilibrio de una estructura obtienes una matriz de rigidez
 **singular** (determinante nulo). ¿Qué significa físicamente?
 
 ::: opciones
-1. Que la estructura es muy rígida.
+1. Que la estructura es tan rígida que apenas se deforma con las cargas.
    - Al contrario: la singularidad indica que existe al menos un movimiento
      que no encuentra ninguna rigidez.
 2. Que hay un error de redondeo y basta con usar más decimales.
    - Un determinante exactamente nulo no es un problema de redondeo, sino de
-     modelo. Repasa el [apartado 2.5](#sec-rec-algebra).
-3. Que la estructura admite un movimiento sin deformarse: es un mecanismo o
-   faltan condiciones de apoyo.
+     modelo. Repasa el [apartado 5.5](#sec-rec-algebra).
+3. Que puede moverse sin deformarse: es un mecanismo o le faltan apoyos.
    - Correcto: hay soluciones no nulas de $\mathbf{K}\,\mathbf{u} = \mathbf{0}$,
-     es decir, movimientos de sólido rígido o mecanismos.
-4. Que la estructura es hiperestática.
+     es decir, movimientos de sólido rígido o mecanismos que las
+     condiciones de apoyo no impiden.
+4. Que es hiperestática: tiene más apoyos de los estrictamente necesarios.
    - La hiperestaticidad no hace singular la matriz de rigidez; al contrario,
      suele añadir rigidez.
 :::
@@ -438,557 +758,20 @@ Antes de resolver hay que detectarlos; el primer ejercicio en Julia lo hace.
 :::
 :::
 
-### Tu mapa de recuperación {.agrupada motivo="resumen del diagnóstico; las cuestiones están en 1.1–1.4"}
+### Tu mapa de recuperación {#sec-mapa-recuperacion .agrupada motivo="resumen del diagnóstico; las cuestiones están en 2.1–2.4"}
 
 | Si has fallado… | Repasa | Lectura + cuestión (min) |
 |:--|:--|--:|
-| 1.1 (hiperestaticidad, signo del momento) | [2.1 · Equilibrio, enlaces y esfuerzos](#sec-rec-equilibrio) | 12 + 3 |
-| 1.2 (tensión, alargamiento, unidades) | [2.2 · Tensión, deformación y ley de Hooke](#sec-rec-tension) | 8 + 2 |
-| 1.3 (flexión) | [2.3 · Flexión simple](#sec-rec-flexion) | 8 + 2 |
-| Ninguno en concreto, pero el estado tensional te resulta lejano | [2.4 · Estado tensional y círculo de Mohr](#sec-rec-mohr) | 6 + 4 |
-| 1.4 (sistemas, matrices singulares) | [2.5 · Álgebra matricial](#sec-rec-algebra) | 12 + 3 |
+| 2.1 (hiperestaticidad, signo del momento) | [5.1 · Equilibrio, enlaces y esfuerzos](#sec-rec-equilibrio) | 12 + 3 |
+| 2.2 (tensión, alargamiento, unidades) | [5.2 · Tensión, deformación y ley de Hooke](#sec-rec-tension) | 8 + 2 |
+| 2.3 (flexión) | [5.3 · Flexión simple](#sec-rec-flexion) | 8 + 2 |
+| Ninguno en concreto, pero el estado tensional te resulta lejano | [5.4 · Estado tensional y círculo de Mohr](#sec-rec-mohr) | 6 + 4 |
+| 2.4 (sistemas, matrices singulares) | [5.5 · Álgebra matricial](#sec-rec-algebra) | 12 + 3 |
 
 Si todo el diagnóstico sale bien, los 60 minutos de recuperación quedan
 libres; si fallas en todos los bloques, la suma es exactamente 60.
 
-## 2 · Recuperación personalizada (60 min) {#sec-recuperacion}
-
-Repasa **solo** lo que el diagnóstico te ha señalado, en los recursos
-enlazados (no se reproducen aquí). Al final de cada apartado hay una cuestión
-nueva para comprobar que el repaso ha funcionado.
-
-::: {.advertencia titulo="Convenios de otros textos"}
-Cada libro usa sus propios ejes y signos. Cuando consultes un recurso
-externo, traduce sus resultados al convenio de FIM (ADR-010, recuadro del
-[diagnóstico](#sec-diagnostico)) antes de compararlos.
-:::
-
-### 2.1 · Equilibrio, enlaces y esfuerzos {#sec-rec-equilibrio}
-
-Contenido de Elasticidad y Resistencia de Materiales I: equilibrio de la
-estructura y de sus partes, tipos de enlace y grado de hiperestaticidad, y
-leyes de esfuerzos ($N$, $V$, $M$) con sus diagramas.
-
-- **Tus apuntes de ERM-I**, que deberían usar el mismo convenio de signos
-  que FIM; si no es así, traduce sus resultados (recuadro anterior).
-- Un texto de Resistencia de Materiales en el que repasar equilibrio,
-  enlaces y leyes de esfuerzos; por ejemplo, M. Cervera y E. Blanco,
-  *Resistencia de Materiales* (Ediciones CIMNE, 2015; registro BD-01). La
-  guía docente de FIM cita los textos de estos autores, que los enumeran en su
-  [página personal en la UPC](https://cervera.rmee.upc.edu/) (consultada el
-  2026-11-28; edición y licencia de distribución no verificadas). **Su
-  convenio de signos para $V$ y $M$ no se ha contrastado con el de FIM:**
-  compruébalo antes de comparar resultados.
-
-::: {#fig-f00-enlaces}
-```{=html}
-<svg class="fim-fig" id="f00-enlaces" viewBox="0 0 400 205">
-  <title>Enlaces planos y reacciones que introducen</title>
-  <desc>Tres enlaces planos con un tramo de barra. Empotramiento: impide los dos desplazamientos y el giro, tres reacciones (R_x, R_y y el momento M). Articulación fija: impide los dos desplazamientos, dos reacciones (R_x, R_y). Apoyo móvil: impide solo el desplazamiento perpendicular al suelo, una reacción (R_y).</desc>
-  <path class="fim-fig-trazo" d="M50,70 H112"/>
-  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(50,70)"/>
-  <path class="fim-fig-trazo" d="M168,50 H232"/>
-  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(200,50)"/>
-  <path class="fim-fig-trazo" d="M298,50 H362"/>
-  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(330,50)"/>
-  <text class="fim-fig-nota" x="70" y="132" text-anchor="middle">empotramiento</text>
-  <text class="fim-fig-nota" x="200" y="132" text-anchor="middle">articulación</text>
-  <text class="fim-fig-nota" x="330" y="132" text-anchor="middle">apoyo móvil</text>
-  <text class="fim-fig-reaccion fim-fig-mat" x="70" y="162" text-anchor="middle">R<tspan class="fim-fig-sub" dy="5">x</tspan><tspan dy="-5">, R</tspan><tspan class="fim-fig-sub" dy="5">y</tspan><tspan dy="-5">, M</tspan></text>
-  <text class="fim-fig-reaccion fim-fig-mat" x="200" y="162" text-anchor="middle">R<tspan class="fim-fig-sub" dy="5">x</tspan><tspan dy="-5">, R</tspan><tspan class="fim-fig-sub" dy="5">y</tspan></text>
-  <text class="fim-fig-reaccion fim-fig-mat" x="330" y="162" text-anchor="middle">R<tspan class="fim-fig-sub" dy="5">y</tspan><tspan dy="-5"></tspan></text>
-  <text x="70" y="194" text-anchor="middle">3 reacciones</text>
-  <text x="200" y="194" text-anchor="middle">2 reacciones</text>
-  <text x="330" y="194" text-anchor="middle">1 reacción</text>
-</svg>
-```
-
-Enlaces planos y número de reacciones. Grado de hiperestaticidad externa: reacciones menos ecuaciones de equilibrio (tres en el plano).
-:::
-
-::: {#f00-rec-biapoyada .ejercicio tipo="numerico" nivel="2" fuente="f00 recuperacion.biapoyada.M_max_kNm" tolrel="0.01" unidad="kN·m" duracion="3"}
-Una viga biapoyada de luz $L =$ {{< num f00 recuperacion.biapoyada.L_m dec=0 unidad=m >}}
-soporta una carga puntual $P =$ {{< num f00 recuperacion.biapoyada.P_kN dec=0 unidad=kN >}}
-hacia abajo en el centro. ¿Cuánto vale el momento flector máximo, con su
-signo?
-
-::: {.diagnostico caso="signo"}
-En una viga biapoyada con carga hacia abajo se tracciona la fibra
-**inferior**: con el convenio de FIM el momento es positivo.
-:::
-
-::: {.diagnostico caso="factor" factor="2"}
-Te sale el doble: cada apoyo recibe $P/2$, no $P$. El momento en el centro es
-$(P/2)\cdot(L/2)$.
-:::
-
-::: {.diagnostico caso="valor" fuente="f00 recuperacion.biapoyada.M_PL8_kNm"}
-Te sale la mitad, $P\,L/8$: ese es el momento máximo con la carga **repartida**
-uniformemente, $q\,L^2/8$ con $q\,L = P$. Aquí la carga es puntual y está en
-el centro: $M_\text{máx} = (P/2)\cdot(L/2)$.
-:::
-
-::: pista
-Por simetría, cada reacción vale $P/2$. Corta en el centro y toma momentos
-del tramo izquierdo.
-:::
-
-::: solucion
-$M_\text{máx} = \dfrac{P}{2}\cdot\dfrac{L}{2} = \dfrac{P\,L}{4} =$
-{{< num f00 recuperacion.biapoyada.M_max_kNm dec=0 unidad=kN·m >}}, positivo (tracciona la
-fibra inferior). El diagrama es triangular, nulo en los apoyos.
-:::
-:::
-
-::: {#fig-f00-biapoyada}
-```{=html}
-<svg class="fim-fig" id="f00-biapoyada" viewBox="0 0 400 320">
-  <title>Viga biapoyada con carga centrada y su diagrama de momentos</title>
-  <desc>Viga horizontal biapoyada (articulación fija a la izquierda, apoyo móvil a la derecha) con una carga P hacia abajo en el centro. Cada reacción vale P/2, hacia arriba. Debajo, el diagrama de momentos flectores: triangular, nulo en los apoyos y máximo en el centro, PL/4, dibujado del lado de la fibra traccionada (abajo): M positivo según ADR-010.</desc>
-  <rect class="fim-fig-cuerpo" x="60" y="73" width="280" height="14"/>
-  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(200,73)"/>
-  <text class="fim-fig-carga fim-fig-mat" x="212" y="38">P</text>
-  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(60,87)"/>
-  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(340,87)"/>
-  <use href="#fim-s-reaccion" class="fim-fig-reaccion" transform="translate(60,134)"/>
-  <use href="#fim-s-reaccion" class="fim-fig-reaccion" transform="translate(340,134)"/>
-  <text class="fim-fig-reaccion fim-fig-mat" x="72" y="186">P/2</text>
-  <text class="fim-fig-reaccion fim-fig-mat" x="328" y="186" text-anchor="end">P/2</text>
-  <path class="fim-fig-tenue" d="M60,215 H340"/>
-  <path class="fim-fig-diagrama" d="M60,215 L200,285 L340,215 Z"/>
-  <path class="fim-fig-guia" d="M200,87 V285"/>
-  <text class="fim-fig-esfuerzo fim-fig-mat" x="30" y="222">M</text>
-  <text class="fim-fig-esfuerzo fim-fig-mat" x="200" y="310" text-anchor="middle">PL/4</text>
-</svg>
-```
-
-Solución de la cuestión anterior: reacciones y diagrama de $M$, dibujado del lado traccionado (abajo, $M > 0$).
-:::
-
-### 2.2 · Tensión, deformación y ley de Hooke {#sec-rec-tension}
-
-Tensión normal media en una barra, deformación unitaria, ley de Hooke
-unidimensional y alargamiento $\Delta L = N L/(E A)$.
-
-- **Tus apuntes de ERM-I** (tracción y compresión).
-- Cervera y Blanco (2015, registro BD-01) u otro texto de Resistencia de
-  Materiales: tensión, deformación y esfuerzo axil
-  ([página de los autores](https://cervera.rmee.upc.edu/)).
-
-::: {#fig-f00-hooke}
-```{=html}
-<svg class="fim-fig" id="f00-hooke" viewBox="0 0 400 240">
-  <title>Ley de Hooke unidimensional</title>
-  <desc>Diagrama tensión–deformación: recta que pasa por el origen, de pendiente igual al módulo de Young E, en el régimen elástico lineal que supone el curso.</desc>
-  <path class="fim-fig-eje" d="M60,225 V30" marker-end="url(#fim-m-eje)"/>
-  <path class="fim-fig-eje" d="M60,225 H372" marker-end="url(#fim-m-eje)"/>
-  <text class="fim-fig-eje fim-fig-mat" x="70" y="40">σ</text>
-  <text class="fim-fig-eje fim-fig-mat" x="360" y="214">ε</text>
-  <path class="fim-fig-trazo" d="M60,225 L300,65"/>
-  <path class="fim-fig-guia" d="M180,145 H240 V105"/>
-  <text class="fim-fig-mat" x="248" y="132">E</text>
-  <text class="fim-fig-mat" x="150" y="96">σ = E ε</text>
-  <text class="fim-fig-nota" x="300" y="52" text-anchor="end">régimen elástico lineal</text>
-</svg>
-```
-
-Ley de Hooke: la pendiente de la recta $\sigma$–$\varepsilon$ es el módulo de Young $E$. Con $\sigma = N/A$ y $\varepsilon = \Delta L/L$ se obtiene $\Delta L = N L/(E A)$.
-:::
-
-::: {#f00-rec-area .ejercicio tipo="opcion" nivel="1" respuesta="3" duracion="2"}
-Si en la barra del diagnóstico duplicas el área de la sección y mantienes el
-axil, la longitud y el material, el alargamiento…
-
-::: opciones
-1. se duplica.
-   - Más área significa más material resistiendo el mismo axil: la barra es
-     más rígida, no más flexible.
-2. no cambia, porque el material es el mismo.
-   - El material fija $E$, pero el alargamiento depende también del área:
-     $\Delta L = N L/(E A)$.
-3. se reduce a la mitad.
-   - Correcto: $\Delta L$ es inversamente proporcional a $A$; la rigidez axil
-     $E A/L$ se duplica.
-4. se reduce a la cuarta parte.
-   - El área aparece a la primera potencia, no al cuadrado.
-:::
-
-::: solucion
-$\Delta L = N L/(E A)$: al duplicar $A$, el alargamiento se reduce a la mitad.
-El cociente $E A/L$ es la **rigidez axil** de la barra, que reaparece en la
-matriz de rigidez de F04.
-:::
-:::
-
-### 2.3 · Flexión simple {#sec-rec-flexion}
-
-Hipótesis de Navier (secciones planas), fibra neutra, ley
-$\sigma = M y / I$ y momento de inercia de secciones sencillas.
-
-- **Tus apuntes de ERM-I** (flexión de secciones simétricas).
-- Cervera y Blanco (2015, registro BD-01) u otro texto de Resistencia de
-  Materiales: flexión simple
-  ([página de los autores](https://cervera.rmee.upc.edu/)).
-
-::: {#f00-rec-navier .ejercicio tipo="opcion" nivel="1" respuesta="2" duracion="2"}
-Una viga está sometida a un momento flector **positivo** según el convenio
-de FIM. ¿Cómo trabajan las fibras de la sección?
-
-::: opciones
-1. La fibra superior a tracción y la inferior a compresión.
-   - Es justo al revés: el convenio de FIM define como positivo el momento
-     que tracciona la fibra inferior.
-2. La fibra inferior a tracción, la superior a compresión y la fibra neutra
-   sin tensión normal.
-   - Correcto: la tensión varía linealmente con la distancia a la fibra
-     neutra, donde se anula.
-3. Toda la sección a tracción uniforme.
-   - Una tensión uniforme corresponde a un axil, no a un momento flector.
-4. La tensión máxima aparece en la fibra neutra.
-   - En la fibra neutra la tensión normal es nula; es máxima en las fibras
-     extremas.
-:::
-
-::: solucion
-Con $M > 0$, la fibra inferior se alarga (tracción) y la superior se acorta
-(compresión); la tensión normal es lineal en $y$ y nula en la fibra neutra.
-:::
-:::
-
-::: {#fig-f00-navier}
-```{=html}
-<svg class="fim-fig" id="f00-navier" viewBox="0 0 400 190">
-  <title>Distribución de tensiones normales en flexión positiva</title>
-  <desc>A la izquierda, un trozo de viga sometido a momento flector positivo (horario en la cara izquierda, antihorario en la derecha). A la derecha, la tensión normal en el canto de la sección: varía linealmente, es nula en la fibra neutra, de compresión en la fibra superior y de tracción en la inferior.</desc>
-  <rect class="fim-fig-cuerpo" x="40" y="60" width="110" height="80"/>
-  <use href="#fim-s-momento" class="fim-fig-esfuerzo" transform="translate(40,100) scale(-1,1)"/>
-  <use href="#fim-s-momento" class="fim-fig-esfuerzo" transform="translate(150,100)"/>
-  <text class="fim-fig-esfuerzo fim-fig-mat" x="6" y="70">M</text>
-  <text class="fim-fig-esfuerzo fim-fig-mat" x="166" y="70">M</text>
-  <path class="fim-fig-guia" d="M30,100 H390"/>
-  <path class="fim-fig-tenue" d="M280,60 V140"/>
-  <path class="fim-fig-diagrama" d="M280,60 H230 L330,140 H280 Z"/>
-  <text class="fim-fig-nota" x="230" y="48" text-anchor="middle">compresión</text>
-  <text class="fim-fig-nota" x="330" y="164" text-anchor="middle">tracción</text>
-  <text class="fim-fig-nota" x="390" y="92" text-anchor="end">fibra neutra</text>
-  <text class="fim-fig-mat" x="95" y="178" text-anchor="middle">M &gt; 0</text>
-</svg>
-```
-
-Ley de Navier con $M > 0$: tensión lineal en el canto, nula en la fibra neutra y máxima en las fibras extremas, $|\sigma|_\text{máx} = |M|\,(h/2)/I$.
-:::
-
-### 2.4 · Estado tensional y círculo de Mohr {#sec-rec-mohr}
-
-Este contenido es previo (se estudia en el Bloque II de FIM, Máquinas) y en
-F01 se usa solo como verificación. Si lo tienes lejano, el libro abierto
-[resistencia](https://me1catrr.github.io/resistencia/) lo desarrolla con
-ejemplos y un simulador:
-
-- [La tensión en un punto](https://me1catrr.github.io/resistencia/temas/e01-tensiones-espacio/01-tension-punto.html)
-  y [el tensor de tensiones](https://me1catrr.github.io/resistencia/temas/e01-tensiones-espacio/02-tensor.html);
-- [tensiones principales](https://me1catrr.github.io/resistencia/temas/e01-tensiones-espacio/06-principales.html)
-  y [círculos de Mohr](https://me1catrr.github.io/resistencia/temas/e01-tensiones-espacio/09-mohr.html);
-- [simulador del tensor de tensiones](https://me1catrr.github.io/resistencia/temas/e01-tensiones-espacio/14-simulador.html).
-
-::: {#fig-f00-mohr}
-```{=html}
-<svg class="fim-fig" id="f00-mohr" viewBox="0 0 400 300">
-  <title>Círculo de Mohr de un estado de tensión plana</title>
-  <desc>Ejes σ (horizontal) y τ (vertical). El punto X tiene coordenadas (σx, τxy) y el punto Y, (σy, −τxy); el segmento XY es un diámetro del círculo. El centro c está en el eje σ, en la media de σx y σy, y el radio es R. Las tensiones principales son los cortes del círculo con el eje σ: σ1 = c + R a la derecha y σ2 = c − R a la izquierda. Proporciones del ejemplo de este apartado, en el que σ2 resulta nula: el círculo es tangente al eje τ en el origen.</desc>
-  <path class="fim-fig-eje" d="M20,150 H385" marker-end="url(#fim-m-eje)"/>
-  <path class="fim-fig-eje" d="M60,292 V12" marker-end="url(#fim-m-eje)"/>
-  <text class="fim-fig-eje fim-fig-mat" x="374" y="140">σ</text>
-  <text class="fim-fig-eje fim-fig-mat" x="70" y="22">τ</text>
-  <circle class="fim-fig-trazo" cx="190" cy="150" r="130"/>
-  <path class="fim-fig-tenue" d="M268,46 L112,254"/>
-  <path class="fim-fig-guia" d="M268,46 V150 M60,46 H268 M112,254 V150"/>
-  <circle class="fim-fig-punto" cx="268" cy="46" r="4.5"/>
-  <circle class="fim-fig-punto" cx="112" cy="254" r="4.5"/>
-  <circle class="fim-fig-punto" cx="190" cy="150" r="4"/>
-  <circle class="fim-fig-punto" cx="320" cy="150" r="4.5"/>
-  <circle class="fim-fig-punto" cx="60" cy="150" r="4.5"/>
-  <text class="fim-fig-mat" x="278" y="42">X</text>
-  <text class="fim-fig-mat" x="92" y="276">Y</text>
-  <text class="fim-fig-mat fim-fig-halo" x="150" y="40" text-anchor="middle">τ<tspan class="fim-fig-sub" dy="5">xy</tspan><tspan dy="-5"></tspan></text>
-  <text class="fim-fig-mat fim-fig-halo" x="268" y="174" text-anchor="middle">σ<tspan class="fim-fig-sub" dy="5">x</tspan><tspan dy="-5"></tspan></text>
-  <text class="fim-fig-mat fim-fig-halo" x="114" y="174" text-anchor="middle">σ<tspan class="fim-fig-sub" dy="5">y</tspan><tspan dy="-5"></tspan></text>
-  <text class="fim-fig-mat fim-fig-halo" x="190" y="174" text-anchor="middle">c</text>
-  <text class="fim-fig-mat fim-fig-halo" x="334" y="174">σ<tspan class="fim-fig-sub" dy="5">1</tspan><tspan dy="-5"></tspan></text>
-  <text class="fim-fig-mat fim-fig-halo" x="24" y="174">σ<tspan class="fim-fig-sub" dy="5">2</tspan><tspan dy="-5"></tspan></text>
-  <text class="fim-fig-mat fim-fig-halo" x="240" y="112">R</text>
-</svg>
-```
-
-Círculo de Mohr: centro $c = (\sigma_x + \sigma_y)/2$, radio $R$ y tensiones principales $c \pm R$. El sentido en que se representa $\tau$ varía entre textos; $\sigma_1$ y $\sigma_2$ no dependen de él.
-:::
-
-::: {#f00-rec-mohr .ejercicio tipo="numerico" nivel="2" fuente="f00 recuperacion.mohr.sigma_1_MPa" tolrel="0.01" unidad="MPa" duracion="4"}
-En un punto en tensión plana,
-$\sigma_x =$ {{< num f00 recuperacion.mohr.sigma_x_MPa dec=0 unidad=MPa >}},
-$\sigma_y =$ {{< num f00 recuperacion.mohr.sigma_y_MPa dec=0 unidad=MPa >}} y
-$\tau_{xy} =$ {{< num f00 recuperacion.mohr.tau_xy_MPa dec=0 unidad=MPa >}}.
-¿Cuánto vale la tensión principal máxima, $\sigma_1$?
-
-::: pista
-El círculo de Mohr tiene centro $c = (\sigma_x + \sigma_y)/2$ y radio
-$R = \sqrt{\left(\tfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$.
-:::
-
-::: {.diagnostico caso="unidades"}
-Revisa las unidades: todos los datos están en MPa y el resultado también.
-:::
-
-::: {.diagnostico caso="otro"}
-Comprueba el factor 1/2 en el radio y que sumas el radio al centro. El signo
-de $\tau_{xy}$ no influye en $\sigma_1$, porque aparece al cuadrado.
-:::
-
-::: solucion
-$c =$ {{< num f00 recuperacion.mohr.centro_MPa dec=0 unidad=MPa >}},
-$R =$ {{< num f00 recuperacion.mohr.radio_MPa dec=0 unidad=MPa >}} y
-$\sigma_1 = c + R =$ {{< num f00 recuperacion.mohr.sigma_1_MPa dec=0 unidad=MPa >}}
-(y $\sigma_2 = c - R =$ {{< num f00 recuperacion.mohr.sigma_2_MPa dec=0 unidad=MPa >}}).
-Comprobación con invariantes: $\sigma_1 + \sigma_2 = \sigma_x + \sigma_y$.
-:::
-:::
-
-### 2.5 · Álgebra matricial {#sec-rec-algebra}
-
-Producto de matrices, sistemas lineales, determinante, matrices simétricas y
-singulares, y por qué se resuelve el sistema en lugar de invertir la matriz.
-La guía de FIM recomienda expresamente repasar este contenido.
-
-- JuliaDo, unidad J3.3, solo el apartado
-  [J3.3.1 LU con pivoteo](https://me1catrr.github.io/juliado/j3-computacion/j3-3-algebra-numerica/index.html#j3-3-1)
-  (qué hace `A \ b`) y el recuadro de errores frecuentes de la misma unidad
-  (`inv(A) * b` frente a `A \ b`; `det` frente a `cond`). El resto de la
-  unidad está en «Para profundizar».
-
-::: {#fig-f00-sistemas}
-```{=html}
-<svg class="fim-fig" id="f00-sistemas" viewBox="0 0 400 245">
-  <title>Interpretación geométrica de un sistema lineal 2 × 2</title>
-  <desc>Dos paneles con ejes u1 (horizontal) y u2 (vertical). Cada recta representa una ecuación del sistema. Izquierda: las rectas 1 y 2 se cortan en un punto, la solución única; el determinante no es nulo. Derecha: las rectas son paralelas; el determinante es nulo y el sistema no tiene solución o tiene infinitas, según el segundo miembro.</desc>
-  <path class="fim-fig-eje" d="M20,170 V14" marker-end="url(#fim-m-eje)"/>
-  <path class="fim-fig-eje" d="M20,170 H186" marker-end="url(#fim-m-eje)"/>
-  <path class="fim-fig-trazo" d="M30,150 L180,40"/>
-  <path class="fim-fig-trazo" d="M30,60 L180,150"/>
-  <circle class="fim-fig-punto" cx="97.5" cy="100.5" r="5"/>
-  <text class="fim-fig-nota" x="184" y="44">1</text>
-  <text class="fim-fig-nota" x="184" y="156">2</text>
-  <text class="fim-fig-mat" x="28" y="24">u<tspan class="fim-fig-sub" dy="5">2</tspan><tspan dy="-5"></tspan></text>
-  <text class="fim-fig-mat" x="180" y="194" text-anchor="end">u<tspan class="fim-fig-sub" dy="5">1</tspan><tspan dy="-5"></tspan></text>
-  <text x="100" y="214" text-anchor="middle">det <tspan class="fim-fig-mat">K</tspan> ≠ 0</text>
-  <text class="fim-fig-nota" x="100" y="236" text-anchor="middle">solución única</text>
-  <path class="fim-fig-eje" d="M220,170 V14" marker-end="url(#fim-m-eje)"/>
-  <path class="fim-fig-eje" d="M220,170 H386" marker-end="url(#fim-m-eje)"/>
-  <path class="fim-fig-trazo" d="M230,150 L380,60"/>
-  <path class="fim-fig-trazo" d="M230,110 L380,20"/>
-  <text class="fim-fig-nota" x="384" y="66">1</text>
-  <text class="fim-fig-nota" x="384" y="26">2</text>
-  <text class="fim-fig-mat" x="228" y="24">u<tspan class="fim-fig-sub" dy="5">2</tspan><tspan dy="-5"></tspan></text>
-  <text class="fim-fig-mat" x="380" y="194" text-anchor="end">u<tspan class="fim-fig-sub" dy="5">1</tspan><tspan dy="-5"></tspan></text>
-  <text x="300" y="214" text-anchor="middle">det <tspan class="fim-fig-mat">K</tspan> = 0</text>
-  <text class="fim-fig-nota" x="300" y="236" text-anchor="middle">ninguna o infinitas</text>
-</svg>
-```
-
-Cada ecuación de un sistema $2 \times 2$ es una recta. Si $\det\mathbf K = 0$ las rectas son paralelas: en una estructura, eso es un mecanismo.
-:::
-
-::: {#f00-rec-error-sistema .ejercicio tipo="error" nivel="2" respuesta="3" duracion="3"}
-Una compañera resuelve en Julia el sistema de los dos muelles del
-diagnóstico. ¿En qué paso está el error?
-
-::: pasos
-1. `K = [k1+k2 -k2; -k2 k2]`
-   - Correcto: es la matriz de rigidez de los dos muelles en serie.
-2. `f = [0.0, F]`
-   - Correcto: la fuerza solo actúa en el nudo libre 2.
-3. `u = inv(f) * K`
-   - Aquí está el error: el orden y la operación están mal. Se resuelve
-     $\mathbf{K}\,\mathbf{u} = \mathbf{f}$ con `u = K \ f`, sin invertir nada.
-4. `@assert K * u ≈ f`
-   - Correcto: comprobar el residuo es una buena práctica de verificación.
-:::
-
-::: solucion
-El paso 3 debe ser `u = K \ f`. Invertir un vector no tiene sentido: Julia
-se detiene ya en ese paso con un `MethodError`. Si se escribiera
-`inv(K) * f`, el resultado sería correcto y el paso 4 no protestaría, pero
-el método no es el del curso: se resuelve el sistema por factorización, sin
-invertir la matriz.
-:::
-:::
-
-## 3 · Entorno: Julia, VS Code y Claude Code (40 min) {#sec-entorno}
-
-El curso usa **Julia** como único lenguaje científico, **VS Code** como
-editor, **Git** para versionar el informe y, de forma opcional, **Claude
-Code** como asistente de programación. Todo lo obligatorio se puede hacer con
-herramientas gratuitas.
-
-::: {#fig-f00-entorno}
-```{=html}
-<svg class="fim-fig" id="f00-entorno" viewBox="0 0 400 290">
-  <title>Ciclo de trabajo del curso</title>
-  <desc>Ciclo de cuatro pasos en sentido horario: 1, editar el código en VS Code; 2, ejecutarlo en el REPL de Julia; 3, probarlo con tests y residuos; 4, confirmar el trabajo con git commit, y vuelta a editar. Encima, en un recuadro discontinuo, un asistente de IA opcional que propone cambios al paso de edición; la vía sin IA de pago recorre el ciclo completo sin él.</desc>
-  <rect class="fim-fig-guia" x="15" y="10" width="160" height="58" rx="8"/>
-  <text x="95" y="34" text-anchor="middle">asistente de IA</text>
-  <text class="fim-fig-nota" x="95" y="57" text-anchor="middle">opcional</text>
-  <text class="fim-fig-nota" x="200" y="34">la vía sin IA de pago</text>
-  <text class="fim-fig-nota" x="200" y="57">recorre todo el ciclo</text>
-  <path class="fim-fig-guia" d="M95,68 V106" marker-end="url(#fim-m-trazo)"/>
-  <rect class="fim-fig-cuerpo" x="15" y="110" width="160" height="60" rx="8"/>
-  <text x="95" y="136" text-anchor="middle">1 · editar</text>
-  <text class="fim-fig-nota" x="95" y="159" text-anchor="middle">VS Code</text>
-  <rect class="fim-fig-cuerpo" x="225" y="110" width="160" height="60" rx="8"/>
-  <text x="305" y="136" text-anchor="middle">2 · ejecutar</text>
-  <text class="fim-fig-nota" x="305" y="159" text-anchor="middle">REPL de Julia</text>
-  <rect class="fim-fig-cuerpo" x="225" y="220" width="160" height="60" rx="8"/>
-  <text x="305" y="246" text-anchor="middle">3 · probar</text>
-  <text class="fim-fig-nota" x="305" y="269" text-anchor="middle">tests y residuos</text>
-  <rect class="fim-fig-cuerpo" x="15" y="220" width="160" height="60" rx="8"/>
-  <text x="95" y="246" text-anchor="middle">4 · confirmar</text>
-  <text class="fim-fig-nota" x="95" y="269" text-anchor="middle">git commit</text>
-  <path class="fim-fig-trazo" d="M175,140 H221" marker-end="url(#fim-m-trazo)"/>
-  <path class="fim-fig-trazo" d="M305,170 V216" marker-end="url(#fim-m-trazo)"/>
-  <path class="fim-fig-trazo" d="M225,250 H179" marker-end="url(#fim-m-trazo)"/>
-  <path class="fim-fig-trazo" d="M95,220 V174" marker-end="url(#fim-m-trazo)"/>
-</svg>
-```
-
-Ciclo de trabajo: editar, ejecutar, probar y confirmar. El asistente de IA es opcional y entra solo en la edición; lo que propone se prueba y se revisa con `git diff` antes de confirmarlo.
-:::
-
-### 3.1 · Julia y VS Code
-
-Sigue estos apartados de la unidad J1.1 de JuliaDo (unos 20 minutos con la
-instalación):
-
-- [J1.1.1 Instalar Julia con `juliaup`](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html#j1-1-1);
-- [J1.1.2 Los cuatro modos del REPL](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html#j1-1-2);
-- [J1.1.3 Scripts y `--project=.`](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html#j1-1-3);
-- [J1.1.4 VS Code con la extensión de Julia](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html#j1-1-4).
-
-Pluto y la práctica guiada de la unidad quedan para «Para profundizar».
-
-Comprueba la instalación con estas órdenes en una terminal:
-
-```sh
-julia --version
-julia -e 'using LinearAlgebra; println([2 1; 1 3] \ [3, 5])'
-```
-
-La segunda debe imprimir la solución de un sistema 2 × 2. El código del curso
-necesita Julia 1.10 o posterior.
-
-::: {#f00-entorno-project .ejercicio tipo="opcion" nivel="1" respuesta="2" duracion="2"}
-¿Qué hace `julia --project=.` al arrancar en la carpeta de tu informe?
-
-::: opciones
-1. Instala todos los paquetes registrados de Julia.
-   - No instala nada por sí mismo: solo elige qué entorno se activa.
-2. Activa el entorno de proyecto de esa carpeta (`Project.toml` y
-   `Manifest.toml`), de modo que se usan exactamente sus paquetes y versiones.
-   - Correcto: es la base de la reproducibilidad del informe.
-3. Ejecuta todos los ficheros `.jl` de la carpeta.
-   - Arrancar con un proyecto no ejecuta ficheros; para eso se usa
-     `include` o se pasa el fichero como argumento.
-4. Crea un repositorio Git.
-   - Julia y Git son herramientas independientes.
-:::
-
-::: solucion
-`--project=.` activa el entorno descrito por `Project.toml` (y fijado por
-`Manifest.toml`) en la carpeta actual. Así cualquiera que reproduzca el
-informe usa las mismas versiones de los paquetes.
-:::
-:::
-
-### 3.2 · Terminal y Git
-
-El informe del curso es un proyecto versionado con Git. Si no has trabajado
-con la terminal o con Git, lee solo estos apartados de ClaudeDo (unos
-8 minutos):
-
-- [C2.1 Terminal, shell y sistema operativo](https://me1catrr.github.io/claudedo/c2-terminal/index.html#c2-1)
-  y [C2.2 Rutas absolutas y relativas](https://me1catrr.github.io/claudedo/c2-terminal/index.html#c2-2);
-- [C3.2 Repositorio, área de preparación y commits](https://me1catrr.github.io/claudedo/c3-git/index.html#c3-2)
-  y [C3.3 Flujo básico](https://me1catrr.github.io/claudedo/c3-git/index.html#c3-3)
-  (`git status`, `git add`, `git commit` y `git diff`).
-
-El resto de C2 y C3 (ramas, GitHub, worktrees) no hace falta para empezar.
-
-::: {#f00-entorno-git .ejercicio tipo="opcion" nivel="1" respuesta="1" duracion="2"}
-Vas a pedir a un asistente de IA que modifique tu código. ¿Qué te permite
-revisar exactamente lo que ha cambiado y deshacerlo si no te convence?
-
-::: opciones
-1. Haber confirmado antes tu trabajo con `git commit` y revisar después los
-   cambios con `git diff`.
-   - Correcto: el último *commit* es tu punto de retorno y `git diff` te
-     muestra línea a línea lo que ha cambiado.
-2. Guardar el fichero con otro nombre de vez en cuando.
-   - Funciona a medias, pero no te dice qué ha cambiado ni escala a varios
-     ficheros. Git está hecho para esto.
-3. Pedir al asistente que recuerde la versión anterior.
-   - El asistente no es un sistema de control de versiones; la
-     responsabilidad de tu código es tuya.
-4. Nada: los asistentes no modifican ficheros.
-   - Claude Code y herramientas similares sí editan ficheros de tu
-     proyecto, por eso conviene versionar antes.
-:::
-
-::: solucion
-Confirma tu trabajo (`git commit`) antes de cualquier cambio asistido y
-revisa después `git diff`. Si el cambio no te convence, vuelves al último
-*commit*.
-:::
-:::
-
-### 3.3 · Claude Code y la vía sin IA de pago
-
-Claude Code es un asistente que trabaja en la terminal y en VS Code sobre los
-ficheros de tu proyecto. Su uso en el curso es **opcional** y está sujeto a
-las condiciones del servicio, que pueden requerir una suscripción de pago.
-Para empezar a usarlo con criterio bastan estos apartados de ClaudeDo (unos
-5 minutos):
-
-- [C4.1 Qué es Claude Code y cómo funciona](https://me1catrr.github.io/claudedo/c4-claude-code/index.html#c4-1)
-  y [C4.3 Permisos, modos y confirmaciones](https://me1catrr.github.io/claudedo/c4-claude-code/index.html#c4-3);
-- [C5.3 Tests como contrato](https://me1catrr.github.io/claudedo/c5-programar/index.html#c5-3)
-  y [C5.9 Cuándo confiar y cuándo verificar a mano](https://me1catrr.github.io/claudedo/c5-programar/index.html#c5-9).
-
-::: idea-clave
-**Vía sin IA de pago.** Todos los laboratorios se pueden hacer con Julia, VS
-Code, Git, la documentación de Julia y este libro, que son gratuitos. Las
-actividades del curso indican siempre la especificación, las comprobaciones y
-los tests, de modo que se pueden completar sin asistente. Si usas IA,
-**declara su uso** en el informe: qué pediste, qué aceptaste y cómo lo
-verificaste.
-:::
-
-::: {#f00-entorno-ia .ejercicio tipo="vf" nivel="1" razonado="si" respuesta="f" duracion="2"}
-Si el código que ha generado un asistente de IA pasa todos los tests, el
-modelo mecánico que implementa es correcto.
-
-::: razonamiento
-Los tests solo comprueban lo que alguien decidió comprobar. Un modelo puede
-pasar tests y tener mal las hipótesis, las unidades, el convenio de signos o
-las condiciones de contorno. Hacen falta comprobaciones independientes:
-equilibrio, casos límite, soluciones manuales y juicio de ingeniero.
-:::
-
-::: solucion
-Falso. Pasar los tests es necesario, no suficiente. La validación mecánica
-exige contrastar con soluciones independientes y revisar hipótesis, unidades
-y signos; en este curso, el profesor aprueba el modelo, no los tests.
-:::
-:::
-
-## 4 · Primer ejercicio en Julia (40 min) {#sec-primer-ejercicio}
+## 3 · Primer ejercicio en Julia {#sec-primer-ejercicio}
 
 El brazo de un colector trabaja en voladizo y, en F03, lo reforzarás con un
 tirante. Aquí empiezas con la versión más sencilla de esa idea: **un nudo
@@ -996,13 +779,13 @@ unido a una pared por dos barras articuladas**, una horizontal (barra 1, el
 «brazo») y otra inclinada (barra 2, el «tirante»). Es un modelo genérico con
 datos sintéticos, no el colector.
 
-### 4.1 · Planteamiento y predicción
+### 3.1 · Planteamiento y predicción
 
 ::: {#fig-f00-nudo}
 ```{=html}
 <svg class="fim-fig" id="f00-nudo" viewBox="0 0 400 278" data-niveles="tecnica">
   <title>Nudo unido a una pared por dos barras articuladas</title>
-  <desc>Pared vertical a la izquierda con dos articulaciones fijas: A abajo y B a una altura h por encima. La barra 1 (brazo) es horizontal, de A al nudo C, de longitud L. La barra 2 (tirante) va de B a C, inclinada un ángulo α sobre la horizontal. En C actúa una carga P vertical hacia abajo. Ejes computacionales 2D de ADR-012: X hacia la derecha, Y hacia arriba. Proporciones de los datos del ejercicio (h/L = 0,75).</desc>
+  <desc>Pared vertical a la izquierda con dos articulaciones fijas: A abajo y B a una altura h por encima. La barra 1 (brazo) es horizontal, de A al nudo C, de longitud L. La barra 2 (tirante) va de B a C, inclinada un ángulo α sobre la horizontal. En C actúa una carga P vertical hacia abajo. Ejes de cálculo 2D del curso: X hacia la derecha, Y hacia arriba. Proporciones de los datos del ejercicio (h/L = 0,75).</desc>
   <rect class="fim-fig-cuerpo" x="80" y="210" width="220" height="10"/>
   <rect class="fim-fig-cuerpo" x="0" y="-5" width="275" height="10" transform="translate(300,215) rotate(-143.130102)"/>
   <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(80,215) rotate(90)"/>
@@ -1055,9 +838,9 @@ lineal; problema plano.
 :::
 
 ::: convenio
-Plano computacional 2D (ADR-012): $X$ horizontal hacia la derecha, $Y$
+Plano de cálculo 2D: $X$ horizontal hacia la derecha, $Y$
 vertical hacia arriba.
-Axiles positivos a tracción (ADR-010). Una barra traccionada **tira** del
+Axiles positivos a tracción. Una barra traccionada **tira** del
 nudo hacia su otro extremo: si $\hat{\mathbf e}_e$ es el vector unitario del
 nudo hacia el otro extremo de la barra $e$, la fuerza que la barra ejerce
 sobre el nudo es $N_e\,\hat{\mathbf e}_e$.
@@ -1152,7 +935,7 @@ de $E$ ni de las áreas: el nudo es **isostático** y el equilibrio basta. El
 material solo interviene al calcular tensiones y desplazamientos. En F03,
 con una barra más, el equilibrio dejará de bastar.
 
-### 4.2 · Implementación y verificación
+### 3.2 · Implementación y verificación
 
 Crea una carpeta para el curso, abre en ella VS Code y escribe las funciones
 siguientes en un fichero `primer_ejercicio.jl`. Es el mismo código que se
@@ -1199,7 +982,7 @@ El código trabaja en N; el resultado se pide en kN (divide entre 1000).
 Has usado $P/\cos\alpha$: es la componente equivocada. Quien sostiene la
 carga vertical es la componente **vertical** del tirante,
 $N_2\operatorname{sen}\alpha$; repasa la resolución manual del
-apartado 4.1 ($\textstyle\sum F_Y = 0$).
+apartado 3.1 ($\textstyle\sum F_Y = 0$).
 :::
 
 ::: pista
@@ -1230,7 +1013,7 @@ El tirante está traccionado: su tensión es positiva.
 ::: solucion
 $\sigma_2 = N_2/A_2 =$ {{< num f00 primer_ejercicio.sigma2_MPa dec=1 unidad=MPa >}}, de
 tracción. En E01 compararás tensiones de este orden con las propiedades del
-acero de la especificación.
+acero del colector docente.
 :::
 :::
 
@@ -1240,7 +1023,7 @@ Antes de dar por bueno el resultado comprueba que:
 1. el residuo de equilibrio es del orden del redondeo (≈ 10⁻¹² N con cargas
    de 10⁴ N). **Qué comprueba y qué no:** usa la misma matriz $\mathbf A$
    que la resolución, así que detecta un error al resolver (el del
-   apartado 4.3), pero no un error de formulación: si los unitarios
+   apartado 3.3), pero no un error de formulación: si los unitarios
    apuntaran al revés, el residuo seguiría siendo nulo;
 2. cada axil coincide con la **solución manual** ($P/\operatorname{sen}\alpha$
    y $-P/\tan\alpha$): este sí es un contraste independiente del código;
@@ -1283,7 +1066,7 @@ de ser razonable.
 Con $h = 0$ las dos barras son colineales: el nudo se mueve sin alargarlas (en primer orden) y $\det\mathbf A = 0$. Es el caso que la función rechaza.
 :::
 
-### 4.3 · Detecta el error
+### 3.3 · Detecta el error
 
 ::: {#f00-prim-error .ejercicio tipo="error" nivel="3" respuesta="2" duracion="4"}
 Un compañero obtiene $N_1 > 0$ y $N_2 < 0$, al revés que tu predicción. Su
@@ -1320,14 +1103,14 @@ ejercicio». Revisa con `git diff` lo que proponga, ejecuta los tests y anota
 en tu registro de uso de IA qué pediste y cómo lo comprobaste.
 :::
 
-## 5 · Introducción al proyecto, tipologías y E00 simbólico (20 min) {#sec-colector}
+## 4 · Introducción al proyecto, tipologías y E00 simbólico {#sec-colector}
 
 ::: {.advertencia titulo="Aviso fijo del ejercicio vertebrador"}
 Secuencia de modelos docentes idealizados; no es un cálculo industrial
 certificado ni reproduce planos constructivos no disponibles.
 :::
 
-### 5.1 · La planta y su tipología estructural
+### 4.1 · La planta y su tipología estructural
 
 Un colector cilindroparabólico concentra la radiación solar con espejos de
 sección parabólica sobre un tubo receptor situado en el foco, por el que
@@ -1379,7 +1162,7 @@ Las fotografías documentan la tipología observada en La Africana
 </svg>
 ```
 
-Componentes del colector docente en una sección transversal (esquema sin escala; no reproduce planos de La Africana). El brazo está empotrado en el tubo de torsión, cuyo eje es el eje de seguimiento (ADR-012).
+Componentes del colector docente en una sección transversal (esquema sin escala; no reproduce planos de La Africana). El brazo está empotrado en el tubo de torsión, cuyo eje es el eje de seguimiento.
 :::
 
 ::: {#fig-f00-longitudinal}
@@ -1412,9 +1195,9 @@ Vista longitudinal (esquema sin escala): el tubo de torsión, los pilonos, el ac
 :::
 
 En el modelo docente se distinguen estos componentes. La columna «Clase»
-indica la clase de dato (ADR-007): casi todo es hipótesis docente (HIP); la
+indica la clase de dato del curso: casi todo es hipótesis docente (HIP); la
 tipología de tubo de torsión con brazos está documentada para La Africana
-(DOC-LA, fuente secundaria: registros T-07 y G-05), aunque sus cotas no.
+(DOC-LA, de una fuente secundaria), aunque sus cotas no.
 
 | Componente | Qué es en el modelo | Cómo trabaja | Clase |
 |:--|:--|:--|:--|
@@ -1423,17 +1206,19 @@ tipología de tubo de torsión con brazos está documentada para La Africana
 | Brazo | Voladizo desde la estructura central hasta los apoyos de espejo | Viga a flexión y axil (E02, E03) | HIP |
 | Tirante | Refuerzo articulado del brazo | Barra a axil (E03) | HIP |
 | Estructura transversal (costilla) | Brazos de ambos lados unidos a la estructura central en una sección | Pórtico o celosía plana (E04, E05) | HIP |
-| Estructura central | Tubo de torsión longitudinal | En el plano, un nudo central con un muelle de giro | Tipología DOC-LA (T-07, G-05); modelo HIP |
+| Estructura central | Tubo de torsión longitudinal | En el plano, un nudo central con un muelle de giro | Tipología DOC-LA (fuente secundaria); modelo HIP |
 | Pilonos y accionamiento | Soportes del tubo de torsión; uno lleva el accionamiento | Impiden las traslaciones; el accionamiento bloquea el giro | HIP |
 
 ::: {.mundo-real titulo="De los primeros campos comerciales a La Africana"}
 Las centrales SEGS I a IX, construidas por la empresa Luz en el desierto de
-Mojave (California) entre 1985 y 1991, sumaron 354 MW y demostraron la
+Mojave (California), que entraron en servicio entre 1985 (SEGS I) y 1991
+(SEGS IX), sumaron 354 MW y demostraron la
 tecnología cilindroparabólica a escala comercial. Dos décadas después, La
 Africana (Posadas, Córdoba) entró en servicio en 2012 con 50 MW, colectores
 SENERtrough de Sener (que se encargó del campo solar) y almacenamiento
 térmico en dos tanques de sales fundidas para 7,5 horas. *(Clase de dato:
-DOC-LA para La Africana y DOC-OP para las SEGS, con las fuentes indicadas.)*
+DOC-LA para La Africana y DOC-OP para las SEGS, con las fuentes
+indicadas.)*
 
 **Conexión con el curso.** La estructura de un colector no solo debe resistir:
 debe ser **rígida**. Si la estructura se deforma, cambia la pendiente de los
@@ -1488,10 +1273,10 @@ los demás brazos de la costilla.
 :::
 :::
 
-### 5.2 · Ejes y geometría paramétrica
+### 4.2 · Ejes y geometría paramétrica
 
 ::: convenio
-**Ejes globales** (ADR-012): $x$ es el eje de seguimiento, paralelo al tubo
+**Ejes globales**: $x$ es el eje de seguimiento, paralelo al tubo
 receptor, y en el dibujo de la sección apunta hacia el lector; $y$ es
 vertical, hacia arriba; $z$ es horizontal y hacia la izquierda en la sección,
 de modo que $(x, y, z)$ es dextrógiro. La estructura transversal se estudia en
@@ -1522,7 +1307,7 @@ seguimiento.
 </svg>
 ```
 
-Los tres sistemas de referencia (ADR-012). Las transformaciones entre ellos se declaran siempre; nunca se mezclan.
+Los tres sistemas de referencia del curso. Las transformaciones entre ellos se declaran siempre; nunca se mezclan.
 :::
 
 En ejes propios de la parábola $(\xi, \eta)$, con origen en el vértice,
@@ -1544,9 +1329,13 @@ largo del colector:
 
 - **$e_g$**: distancia del vértice $V$ al eje de seguimiento $O_g$, medida
   según $\eta$ y positiva hacia el foco. $O_g$ es el eje del tubo de torsión,
-  en el que se empotran los brazos (ADR-012). Es una hipótesis docente (HIP)
-  que **se fija en F02**, a partir del centro de gravedad del conjunto
-  giratorio.
+  en el que se empotran los brazos. Es una hipótesis docente (HIP):
+  el tubo queda **detrás del vértice** ($e_g < 0$), con valor base
+  $e_g =$ {{< num colector parametros.e_g dec=2 unidad=m >}}. No coincide con
+  el centro de gravedad del conjunto giratorio: el reflector, el receptor y
+  los brazos quedan por encima del eje, de modo que el peso produce un par
+  respecto de él que solo se anula con la apertura al cénit ($\theta = 0$).
+  Ese par se estudia en F02.
 - **$L_m$**: longitud de un módulo del colector a lo largo de $x$.
 - **$s_c$**: separación entre dos costillas (estructuras transversales)
   consecutivas, a lo largo de $x$.
@@ -1555,7 +1344,7 @@ largo del colector:
 ```{=html}
 <svg class="fim-fig" id="f00-parabola" viewBox="0 0 400 334">
   <title>Parábola del reflector en ejes propios</title>
-  <desc>Parábola de vértice V con el eje óptico η vertical hacia el foco F y el eje ξ horizontal hacia la derecha (+X2D = −z cuando θ = 0). Se acotan la apertura W entre los bordes, la distancia focal f del vértice al foco y la profundidad h_p del vértice al plano de los bordes. El ángulo de borde φ_r se mide en el foco entre el eje óptico, hacia el vértice, y la recta que va al borde. En el eje óptico está O_g, el eje de seguimiento, que coincide con el eje del tubo de torsión (dibujado como un círculo) y es el origen de los ejes globales; el sentido positivo del giro de seguimiento θ es antihorario, alrededor de +x. La distancia e_g de V a O_g se mide según η, positiva hacia el foco; es una hipótesis docente que se fija en F02, y en el esquema O_g aparece, a título ilustrativo, por debajo del vértice (e_g negativa). Esquema sin escala y sin valores.</desc>
+  <desc>Parábola de vértice V con el eje óptico η vertical hacia el foco F y el eje ξ horizontal hacia la derecha (+X2D = −z cuando θ = 0). Se acotan la apertura W entre los bordes, la distancia focal f del vértice al foco y la profundidad h_p del vértice al plano de los bordes. El ángulo de borde φ_r se mide en el foco entre el eje óptico, hacia el vértice, y la recta que va al borde. En el eje óptico está O_g, el eje de seguimiento, que coincide con el eje del tubo de torsión (dibujado como un círculo) y es el origen de los ejes globales; el sentido positivo del giro de seguimiento θ es antihorario, alrededor de +x. La distancia e_g de V a O_g se mide según η, positiva hacia el foco; es una hipótesis docente con el eje detrás del vértice (e_g negativa), y en el esquema O_g aparece por debajo del vértice a una distancia ilustrativa. Esquema sin escala y sin valores.</desc>
   <text class="fim-fig-nota" x="8" y="24">posición de O<tspan dy="4">g</tspan><tspan dy="-4"> ilustrativa</tspan></text>
   <path class="fim-fig-eje" d="M30,250 H385" marker-end="url(#fim-m-eje)"/>
   <path class="fim-fig-eje" d="M200,318 V40" marker-end="url(#fim-m-eje)"/>
@@ -1588,15 +1377,15 @@ largo del colector:
 </svg>
 ```
 
-Geometría del reflector en ejes propios $(\xi, \eta)$: $W$, $f$, $h_p$, $\varphi_r$ y el eje de seguimiento $O_g$ (eje del tubo de torsión) con el giro $\theta$. Esquema sin valores: la posición de $O_g$ es ilustrativa, porque $e_g$ es una hipótesis docente que se fija en F02.
+Geometría del reflector en ejes propios $(\xi, \eta)$: $W$, $f$, $h_p$, $\varphi_r$ y el eje de seguimiento $O_g$ (eje del tubo de torsión) con el giro $\theta$. Esquema sin valores: $O_g$ está detrás del vértice ($e_g < 0$, hipótesis docente), a una distancia ilustrativa.
 :::
 
 ::: {.clase-dato clase="DOC-OP"}
 El colector docente adopta la apertura, la focal y la longitud de módulo
 **documentadas de los colectores LS-3 y EuroTrough** (otras plantas): Price
-*et al.* (2002), tabla 2 (registros G-02 y G-03 de las fuentes del curso).
+*et al.* (2002), tabla 2.
 No se ha encontrado fuente pública con las cotas de SENERtrough ni de La
-Africana (registros T-07 y G-05: solo la tipología). Las magnitudes
+Africana: solo su tipología. Las magnitudes
 derivadas ($h_p$, $\varphi_r$, foco) heredan la clase de sus datos.
 **Valores pendientes:** las cifras llegarán de la función
 `geometria_colector` de `FIM.jl`; este capítulo no las escribe a mano.
@@ -1626,43 +1415,44 @@ comprobaciones de E00: tu tabla de geometría debe cumplirla.
 :::
 :::
 
-### 5.3 · E00 simbólico · Geometría, ejes y parámetros
+### 4.3 · E00 simbólico · Geometría, ejes y parámetros
 
 ::: despues
-**E00 es individual** y forma parte de los medios de ejecución práctica del
-bloque. Es la primera sección del informe técnico reproducible (Quarto) que
+**E00 se elabora y se defiende en grupo**, como todas las secciones del
+informe, y forma parte de los medios de ejecución práctica del bloque. Es la primera sección del informe técnico reproducible (Quarto) que
 completarás de E00 a E05. Se presenta y defiende en clase con las secciones
 siguientes. **Copia la plantilla del informe,
 [`proyecto/plantilla-informe.qmd`](https://github.com/me1catrr/fim/blob/main/proyecto/plantilla-informe.qmd),
 en tu carpeta y completa su apartado E00 y la sección de convenios.** La
 plantilla trae ya la tabla de parámetros de E00 en blanco, la sección de
-convenios (ADR-007, ADR-010 y ADR-012) y el cuaderno de seguimiento.
+convenios (clases de dato, signos y sistemas de referencia) y el cuaderno
+de seguimiento.
 :::
 
 ::: {#fig-f00-recorrido}
 ```{=html}
 <svg class="fim-fig" id="f00-recorrido" viewBox="0 0 400 412">
   <title>Recorrido del ejercicio vertebrador de E00 a E05</title>
-  <desc>Seis etapas encadenadas de arriba abajo, cada una con una miniatura: E00, geometría y datos (una parábola), simbólica en F00 y completada en F02; E01, material (una recta tensión–deformación), con F01; E02, brazo aislado en voladizo con una carga, con F02; E03, brazo reforzado con un tirante, con F03; E04, estructura transversal con los brazos unidos al nudo central, con F04; E05, análisis paramétrico, verificación e informe final (familia de curvas), con F05 y en grupo. E00 a E04 son individuales.</desc>
+  <desc>Seis etapas encadenadas de arriba abajo, cada una con una miniatura: E00, geometría y datos (una parábola), simbólica en F00 y completada en F02; E01, material (una recta tensión–deformación), con F01; E02, brazo aislado en voladizo con una carga, con F02; E03, brazo reforzado con un tirante, con F03; E04, estructura transversal con los brazos unidos al nudo central, con F04; E05, análisis paramétrico, verificación e informe final (familia de curvas), con F05. Todas las secciones se elaboran y se defienden en grupo.</desc>
   <rect class="fim-fig-cuerpo" x="8" y="10" width="86" height="54" rx="6"/>
   <text x="106" y="34">E00 · Geometría y datos</text>
-  <text class="fim-fig-nota" x="106" y="57">F00 y F02 · individual</text>
+  <text class="fim-fig-nota" x="106" y="57">F00 y F02 · en grupo</text>
   <path class="fim-fig-trazo" d="M51,64 V76" marker-end="url(#fim-m-trazo)"/>
   <rect class="fim-fig-cuerpo" x="8" y="78" width="86" height="54" rx="6"/>
   <text x="106" y="102">E01 · Material</text>
-  <text class="fim-fig-nota" x="106" y="125">F01 · individual</text>
+  <text class="fim-fig-nota" x="106" y="125">F01 · en grupo</text>
   <path class="fim-fig-trazo" d="M51,132 V144" marker-end="url(#fim-m-trazo)"/>
   <rect class="fim-fig-cuerpo" x="8" y="146" width="86" height="54" rx="6"/>
   <text x="106" y="170">E02 · Brazo aislado</text>
-  <text class="fim-fig-nota" x="106" y="193">F02 · individual</text>
+  <text class="fim-fig-nota" x="106" y="193">F02 · en grupo</text>
   <path class="fim-fig-trazo" d="M51,200 V212" marker-end="url(#fim-m-trazo)"/>
   <rect class="fim-fig-cuerpo" x="8" y="214" width="86" height="54" rx="6"/>
   <text x="106" y="238">E03 · Brazo reforzado</text>
-  <text class="fim-fig-nota" x="106" y="261">F03 · individual</text>
+  <text class="fim-fig-nota" x="106" y="261">F03 · en grupo</text>
   <path class="fim-fig-trazo" d="M51,268 V280" marker-end="url(#fim-m-trazo)"/>
   <rect class="fim-fig-cuerpo" x="8" y="282" width="86" height="54" rx="6"/>
   <text x="106" y="306">E04 · Estructura transversal</text>
-  <text class="fim-fig-nota" x="106" y="329">F04 · individual</text>
+  <text class="fim-fig-nota" x="106" y="329">F04 · en grupo</text>
   <path class="fim-fig-trazo" d="M51,336 V348" marker-end="url(#fim-m-trazo)"/>
   <rect class="fim-fig-cuerpo" x="8" y="350" width="86" height="54" rx="6"/>
   <text x="106" y="374">E05 · Paramétrico e informe</text>
@@ -1682,19 +1472,21 @@ convenios (ADR-007, ADR-010 y ADR-012) y el cuaderno de seguimiento.
 </svg>
 ```
 
-Recorrido del ejercicio vertebrador: cada sección del informe hereda las anteriores. E00–E04 son individuales y E05 se hace en grupo.
+Recorrido del ejercicio vertebrador: cada sección del informe hereda las anteriores. Todas, de E00 a E05, se elaboran y se defienden en grupo.
 :::
 
 **Objetivo.** Fijar, en forma simbólica y con la clase de dato de cada
 parámetro, la geometría del colector docente, sus ejes y la numeración de la
-costilla, que leerán todos los modelos posteriores. En F00 no hay valores
+costilla, que leerán todos los modelos posteriores. En la Sesión 0 no hay valores
 numéricos ni se trabaja con secciones, masas o centros de gravedad: no hay
 que suponer masas, áreas ni secciones.
 
-**Tareas en F00 (unos 10 minutos con la cuestión final):**
+**Tareas de la Sesión 0: parte simbólica de E00 (unos 10 minutos con la cuestión
+final).** Se identifican con letras para no confundirlas con las tareas 3 y 4
+de E00, que se resuelven en F02.
 
-1. **Clase de dato** (3 min). Completa la columna de clase de la tabla de
-   parámetros de la plantilla con las clases de ADR-007 (las magnitudes
+a) **Clase de dato** (3 min). Completa la columna de clase de la tabla de
+   parámetros de la plantilla con las clases de dato del curso (las magnitudes
    derivadas heredan la clase de sus datos). La tabla siguiente reproduce esa
    tabla con la definición y la fuente de cada parámetro.
 
@@ -1706,27 +1498,30 @@ que suponer masas, áreas ni secciones.
    | Ángulo de borde $\varphi_r$ | En el foco, del eje óptico al borde · derivado de $W$ y $f$ | … |
    | Longitud de módulo $L_m$ | Módulo del colector a lo largo de $x$ · Price *et al.* (2002), tabla 2 | … |
    | Separación entre costillas $s_c$ | Entre costillas consecutivas, a lo largo de $x$ · sin fuente | … |
-   | Eje de seguimiento $e_g$ | De $V$ a $O_g$ según $\eta$, positiva hacia el foco · se fija en F02 | … |
+   | Eje de seguimiento $e_g$ | De $V$ a $O_g$ según $\eta$, positiva hacia el foco · eje del tubo de torsión, detrás del vértice | … |
 
-2. **Ejes** (2 min). Sobre un esbozo de la sección de la @fig-f00-colector,
+b) **Ejes** (2 min). Sobre un esbozo de la sección de la @fig-f00-colector,
    marca los ejes globales $(x, y, z)$ con origen en $O_g$, los ejes propios
    $(\xi, \eta)$, el foco $F$ y el sentido positivo de $\theta$.
-3. **Nudos y conectividad, en forma simbólica** (2 min). En el mismo esbozo,
+c) **Nudos y conectividad, en forma simbólica** (2 min). En el mismo esbozo,
    numera los nudos de la costilla ($O_g$ y los apoyos de espejo de cada
    brazo, de dentro afuera) y escribe la lista de barras como pares de nudos.
    Las coordenadas llegarán con `geometria_colector`.
-4. **Comprobación simbólica** (1 min). Comprueba que $h_p = W^2/(16f)$ y
+d) **Comprobación simbólica** (1 min). Comprueba que $h_p = W^2/(16f)$ y
    $\tan(\varphi_r/2) = W/(4f)$ son dimensionalmente coherentes y que juntas
    dan $\tan(\varphi_r/2) = 4\,h_p/W$. Las comprobaciones numéricas, con sus
    tolerancias, se harán cuando haya valores.
-5. **Registro del uso de IA**, si lo has usado.
+e) **Registro del uso de IA**, si lo has usado.
 
-**Lo que se resuelve en F02, junto con E02.** Las secciones y masas de los
-elementos, la diferencia entre centroide y centro de masas, el centro de
-gravedad del conjunto giratorio, la elección de $e_g$ (hipótesis docente:
-el eje de seguimiento en ese centro de gravedad, que anula el par
-gravitatorio para cualquier $\theta$) y el peso propio. Forman parte de E00,
-pero necesitan datos que en F00 todavía no existen.
+**Lo que se resuelve en F02, junto con E02: tareas 3 y 4 de E00.** Las
+secciones y masas de los elementos, la diferencia entre centroide y centro de
+masas, el centro de gravedad $G$ del conjunto giratorio, el par gravitatorio
+respecto del eje del tubo, $M_g = m g\,(\eta_G - e_g)\sin\theta$ (con $G$
+sobre el eje óptico), y el peso propio. Como el eje está detrás del vértice y
+$G$ por encima de él, ese par no se anula salvo con la apertura al cénit. Son
+las tareas 3 y 4 de E00, porque necesitan datos que en la Sesión 0 todavía no
+existen; las tareas a–e anteriores son la parte simbólica de E00 que se
+hace en la Sesión 0.
 
 ::: {#f00-col-clase .ejercicio tipo="opcion" nivel="1" respuesta="2" duracion="2"}
 En tu tabla de E00, ¿qué clase de dato corresponde a la apertura $W$ del
@@ -1754,10 +1549,382 @@ encontrado fuente pública.
 :::
 :::
 
+## 5 · Recuperación personalizada (en casa) {#sec-recuperacion}
+
+Repasa **solo** lo que el diagnóstico te ha señalado, en los recursos
+enlazados (no se reproducen aquí). Al final de cada apartado hay una cuestión
+nueva para comprobar que el repaso ha funcionado.
+
+::: {.advertencia titulo="Convenios de otros textos"}
+Cada libro usa sus propios ejes y signos. Cuando consultes un recurso
+externo, traduce sus resultados al convenio de signos del curso (recuadro del
+[diagnóstico](#sec-diagnostico)) antes de compararlos.
+:::
+
+### 5.1 · Equilibrio, enlaces y esfuerzos {#sec-rec-equilibrio}
+
+Contenido de Elasticidad y Resistencia de Materiales I: equilibrio de la
+estructura y de sus partes, tipos de enlace y grado de hiperestaticidad, y
+leyes de esfuerzos ($N$, $V$, $M$) con sus diagramas.
+
+- **Tus apuntes de ERM-I**, que deberían usar el mismo convenio de signos
+  que FIM; si no es así, traduce sus resultados (recuadro anterior).
+- Un texto de Resistencia de Materiales en el que repasar equilibrio,
+  enlaces y leyes de esfuerzos; por ejemplo, M. Cervera y E. Blanco,
+  *Resistencia de Materiales* (Ediciones CIMNE, febrero de 2015), que
+  figura en la [página personal de M. Cervera](https://cervera.rmee.upc.edu/)
+  en la UPC. La guía docente de FIM cita textos de estos autores. **Comprueba
+  qué signo usa este libro para $V$ y $M$** antes de comparar sus resultados
+  con los del curso (recuadro anterior).
+
+::: {#fig-f00-enlaces}
+```{=html}
+<svg class="fim-fig" id="f00-enlaces" viewBox="0 0 400 205">
+  <title>Enlaces planos y reacciones que introducen</title>
+  <desc>Tres enlaces planos con un tramo de barra. Empotramiento: impide los dos desplazamientos y el giro, tres reacciones (R_x, R_y y el momento M). Articulación fija: impide los dos desplazamientos, dos reacciones (R_x, R_y). Apoyo móvil: impide solo el desplazamiento perpendicular al suelo, una reacción (R_y).</desc>
+  <path class="fim-fig-trazo" d="M50,70 H112"/>
+  <use href="#fim-s-empotramiento" class="fim-fig-apoyo" transform="translate(50,70)"/>
+  <path class="fim-fig-trazo" d="M168,50 H232"/>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(200,50)"/>
+  <path class="fim-fig-trazo" d="M298,50 H362"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(330,50)"/>
+  <text class="fim-fig-nota" x="70" y="132" text-anchor="middle">empotramiento</text>
+  <text class="fim-fig-nota" x="200" y="132" text-anchor="middle">articulación</text>
+  <text class="fim-fig-nota" x="330" y="132" text-anchor="middle">apoyo móvil</text>
+  <text class="fim-fig-reaccion fim-fig-mat" x="70" y="162" text-anchor="middle">R<tspan class="fim-fig-sub" dy="5">x</tspan><tspan dy="-5">, R</tspan><tspan class="fim-fig-sub" dy="5">y</tspan><tspan dy="-5">, M</tspan></text>
+  <text class="fim-fig-reaccion fim-fig-mat" x="200" y="162" text-anchor="middle">R<tspan class="fim-fig-sub" dy="5">x</tspan><tspan dy="-5">, R</tspan><tspan class="fim-fig-sub" dy="5">y</tspan></text>
+  <text class="fim-fig-reaccion fim-fig-mat" x="330" y="162" text-anchor="middle">R<tspan class="fim-fig-sub" dy="5">y</tspan><tspan dy="-5"></tspan></text>
+  <text x="70" y="194" text-anchor="middle">3 reacciones</text>
+  <text x="200" y="194" text-anchor="middle">2 reacciones</text>
+  <text x="330" y="194" text-anchor="middle">1 reacción</text>
+</svg>
+```
+
+Enlaces planos y número de reacciones. Grado de hiperestaticidad externa: reacciones menos ecuaciones de equilibrio (tres en el plano).
+:::
+
+::: {#f00-rec-biapoyada .ejercicio tipo="numerico" nivel="2" fuente="f00 recuperacion.biapoyada.M_max_kNm" tolrel="0.01" unidad="kN·m" duracion="3"}
+Una viga biapoyada de luz $L =$ {{< num f00 recuperacion.biapoyada.L_m dec=0 unidad=m >}}
+soporta una carga puntual $P =$ {{< num f00 recuperacion.biapoyada.P_kN dec=0 unidad=kN >}}
+hacia abajo en el centro. ¿Cuánto vale el momento flector máximo, con su
+signo?
+
+::: {.diagnostico caso="signo"}
+En una viga biapoyada con carga hacia abajo se tracciona la fibra
+**inferior**: con el convenio de FIM el momento es positivo.
+:::
+
+::: {.diagnostico caso="factor" factor="2"}
+Te sale el doble: cada apoyo recibe $P/2$, no $P$. El momento en el centro es
+$(P/2)\cdot(L/2)$.
+:::
+
+::: {.diagnostico caso="valor" fuente="f00 recuperacion.biapoyada.M_PL8_kNm"}
+Te sale la mitad, $P\,L/8$: ese es el momento máximo con la carga **repartida**
+uniformemente, $q\,L^2/8$ con $q\,L = P$. Aquí la carga es puntual y está en
+el centro: $M_\text{máx} = (P/2)\cdot(L/2)$.
+:::
+
+::: pista
+Por simetría, cada reacción vale $P/2$. Corta en el centro y toma momentos
+del tramo izquierdo.
+:::
+
+::: solucion
+$M_\text{máx} = \dfrac{P}{2}\cdot\dfrac{L}{2} = \dfrac{P\,L}{4} =$
+{{< num f00 recuperacion.biapoyada.M_max_kNm dec=0 unidad=kN·m >}}, positivo (tracciona la
+fibra inferior). El diagrama es triangular, nulo en los apoyos.
+:::
+:::
+
+::: {#fig-f00-biapoyada}
+```{=html}
+<svg class="fim-fig" id="f00-biapoyada" viewBox="0 0 400 320">
+  <title>Viga biapoyada con carga centrada y su diagrama de momentos</title>
+  <desc>Viga horizontal biapoyada (articulación fija a la izquierda, apoyo móvil a la derecha) con una carga P hacia abajo en el centro. Cada reacción vale P/2, hacia arriba. Debajo, el diagrama de momentos flectores: triangular, nulo en los apoyos y máximo en el centro, PL/4, dibujado del lado de la fibra traccionada (abajo): M positivo según el convenio de signos del curso.</desc>
+  <rect class="fim-fig-cuerpo" x="60" y="73" width="280" height="14"/>
+  <use href="#fim-s-carga-puntual" class="fim-fig-carga" transform="translate(200,73)"/>
+  <text class="fim-fig-carga fim-fig-mat" x="212" y="38">P</text>
+  <use href="#fim-s-articulacion" class="fim-fig-apoyo" transform="translate(60,87)"/>
+  <use href="#fim-s-deslizante" class="fim-fig-apoyo" transform="translate(340,87)"/>
+  <use href="#fim-s-reaccion" class="fim-fig-reaccion" transform="translate(60,134)"/>
+  <use href="#fim-s-reaccion" class="fim-fig-reaccion" transform="translate(340,134)"/>
+  <text class="fim-fig-reaccion fim-fig-mat" x="72" y="186">P/2</text>
+  <text class="fim-fig-reaccion fim-fig-mat" x="328" y="186" text-anchor="end">P/2</text>
+  <path class="fim-fig-tenue" d="M60,215 H340"/>
+  <path class="fim-fig-diagrama" d="M60,215 L200,285 L340,215 Z"/>
+  <path class="fim-fig-guia" d="M200,87 V285"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="30" y="222">M</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="200" y="310" text-anchor="middle">PL/4</text>
+</svg>
+```
+
+Solución de la cuestión anterior: reacciones y diagrama de $M$, dibujado del lado traccionado (abajo, $M > 0$).
+:::
+
+### 5.2 · Tensión, deformación y ley de Hooke {#sec-rec-tension}
+
+Tensión normal media en una barra, deformación unitaria, ley de Hooke
+unidimensional y alargamiento $\Delta L = N L/(E A)$.
+
+- **Tus apuntes de ERM-I** (tracción y compresión).
+- Cervera y Blanco (2015) u otro texto de Resistencia de
+  Materiales: tensión, deformación y esfuerzo axil
+  ([página de los autores](https://cervera.rmee.upc.edu/)).
+
+::: {#fig-f00-hooke}
+```{=html}
+<svg class="fim-fig" id="f00-hooke" viewBox="0 0 400 240">
+  <title>Ley de Hooke unidimensional</title>
+  <desc>Diagrama tensión–deformación: recta que pasa por el origen, de pendiente igual al módulo de Young E, en el régimen elástico lineal que supone el curso.</desc>
+  <path class="fim-fig-eje" d="M60,225 V30" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-eje" d="M60,225 H372" marker-end="url(#fim-m-eje)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="70" y="40">σ</text>
+  <text class="fim-fig-eje fim-fig-mat" x="360" y="214">ε</text>
+  <path class="fim-fig-trazo" d="M60,225 L300,65"/>
+  <path class="fim-fig-guia" d="M180,145 H240 V105"/>
+  <text class="fim-fig-mat" x="248" y="132">E</text>
+  <text class="fim-fig-mat" x="150" y="96">σ = E ε</text>
+  <text class="fim-fig-nota" x="300" y="52" text-anchor="end">régimen elástico lineal</text>
+</svg>
+```
+
+Ley de Hooke: la pendiente de la recta $\sigma$–$\varepsilon$ es el módulo de Young $E$. Con $\sigma = N/A$ y $\varepsilon = \Delta L/L$ se obtiene $\Delta L = N L/(E A)$.
+:::
+
+::: {#f00-rec-area .ejercicio tipo="opcion" nivel="1" respuesta="3" duracion="2"}
+Si en la barra del diagnóstico duplicas el área de la sección y mantienes el
+axil, la longitud y el material, el alargamiento…
+
+::: opciones
+1. se duplica.
+   - Más área significa más material resistiendo el mismo axil: la barra es
+     más rígida, no más flexible.
+2. no cambia, porque el material es el mismo.
+   - El material fija $E$, pero el alargamiento depende también del área:
+     $\Delta L = N L/(E A)$.
+3. se reduce a la mitad.
+   - Correcto: $\Delta L$ es inversamente proporcional a $A$; la rigidez axil
+     $E A/L$ se duplica.
+4. se reduce a la cuarta parte.
+   - El área aparece a la primera potencia, no al cuadrado.
+:::
+
+::: solucion
+$\Delta L = N L/(E A)$: al duplicar $A$, el alargamiento se reduce a la mitad.
+El cociente $E A/L$ es la **rigidez axil** de la barra, que reaparece en la
+matriz de rigidez de F04.
+:::
+:::
+
+### 5.3 · Flexión simple {#sec-rec-flexion}
+
+Hipótesis de Navier (secciones planas), fibra neutra, ley
+$\sigma = -M\,y/I$ (con $y$ hacia arriba y $M$ positivo si tracciona la fibra
+inferior, convenio de FIM) y momento de inercia de secciones sencillas.
+
+- **Tus apuntes de ERM-I** (flexión de secciones simétricas).
+- Cervera y Blanco (2015) u otro texto de Resistencia de
+  Materiales: flexión simple
+  ([página de los autores](https://cervera.rmee.upc.edu/)).
+
+::: {#f00-rec-navier .ejercicio tipo="opcion" nivel="1" respuesta="2" duracion="2"}
+Una viga está sometida a un momento flector **positivo** según el convenio
+de FIM. ¿Cómo trabajan las fibras de la sección?
+
+::: opciones
+1. La fibra superior a tracción y la inferior a compresión.
+   - Es justo al revés: el convenio de FIM define como positivo el momento
+     que tracciona la fibra inferior.
+2. La fibra inferior a tracción y la superior a compresión.
+   - Correcto: la tensión varía linealmente con la distancia a la fibra
+     neutra, donde se anula, y es máxima en las fibras extremas.
+3. Toda la sección a tracción, con la misma tensión en cada fibra.
+   - Una tensión uniforme corresponde a un axil, no a un momento flector.
+4. La tensión normal máxima en la fibra neutra y nula en los bordes.
+   - En la fibra neutra la tensión normal es nula; es máxima en las fibras
+     extremas.
+:::
+
+::: solucion
+Con $M > 0$, la fibra inferior se alarga (tracción) y la superior se acorta
+(compresión); la tensión normal es lineal en $y$ y nula en la fibra neutra.
+:::
+:::
+
+::: {#fig-f00-navier}
+```{=html}
+<svg class="fim-fig" id="f00-navier" viewBox="0 0 400 190">
+  <title>Distribución de tensiones normales en flexión positiva</title>
+  <desc>A la izquierda, un trozo de viga sometido a momento flector positivo (horario en la cara izquierda, antihorario en la derecha). A la derecha, la tensión normal en el canto de la sección: varía linealmente, es nula en la fibra neutra, de compresión en la fibra superior y de tracción en la inferior.</desc>
+  <rect class="fim-fig-cuerpo" x="40" y="60" width="110" height="80"/>
+  <use href="#fim-s-momento" class="fim-fig-esfuerzo" transform="translate(40,100) scale(-1,1)"/>
+  <use href="#fim-s-momento" class="fim-fig-esfuerzo" transform="translate(150,100)"/>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="6" y="70">M</text>
+  <text class="fim-fig-esfuerzo fim-fig-mat" x="166" y="70">M</text>
+  <path class="fim-fig-guia" d="M30,100 H390"/>
+  <path class="fim-fig-tenue" d="M280,60 V140"/>
+  <path class="fim-fig-diagrama" d="M280,60 H230 L330,140 H280 Z"/>
+  <text class="fim-fig-nota" x="230" y="48" text-anchor="middle">compresión</text>
+  <text class="fim-fig-nota" x="330" y="164" text-anchor="middle">tracción</text>
+  <text class="fim-fig-nota" x="390" y="92" text-anchor="end">fibra neutra</text>
+  <text class="fim-fig-mat" x="95" y="178" text-anchor="middle">M &gt; 0</text>
+</svg>
+```
+
+Ley de Navier con $M > 0$: tensión lineal en el canto, nula en la fibra neutra y máxima en las fibras extremas, $|\sigma|_\text{máx} = |M|\,(h/2)/I$.
+:::
+
+### 5.4 · Estado tensional y círculo de Mohr {#sec-rec-mohr}
+
+Este contenido es previo (se estudia en el Bloque II de FIM, Máquinas) y en
+F01 se usa solo como verificación. Si lo tienes lejano,
+[*Resistencia*](https://me1catrr.github.io/resistencia/), otro libro abierto
+del profesor sobre Resistencia de Materiales (se abre en otra web), lo
+desarrolla con ejemplos y un simulador:
+
+- [La tensión en un punto](https://me1catrr.github.io/resistencia/temas/e01-tensiones-espacio/01-tension-punto.html)
+  y [el tensor de tensiones](https://me1catrr.github.io/resistencia/temas/e01-tensiones-espacio/02-tensor.html);
+- [tensiones principales](https://me1catrr.github.io/resistencia/temas/e01-tensiones-espacio/06-principales.html)
+  y [círculos de Mohr](https://me1catrr.github.io/resistencia/temas/e01-tensiones-espacio/09-mohr.html);
+- [simulador del tensor de tensiones](https://me1catrr.github.io/resistencia/temas/e01-tensiones-espacio/14-simulador.html).
+
+::: {#fig-f00-mohr}
+```{=html}
+<svg class="fim-fig" id="f00-mohr" viewBox="0 0 400 300">
+  <title>Círculo de Mohr de un estado de tensión plana</title>
+  <desc>Ejes σ (horizontal) y τ (vertical). El punto X tiene coordenadas (σx, τxy) y el punto Y, (σy, −τxy); el segmento XY es un diámetro del círculo. El centro c está en el eje σ, en la media de σx y σy, y el radio es R. Las tensiones principales son los cortes del círculo con el eje σ: σ1 = c + R a la derecha y σ2 = c − R a la izquierda. Proporciones del ejemplo de este apartado, en el que σ2 resulta nula: el círculo es tangente al eje τ en el origen.</desc>
+  <path class="fim-fig-eje" d="M20,150 H385" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-eje" d="M60,292 V12" marker-end="url(#fim-m-eje)"/>
+  <text class="fim-fig-eje fim-fig-mat" x="374" y="140">σ</text>
+  <text class="fim-fig-eje fim-fig-mat" x="70" y="22">τ</text>
+  <circle class="fim-fig-trazo" cx="190" cy="150" r="130"/>
+  <path class="fim-fig-tenue" d="M268,46 L112,254"/>
+  <path class="fim-fig-guia" d="M268,46 V150 M60,46 H268 M112,254 V150"/>
+  <circle class="fim-fig-punto" cx="268" cy="46" r="4.5"/>
+  <circle class="fim-fig-punto" cx="112" cy="254" r="4.5"/>
+  <circle class="fim-fig-punto" cx="190" cy="150" r="4"/>
+  <circle class="fim-fig-punto" cx="320" cy="150" r="4.5"/>
+  <circle class="fim-fig-punto" cx="60" cy="150" r="4.5"/>
+  <text class="fim-fig-mat" x="278" y="42">X</text>
+  <text class="fim-fig-mat" x="92" y="276">Y</text>
+  <text class="fim-fig-mat fim-fig-halo" x="150" y="40" text-anchor="middle">τ<tspan class="fim-fig-sub" dy="5">xy</tspan><tspan dy="-5"></tspan></text>
+  <text class="fim-fig-mat fim-fig-halo" x="268" y="174" text-anchor="middle">σ<tspan class="fim-fig-sub" dy="5">x</tspan><tspan dy="-5"></tspan></text>
+  <text class="fim-fig-mat fim-fig-halo" x="114" y="174" text-anchor="middle">σ<tspan class="fim-fig-sub" dy="5">y</tspan><tspan dy="-5"></tspan></text>
+  <text class="fim-fig-mat fim-fig-halo" x="190" y="174" text-anchor="middle">c</text>
+  <text class="fim-fig-mat fim-fig-halo" x="334" y="174">σ<tspan class="fim-fig-sub" dy="5">1</tspan><tspan dy="-5"></tspan></text>
+  <text class="fim-fig-mat fim-fig-halo" x="24" y="174">σ<tspan class="fim-fig-sub" dy="5">2</tspan><tspan dy="-5"></tspan></text>
+  <text class="fim-fig-mat fim-fig-halo" x="240" y="112">R</text>
+</svg>
+```
+
+Círculo de Mohr: centro $c = (\sigma_x + \sigma_y)/2$, radio $R$ y tensiones principales $c \pm R$. El sentido en que se representa $\tau$ varía entre textos; $\sigma_1$ y $\sigma_2$ no dependen de él.
+:::
+
+::: {#f00-rec-mohr .ejercicio tipo="numerico" nivel="2" fuente="f00 recuperacion.mohr.sigma_1_MPa" tolrel="0.01" unidad="MPa" duracion="4"}
+En un punto en tensión plana,
+$\sigma_x =$ {{< num f00 recuperacion.mohr.sigma_x_MPa dec=0 unidad=MPa >}},
+$\sigma_y =$ {{< num f00 recuperacion.mohr.sigma_y_MPa dec=0 unidad=MPa >}} y
+$\tau_{xy} =$ {{< num f00 recuperacion.mohr.tau_xy_MPa dec=0 unidad=MPa >}}.
+¿Cuánto vale la tensión principal máxima, $\sigma_1$?
+
+::: pista
+El círculo de Mohr tiene centro $c = (\sigma_x + \sigma_y)/2$ y radio
+$R = \sqrt{\left(\tfrac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}$.
+:::
+
+::: {.diagnostico caso="unidades"}
+Revisa las unidades: todos los datos están en MPa y el resultado también.
+:::
+
+::: {.diagnostico caso="otro"}
+Comprueba el factor 1/2 en el radio y que sumas el radio al centro. El signo
+de $\tau_{xy}$ no influye en $\sigma_1$, porque aparece al cuadrado.
+:::
+
+::: solucion
+$c =$ {{< num f00 recuperacion.mohr.centro_MPa dec=0 unidad=MPa >}},
+$R =$ {{< num f00 recuperacion.mohr.radio_MPa dec=0 unidad=MPa >}} y
+$\sigma_1 = c + R =$ {{< num f00 recuperacion.mohr.sigma_1_MPa dec=0 unidad=MPa >}}
+(y $\sigma_2 = c - R =$ {{< num f00 recuperacion.mohr.sigma_2_MPa dec=0 unidad=MPa >}}).
+Comprobación con invariantes: $\sigma_1 + \sigma_2 = \sigma_x + \sigma_y$.
+:::
+:::
+
+### 5.5 · Álgebra matricial {#sec-rec-algebra}
+
+Producto de matrices, sistemas lineales, determinante, matrices simétricas y
+singulares, y por qué se resuelve el sistema en lugar de invertir la matriz.
+La guía de FIM recomienda expresamente repasar este contenido.
+
+- *JuliaDo* (libro abierto del profesor sobre Julia, en otra web), unidad
+  J3.3, solo el apartado
+  [J3.3.1 LU con pivoteo](https://me1catrr.github.io/juliado/j3-computacion/j3-3-algebra-numerica/index.html#j3-3-1)
+  (qué hace `A \ b`) y el recuadro de errores frecuentes de la misma unidad
+  (`inv(A) * b` frente a `A \ b`; `det` frente a `cond`). El resto de la
+  unidad está en «Para profundizar».
+
+::: {#fig-f00-sistemas}
+```{=html}
+<svg class="fim-fig" id="f00-sistemas" viewBox="0 0 400 245">
+  <title>Interpretación geométrica de un sistema lineal 2 × 2</title>
+  <desc>Dos paneles con ejes u1 (horizontal) y u2 (vertical). Cada recta representa una ecuación del sistema. Izquierda: las rectas 1 y 2 se cortan en un punto, la solución única; el determinante no es nulo. Derecha: las rectas son paralelas; el determinante es nulo y el sistema no tiene solución o tiene infinitas, según el segundo miembro.</desc>
+  <path class="fim-fig-eje" d="M20,170 V14" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-eje" d="M20,170 H186" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-trazo" d="M30,150 L180,40"/>
+  <path class="fim-fig-trazo" d="M30,60 L180,150"/>
+  <circle class="fim-fig-punto" cx="97.5" cy="100.5" r="5"/>
+  <text class="fim-fig-nota" x="184" y="44">1</text>
+  <text class="fim-fig-nota" x="184" y="156">2</text>
+  <text class="fim-fig-mat" x="28" y="24">u<tspan class="fim-fig-sub" dy="5">2</tspan><tspan dy="-5"></tspan></text>
+  <text class="fim-fig-mat" x="180" y="194" text-anchor="end">u<tspan class="fim-fig-sub" dy="5">1</tspan><tspan dy="-5"></tspan></text>
+  <text x="100" y="214" text-anchor="middle">det <tspan class="fim-fig-mat">K</tspan> ≠ 0</text>
+  <text class="fim-fig-nota" x="100" y="236" text-anchor="middle">solución única</text>
+  <path class="fim-fig-eje" d="M220,170 V14" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-eje" d="M220,170 H386" marker-end="url(#fim-m-eje)"/>
+  <path class="fim-fig-trazo" d="M230,150 L380,60"/>
+  <path class="fim-fig-trazo" d="M230,110 L380,20"/>
+  <text class="fim-fig-nota" x="384" y="66">1</text>
+  <text class="fim-fig-nota" x="384" y="26">2</text>
+  <text class="fim-fig-mat" x="228" y="24">u<tspan class="fim-fig-sub" dy="5">2</tspan><tspan dy="-5"></tspan></text>
+  <text class="fim-fig-mat" x="380" y="194" text-anchor="end">u<tspan class="fim-fig-sub" dy="5">1</tspan><tspan dy="-5"></tspan></text>
+  <text x="300" y="214" text-anchor="middle">det <tspan class="fim-fig-mat">K</tspan> = 0</text>
+  <text class="fim-fig-nota" x="300" y="236" text-anchor="middle">ninguna o infinitas</text>
+</svg>
+```
+
+Cada ecuación de un sistema $2 \times 2$ es una recta. Si $\det\mathbf K = 0$ las rectas son paralelas: en una estructura, eso es un mecanismo.
+:::
+
+::: {#f00-rec-error-sistema .ejercicio tipo="error" nivel="2" respuesta="3" duracion="3"}
+Una compañera resuelve en Julia el sistema de los dos muelles del
+diagnóstico. ¿En qué paso está el error?
+
+::: pasos
+1. `K = [k1+k2 -k2; -k2 k2]`
+   - Correcto: es la matriz de rigidez de los dos muelles en serie.
+2. `f = [0.0, F]`
+   - Correcto: la fuerza solo actúa en el nudo libre 2.
+3. `u = inv(f) * K`
+   - Aquí está el error: el orden y la operación están mal. Se resuelve
+     $\mathbf{K}\,\mathbf{u} = \mathbf{f}$ con `u = K \ f`, sin invertir nada.
+4. `@assert K * u ≈ f`
+   - Correcto: comprobar el residuo es una buena práctica de verificación.
+:::
+
+::: solucion
+El paso 3 debe ser `u = K \ f`. Invertir un vector no tiene sentido: Julia
+se detiene ya en ese paso con un `MethodError`. Si se escribiera
+`inv(K) * f`, el resultado sería correcto y el paso 4 no protestaría, pero
+el método no es el del curso: se resuelve el sistema por factorización, sin
+invertir la matriz.
+:::
+:::
+
 ## Para profundizar
 
 ::: {.profundizar titulo="Más Julia y más IA (voluntario)"}
-- Las unidades completas de las que el paso 3 solo enlaza apartados:
+- Las unidades completas de las que el paso 1 solo enlaza apartados:
   JuliaDo [J1.1](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html)
   (incluido Pluto) y [J3.3](https://me1catrr.github.io/juliado/j3-computacion/j3-3-algebra-numerica/index.html),
   y ClaudeDo [C2](https://me1catrr.github.io/claudedo/c2-terminal/index.html),
@@ -1783,7 +1950,8 @@ encontrado fuente pública.
 
 ## Referencias
 
-**Recursos enlazados** (existencia comprobada el 2026-11-28):
+**Recursos enlazados**, libros abiertos del profesor que se abren en otra
+web (comprobados el 2026-12-03):
 
 - JuliaDo, J1.1 [Instalación y entorno](https://me1catrr.github.io/juliado/j1-esencial/j1-1-entorno/index.html)
   y J3.3 [Álgebra lineal numérica](https://me1catrr.github.io/juliado/j3-computacion/j3-3-algebra-numerica/index.html).
@@ -1791,19 +1959,23 @@ encontrado fuente pública.
   [C3](https://me1catrr.github.io/claudedo/c3-git/index.html),
   [C4](https://me1catrr.github.io/claudedo/c4-claude-code/index.html) y
   [C5](https://me1catrr.github.io/claudedo/c5-programar/index.html).
-- resistencia, tema E01, [Estado de tensiones en el espacio](https://me1catrr.github.io/resistencia/temas/e01-tensiones-espacio/index.html).
+- *Resistencia*, tema E01, [Estado de tensiones en el espacio](https://me1catrr.github.io/resistencia/temas/e01-tensiones-espacio/index.html).
 
 **Bibliografía:**
 
-- Cervera, M. y Blanco, E. (2015). *Resistencia de Materiales*. Ediciones
-  CIMNE (registro BD-01). Título, autores, editorial y año según la
-  [página de M. Cervera](https://cervera.rmee.upc.edu/) (consultada el
-  2026-11-28); edición, ISBN y licencia no verificados.
+- Cervera, M. y Blanco, E. (2015). *Resistencia de Materiales*. Barcelona:
+  Ediciones CIMNE. Autores, título, editorial y fecha (febrero de 2015) según
+  la [página de M. Cervera](https://cervera.rmee.upc.edu/) (consultada el
+  2026-12-03). El curso solo lo cita y enlaza; no lo distribuye.
 - Price, H. *et al.* (2002). Advances in Parabolic Trough Solar Power
   Technology. *Journal of Solar Energy Engineering*, 124(2), 109–125,
   [doi:10.1115/1.1467922](https://doi.org/10.1115/1.1467922).
 
 **Software:** Julia ≥ 1.10 (bibliotecas estándar `LinearAlgebra` y `Test`).
+Quarto, formatos [Typst](https://quarto.org/docs/output-formats/typst.html)
+y [Reveal.js](https://quarto.org/docs/presentations/revealjs/)
+(documentación oficial de quarto.org, consultada el 2026-12-03; ejemplos del
+apartado 1.4 comprobados con Quarto 1.10.19).
 Código de este capítulo: `code/julia/f00/` (MIT); valores de referencia
 generados por `code/julia/referencia/generar_f00.jl` con `FIM.jl`
 (`data/referencia/f00.json`).

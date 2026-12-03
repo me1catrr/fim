@@ -44,12 +44,14 @@ book:
   # references/fim.bib).
   # `text` solo cambia el rótulo de la barra lateral y de los botones
   # anterior/siguiente: el título de cada página sigue siendo «F0x · …».
-  # Sesión 0 = F00, preparación autónoma sin clase presencial; Sesión N = F0N.
+  # Sesión 0 = F00: clase de arranque (2 h) y preparación autónoma; Sesión N =
+  # F0N (correspondencia oficial, 2026-12-03). La carga oficial sigue en
+  # 20 h presenciales y 30 h autónomas (temario.toml).
   # Solo se listan capítulos que existen (lo comprueba tests/test_portada.py).
   chapters:
     - index.qmd
     - href: chapters/f00-preparacion/index.qmd
-      text: "Sesión 0 · Preparación autónoma"
+      text: "Sesión 0 · Clase de arranque y preparación"
     - href: chapters/f01-elasticidad/index.qmd
       text: "Sesión 1 · Elasticidad y Mecánica del Medio Continuo"
     - href: chapters/f02-resistencia-energia/index.qmd

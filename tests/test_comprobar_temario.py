@@ -52,10 +52,10 @@ class ComprobarTemarioTests(unittest.TestCase):
     def test_falta_una_unidad_y_grupo_mal_asignado(self):
         d = copy.deepcopy(temario())
         del d["unidad"][3]
-        d["unidad"][1]["grupo"] = True
+        d["unidad"][1]["grupo"] = False
         errores = comprobar(d)
         self.assertTrue(any("deben ser" in e and "F03" in e for e in errores))
-        self.assertTrue(any("solo E05" in e for e in errores))
+        self.assertTrue(any("en grupo" in e and "F01" in e for e in errores))
 
     def test_f00_sin_sesion_presencial(self):
         d = copy.deepcopy(temario())

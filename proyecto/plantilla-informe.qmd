@@ -1,7 +1,7 @@
 ---
 title: "Informe técnico del colector cilindroparabólico (E00–E05)"
 subtitle: "Bloque III · Fundamentos de Ingeniería Estructural · FIM · Universidad de Córdoba"
-author: "Nombre y apellidos del estudiante"
+author: "Grupo N: nombre y apellidos de sus integrantes"
 date: today
 lang: es
 format:
@@ -36,7 +36,8 @@ Cómo usarla
   4. Todo número del informe debe salir de tu código Julia (o de un dato con
      fuente). No escribas a mano resultados que no hayas calculado.
 
-Evaluación: E00–E04 son individuales; E05 se hace y se presenta en grupo.
+Evaluación: E00–E05 se elaboran y se defienden en grupo. Los grupos los forma
+el alumnado y su tamaño lo fija el profesor.
 -->
 
 ::: {.callout-warning title="Aviso fijo del ejercicio vertebrador"}
@@ -48,8 +49,8 @@ certificado ni reproduce planos constructivos no disponibles.
 
 | Campo | Contenido |
 |:--|:--|
-| Estudiante | *(nombre y apellidos)* |
-| Grupo de E05 | *(se rellena en F05; E00–E04 son individuales)* |
+| Grupo | *(nombre o número del grupo)* |
+| Integrantes | *(nombre y apellidos de cada integrante)* |
 | Versión de Julia y de Quarto | *(por ejemplo, la salida de `versioninfo()` y `quarto --version`)* |
 | Repositorio o carpeta del trabajo | *(opcional)* |
 
@@ -214,7 +215,7 @@ peso propio.
 # E05 · Integración estructural del colector
 
 ::: {.callout-note title="Cuándo"}
-**F05**. **En grupo.** Modelo integrador, análisis paramétrico y verificación.
+**F05**. Modelo integrador, análisis paramétrico y verificación.
 :::
 
 - **Discretización y modelo de elementos finitos:** *(justifica la malla.)*

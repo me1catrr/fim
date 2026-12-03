@@ -1,7 +1,7 @@
 """Plantilla del informe progresivo E00–E05 (proyecto/plantilla-informe.qmd).
 
 Comprueba su estructura, que respeta las decisiones del profesor (E00 simbólico
-con tareas en F02, E00–E04 individuales y E05 en grupo, sin resultados), que no
+con tareas en F02, E00–E05 en grupo, sin resultados), que no
 se publica en el libro y que renderiza por sí sola, fuera del proyecto.
 """
 
@@ -28,8 +28,9 @@ class PlantillaInformeTests(unittest.TestCase):
 
     def test_decisiones_del_profesor(self):
         self.assertIn("Secuencia de modelos docentes idealizados", self.texto)   # aviso fijo
-        self.assertRegex(self.texto, r"E00–E04 son individuales")
-        self.assertRegex(self.texto, r"\*\*En grupo\.\*\*")
+        self.assertRegex(self.texto, r"E00–E05 se elaboran y se defienden en grupo")  # 2026-12-03
+        self.assertNotRegex(self.texto, r"(?i)individual")
+        self.assertIn("| Integrantes |", self.texto)
         self.assertRegex(self.texto, r"se resuelven en F02")                    # E00 simbólico
         for adr in ("ADR-007", "ADR-010", "ADR-012"):
             self.assertIn(adr, self.texto)
