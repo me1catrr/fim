@@ -49,7 +49,9 @@ Cada fichero tiene un único escritor.
 
 **Excepción controlada:** cada línea de capítulo puede añadir **una sola
 línea** con su capítulo en `book.chapters` (`_quarto.yml`). La coordinadora
-resuelve ese conflicto al integrar.
+resuelve ese conflicto al integrar. *Desde el 2026-12-03 (navegación plana,
+`AGENTS.md`), esa entrada ocupa dos líneas: `- href: chapters/f0N-…/index.qmd`
+y `text: "Sesión N · tema"`, sin parte.*
 
 **Excepción controlada de regeneración** (decisión de la coordinadora del
 2026-11-28, a raíz de la revisión de N0):
