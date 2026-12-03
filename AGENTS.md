@@ -225,6 +225,23 @@ independientes → depuración y detección de errores (transformación, orden d
 GDL, contorno, unidades, signos) → interpretación → registro del uso de IA.
 Siempre debe existir una vía equivalente sin servicios de IA de pago.
 
+**Reparto entre la IA y el estudiante** (criterio del profesor, 2026-11-29):
+
+- **La IA puede proponer** código, tests, depuración y explicaciones.
+- **Al estudiante le corresponden:**
+  - la especificación física y matemática;
+  - la predicción;
+  - el prompt;
+  - fijar referencias independientes (formas cerradas, casos físicos)
+    junto con la predicción, antes de ver lo que propone la IA;
+  - validar con ellas todo lo que propone la IA, incluida la detección del
+    error;
+  - la interpretación;
+  - el registro del uso de IA: qué propuso la IA, qué escribió el
+    estudiante y con qué referencias lo validó.
+- Las figuras y los textos de los laboratorios distinguen las dos partes sin
+  depender del color. Ejemplo: la figura del laboratorio con IA de F01.
+
 ## Interactividad, tecnologías y accesibilidad
 
 - La tecnología debe **ahorrar tiempo docente o mejorar la comprensión**. El
