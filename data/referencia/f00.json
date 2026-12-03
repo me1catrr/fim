@@ -9,7 +9,7 @@
     "condicion": 6.0,
     "huellas": {
       "code/julia/referencia/generar_f00.jl": "sha256:af08254fbb559906b04bba091ae98aabf4f275ce39506604f2c97e83fcdc3bfe",
-      "code/julia/f00/primer_ejercicio.jl": "sha256:f6d22ed6b8d7a65125cab234d0a057539474e95615a578ca72bb75b2e8deca8f",
+      "code/julia/f00/primer_ejercicio.jl": "sha256:b3188883032bf076d08acbe4dcd38024c87ec6edffe25a4f6292d049626c6dee",
       "code/julia/f00/diagnostico.jl": "sha256:28313ca59551b60912b065d2a4f150bb5d53e591da3066ac83a04e32518248d7",
       "code/julia/FIM.jl/src/FIM.jl": "sha256:73b37b2e478a98e3f2a0717fc1f04bcd1d23f888dae0efe017780215d906aa80",
       "code/julia/FIM.jl/src/colector.jl": "sha256:0c7e9a274a6648e1667464144aa2750177b923ec227c8e9964a2240ebf3deab5",
