@@ -63,8 +63,9 @@ local function pagina(id)
   return nil
 end
 
--- ¿Está la página en book.chapters (también dentro de una parte)? Quarto pasa
--- la configuración efectiva del libro, perfiles incluidos, en meta.book.
+-- ¿Está la página en book.chapters (como ruta, como entrada `href:`/`text:` o
+-- dentro de una parte)? Quarto pasa la configuración efectiva del libro,
+-- perfiles incluidos, en meta.book.
 local function en_el_libro(meta, ruta)
   local libro = meta.book and meta.book.chapters
   if libro == nil then return false end
@@ -74,6 +75,7 @@ local function en_el_libro(meta, ruta)
     local tipo = pandoc.utils.type(x)
     if tipo == "List" or tipo == "table" then
       if x.chapters ~= nil then recorrer(x.chapters) end
+      if x.href ~= nil then recorrer(x.href) end
       for _, y in ipairs(x) do recorrer(y) end
     elseif tipo == "Inlines" or tipo == "string" then
       if pandoc.utils.stringify(x) == ruta then encontrado = true end

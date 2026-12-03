@@ -1,0 +1,71 @@
+---
+title: "Bibliografía"
+lang: es
+bibliography: references/fim.bib
+nocite: |
+  @*
+---
+
+Esta página reúne las obras que cita el libro y los manuales recomendados para
+estudiar el bloque. **Solo se incluyen obras cuyos datos se han comprobado** en
+el registro DOI, la página del autor o del editor, un facsímil o un catálogo de
+biblioteca. Las que siguen en verificación se añadirán cuando se confirmen.
+
+Las obras se citan y se enlazan; el libro no reproduce su contenido. Cada
+manual usa su propio convenio de signos. En este libro rige uno único:
+axil positivo a tracción, momento flector positivo si tracciona la fibra
+inferior y cortante positivo hacia abajo en la cara izquierda de la rebanada,
+de modo que $\mathrm dM/\mathrm dx = -V$. Al consultar un manual, comprueba su
+convenio antes de comparar signos.
+
+## Manuales de apoyo
+
+::: {.table-responsive}
+| Obra | Para qué sirve | Capítulos |
+|:--|:--|:--|
+| @cervera2015resistencia | Repaso de Resistencia de Materiales: punto de partida del bloque | [F00](chapters/f00-preparacion/index.qmd), [F01](chapters/f01-elasticidad/index.qmd) |
+| @cervera2002libro1 | Edición anterior de la misma materia, en Edicions UPC | [F00](chapters/f00-preparacion/index.qmd), [F01](chapters/f01-elasticidad/index.qmd) |
+| @timoshenko1970elasticity | Elasticidad: deformación, compatibilidad, ley de Hooke generalizada y estados planos | [F01](chapters/f01-elasticidad/index.qmd) |
+| @cervera2014mecanica | Equilibrio y compatibilidad, trabajo virtual, energía de deformación y métodos de flexibilidad y de rigidez | [F02](chapters/f02-resistencia-energia/index.qmd), [F03](chapters/f03-flexibilidad/index.qmd), [F04](chapters/f04-rigidez/index.qmd) |
+| @cervera2003libro2 | Edición anterior, en Edicions UPC, de los métodos de análisis de estructuras | [F02](chapters/f02-resistencia-energia/index.qmd), [F03](chapters/f03-flexibilidad/index.qmd) |
+| @blanco2015matricial | Método de rigidez, matrices de rigidez y de equilibrio y tipologías de estructuras de barras | [F04](chapters/f04-rigidez/index.qmd) |
+| @aguiar2014matricial | Análisis matricial con programas propios en MATLAB, que aquí se leen como documentación | [F04](chapters/f04-rigidez/index.qmd) |
+| @cervera2020avanzada | Líneas de influencia, arcos y cables, pandeo y análisis de segundo orden | Para profundizar |
+
+: Manuales recomendados y su relación con los capítulos del libro. {.striped}
+:::
+
+## Fuentes históricas
+
+Las fichas de historia de cada capítulo se apoyan en fuentes primarias, en
+facsímil cuando existe, o en estudios históricos publicados.
+
+- **Elasticidad** ([F01](chapters/f01-elasticidad/index.qmd)):
+  @hooke1678potentia, @royalsociety-history, @navier1827memoire
+  y @lame1831memoire.
+- **Vigas y métodos energéticos** ([F02](chapters/f02-resistencia-energia/index.qmd)):
+  @galilei1638discorsi, @bernoulli1694curvatura, @euler1744methodus,
+  @navier1826resume, @castigliano1873tesi, @castigliano1879theorie
+  y @timoshenko1921shear.
+- **Hiperestaticidad y flexibilidad** ([F03](chapters/f03-flexibilidad/index.qmd)):
+  @clapeyron1857poutre, @menabrea1858nouveau, @capecchi2010menabrea,
+  @maxwell1864frames, @betti1872elasticita y @cross1932frames.
+- **Del cálculo matricial a los elementos finitos** ([F04](chapters/f04-rigidez/index.qmd)):
+  @argyris1955energy, @turner1956stiffness, @clough1960plane
+  y @ritz1909methode.
+
+## Datos y normas
+
+- Geometría de referencia del reflector del colector: @price2002advances.
+- Propiedades del acero estructural: @cte-dbsea.
+
+## Software
+
+- Lenguaje del curso: @bezanson2017julia.
+- Metodología de cálculo matricial que adapta la biblioteca docente del
+  curso, leída como documentación: @calfem-python y @calfem-matlab.
+
+## Lista completa {#lista-completa}
+
+::: {#refs}
+:::
