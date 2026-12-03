@@ -23,6 +23,11 @@ project:
 
 lang: es
 
+# En un libro, Quarto rellena el ::: {#refs} de references.qmd con la
+# bibliografía del proyecto: declararla solo en la cabecera de la página la
+# deja vacía. La lista incluye todas las entradas (nocite: @* en la página).
+bibliography: references/fim.bib
+
 # Estado científico y editorial de los capítulos (lo asigna el profesor).
 metadata-files:
   - _versiones.yml
@@ -35,7 +40,8 @@ book:
   favicon: assets/figures/favicon.svg
   # Navegación plana, sin partes (decisión del profesor, 2026-12-03; sustituye
   # a las tres partes del 2026-11-28): «Presentación», «Sesión 0 · …»,
-  # «Sesión 1 · …», … y, al final, «Bibliografía» cuando tenga contenido.
+  # «Sesión 1 · …», … y, al final, «Bibliografía» (references.qmd, con
+  # references/fim.bib).
   # `text` solo cambia el rótulo de la barra lateral y de los botones
   # anterior/siguiente: el título de cada página sigue siendo «F0x · …».
   # Sesión 0 = F00, preparación autónoma sin clase presencial; Sesión N = F0N.
@@ -52,6 +58,8 @@ book:
       text: "Sesión 3 · Hiperestaticidad, flexibilidad y equilibrio"
     - href: chapters/f04-rigidez/index.qmd
       text: "Sesión 4 · Método directo de rigidez"
+    - href: references.qmd
+      text: "Bibliografía"
   search: true
   sidebar:
     title: "FIM · Bloque III"

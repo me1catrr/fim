@@ -125,6 +125,10 @@ class Navegacion(unittest.TestCase):
         lista = capitulos_del_libro()
         self.assertEqual(lista[0], ("index.qmd", None), "empieza por la presentación")
         self.assertFalse([p for r, p in lista if r is None], "sin `part:` (decisión del 2026-12-03)")
+        otras = [(r, t) for r, t in lista[1:] if not r.startswith("chapters/")]
+        self.assertEqual(otras, [("references.qmd", "Bibliografía")], "solo la bibliografía, además de las sesiones")
+        self.assertEqual(lista[-1], ("references.qmd", "Bibliografía"), "la bibliografía va al final")
+        self.assertTrue((RAIZ / "references.qmd").is_file())
 
     def test_rotulo_sesion_n_y_titulo_f0n(self):
         capitulos = [(r, t) for r, t in capitulos_del_libro() if r and r.startswith("chapters/")]
