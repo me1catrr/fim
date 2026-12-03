@@ -31,12 +31,8 @@ ETIQUETAS_SIN_TEXTO = {"script", "style", "pre", "code", "template", "noscript"}
 # quitando. Lista TEMPORAL: cada sesión retira su página al terminar, y la
 # comprobación avisa cuando una página de la lista ya está limpia.
 REFERENCIAS_PENDIENTES = {
-    "index.html",                               # la limpian los PR #57 y #59
-    "chapters/f00-preparacion/index.html",
     "chapters/f01-elasticidad/index.html",
     "chapters/f02-resistencia-energia/index.html",
-    "chapters/f03-flexibilidad/index.html",
-    "chapters/f04-rigidez/index.html",
 }
 # Las páginas del perfil «pruebas» son del equipo docente y no se publican:
 # pueden citar ADR para documentar qué comprueban.
