@@ -344,6 +344,25 @@ Directriz permanente, decisión del profesor del 2026-11-28.
   - Detalle en `planificacion/fuentes-historia-datos.md`, parte E.
 - `planificacion/` no se publica en Pages, pero **es visible en el repositorio
   público**: no incluir material de terceros ni citas extensas de guías.
+- **Sin referencias internas en el texto del alumnado** (directriz del
+  profesor del 2026-12-03, válida en todo el libro). El alumnado no conoce la
+  planificación y no puede abrirla.
+  - **Qué no se cita** en lo que ve el alumnado: «§n», «ADR-0xx», la
+    especificación, el Plan Maestro ni otros documentos de `planificacion/`.
+  - **Dónde aplica:** prosa, pies de figura, `<title>`, `<desc>`,
+    alternativas textuales, preguntas, retroalimentación y soluciones.
+  - **Qué se escribe en su lugar:** lo que significa la referencia, en
+    lenguaje del alumno. Por ejemplo, «ejes según ADR-012» pasa a «y hacia
+    arriba, z hacia la izquierda, x hacia el lector».
+  - Los convenios (ADR-010, ADR-012…) siguen vigentes. Solo deja de citarse
+    su nombre en el texto visible.
+  - Los comentarios que no se renderizan, `planificacion/`, el código y los
+    tests sí pueden citarlos.
+  - `scripts/check_site.py` falla si una página publicada muestra «ADR-0xx»
+    o «§n». Mientras dure la limpieza, las páginas pendientes figuran en su
+    lista temporal `REFERENCIAS_PENDIENTES`. Cada sesión retira la suya al
+    terminar; la comprobación avisa cuando una página de la lista ya está
+    limpia.
 
 ## Gobernanza
 
@@ -393,7 +412,9 @@ python3 scripts/derivar_fotos.py && FIM_FOTOS_LOCALES=1 quarto render
 - **`check_site.py`:** HTML, recursos locales, destinos y fragmentos de
   enlaces; que no haya `privado/` ni `planificacion/` en el sitio; que no
   haya JPEG con metadatos, originales FOT-xx ni derivados en un render no
-  local. No comprueba webs externas.
+  local; que el texto visible (incluidos alternativas, `aria-label` y
+  `<title>`/`<desc>` de los SVG) no muestre «ADR-0xx» ni «§n». No comprueba
+  webs externas.
 - **`revisar_componentes.mjs`:** ejecuta JavaScript en Chrome real y prueba
   teclado, accesibilidad, consola y recursos externos.
 - **CI:** `.github/workflows/pruebas.yml` repite todo en cada push, sin
