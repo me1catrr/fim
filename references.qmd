@@ -41,18 +41,18 @@ Las fichas de historia de cada capítulo se apoyan en fuentes primarias, en
 facsímil cuando existe, o en estudios históricos publicados.
 
 - **Elasticidad** ([F01](chapters/f01-elasticidad/index.qmd)):
-  @hooke1678potentia, @royalsociety-history, @navier1827memoire y
-  @lame1831memoire.
+  @hooke1678potentia, @royalsociety-history, @navier1827memoire
+  y @lame1831memoire.
 - **Vigas y métodos energéticos** ([F02](chapters/f02-resistencia-energia/index.qmd)):
   @galilei1638discorsi, @bernoulli1694curvatura, @euler1744methodus,
-  @navier1826resume, @castigliano1873tesi, @castigliano1879theorie y
-  @timoshenko1921shear.
+  @navier1826resume, @castigliano1873tesi, @castigliano1879theorie
+  y @timoshenko1921shear.
 - **Hiperestaticidad y flexibilidad** ([F03](chapters/f03-flexibilidad/index.qmd)):
   @clapeyron1857poutre, @menabrea1858nouveau, @capecchi2010menabrea,
   @maxwell1864frames, @betti1872elasticita y @cross1932frames.
 - **Del cálculo matricial a los elementos finitos** ([F04](chapters/f04-rigidez/index.qmd)):
-  @argyris1955energy, @turner1956stiffness, @clough1960plane y
-  @ritz1909methode.
+  @argyris1955energy, @turner1956stiffness, @clough1960plane
+  y @ritz1909methode.
 
 ## Datos y normas
 
