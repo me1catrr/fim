@@ -114,6 +114,49 @@ class CheckSiteTests(unittest.TestCase):
         self.write("capitulo/planificacion.html", html())
         self.assertEqual(check_site(self.root), [])
 
+    # Referencias internas visibles (directriz del 2026-12-03).
+    def test_referencia_interna_en_texto_visible(self):
+        self.write("index.html", html("<p>Signos según ADR-010 y el Plan Maestro §3.</p>"))
+        errors = check_site(self.root, pendientes=set())
+        self.assertEqual(len(errors), 1)
+        self.assertIn("2 referencia(s) interna(s)", errors[0])
+
+    def test_referencia_interna_en_alternativas_y_svg(self):
+        self.write("index.html", html(
+            '<img src="data:image/png;base64,AA" alt="Ejes (ADR-012)">'
+            '<span aria-label="ver § 4.1">i</span>'
+            '<svg><title>Signos ADR-010</title><desc>Figura</desc></svg>'
+        ))
+        self.assertIn("3 referencia(s)", check_site(self.root, pendientes=set())[0])
+
+    def test_codigo_y_comentarios_pueden_citar_adr(self):
+        self.write("index.html", html(
+            "<!-- Ejes: ADR-012 -->"
+            "<pre><code># Axiles positivos a tracción (ADR-010)</code></pre>"
+            "<p>Usa <code>rigidez_barra2d</code> (<code>ver §3</code>).</p>"
+            "<script>const nota = 'ADR-010';</script><style>/* §2 */</style>"
+        ))
+        self.assertEqual(check_site(self.root, pendientes=set()), [])
+
+    def test_paginas_de_pruebas_del_equipo_pueden_citar_adr(self):
+        self.write("index.html", html())
+        self.write("pruebas/componentes.html", html("<p>Tracción positiva (ADR-010).</p>"))
+        self.assertEqual(check_site(self.root, pendientes=set()), [])
+
+    def test_texto_parecido_no_es_referencia(self):
+        self.write("index.html", html("<p>Apartado 3; ADR sin número; ADR-1; §§ sueltos.</p>"))
+        self.assertEqual(check_site(self.root, pendientes=set()), [])
+
+    def test_pagina_pendiente_se_tolera_y_avisa_al_quedar_limpia(self):
+        self.write("index.html", html())
+        self.write("capitulo/index.html", html("<p>Ejes (ADR-012).</p>"))
+        self.write("otro/index.html", html("<p>Limpio.</p>"))
+        avisos = []
+        pendientes = {"capitulo/index.html", "otro/index.html"}
+        self.assertEqual(check_site(self.root, avisos, pendientes), [])
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("otro/index.html", avisos[0])
+
     def test_text_fragment(self):
         self.write("index.html", html(
             '<a href="#:~:text=FIM">Texto</a>'

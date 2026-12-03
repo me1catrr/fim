@@ -349,6 +349,11 @@ Directriz permanente, decisión del profesor del 2026-11-28.
     su nombre en el texto visible.
   - Los comentarios que no se renderizan, `planificacion/`, el código y los
     tests sí pueden citarlos.
+  - `scripts/check_site.py` falla si una página publicada muestra «ADR-0xx»
+    o «§n». Mientras dure la limpieza, las páginas pendientes figuran en su
+    lista temporal `REFERENCIAS_PENDIENTES`. Cada sesión retira la suya al
+    terminar; la comprobación avisa cuando una página de la lista ya está
+    limpia.
 
 ## Gobernanza
 
@@ -398,7 +403,9 @@ python3 scripts/derivar_fotos.py && FIM_FOTOS_LOCALES=1 quarto render
 - **`check_site.py`:** HTML, recursos locales, destinos y fragmentos de
   enlaces; que no haya `privado/` ni `planificacion/` en el sitio; que no
   haya JPEG con metadatos, originales FOT-xx ni derivados en un render no
-  local. No comprueba webs externas.
+  local; que el texto visible (incluidos alternativas, `aria-label` y
+  `<title>`/`<desc>` de los SVG) no muestre «ADR-0xx» ni «§n». No comprueba
+  webs externas.
 - **`revisar_componentes.mjs`:** ejecuta JavaScript en Chrome real y prueba
   teclado, accesibilidad, consola y recursos externos.
 - **CI:** `.github/workflows/pruebas.yml` repite todo en cada push, sin

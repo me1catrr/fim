@@ -18,6 +18,30 @@ from jpeg_seguro import JPEGNoValido, metadatos  # noqa: E402
 
 RAIZ_REPO = Path(__file__).resolve().parents[1]
 
+# Referencias internas que el alumnado no puede abrir (directriz del profesor
+# del 2026-12-03, AGENTS.md): identificadores de ADR y secciones «§n» de los
+# documentos de planificación. Se buscan en el texto visible y en los atributos
+# que leen los lectores de pantalla; el código mostrado y los comentarios HTML
+# quedan fuera, porque la regla permite citarlas ahí.
+REFERENCIA_INTERNA = re.compile(r"\bADR-\d{3}\b|§\s*\d")
+ATRIBUTOS_VISIBLES = ("alt", "title", "aria-label", "aria-description", "placeholder")
+ETIQUETAS_SIN_TEXTO = {"script", "style", "pre", "code", "template", "noscript"}
+
+# Páginas que aún muestran referencias internas y cuya sesión las está
+# quitando. Lista TEMPORAL: cada sesión retira su página al terminar, y la
+# comprobación avisa cuando una página de la lista ya está limpia.
+REFERENCIAS_PENDIENTES = {
+    "index.html",                               # la limpian los PR #57 y #59
+    "chapters/f00-preparacion/index.html",
+    "chapters/f01-elasticidad/index.html",
+    "chapters/f02-resistencia-energia/index.html",
+    "chapters/f03-flexibilidad/index.html",
+    "chapters/f04-rigidez/index.html",
+}
+# Las páginas del perfil «pruebas» son del equipo docente y no se publican:
+# pueden citar ADR para documentar qué comprueban.
+CARPETAS_DEL_EQUIPO = ("pruebas",)
+
 
 def originales_fotos(catalogo=RAIZ_REPO / "data" / "fotos.yml"):
     """Nombres (en minúsculas) de los originales FOT-xx, que nunca pueden publicarse."""
@@ -64,6 +88,8 @@ class Page(HTMLParser):
         self.main = False
         self.in_title = False
         self.title = ""
+        self.oculto = 0          # profundidad dentro de script, style, pre, code…
+        self.visible = []        # texto que ve o escucha el alumnado
         self.feed(text)
         self.close()
 
@@ -90,6 +116,10 @@ class Page(HTMLParser):
             self.in_title = True
         if tag == "img" and "alt" not in attrs:
             self.errors.append("imagen sin atributo alt")
+        if tag in ETIQUETAS_SIN_TEXTO:
+            self.oculto += 1
+        elif not self.oculto:
+            self.visible.extend(attrs[a] for a in ATRIBUTOS_VISIBLES if attrs.get(a))
         for name in ("href", "src", "poster"):
             if attrs.get(name):
                 self.links.append(attrs[name])
@@ -97,14 +127,32 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag in ETIQUETAS_SIN_TEXTO and self.oculto:
+            self.oculto -= 1
 
     def handle_data(self, data):
         if self.in_title:
             self.title += data
+        if not self.oculto:
+            self.visible.append(data)
+
+    def referencias_internas(self):
+        """Referencias internas («ADR-0xx», «§n») en el texto visible, con contexto."""
+        texto = " ".join(" ".join(self.visible).split())
+        return [
+            texto[max(0, m.start() - 40):m.end() + 20]
+            for m in REFERENCIA_INTERNA.finditer(texto)
+        ]
 
 
-def check_site(root):
-    """Devuelve errores; comprueba ficheros y fragmentos, no URLs externas."""
+def check_site(root, avisos=None, pendientes=REFERENCIAS_PENDIENTES):
+    """Devuelve errores; comprueba ficheros y fragmentos, no URLs externas.
+
+    En `avisos` (lista opcional) se anotan las páginas de `pendientes` que ya no
+    muestran referencias internas y pueden salir de la lista.
+    """
+    if avisos is None:
+        avisos = []
     root = Path(root).resolve()
     if not (root / "index.html").is_file():
         return ["No existe index.html; ejecutar primero quarto render."]
@@ -130,6 +178,18 @@ def check_site(root):
             issues.append("falta elemento main")
         if not page.title.strip():
             issues.append("falta título")
+        relativa = path.relative_to(root)
+        referencias = (
+            [] if relativa.parts[0] in CARPETAS_DEL_EQUIPO else page.referencias_internas()
+        )
+        if referencias and relativa.as_posix() not in pendientes:
+            ejemplos = " · ".join(f"«…{r}…»" for r in referencias[:3])
+            issues.append(
+                f"{len(referencias)} referencia(s) interna(s) visible(s) para el "
+                f"alumnado (ADR-0xx o §n): {ejemplos}"
+            )
+        elif not referencias and relativa.as_posix() in pendientes:
+            avisos.append(f"{label}: ya no muestra referencias internas; quítala de REFERENCIAS_PENDIENTES")
         for link in page.links:
             parts = urlsplit(link)
             if parts.scheme or parts.netloc:
@@ -164,7 +224,10 @@ def main():
         default=Path(__file__).resolve().parents[1] / "_book",
     )
     args = parser.parse_args()
-    errors = check_site(args.site)
+    avisos = []
+    errors = check_site(args.site, avisos)
+    for aviso in avisos:
+        print(f"AVISO: {aviso}")
     if errors:
         for error in errors:
             print(f"ERROR: {error}")
