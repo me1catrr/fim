@@ -8,21 +8,53 @@
 // etiquetas accesibles, regiones vivas, consola sin errores y que los componentes
 // locales no piden recursos externos.
 //
+// Además recorre el LIBRO publicado (_book/, o FIM_LIBRO) y revisa cada página con
+// OJS, ejercicios, figuras con niveles o interactivos; la lista sale del propio
+// HTML, no hay que mantenerla. Comprobaciones genéricas por página: consola sin
+// errores, recursos externos solo de ADR-013, ninguna celda OJS en error,
+// ejercicios montados, selector de niveles, interactivos montados y destinos de
+// «desbloquea» inertes hasta predecir. Si no hay _book/, se omite con un aviso.
+//
 // Uso: node scripts/revisar_componentes.mjs [directorio del sitio]
 // Variable CHROME_PATH para indicar el navegador. Código original de FIM (MIT);
 // el patrón «servidor + DevTools» se inspira en resistencia/scripts/lib/navegador.mjs.
 import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve, extname } from "node:path";
+import { join, resolve, extname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readFileSync } from "node:fs";
 import { estadoDesdeValores, lecturas, principalesPlano, textoMicro } from "../assets/js/roseta-core.js";
 
 const RAIZ = fileURLToPath(new URL("..", import.meta.url));
 const SITIO = resolve(process.argv[2] ?? join(RAIZ, "_book-pruebas"));
+// Libro publicado: se recorren sus páginas con interactivos (si se ha renderizado).
+const LIBRO = resolve(process.env.FIM_LIBRO ?? join(RAIZ, "_book"));
+const ADMITIDOS = [
+  /^https:\/\/cdn\.jsdelivr\.net\/npm\/(@observablehq\/|d3@|htl@|marked@|mathjax@|@mathjax\/)/,  // OJS y MathJax (con sus fuentes matemáticas)
+  /^https:\/\/cdnjs\.cloudflare\.com\/polyfill\//,
+];
+// Marcas en el HTML de una página con algo que ejecutar en el navegador.
+const MARCAS_INTERACTIVAS = [/ojs-module-contents/, /class="ejercicio[\s"]/, /data-niveles=/, /data-fim-interactivo=/];
+
+/** Páginas HTML del libro con interactivos, ejercicios o figuras con niveles (ruta relativa). */
+export function paginasInteractivas(dir) {
+  const salida = [];
+  const recorrer = (d) => {
+    for (const nombre of readdirSync(d).sort()) {
+      const ruta = join(d, nombre);
+      if (statSync(ruta).isDirectory()) {
+        if (nombre !== "site_libs") recorrer(ruta);
+      } else if (nombre.endsWith(".html")) {
+        const html = readFileSync(ruta, "utf8");
+        if (MARCAS_INTERACTIVAS.some((m) => m.test(html))) salida.push(relative(dir, ruta).split("\\").join("/"));
+      }
+    }
+  };
+  if (existsSync(dir)) recorrer(dir);
+  return salida;
+}
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
   ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
   ".woff2": "font/woff2", ".woff": "font/woff" };
@@ -378,15 +410,15 @@ async function main() {
     comprobar("consola sin errores (componentes, portada y OJS)", errores.length === 0, errores.join(" | "));
 
     // ---- recursos externos: solo los admitidos por ADR-013 ----
-    const admitidos = [
-      /^https:\/\/cdn\.jsdelivr\.net\/npm\/(@observablehq\/|d3@|htl@|marked@|mathjax@|@mathjax\/)/,  // OJS y MathJax (con sus fuentes matemáticas)
-      /^https:\/\/cdnjs\.cloudflare\.com\/polyfill\//,
-    ];
+    const admitidos = ADMITIDOS;
     const externas = [...new Set(peticiones.map((p) => p.url))]
       .filter((u) => /^https?:/.test(u) && !u.startsWith(origen));
     const noAdmitidas = externas.filter((u) => !admitidos.some((r) => r.test(u)));
     comprobar("recursos externos solo del runtime de Quarto (ADR-013); ninguna fuente remota",
       noAdmitidas.length === 0, JSON.stringify(noAdmitidas));
+
+    // ---- páginas del libro publicado con interactivos (comprobaciones genéricas) ----
+    await revisarPaginasDelLibro({ cdp, s, ev, errores, peticiones });
   } finally {
     try { cdp.sock?.close(); } catch { /* nada */ }
     proc.kill("SIGKILL");
@@ -401,4 +433,72 @@ async function main() {
   return fallos ? 1 : 0;
 }
 
-main().then((c) => process.exit(c), (e) => { console.error(e); process.exit(1); });
+/**
+ * Recorre las páginas de _book/ que tienen OJS, ejercicios, figuras con niveles o
+ * interactivos (la lista sale del propio libro: no hay que mantenerla) y aplica
+ * comprobaciones genéricas, sin guion por capítulo:
+ *   consola sin errores · recursos externos solo de ADR-013 · ninguna celda OJS
+ *   en error · ejercicios montados · selector de niveles · interactivos montados
+ *   (data-fim-<nombre>-montada) · destinos de «desbloquea» inertes hasta predecir.
+ */
+async function revisarPaginasDelLibro({ cdp, s, ev, errores, peticiones }) {
+  const paginas = paginasInteractivas(LIBRO);
+  if (paginas.length === 0) {
+    console.log(`(Sin páginas interactivas en ${LIBRO}: ejecuta «quarto render» para revisarlas.)`);
+    return;
+  }
+  const srv = await servidor(LIBRO);
+  const origen = `http://127.0.0.1:${srv.address().port}`;
+  try {
+    for (const pagina of paginas) {
+      const e0 = errores.length;
+      const p0 = peticiones.length;
+      await cdp.enviar("Page.navigate", { url: `${origen}/${pagina}` }, s);
+      await dormir(600);
+      await ev("try { localStorage.clear(); } catch {} location.reload(); true");
+      // Espera a que OJS termine: sin celdas en ejecución durante 3 sondeos seguidos (máx. ~10 s).
+      let estables = 0;
+      for (let i = 0; i < 40 && estables < 3; i++) {
+        await dormir(250);
+        const ocupado = await ev(`document.readyState !== "complete" ||
+          document.querySelectorAll('.observablehq--running, .observablehq--pending').length > 0`);
+        estables = ocupado ? 0 : estables + 1;
+      }
+      const r = await ev(`(() => {
+        const ejercicios = [...document.querySelectorAll('.ejercicio')];
+        const niveles = [...document.querySelectorAll('svg.fim-fig[data-niveles]')];
+        const interactivos = [...document.querySelectorAll('[data-fim-interactivo]')];
+        const bloqueos = [...document.querySelectorAll('.ejercicio[data-desbloquea]')]
+          .map((e) => document.getElementById(e.getAttribute('data-desbloquea')));
+        return {
+          ojsError: document.querySelectorAll('.observablehq--error').length,
+          ejercicios: ejercicios.length,
+          sinMontar: ejercicios.filter((e) => !e.classList.contains('ej-js')).map((e) => e.id),
+          niveles: niveles.length,
+          sinVista: niveles.filter((f) => !f.getAttribute('data-vista')).map((f) => f.id),
+          interactivos: interactivos.length,
+          sinInteractivo: interactivos.filter((f) => f.getAttribute('data-fim-' + f.getAttribute('data-fim-interactivo') + '-montada') !== '1')
+            .map((f) => f.id || f.getAttribute('data-fim-interactivo')),
+          bloqueos: bloqueos.length,
+          sinBloquear: bloqueos.filter((b) => !b || !b.inert).length,
+        };
+      })()`);
+      const nuevosErrores = errores.slice(e0);
+      const externas = [...new Set(peticiones.slice(p0).map((p) => p.url))]
+        .filter((u) => /^https?:/.test(u) && !u.startsWith(origen) && !ADMITIDOS.some((a) => a.test(u)));
+      const ok = nuevosErrores.length === 0 && externas.length === 0 && r.ojsError === 0 && r.sinMontar.length === 0
+        && r.sinVista.length === 0 && r.sinInteractivo.length === 0 && r.sinBloquear === 0;
+      const resumen = [`${r.ejercicios} ejercicios`, `${r.niveles} figuras con niveles`, `${r.interactivos} interactivos`,
+        `${r.bloqueos} predicciones con bloqueo`].join(", ");
+      comprobar(`libro · ${pagina}: ${resumen}`, ok,
+        JSON.stringify({ errores: nuevosErrores, externas, ojsError: r.ojsError, sinMontar: r.sinMontar,
+          sinVista: r.sinVista, sinInteractivo: r.sinInteractivo, sinBloquear: r.sinBloquear }));
+    }
+  } finally {
+    srv.close();
+  }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().then((c) => process.exit(c), (e) => { console.error(e); process.exit(1); });
+}
