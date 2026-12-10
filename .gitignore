@@ -46,6 +46,8 @@ node_modules/
 # Derivados web de las fotografías propias (FOT-xx): se publican en Pages,
 # pero nunca se versionan (planificacion/fuentes-historia-datos.md, parte E).
 /assets/fotos-privadas/
+# Bandeja de ideas: enlace simbólico a iCloud Drive/Claude/fim/BANDEJA.md.
+/_bandeja.md
 
 **/*.quarto_ipynb
 
