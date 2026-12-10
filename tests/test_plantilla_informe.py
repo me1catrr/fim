@@ -32,8 +32,12 @@ class PlantillaInformeTests(unittest.TestCase):
         self.assertNotRegex(self.texto, r"(?i)individual")
         self.assertIn("| Integrantes |", self.texto)
         self.assertRegex(self.texto, r"se resuelven en F02")                    # E00 simbólico
-        for adr in ("ADR-007", "ADR-010", "ADR-012"):
-            self.assertIn(adr, self.texto)
+        # El alumnado lee la plantilla: sin referencias internas (2026-12-03),
+        # pero con el contenido de los convenios (clases de dato, signos y ejes).
+        self.assertNotRegex(self.texto, r"\bADR-\d{3}\b|§\s*\d")
+        for convenio in ("| HIP | Hipótesis docente |", "M positivo si tracciona la fibra",
+                         "$X_{2D} = -z$, $Y_{2D} = y$", "ȳ = x̄ girado +90°"):
+            self.assertIn(convenio, self.texto)
 
     def test_sin_resultados_ni_codigo_ejecutado(self):
         self.assertRegex(self.texto, r"(?m)^  eval: false$")
