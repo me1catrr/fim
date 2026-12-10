@@ -201,7 +201,7 @@ preguntas:
       - texto: "Que en los dos brazos se tracciona la misma fibra física (la superior); el signo cambia porque $\\bar y$ apunta hacia abajo en el brazo izquierdo"
         correcta: true
         feedback: >-
-          Correcto (ADR-012 §4): el signo de M depende del sentido de $\bar x$,
+          Correcto: el signo de M depende del sentido de $\bar x$,
           y los dos brazos se orientan alejándose del eje. Por eso los
           diagramas se dibujan del lado traccionado.
       - texto: "Que el brazo izquierdo flecta hacia arriba"
@@ -216,4 +216,4 @@ preguntas:
           absoluto, no el mismo signo en dos sistemas locales distintos.
     solucion: >-
       Misma fibra traccionada, signo opuesto por los ejes locales. Repasa el
-      interactivo 4.1 y el convenio de ADR-012.
+      interactivo 4.1 y el convenio de signos del curso.

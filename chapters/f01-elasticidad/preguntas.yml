@@ -32,7 +32,7 @@ preguntas:
       - caso: signo
         texto: "Una barra **traccionada** se alarga: $\\varepsilon_x > 0$ con el convenio de tracción positiva."
       - caso: otro
-        texto: "Comprueba que usas $E$ del acero de la especificación y no $\\nu$ ni $G$."
+        texto: "Comprueba que usas $E$ del acero del colector y no $\\nu$ ni $G$."
     solucion: >-
       $\varepsilon_x = \sigma_x/E$, con $\sigma_x$ y $E$ en Pa; el resultado,
       multiplicado por $10^{6}$, da las microdeformaciones. El valor numérico
@@ -170,7 +170,7 @@ preguntas:
     duracion: 2
     enunciado: >-
       Para el empotramiento del brazo del colector en la estructura de
-      torsión (especificación §7), ¿qué tipo de condición de contorno es?
+      torsión, ¿qué tipo de condición de contorno es?
     opciones:
       - texto: "Esencial (de desplazamientos): $\\mathbf u = \\mathbf 0$ en la unión"
         correcta: true

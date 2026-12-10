@@ -32,5 +32,5 @@
 </svg>
 ```
 
-Tensión frente a esfuerzo. Con M positivo (ADR-010) se tracciona la fibra inferior: $\sigma = -M\bar y/I$ es lineal en el canto y nula en la fibra neutra. El esfuerzo $M$ es la resultante de todas esas tensiones; el modelo de viga trabaja con él y no con cada $\sigma$.
+Tensión frente a esfuerzo. Con M positivo se tracciona la fibra inferior: $\sigma = -M\bar y/I$ es lineal en el canto y nula en la fibra neutra. El esfuerzo $M$ es la resultante de todas esas tensiones; el modelo de viga trabaja con él y no con cada $\sigma$.
 :::

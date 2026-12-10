@@ -30,10 +30,7 @@ ETIQUETAS_SIN_TEXTO = {"script", "style", "pre", "code", "template", "noscript"}
 # Páginas que aún muestran referencias internas y cuya sesión las está
 # quitando. Lista TEMPORAL: cada sesión retira su página al terminar, y la
 # comprobación avisa cuando una página de la lista ya está limpia.
-REFERENCIAS_PENDIENTES = {
-    "chapters/f01-elasticidad/index.html",
-    "chapters/f02-resistencia-energia/index.html",
-}
+REFERENCIAS_PENDIENTES: set[str] = set()
 # Las páginas del perfil «pruebas» son del equipo docente y no se publican:
 # pueden citar ADR para documentar qué comprueban.
 CARPETAS_DEL_EQUIPO = ("pruebas",)

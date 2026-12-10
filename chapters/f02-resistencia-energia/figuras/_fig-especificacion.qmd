@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f02-especificacion" viewBox="0 0 400 416">
   <title>Especificación de la función del brazo</title>
-  <desc>Cuatro cajas encadenadas de arriba abajo. Entradas en unidades SI: longitudes y posiciones de las cargas en metros, módulo E en pascales, inercia en metros a la cuarta, peso propio en newtons por metro, pesos de espejo en newtons y ángulo β en radianes. Función brazo de β, con la gravedad (0, −g), el eje x̄ alejándose del eje de seguimiento y los convenios de ADR-010 y ADR-012. Salidas: flecha en metros hacia −ȳ, giro horario en radianes y M, V y N en el empotramiento. Verificación independiente, con borde discontinuo: la elástica, la fuerza unidad y la rigidez deben coincidir; con q = 0 se recupera B-22, y con β = 90° no hay flexión.</desc>
+  <desc>Cuatro cajas encadenadas de arriba abajo. Entradas en unidades SI: longitudes y posiciones de las cargas en metros, módulo E en pascales, inercia en metros a la cuarta, peso propio en newtons por metro, pesos de espejo en newtons y ángulo β en radianes. Función brazo de β, con la gravedad (0, −g), el eje x̄ alejándose del eje de seguimiento y los convenios de signos y de ejes del curso. Salidas: flecha en metros hacia −ȳ, giro horario en radianes y M, V y N en el empotramiento. Verificación independiente, con borde discontinuo: la elástica, la fuerza unidad y la rigidez deben coincidir; con q = 0 se recupera B-22, y con β = 90° no hay flexión.</desc>
   <rect class="fim-fig-cuerpo" x="10" y="8" width="380" height="76" rx="8"/>
   <text x="22" y="32" font-weight="700">Entradas (SI)</text>
   <text x="22" y="56" font-size="18">L, a_k [m] · E [Pa] · I [m⁴]</text>
@@ -11,7 +11,7 @@
   <rect class="fim-fig-cuerpo" x="10" y="116" width="380" height="76" rx="8"/>
   <text x="22" y="140" font-weight="700">brazo(β)</text>
   <text x="22" y="164" font-size="18">gravedad (0, −g); x̄ alejándose del eje</text>
-  <text x="22" y="186" font-size="18">signos ADR-010 · ejes ADR-012</text>
+  <text x="22" y="186" font-size="18">signos y ejes del curso</text>
   <path class="fim-fig-trazo" d="M200,194 L200,220" marker-end="url(#fim-m-trazo)"/>
   <rect class="fim-fig-cuerpo" x="10" y="224" width="380" height="76" rx="8"/>
   <text x="22" y="248" font-weight="700">Salidas</text>

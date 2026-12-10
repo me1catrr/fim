@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f01-equilibrio" viewBox="0 0 400 296">
   <title>Equilibrio según x de un elemento diferencial</title>
-  <desc>Elemento rectangular de lados dx y dy, en el plano x–y (x a la derecha, y hacia arriba, z hacia el lector). Solo se dibujan las componentes que actúan según x. Cara de normal −x: σx hacia la izquierda. Cara de normal +x: σx + (∂σx/∂x) dx hacia la derecha. Cara de normal −y: τyx hacia la izquierda. Cara de normal +y: τyx + (∂τyx/∂y) dy hacia la derecha. En el centro, la fuerza por unidad de volumen bx. Todas dibujadas en su sentido positivo (ADR-010).</desc>
+  <desc>Elemento rectangular de lados dx y dy, en el plano x–y (x a la derecha, y hacia arriba, z hacia el lector). Solo se dibujan las componentes que actúan según x. Cara de normal −x: σx hacia la izquierda. Cara de normal +x: σx + (∂σx/∂x) dx hacia la derecha. Cara de normal −y: τyx hacia la izquierda. Cara de normal +y: τyx + (∂τyx/∂y) dy hacia la derecha. En el centro, la fuerza por unidad de volumen bx. Todas dibujadas en su sentido positivo.</desc>
   <rect class="fim-fig-cuerpo" x="100" y="90" width="120" height="120"/>
   <path class="fim-fig-esfuerzo" d="M98,150 H50" marker-end="url(#fim-m-esfuerzo)"/>
   <text class="fim-fig-esfuerzo fim-fig-mat" x="56" y="138">σ<tspan class="fim-fig-sub" dy="5">x</tspan></text>

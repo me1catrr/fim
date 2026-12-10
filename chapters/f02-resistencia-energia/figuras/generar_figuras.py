@@ -122,9 +122,9 @@ c.append(T(200, 298, "cara +x̄: V según +ȳ", anchor="middle"))
 c.append('<path class="fim-fig-cota" d="M130,316 H270" marker-start="url(#fim-m-cota)" marker-end="url(#fim-m-cota)"/>')
 c.append(T(200, 338, "dx̄", anchor="middle", cls="fim-fig-cota fim-fig-mat"))
 c.append('</g>')
-bloque("barra-viga", "0 0 400 345", "Esfuerzos positivos en una barra y en un elemento de viga (ADR-010)",
+bloque("barra-viga", "0 0 400 345", "Esfuerzos positivos en una barra y en un elemento de viga",
        "Arriba, una barra con el axil N positivo saliendo de ambas caras (tracción). Abajo, un elemento de viga de longitud dx̄ con los esfuerzos positivos del convenio del curso: en la cara derecha, de normal +x̄, N hacia la derecha, V hacia arriba (según +ȳ) y M antihorario; en la cara izquierda, de normal −x̄, N hacia la izquierda, V hacia abajo y M horario. Con M positivo la fibra inferior (ȳ negativo) está traccionada. Ejes locales: x̄ hacia la derecha e ȳ hacia arriba. Se cumple dM/dx̄ = −V.",
-       c, "Convenio de signos de los esfuerzos internos (ADR-010, aceptado el 2026-11-28; coincide con CALFEM): N positivo a tracción; M positivo si tracciona la fibra inferior ($\\bar y < 0$); V positivo según $+\\bar y$ en la cara de normal $+\\bar x$. Con él, $\\mathrm dM/\\mathrm d\\bar x = -V$.")
+       c, "Convenio de signos de los esfuerzos internos, el mismo de ERM-I y ERM-II y de CALFEM: N positivo a tracción; M positivo si tracciona la fibra inferior ($\\bar y < 0$); V positivo según $+\\bar y$ en la cara de normal $+\\bar x$. Con él, $\\mathrm dM/\\mathrm d\\bar x = -V$.")
 
 # --------------------------------------------------------------- elástica
 c = []
@@ -204,7 +204,7 @@ c.append(T(200, 394, "N = 0 en toda la pieza", anchor="middle", cls="fim-fig-ten
 c.append('</g>')
 bloque("diagramas-voladizo", "0 0 400 405", "Diagramas de cortante y flector del voladizo común",
        "Voladizo empotrado a la izquierda con carga uniforme q en toda su longitud y carga puntual P en el extremo, ambas hacia abajo. Debajo, el diagrama de cortante V, negativo en toda la pieza: vale −(P + qL) en el empotramiento y −P en el extremo, con variación lineal. Más abajo, el diagrama de flector M, negativo: parábola que vale −(PL + qL²/2) en el empotramiento y cero en el extremo; se dibuja hacia arriba, del lado de la fibra superior, que es la traccionada. El axil es nulo.",
-       c, "Esfuerzos del problema común (ADR-010). V y M son negativos: el empotramiento tracciona la fibra **superior**, y M se dibuja de ese lado. La forma de cada diagrama está a escala con los datos sintéticos del apartado 3.3; los valores, en la tabla de ese apartado.",
+       c, "Esfuerzos del problema común, con el convenio de signos del curso. V y M son negativos: el empotramiento tracciona la fibra **superior**, y M se dibuja de ese lado. La forma de cada diagrama está a escala con los datos sintéticos del apartado 3.3; los valores, en la tabla de ese apartado.",
        niveles="tecnica")
 
 # ----------------------------------------------------- fuerza unidad
@@ -391,7 +391,7 @@ c.append(T(200, 52, "del peso normal al brazo", anchor="middle", cls="fim-fig-te
 c.append('</g>')
 bloque("e02-brazo", "0 0 400 360", "Modelo E02: brazo aislado en voladizo inclinado",
        "Sección transversal del colector. A la izquierda, el eje de seguimiento O_g, perpendicular al dibujo y hacia el lector, en el tubo de torsión. De él sale hacia la derecha y hacia arriba el brazo, una barra de longitud L inclinada un ángulo β sobre la horizontal, empotrada en el tubo. Actúan el peso propio q, repartido a lo largo del brazo y vertical hacia abajo, y dos pesos de espejo verticales, P₁ en el centro y P₂ en el extremo. En discontinuo, la deformada exagerada, perpendicular al brazo, con la flecha δ en el extremo. Ejes locales x̄ a lo largo del brazo, alejándose del eje, e ȳ girado 90° antihorario. Abajo, los ejes computacionales 2D (X₂D a la derecha, Y₂D hacia arriba, φ antihorario) y los globales de la sección (y hacia arriba, z hacia la izquierda, x hacia el lector). Para el brazo derecho, β = α + θ.",
-       c, "Modelo E02 (especificación §7 y §10): empotramiento en el tubo de torsión (HIP), Euler–Bernoulli, peso propio y pesos de espejo verticales. Solo la componente de la gravedad **normal** al brazo, proporcional a $\\cos\\beta$, lo flecta; la componente axial, proporcional a $\\sin\\beta$, lo comprime si $\\beta > 0$ y lo tracciona si $\\beta < 0$. Los ejes siguen ADR-012: el brazo se orienta alejándose del eje de seguimiento.",
+       c, "Modelo E02 del ejercicio vertebrador: empotramiento en el tubo de torsión (HIP), Euler–Bernoulli, peso propio y pesos de espejo verticales. Solo la componente de la gravedad **normal** al brazo, proporcional a $\\cos\\beta$, lo flecta; la componente axial, proporcional a $\\sin\\beta$, lo comprime si $\\beta > 0$ y lo tracciona si $\\beta < 0$. Los ejes son los del curso: el brazo se orienta alejándose del eje de seguimiento.",
        niveles="tecnica")
 
 # ---------------------------------------------------------- E00 centros
@@ -537,7 +537,7 @@ c.append(T(200, 254, "…una sola resultante: el flector M", anchor="middle", cl
 c.append('</g>')
 bloque("tension-esfuerzo", "0 0 400 266", "De las tensiones al esfuerzo: flexión en una sección",
        "A la izquierda, un tramo de viga cortado por una sección, con el flector positivo M antihorario sobre la cara de normal +x̄ y la fibra neutra discontinua a media altura. A la derecha, la distribución de la tensión normal en esa cara: lineal, de compresión por encima de la fibra neutra y de tracción por debajo, con flechas proporcionales al valor de σ. Abajo, σ = −M ȳ/I y M = −∫σ ȳ dA: el flector es la resultante en momento de las tensiones.",
-       c, "Tensión frente a esfuerzo. Con M positivo (ADR-010) se tracciona la fibra inferior: $\\sigma = -M\\bar y/I$ es lineal en el canto y nula en la fibra neutra. El esfuerzo $M$ es la resultante de todas esas tensiones; el modelo de viga trabaja con él y no con cada $\\sigma$.",
+       c, "Tensión frente a esfuerzo. Con M positivo se tracciona la fibra inferior: $\\sigma = -M\\bar y/I$ es lineal en el canto y nula en la fibra neutra. El esfuerzo $M$ es la resultante de todas esas tensiones; el modelo de viga trabaja con él y no con cada $\\sigma$.",
        niveles="tecnica")
 
 # ------------------------------------------- 3.6 Castigliano con carga ficticia
@@ -586,13 +586,13 @@ def caja2(x, y, w, h, titulo, lineas, cls="fim-fig-cuerpo", extra=""):
     return o
 c += caja2(10, 8, 380, 76, "Entradas (SI)", ["L, a_k [m] · E [Pa] · I [m⁴]", "q [N/m] · P_k [N] · β [rad]"])
 c.append(flecha(200, 86, 200, 112))
-c += caja2(10, 116, 380, 76, "brazo(β)", ["gravedad (0, −g); x̄ alejándose del eje", "signos ADR-010 · ejes ADR-012"])
+c += caja2(10, 116, 380, 76, "brazo(β)", ["gravedad (0, −g); x̄ alejándose del eje", "signos y ejes del curso"])
 c.append(flecha(200, 194, 200, 220))
 c += caja2(10, 224, 380, 76, "Salidas", ["δ [m] hacia −ȳ · φ [rad] horario", "M, V [N·m, N] · N [N] en el empotramiento"])
 c.append(flecha(200, 302, 200, 328))
 c += caja2(10, 332, 380, 76, "Verificación independiente", ["elástica = fuerza unidad = rigidez", "q = 0 → B-22 · β = 90° → sin flexión"], extra=' stroke-dasharray="6 4"')
 bloque("especificacion", "0 0 400 416", "Especificación de la función del brazo",
-       "Cuatro cajas encadenadas de arriba abajo. Entradas en unidades SI: longitudes y posiciones de las cargas en metros, módulo E en pascales, inercia en metros a la cuarta, peso propio en newtons por metro, pesos de espejo en newtons y ángulo β en radianes. Función brazo de β, con la gravedad (0, −g), el eje x̄ alejándose del eje de seguimiento y los convenios de ADR-010 y ADR-012. Salidas: flecha en metros hacia −ȳ, giro horario en radianes y M, V y N en el empotramiento. Verificación independiente, con borde discontinuo: la elástica, la fuerza unidad y la rigidez deben coincidir; con q = 0 se recupera B-22, y con β = 90° no hay flexión.",
+       "Cuatro cajas encadenadas de arriba abajo. Entradas en unidades SI: longitudes y posiciones de las cargas en metros, módulo E en pascales, inercia en metros a la cuarta, peso propio en newtons por metro, pesos de espejo en newtons y ángulo β en radianes. Función brazo de β, con la gravedad (0, −g), el eje x̄ alejándose del eje de seguimiento y los convenios de signos y de ejes del curso. Salidas: flecha en metros hacia −ȳ, giro horario en radianes y M, V y N en el empotramiento. Verificación independiente, con borde discontinuo: la elástica, la fuerza unidad y la rigidez deben coincidir; con q = 0 se recupera B-22, y con β = 90° no hay flexión.",
        c, "Especificación antes del código: unidades, convenios y resultados esperados. La última caja no la escribe la función: son los **tests** que la contrastan con referencias independientes.")
 
 # ------------------------------------------------ 6.2 modelo de un elemento
@@ -621,7 +621,7 @@ c.append(T(392, 290, "f₆ = +qL²⁄12", anchor="end", cls="fim-fig-mat"))
 c.append('</g>')
 bloque("un-elemento", "0 0 400 326", "El voladizo común con un elemento de viga",
        "Un solo elemento de viga entre el nudo 1, empotrado a la izquierda, y el nudo 2, libre a la derecha. Cada nudo tiene tres grados de libertad (u_X, u_Y, φ): los 1, 2 y 3 del nudo 1 están prescritos; los 4, 5 y 6 del nudo 2 son libres. La carga uniforme q se sustituye por cargas nodales equivalentes: qL/2 hacia abajo y qL²/12 en cada extremo, horario en el nudo 1 y antihorario en el nudo 2; en el nudo 2 se suma la carga P. En el nudo 1 se dibujan también, la fuerza en discontinuo y el momento horario atenuado, porque las absorbe el empotramiento. Abajo, f₅ = −qL/2 − P y f₆ = +qL²/12, y los ejes 2D.",
-       c, "Modelo de `voladizo_matricial`: un elemento de Hermite, cargas nodales equivalentes de `cargas_nodales_equivalentes_viga2d` (en globales, con el giro antihorario positivo de ADR-012) y la carga $P$ en el nudo 2. Los momentos $\\pm qL^2/12$ son los que hacen exacta la flecha nodal.",
+       c, "Modelo de `voladizo_matricial`: un elemento de Hermite, cargas nodales equivalentes de `cargas_nodales_equivalentes_viga2d` (en globales, con el giro antihorario positivo) y la carga $P$ en el nudo 2. Los momentos $\\pm qL^2/12$ son los que hacen exacta la flecha nodal.",
        niveles="tecnica")
 
 # ------------------------------------------------ 6.3 verificación (gráfica)
@@ -691,10 +691,10 @@ for nom, mins, n3 in tareas:
     c.append(f'<rect class="fim-fig-cuerpo" x="10" y="{y+24}" width="{mins*6}" height="18" rx="4"{extra}/>')
     y += 52
 c.append(f'<rect class="fim-fig-cuerpo" x="10" y="{y+4}" width="40" height="18" rx="4" stroke-dasharray="6 4"/>')
-c.append(T(58, y + 19, "cifras finales con N3", extra=' font-size="18"'))
+c.append(T(58, y + 19, "cifras finales con datos reales", extra=' font-size="18"'))
 bloque("trabajo-posterior", "0 0 400 394", "Tareas del trabajo posterior",
-       "Siete barras horizontales, una por tarea, con longitud proporcional a sus minutos: E02.1 analítica, E02.2 Julia, E02.3 comparación de métodos, E02.4 dimensiones y θ, E02.5 informe, E00.3 secciones y masas y E00.4 centro de gravedad, par gravitatorio y peso propio. Las cuatro últimas, con borde discontinuo, necesitan los datos de N3 para sus cifras finales; hasta entonces se hacen en forma simbólica o con el brazo sintético.",
-       c, "Reparto del trabajo posterior (la tabla da los minutos). Con borde discontinuo, las tareas cuyas cifras finales esperan a N3: se pueden hacer ya en forma simbólica y con el brazo sintético, y se completan sin cambiar el código cuando lleguen los datos.")
+       "Siete barras horizontales, una por tarea, con longitud proporcional a sus minutos: E02.1 analítica, E02.2 Julia, E02.3 comparación de métodos, E02.4 dimensiones y θ, E02.5 informe, E00.3 secciones y masas y E00.4 centro de gravedad, par gravitatorio y peso propio. Las cuatro últimas, con borde discontinuo, necesitan los datos del colector para sus cifras finales; hasta entonces se hacen en forma simbólica o con el brazo sintético.",
+       c, "Reparto del trabajo posterior (la tabla da los minutos). Con borde discontinuo, las tareas cuyas cifras finales esperan a los datos del colector: se pueden hacer ya en forma simbólica y con el brazo sintético, y se completan sin cambiar el código cuando lleguen los datos.")
 
 # ------------------------------------------------ 09 contribución del cortante
 c = []

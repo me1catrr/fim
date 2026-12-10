@@ -32,5 +32,5 @@
 </svg>
 ```
 
-Elemento diferencial antes (discontinuo) y después de deformarse, sin la traslación de su vértice. Las distorsiones ingenieriles son positivas si el ángulo recto disminuye (ADR-010); el giro $\omega_{yx}$ es positivo en sentido antihorario, alrededor de $+z$.
+Elemento diferencial antes (discontinuo) y después de deformarse, sin la traslación de su vértice. Las distorsiones ingenieriles son positivas si el ángulo recto disminuye; el giro $\omega_{yx}$ es positivo en sentido antihorario, alrededor de $+z$.
 :::
