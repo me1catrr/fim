@@ -108,6 +108,10 @@ Nunca hay más de un capítulo esperando la revisión científica del profesor.
 
 ## 6. Tablero (actualizado el 2026-11-30)
 
+> Desde el 2026-12-10, el estado vigente y el relevo están en
+> [relevo-coordinacion.md](relevo-coordinacion.md). Esta sección y la 7 se
+> conservan como historia.
+
 | Línea | Rama | Estado | Siguiente acción |
 |:--|:--|:--|:--|
 | F04 | `feat/f04-rigidez` | En `main` (#35) y en Pages, `borrador-ia` | H13 (coordenadas de la deformada desde el JSON); decisión del profesor sobre los 45 min de docencia |
