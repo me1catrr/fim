@@ -305,6 +305,20 @@ Directriz permanente, decisión del profesor del 2026-11-28.
   - retroalimentación explicativa (pistas, diagnóstico, solución);
   - valores esperados desde el JSON de Julia (`fuente`);
   - ADR-010 y ADR-012 en signos.
+- **Opciones equilibradas en preguntas tipo test** (directriz del profesor
+  del 2026-12-03, válida en todo el libro): la opción correcta no se delata
+  por su forma. El alumnado aprende que «la correcta es la más larga».
+  - Todas las opciones tienen longitud, estructura gramatical y grado de
+    detalle parecidos. La correcta no es sistemáticamente la más larga, la
+    más matizada ni la única con unidades, condiciones o justificación.
+  - La explicación va en la retroalimentación y en `::: solucion`, no en el
+    enunciado de la opción.
+  - Los distractores son igual de concretos y verosímiles. Ninguno es
+    absurdo ni más corto por descuido.
+  - Se reparte la posición de la correcta entre las preguntas, y «todas
+    las anteriores» o «ninguna» se usan solo si están justificadas.
+  - La retroalimentación de cada opción explica el porqué con extensión
+    comparable, sea la opción correcta o un distractor.
 - **Interactivos:** predecir → experimentar → interpretar (`desbloquea`).
 - **Sin penalización:** intentos ilimitados, sin puntuaciones ni
   porcentajes. No se usa `intentos` en `chapters/`.
