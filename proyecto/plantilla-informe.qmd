@@ -69,16 +69,18 @@ debe respetarla.
 
 - **Unidades.** SI: N, m, Pa, rad. Si usas otras (kN, MPa, mm), decláralas en
   cada tabla y figura.
-- **Sistemas de referencia** (ADR-012 del libro):
+- **Sistemas de referencia** (los tres del curso; no los mezcles sin declarar
+  la transformación):
   - global físico: x según el eje de seguimiento, y hacia arriba, z hacia la
     izquierda en la sección; la estructura transversal está en el plano y–z;
   - computacional 2D: $X_{2D} = -z$, $Y_{2D} = y$, giro positivo alrededor de $+x$;
   - local de barra: x̄ del nudo i al j, ȳ = x̄ girado +90°.
-- **Convenio de signos** (ADR-010 del libro): tracción positiva; N positivo a
-  tracción; M positivo si tracciona la fibra inferior; V positivo según +ȳ en
-  la cara de normal +x̄; dM/dx = −V. Distingue siempre las acciones nodales
+- **Convenio de signos** (el de todo el curso, el mismo de ERM-I y ERM-II):
+  tracción positiva; N positivo a tracción; M positivo si tracciona la fibra
+  inferior; V positivo según +ȳ en la cara de normal +x̄; dM/dx = −V. Distingue siempre las acciones nodales
   (en ejes locales) de los esfuerzos internos N, V y M.
-- **Clases de dato** (ADR-007 del libro). Marca cada dato con una:
+- **Clases de dato** (las del libro, visibles sin depender del color). Marca
+  cada dato con una:
 
 | Código | Significado |
 |:--|:--|
@@ -205,7 +207,8 @@ peso propio.
   una figura.)*
 - **Ensamblaje y resolución:** *(qué compruebas antes de resolver: simetría,
   rango, mecanismos.)*
-- **Esfuerzos y reacciones:** *(con los signos de ADR-010.)*
+- **Esfuerzos y reacciones:** *(con el convenio de signos del curso: M positivo si
+  tracciona la fibra inferior.)*
 
 ```{julia}
 #| label: e04-rigidez
@@ -239,7 +242,7 @@ las hipótesis.
 | Equilibrio (fuerzas y momentos) | | | | | | |
 | Compatibilidad | | | | | | |
 | Condiciones de contorno (esenciales y naturales) | | | | | | |
-| Signos según ADR-010 y ejes según ADR-012 | | | | | | |
+| Signos y ejes según los convenios del curso | | | | | | |
 | Contraste analítico frente a computacional (con tolerancia) | | | | | | |
 | Casos límite | | | | | | |
 
