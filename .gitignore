@@ -43,6 +43,8 @@ node_modules/
 .env.*
 !.env.example
 /privado/
+# Documentos de la asignatura (ficha, presentación de terceros): no versionar.
+/documentacion-asignatura/
 # Derivados web de las fotografías propias (FOT-xx): se publican en Pages,
 # pero nunca se versionan (planificacion/fuentes-historia-datos.md, parte E).
 /assets/fotos-privadas/
