@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f01-e01-roseta" viewBox="0 0 400 400">
   <title>E01: roseta rectangular en el alma del brazo, cerca del empotramiento</title>
-  <desc>Abajo, la sección transversal del colector en el plano y–z, con los ejes globales (ADR-012): y hacia arriba, z hacia la izquierda y x, el eje de seguimiento, hacia el lector, con origen en el centro del tubo de torsión. Del tubo sale el brazo derecho en voladizo, inclinado hacia arriba. Sobre el brazo, los ejes locales: x̄ a lo largo del brazo, alejándose del eje de seguimiento, e ȳ = x̄ girado +90° (antihorario). Un círculo marca la roseta, cerca del empotramiento. Arriba, el detalle del alma en los ejes de la galga, con x̄ a la derecha, ȳ hacia arriba y x hacia el lector: tres galgas parten de un punto común; la galga a está a 0° (según x̄), la b a 45° medidos de x̄ hacia +ȳ y la c a 90° (según ȳ). Lecturas ficticias (SIN): εa = {{< num f01 e01.eps_a_me dec=0 >}} με, εb = {{< num f01 e01.eps_b_me dec=0 >}} με y εc = {{< num f01 e01.eps_c_me dec=0 >}} με.</desc>
+  <desc>Abajo, la sección transversal del colector en el plano y–z, con los ejes globales del colector: y hacia arriba, z hacia la izquierda y x, el eje de seguimiento, hacia el lector, con origen en el centro del tubo de torsión. Del tubo sale el brazo derecho en voladizo, inclinado hacia arriba. Sobre el brazo, los ejes locales: x̄ a lo largo del brazo, alejándose del eje de seguimiento, e ȳ = x̄ girado +90° (antihorario). Un círculo marca la roseta, cerca del empotramiento. Arriba, el detalle del alma en los ejes de la galga, con x̄ a la derecha, ȳ hacia arriba y x hacia el lector: tres galgas parten de un punto común; la galga a está a 0° (según x̄), la b a 45° medidos de x̄ hacia +ȳ y la c a 90° (según ȳ). Lecturas ficticias (SIN): εa = {{< num f01 e01.eps_a_me dec=0 >}} με, εb = {{< num f01 e01.eps_b_me dec=0 >}} με y εc = {{< num f01 e01.eps_c_me dec=0 >}} με.</desc>
   <!-- detalle del alma -->
   <rect class="fim-fig-guia" x="8" y="8" width="384" height="214" rx="6" fill="none"/>
   <rect class="fim-fig-cuerpo" x="22" y="38" width="190" height="170"/>
@@ -42,5 +42,5 @@
 </svg>
 ```
 
-E01: la roseta en el alma del brazo derecho. Abajo, la sección con los ejes globales (ADR-012) y los locales del brazo; arriba, el detalle con las tres galgas y sus lecturas, que son sintéticas.
+E01: la roseta en el alma del brazo derecho. Abajo, la sección con los ejes globales y los locales del brazo; arriba, el detalle con las tres galgas y sus lecturas, que son sintéticas.
 :::

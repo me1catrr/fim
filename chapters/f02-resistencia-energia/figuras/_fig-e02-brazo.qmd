@@ -40,5 +40,5 @@
 </svg>
 ```
 
-Modelo E02 (especificación §7 y §10): empotramiento en el tubo de torsión (HIP), Euler–Bernoulli, peso propio y pesos de espejo verticales. Solo la componente de la gravedad **normal** al brazo, proporcional a $\cos\beta$, lo flecta; la componente axial, proporcional a $\sin\beta$, lo comprime si $\beta > 0$ y lo tracciona si $\beta < 0$. Los ejes siguen ADR-012: el brazo se orienta alejándose del eje de seguimiento.
+Modelo E02 del ejercicio vertebrador: empotramiento en el tubo de torsión (HIP), Euler–Bernoulli, peso propio y pesos de espejo verticales. Solo la componente de la gravedad **normal** al brazo, proporcional a $\cos\beta$, lo flecta; la componente axial, proporcional a $\sin\beta$, lo comprime si $\beta > 0$ y lo tracciona si $\beta < 0$. Los ejes son los del curso: el brazo se orienta alejándose del eje de seguimiento.
 :::

@@ -27,5 +27,5 @@
 </svg>
 ```
 
-Esfuerzos del problema común (ADR-010). V y M son negativos: el empotramiento tracciona la fibra **superior**, y M se dibuja de ese lado. La forma de cada diagrama está a escala con los datos sintéticos del apartado 3.3; los valores, en la tabla de ese apartado.
+Esfuerzos del problema común, con el convenio de signos del curso. V y M son negativos: el empotramiento tracciona la fibra **superior**, y M se dibuja de ese lado. La forma de cada diagrama está a escala con los datos sintéticos del apartado 3.3; los valores, en la tabla de ese apartado.
 :::

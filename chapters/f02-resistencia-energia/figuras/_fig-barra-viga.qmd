@@ -1,7 +1,7 @@
 ::: {#fig-f02-barra-viga}
 ```{=html}
 <svg class="fim-fig" id="svg-f02-barra-viga" viewBox="0 0 400 345">
-  <title>Esfuerzos positivos en una barra y en un elemento de viga (ADR-010)</title>
+  <title>Esfuerzos positivos en una barra y en un elemento de viga</title>
   <desc>Arriba, una barra con el axil N positivo saliendo de ambas caras (tracción). Abajo, un elemento de viga de longitud dx̄ con los esfuerzos positivos del convenio del curso: en la cara derecha, de normal +x̄, N hacia la derecha, V hacia arriba (según +ȳ) y M antihorario; en la cara izquierda, de normal −x̄, N hacia la izquierda, V hacia abajo y M horario. Con M positivo la fibra inferior (ȳ negativo) está traccionada. Ejes locales: x̄ hacia la derecha e ȳ hacia arriba. Se cumple dM/dx̄ = −V.</desc>
   <rect class="fim-fig-cuerpo" x="120" y="54" width="160" height="12"/>
   <path class="fim-fig-esfuerzo" d="M118,60 H64" marker-end="url(#fim-m-esfuerzo)"/>
@@ -36,5 +36,5 @@
 </svg>
 ```
 
-Convenio de signos de los esfuerzos internos (ADR-010, aceptado el 2026-11-28; coincide con CALFEM): N positivo a tracción; M positivo si tracciona la fibra inferior ($\bar y < 0$); V positivo según $+\bar y$ en la cara de normal $+\bar x$. Con él, $\mathrm dM/\mathrm d\bar x = -V$.
+Convenio de signos de los esfuerzos internos, el mismo de ERM-I y ERM-II y de CALFEM: N positivo a tracción; M positivo si tracciona la fibra inferior ($\bar y < 0$); V positivo según $+\bar y$ en la cara de normal $+\bar x$. Con él, $\mathrm dM/\mathrm d\bar x = -V$.
 :::

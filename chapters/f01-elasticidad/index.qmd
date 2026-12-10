@@ -7,7 +7,7 @@ resources:
   - ../../data/referencia/f01.json
 ---
 
-*F01 · Elasticidad y Mecánica del Medio Continuo — {{< temario F01 sesion >}} presenciales · {{< temario F01 despues >}} de trabajo posterior* (cifras de `temario.toml`).
+*F01 · Elasticidad y Mecánica del Medio Continuo — {{< temario F01 sesion >}} presenciales · {{< temario F01 despues >}} de trabajo posterior*.
 
 **Entregable:** E01 · Materiales y comportamiento elástico del colector.
 
@@ -32,7 +32,7 @@ Competencias de la guía de FIM a las que contribuye: conocimientos científicos
 
 **Lo que ya sabes.** En ERM-I y en el Bloque II de FIM has trabajado con el **tensor de tensiones** $\boldsymbol\sigma$ en un punto, la fórmula de Cauchy $\mathbf t = \boldsymbol\sigma\mathbf n$, las tensiones principales y los círculos de Mohr, y con la ley de Hooke en una dimensión, $\sigma = E\varepsilon$, con el efecto Poisson. Hoy no repetimos eso: lo **completamos** con la otra mitad del problema, cómo se **deforma** el sólido, y con la ley que une ambas mitades en tres dimensiones.
 
-**Por qué importa en el proyecto.** En la tipología de referencia (SENERtrough), los brazos del colector son de chapa de acero estampada; es un dato documentado solo en fuentes secundarias (DOC-LA, especificación §4.1), y en los modelos del curso el brazo se idealiza como una barra (HIP). Para saber si trabaja en régimen elástico y cuánto se deforma, necesitamos el material (E01), la relación entre lo que se puede medir (deformaciones, con galgas extensométricas) y lo que se compara con el límite del material (tensiones), y la hipótesis plana adecuada. Todo eso se usará después en las vigas de F02, en la hiperestática de F03 y en la matriz $\mathbf D$ de los elementos finitos de F05.
+**Por qué importa en el proyecto.** En la tipología de referencia (SENERtrough), los brazos del colector son de chapa de acero estampada; es un dato documentado solo en fuentes secundarias (DOC-LA), y en los modelos del curso el brazo se idealiza como una barra (HIP). Para saber si trabaja en régimen elástico y cuánto se deforma, necesitamos el material (E01), la relación entre lo que se puede medir (deformaciones, con galgas extensométricas) y lo que se compara con el límite del material (tensiones), y la hipótesis plana adecuada. Todo eso se usará después en las vigas de F02, en la hiperestática de F03 y en la matriz $\mathbf D$ de los elementos finitos de F05.
 
 ::: {.historia titulo="Ut tensio, sic vis: Robert Hooke y los muelles"}
 Hacia 1662, la Royal Society de Londres nombró a Robert Hooke *Curator of Experiments*, encargado de las demostraciones experimentales de sus sesiones. En 1678 publicó *Lectures de potentia restitutiva, or of spring*, impresa, según su portada, para John Martyn, impresor de la Royal Society. Allí afirma que la fuerza de cualquier muelle está en la misma proporción que su extensión, y lo resume en latín: *ut tensio, sic vis* («como la extensión, así la fuerza»). Él mismo explica que había adelantado la idea en forma de anagrama, una práctica de la época para asegurarse la prioridad sin revelar el descubrimiento.
@@ -52,7 +52,7 @@ Hacia 1662, la Royal Society de Londres nombró a Robert Hooke *Curator of Exper
 :::
 :::
 
-**Test diagnóstico** (≈ 11 min, sin nota). Una barra de acero de la especificación del colector ($E =$ {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, $\nu =$ {{< num f01 material.nu dec=1 >}}) trabaja a tracción uniaxial con $\sigma_x =$ {{< num f01 barra.sigma_MPa dec=0 unidad=MPa >}} (tensión sintética, elegida para el ejemplo), como en @fig-f01-barra.
+**Test diagnóstico** (≈ 11 min, sin nota). Una barra del acero del colector ($E =$ {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, $\nu =$ {{< num f01 material.nu dec=1 >}}) trabaja a tracción uniaxial con $\sigma_x =$ {{< num f01 barra.sigma_MPa dec=0 unidad=MPa >}} (tensión sintética, elegida para el ejemplo), como en @fig-f01-barra.
 
 {{< include figuras/_fig-barra.qmd >}}
 
@@ -93,9 +93,9 @@ En todo el capítulo:
 :::
 
 ::: convenio
-**Signos (ADR-010):** tracción positiva. $\sigma_{ij}$ es la componente según $j$ de la tensión sobre el plano de normal $i$, positiva si apunta en el sentido positivo del eje en la cara de normal exterior positiva. Se escribe $\sigma_x \equiv \sigma_{xx}$ y $\tau_{ij} \equiv \sigma_{ij}$ si $i \neq j$. Las distorsiones **ingenieriles** son $\gamma_{ij} = 2\varepsilon_{ij}$ ($i\neq j$), positivas si el ángulo recto entre las fibras $i$ y $j$ **disminuye**.
+**Signos** (convenio de todo el curso, el mismo de ERM-I y ERM-II): tracción positiva. $\sigma_{ij}$ es la componente según $j$ de la tensión sobre el plano de normal $i$, positiva si apunta en el sentido positivo del eje en la cara de normal exterior positiva. Se escribe $\sigma_x \equiv \sigma_{xx}$ y $\tau_{ij} \equiv \sigma_{ij}$ si $i \neq j$. Las distorsiones **ingenieriles** son $\gamma_{ij} = 2\varepsilon_{ij}$ ($i\neq j$), positivas si el ángulo recto entre las fibras $i$ y $j$ **disminuye**.
 
-**Ejes (ADR-012):** en este capítulo, $(x, y, z)$ son ejes cartesianos **del punto material**, declarados en cada problema. No son los ejes globales del colector (x según el eje de seguimiento, y vertical, z hacia la izquierda en la sección) ni el sistema computacional 2D; cuando se usan en el colector (E01), se dice explícitamente cómo se orientan.
+**Ejes:** en este capítulo, $(x, y, z)$ son ejes cartesianos **del punto material**, declarados en cada problema. No son los ejes globales del colector (x según el eje de seguimiento, y vertical, z hacia la izquierda en la sección) ni el sistema computacional 2D; cuando se usan en el colector (E01), se dice explícitamente cómo se orientan.
 :::
 
 ### 3.0 · Punto de partida
@@ -257,7 +257,7 @@ Del estado de tensiones solo necesitamos recordar, como **verificación**, lo qu
 ::: {#fig-f01-cubo}
 {{< tikz f01-cubo-tensiones titulo="Componentes del tensor de tensiones en un cubo elemental" desc="Cubo elemental con aristas según los ejes del punto material: x a la derecha, y hacia arriba y z hacia el lector, dibujado en perspectiva hacia abajo a la izquierda. En cada una de las tres caras visibles, de normales +x, +y y +z, se dibujan en su sentido positivo la componente normal (sigma x, sigma y, sigma z) y las dos tangenciales (tau xy y tau xz en la cara x; tau yx y tau yz en la cara y; tau zx y tau zy en la cara z). El primer subíndice es la normal de la cara y el segundo, la dirección de la componente." >}}
 
-Componentes de $\boldsymbol\sigma$ en las caras de normal exterior positiva, dibujadas en su sentido positivo (ADR-010). Por el equilibrio de momentos, $\tau_{xy} = \tau_{yx}$, $\tau_{xz} = \tau_{zx}$ y $\tau_{yz} = \tau_{zy}$.
+Componentes de $\boldsymbol\sigma$ en las caras de normal exterior positiva, dibujadas en su sentido positivo. Por el equilibrio de momentos, $\tau_{xy} = \tau_{yx}$, $\tau_{xz} = \tau_{zx}$ y $\tau_{yz} = \tau_{zy}$.
 :::
 
 ::: {#fig-f01-cauchy}
@@ -335,11 +335,11 @@ Consecuencias que conviene ver en las ecuaciones:
 - para que la energía de deformación sea positiva en 3D (3.8) hace falta $E > 0$ y $-1 < \nu < \tfrac12$. Con $\nu \to \tfrac12$, $\lambda$ y $K$ tienden a infinito: material **incompresible**.
 
 ::: {.clase-dato clase="NOR"}
-**Acero estructural (especificación del colector §5):** $E =$ {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, $\nu =$ {{< num f01 material.nu dec=1 >}}, $G =$ {{< num f01 material.G_cte_GPa dec=0 unidad=GPa >}} (tabulado), $\rho =$ {{< num f01 material.rho dec=0 >}}&nbsp;kg/m³ y $\alpha =$ {{< num f01 material.alpha_micro dec=1 >}}·10⁻⁶&nbsp;K⁻¹, comunes a todos los aceros: CTE DB SE-A, apartado 4.2 (registro D-07). Límite elástico de S275 con espesor de hasta 16 mm: $f_y =$ {{< num f01 material.fy_MPa dec=0 unidad=MPa >}}, tabla 4.1 del mismo documento. La vigencia frente al Código Estructural está pendiente de confirmar.
+**Acero estructural del colector:** $E =$ {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, $\nu =$ {{< num f01 material.nu dec=1 >}}, $G =$ {{< num f01 material.G_cte_GPa dec=0 unidad=GPa >}} (tabulado), $\rho =$ {{< num f01 material.rho dec=0 >}}&nbsp;kg/m³ y $\alpha =$ {{< num f01 material.alpha_micro dec=1 >}}·10⁻⁶&nbsp;K⁻¹, comunes a todos los aceros: CTE DB SE-A, apartado 4.2 (registro D-07). Límite elástico de S275 con espesor de hasta 16 mm: $f_y =$ {{< num f01 material.fy_MPa dec=0 unidad=MPa >}}, tabla 4.1 del mismo documento. La vigencia frente al Código Estructural está pendiente de confirmar.
 :::
 
 ::: {.clase-dato clase="HIP"}
-**Elección de S275.** La especificación admite S275 o S355; S275 es una elección docente, no un dato del colector real. Las constantes derivadas de la tabla siguiente son resultados numéricos (NUM).
+**Elección de S275.** El ejercicio del colector admite S275 o S355; S275 es una elección docente, no un dato del colector real. Las constantes derivadas de la tabla siguiente son resultados numéricos (NUM).
 :::
 
 | Constante del acero (resultado numérico) | Valor |
@@ -348,7 +348,7 @@ Consecuencias que conviene ver en las ecuaciones:
 | $\mu = G = E/[2(1+\nu)]$ | {{< num f01 material.mu_GPa dec=2 unidad=GPa >}} |
 | $K = E/[3(1-2\nu)]$ | {{< num f01 material.K_GPa dec=0 unidad=GPa >}} |
 
-: Constantes elásticas derivadas del acero de la especificación (Julia, `f01.json`). {.striped}
+: Constantes elásticas derivadas del acero del colector (Julia, `f01.json`). {.striped}
 
 ::: {#f01-modulo-g .ejercicio tipo="numerico" nivel="1" clase="si" duracion="3" fuente="f01 material.G_GPa" tolrel="0.001" unidad="GPa"}
 Calcula el módulo de cortante $G$ del acero a partir de $E$ y $\nu$ de la tabla anterior (cuatro cifras significativas).
@@ -419,7 +419,7 @@ Los nombres proceden de la formulación débil que verás en F05: las condicione
 Sustituyendo cinemática y constitutivas en el equilibrio se obtienen las **ecuaciones de Navier** en desplazamientos, $\mu\nabla^2\mathbf u + (\lambda+\mu)\nabla(\nabla\cdot\mathbf u) + \mathbf b = \mathbf 0$: tres ecuaciones en derivadas parciales que solo tienen solución analítica en casos sencillos. De ahí la necesidad de modelos simplificados (barras y vigas, F02) y de métodos numéricos (F04–F05).
 
 ::: {#f01-contorno .ejercicio tipo="opcion" nivel="2" clase="si" duracion="3" respuesta="1,3"}
-Piensa en el brazo del colector como un sólido de chapa (especificación §3.4 y §7; véase el brazo de @fig-f01-e01-roseta). Marca **todas** las afirmaciones correctas.
+Piensa en el brazo del colector, que sale en voladizo de la estructura de torsión, como un sólido de chapa (véase el brazo de @fig-f01-e01-roseta). Marca **todas** las afirmaciones correctas.
 
 ::: opciones
 1. La unión con la estructura de torsión, modelada como empotramiento, es una condición **esencial**
@@ -427,7 +427,7 @@ Piensa en el brazo del colector como un sólido de chapa (especificación §3.4 
 2. En las caras libres del alma se prescribe $\mathbf u = \mathbf 0$
    - No: en una cara libre lo conocido es la **tensión**, $\boldsymbol\sigma\mathbf n = \mathbf 0$; el desplazamiento es incógnita.
 3. El apoyo de un espejo sobre el brazo transmite una carga conocida: es una condición **natural** con $\bar{\mathbf t} \neq \mathbf 0$
-   - Correcto: el peso del espejo (especificación §8) es un dato de tensión o fuerza en el contorno.
+   - Correcto: el peso del espejo es un dato de tensión o fuerza en el contorno.
 4. En el empotramiento se pueden prescribir a la vez $\mathbf u$ y $\boldsymbol\sigma\mathbf n$
    - No: en cada dirección se prescribe una de las dos. La tensión en el empotramiento (la reacción) es un **resultado**.
 :::
@@ -707,7 +707,7 @@ Revisa la conversión: $G$ en Pa por una deformación adimensional da Pa.
 :::
 
 ::: {.diagnostico caso="signo"}
-$\gamma_{xy} > 0$ y $G > 0$: $\tau_{xy}$ debe ser positiva con el convenio de ADR-010.
+$\gamma_{xy} > 0$ y $G > 0$: $\tau_{xy}$ debe ser positiva con el convenio de signos del curso.
 :::
 
 ::: solucion
@@ -721,14 +721,14 @@ $\tau_{xy} = G\gamma_{xy} =$ {{< num f01 pr1.tau_xy_MPa dec=2 unidad=MPa >}}.
 **Aviso fijo del ejercicio vertebrador.** Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles.
 :::
 
-**Enunciado.** El brazo del colector sale en voladizo del tubo de torsión (especificación §3.4). En la tipología de referencia es de chapa de acero estampada (SENERtrough; DOC-LA de fuente secundaria, especificación §4.1); aquí basta con saber que el alma es una chapa con las caras libres. En un punto del alma, cerca del empotramiento, se pega una roseta rectangular de tres galgas, orientadas a 0°, 45° y 90° del eje del brazo, que da las lecturas de la tabla. Determina el estado tensional del punto, sus tensiones principales y la tangencial máxima, y comprueba la hipótesis elástica.
+**Enunciado.** El brazo del colector sale en voladizo del tubo de torsión. En la tipología de referencia es de chapa de acero estampada (SENERtrough; DOC-LA de fuente secundaria); aquí basta con saber que el alma es una chapa con las caras libres. En un punto del alma, cerca del empotramiento, se pega una roseta rectangular de tres galgas, orientadas a 0°, 45° y 90° del eje del brazo, que da las lecturas de la tabla. Determina el estado tensional del punto, sus tensiones principales y la tangencial máxima, y comprueba la hipótesis elástica.
 
 ::: {.clase-dato clase="SIN"}
 Lecturas de las galgas, **ficticias**: $\varepsilon_a(0°) =$ {{< num f01 e01.eps_a_me dec=0 >}}&nbsp;με, $\varepsilon_b(45°) =$ {{< num f01 e01.eps_b_me dec=0 >}}&nbsp;με y $\varepsilon_c(90°) =$ {{< num f01 e01.eps_c_me dec=0 >}}&nbsp;με. No proceden de ninguna medida en La Africana ni en otra planta, ni de un modelo de cargas del brazo: sirven para practicar el paso de deformaciones a tensiones.
 :::
 
 ::: {.clase-dato clase="HIP"}
-**Ejes y modelo.** Ejes de la galga: $\bar x$ a lo largo del brazo, alejándose del eje de seguimiento, e $\bar y$ = $\bar x$ girado +90° alrededor del eje de seguimiento $+x$ (antihorario en el dibujo de la sección): son los ejes locales de barra de ADR-012, y $(\bar x, \bar y, x)$ es un triedro dextrógiro. Los ángulos de las galgas se miden desde $\bar x$ hacia $+\bar y$. La normal a la cara del alma es el eje de seguimiento $x$ global, que aquí hace el papel de «$z$» del punto material. La cara está libre: **tensión plana** en el plano $\bar x\bar y$. Material: acero de la especificación (NOR).
+**Ejes y modelo.** Ejes de la galga: $\bar x$ a lo largo del brazo, alejándose del eje de seguimiento, e $\bar y$ = $\bar x$ girado +90° alrededor del eje de seguimiento $+x$ (antihorario en el dibujo de la sección): son los ejes locales de barra del curso, y $(\bar x, \bar y, x)$ es un triedro dextrógiro. Los ángulos de las galgas se miden desde $\bar x$ hacia $+\bar y$. La normal a la cara del alma es el eje de seguimiento $x$ global, que aquí hace el papel de «$z$» del punto material. La cara está libre: **tensión plana** en el plano $\bar x\bar y$. Material: acero del colector (NOR).
 :::
 
 {{< include figuras/_fig-e01-roseta.qmd >}}
@@ -743,7 +743,7 @@ Lecturas de las galgas, **ficticias**: $\varepsilon_a(0°) =$ {{< num f01 e01.ep
 ::: {#fig-f01-e01-elementos}
 {{< tikz f01-e01-elementos titulo="E01: estado tensional en los ejes de la galga y en las direcciones principales" desc="Izquierda: elemento cuadrado con los ejes x barra (derecha) e y barra (arriba). En las caras verticales, sigma x barra hacia fuera (tracción); en las horizontales, sigma y barra hacia dentro (compresión); en las cuatro caras, las tangenciales tau, hacia arriba en la cara derecha. Debajo, sus valores en megapascales. Derecha: el mismo punto con el elemento girado el ángulo theta p antihorario desde x barra: sigma 1 hacia fuera en las caras normales a la dirección principal 1 y sigma 3 hacia dentro en las otras dos; no hay tangenciales. Debajo, sus valores. El sentido de cada flecha sale del signo del dato." >}}
 
-E01: tensiones del punto de la roseta. El sentido de cada flecha sale del signo calculado: tracción hacia fuera y compresión hacia dentro (ADR-010).
+E01: tensiones del punto de la roseta. El sentido de cada flecha sale del signo calculado: tracción hacia fuera y compresión hacia dentro.
 :::
 
 **4. Verificación con Mohr** (@fig-f01-e01-mohr). El círculo del plano tiene centro {{< num f01 e01.centro_plano_MPa dec=1 unidad=MPa >}} y radio {{< num f01 e01.radio_plano_MPa dec=1 unidad=MPa >}}: coincide con $\tfrac12(\sigma_{\bar x}+\sigma_{\bar y})$ y con $\sqrt{(\tfrac12(\sigma_{\bar x}-\sigma_{\bar y}))^2 + \tau^2}$, y $\sigma_{1,3} = c \pm R$. Como $\sigma_1 > 0 > \sigma_3$, el cero queda dentro y la tangencial máxima es la del plano: $\tau_{\max} =$ {{< num f01 e01.tau_max_MPa dec=1 unidad=MPa >}}.
@@ -758,7 +758,7 @@ E01: círculos de Mohr como verificación. Las caras $\bar x$ e $\bar y$ caen so
 
 **6. Energía.** $W =$ {{< num f01 e01.W dec=0 >}}&nbsp;J/m³ > 0.
 
-**7. Discusión para la defensa.** La teoría de vigas de F02 dará $\sigma_{\bar y} \approx 0$ en el alma, lejos de los extremos. Cerca del empotramiento el campo de tensiones ya no es el de la teoría de vigas, porque la unión coarta la deformación y aparecen componentes que esa teoría desprecia (principio de Saint-Venant); pero ese razonamiento no fija el signo de $\sigma_{\bar y}$, que aquí es negativo solo porque las lecturas de la roseta son **sintéticas**. Lo mismo ocurre con el signo de $\tau_{\bar x\bar y}$, que no se ha ajustado a un caso de carga concreto: ¿qué signos esperarías en el brazo derecho bajo peso propio, con el convenio de ADR-010?
+**7. Discusión para la defensa.** La teoría de vigas de F02 dará $\sigma_{\bar y} \approx 0$ en el alma, lejos de los extremos. Cerca del empotramiento el campo de tensiones ya no es el de la teoría de vigas, porque la unión coarta la deformación y aparecen componentes que esa teoría desprecia (principio de Saint-Venant); pero ese razonamiento no fija el signo de $\sigma_{\bar y}$, que aquí es negativo solo porque las lecturas de la roseta son **sintéticas**. Lo mismo ocurre con el signo de $\tau_{\bar x\bar y}$, que no se ha ajustado a un caso de carga concreto: ¿qué signos esperarías en el brazo derecho bajo peso propio, con el convenio de signos del curso?
 :::
 
 ::: {#f01-e01-sigma .ejercicio tipo="numerico" nivel="2" clase="si" duracion="4" fuente="f01 e01.sigma_x_MPa" tolrel="0.005" unidad="MPa"}
@@ -858,7 +858,7 @@ E01: roseta interactiva en el punto de @fig-f01-e01-roseta (lecturas sintéticas
 ¿Con qué giro $\psi$ lee la galga $a$ su valor máximo? Responde en grados, medidos de $\bar x$ hacia $+\bar y$.
 
 ::: {.diagnostico caso="signo"}
-Has girado en sentido contrario: $\psi$ es positivo de $\bar x$ hacia $+\bar y$, antihorario en el dibujo (ADR-012).
+Has girado en sentido contrario: $\psi$ es positivo de $\bar x$ hacia $+\bar y$, antihorario en el dibujo (giro alrededor del eje de seguimiento $+x$, que apunta hacia el lector).
 :::
 
 ::: {.diagnostico caso="factor" factor="2"}
@@ -902,7 +902,7 @@ En la práctica guiada programarás y verificarás el paso galgas → deformacio
 ::: {#fig-f01-programa-flujo}
 {{< tikz f01-programa-flujo titulo="Cadena de cálculo de E01 con FIM.jl" desc="Cuatro cajas de datos unidas por flechas, de arriba abajo. Las lecturas epsilon a, b y c (sintéticas, adimensionales) pasan por deformaciones_roseta_rectangular al vector de Voigt epsilon x, epsilon y, gamma xy, con gamma ingenieril. Este pasa por tensor_estado_plano con el tipo tension_plana, E y nu al tensor sigma de 3 por 3 en pascales, con sigma z nula. Por último, principales, tau_max y densidad_energia dan sigma 1 mayor o igual que sigma 2 mayor o igual que sigma 3, la tangencial máxima y la energía W en julios por metro cúbico." >}}
 
-Especificación de la práctica: datos y unidades en cada paso, y la función de `FIM.jl` que lo realiza (nombres de ADR-011).
+Especificación de la práctica: datos y unidades en cada paso, y la función de `FIM.jl` que lo realiza.
 :::
 
 ::: {#f01-jl-prediccion .ejercicio tipo="opcion" nivel="1" clase="si" duracion="2" respuesta="3"}
@@ -924,7 +924,7 @@ $D_{33} = G$. Es un buen test: compruébalo numéricamente después de programar
 
 ### 6.2 · Implementación con la biblioteca del curso
 
-La función `matriz_constitutiva` de la biblioteca docente `FIM.jl` equivale a `hooke` de CALFEM (correspondencia en ADR-011):
+La función `matriz_constitutiva` de la biblioteca docente `FIM.jl` equivale a `hooke` de CALFEM:
 
 {{< codigo archivo="code/julia/FIM.jl/src/tensiones.jl" region="matriz_constitutiva" lang="julia" >}}
 
@@ -971,7 +971,7 @@ Un código que «da números» no está verificado. Los tests de `FIM.jl` (`code
 - **Otra vía de cálculo**: la $\mathbf D$ de tensión plana coincide con la inversa de la submatriz $(x, y, xy)$ de la flexibilidad 3D, y la de deformación plana con la submatriz de la rigidez 3D; los principales, con la solución trigonométrica de la cúbica característica.
 - **Casos físicos**: tracción uniaxial (Poisson), presión hidrostática ($\operatorname{tr}\boldsymbol\varepsilon = -p/K$), cortante puro ($\tau = G\gamma$), giro rígido sin deformación.
 - **Casos límite**: $\nu = 0$ (sin acoplamiento), $\nu = \tfrac12$ (rechazado con mensaje), $E$ y $\nu$ intercambiados (mensaje razonado).
-- **Benchmarks** de `planificacion/benchmarks.md`: **B-02** (energía $W > 0$ en 20 estados aleatorios con semilla fija). **B-01** (tensor $[[a, b, 0], [b, a, 0], [0, 0, c]]$ con principales $a \pm b$ y $c$) se incorpora a `FIM.jl` en el hito N2.
+- **Benchmarks** del curso: **B-02** (energía $W > 0$ en 20 estados aleatorios con semilla fija). **B-01** (tensor $[[a, b, 0], [b, a, 0], [0, 0, c]]$ con principales $a \pm b$ y $c$) se incorporará a `FIM.jl` en una próxima versión.
 - **Reproducibilidad**: la integración continua regenera `f01.json` y exige el mismo resultado, y el interactivo P01 reproduce el JSON (`node:test`).
 
 Tolerancias justificadas en la cabecera de cada fichero de pruebas (relativas de $10^{-12}$ para fórmulas directas, de $10^{-8}$ para la cúbica cerca de raíces dobles).
@@ -1006,7 +1006,7 @@ Paso 3: incoherencia entre la matriz (diseñada para $\gamma$) y el vector (con 
 
 ### 6.4 · Registro del uso de IA
 
-Si usas un asistente de IA, registra en la sección E01 del informe: el **prompt razonado** (con la especificación y el convenio), qué parte del código propuso, qué **tests** propuso la IA y cuáles escribiste tú, con qué **referencias independientes** (formas cerradas, casos físicos) los validaste y qué errores detectaste. La IA no sustituye la verificación: un código generado que no pasa los tests independientes no se entrega. La @fig-f01-ciclo-ia distingue la ayuda de la IA, que puede proponer código, tests, depuración y explicaciones, de lo que te corresponde a ti: comprender y verificar.
+Si usas un asistente de IA, registra en la sección E01 del informe: el **prompt razonado** (con la especificación del apartado 6.1 y el convenio de signos), qué parte del código propuso, qué **tests** propuso la IA y cuáles escribiste tú, con qué **referencias independientes** (formas cerradas, casos físicos) los validaste y qué errores detectaste. La IA no sustituye la verificación: un código generado que no pasa los tests independientes no se entrega. La @fig-f01-ciclo-ia distingue la ayuda de la IA, que puede proponer código, tests, depuración y explicaciones, de lo que te corresponde a ti: comprender y verificar.
 
 ::: {#fig-f01-ciclo-ia}
 {{< tikz f01-ciclo-ia titulo="Laboratorio con IA: qué propone la IA y qué te corresponde" desc="Nueve pasos en una columna unidos por flechas: 1 especificación física y matemática, 2 predicción, 3 prompt razonado, 4 código propuesto por la IA, 5 tests propuestos por la IA, 6 validación con tus referencias independientes, 7 depuración y explicaciones, 8 interpretación y 9 registro del uso de IA. Los pasos 4, 5 y 7, en caja discontinua, son aquellos en los que la IA puede proponer (código, tests, depuración y explicaciones) y el estudiante comprueba; los demás, en caja continua, los hace el estudiante. Una flecha discontinua, rotulada si falla un test, vuelve de la depuración al código." >}}
@@ -1025,7 +1025,7 @@ Como mínimo: (1) el **orden de Voigt** y que la distorsión es **ingenieril** (
 ## 07 · Trabajo posterior
 
 ::: despues
-**{{< temario F01 despues >}} de trabajo autónomo obligatorio.** Es la sección **E01** del informe Quarto reproducible (medios de ejecución práctica, 16 %), que defenderás en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). E01 es **{{< temario F01 modalidad >}}**.
+**{{< temario F01 despues >}} de trabajo autónomo obligatorio.** Es la sección **E01** del informe Quarto reproducible de tu grupo (medios de ejecución práctica, 16 %), que defenderéis en el tramo de verificación y defensa de la sesión siguiente (medios orales, 17 %). E01 se elabora y se defiende **en grupo**: los grupos los forma el alumnado y su tamaño lo fija el profesor.
 :::
 
 | Tarea | Contenido | min |
@@ -1037,13 +1037,13 @@ Como mínimo: (1) el **orden de Voigt** y que la distorsión es **ingenieril** (
 | 5. Sección E01 del informe | Tabla de propiedades del acero con su **clase de dato** y fuente; matrices $\mathbf D$; análisis del punto de la roseta con verificación; registro del uso de IA | 60 |
 | **Total** | | **210** |
 
-: Trabajo posterior de F01 (minutos orientativos; total de `temario.toml`). {.striped}
+: Trabajo posterior de F01 (minutos orientativos). {.striped}
 
 ::: {.resolucion titulo="Tarea 1: comprueba tu resultado (ábrelo después de resolverla)"}
 ::: {#fig-f01-trabajo-flexion}
 {{< tikz f01-trabajo-flexion titulo="Tarea 1: malla deformada por el campo de la tarea" desc="Malla rectangular, en discontinuo antes de deformarse, con ejes x a la derecha e y hacia arriba. Después de aplicar el campo de la tarea 1 con k positivo y desplazamientos exagerados, las fibras horizontales se curvan como arcos con los extremos hacia abajo (concavidad hacia abajo), con la de arriba más larga y la de abajo más corta, mientras que las líneas verticales siguen rectas y giran: las secciones planas siguen planas." >}}
 
-Tarea 1: el campo deforma la malla como una viga en flexión pura: las secciones siguen planas y las fibras se curvan. Con $k > 0$ se alarga la fibra superior, así que el flector es **negativo** según ADR-010 (tracciona la fibra superior). El término $\nu y^2$ ($\nu$ del acero de `f01.json`) no se aprecia a esta escala. Compáralo con tus deformaciones y tensiones.
+Tarea 1: el campo deforma la malla como una viga en flexión pura: las secciones siguen planas y las fibras se curvan. Con $k > 0$ se alarga la fibra superior, así que el flector es **negativo** con el convenio de signos del curso (tracciona la fibra superior). El término $\nu y^2$ ($\nu$ del acero de `f01.json`) no se aprecia a esta escala. Compáralo con tus deformaciones y tensiones.
 :::
 :::
 
@@ -1074,7 +1074,7 @@ Contenido voluntario; no computa en la carga.
 :::
 
 ::: {.profundizar titulo="Positividad de la energía elástica (Lean 4)"}
-La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea definida positiva. Un enunciado formal en Lean 4 es una profundización prevista en `planificacion/lean-formalizaciones.md`; todavía no está implementado.
+La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea definida positiva. Un enunciado formal en Lean 4 es una profundización prevista para una versión futura del libro; todavía no está implementado.
 :::
 
 ::: {.profundizar titulo="Más allá de la elasticidad lineal e isótropa"}
@@ -1085,7 +1085,7 @@ La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea defi
 
 ## 10 · Referencias
 
-**Fuentes históricas** (registros de `planificacion/fuentes-historia-datos.md`):
+**Fuentes históricas** (entre paréntesis, su identificador en el registro de fuentes del curso):
 
 - Hooke, R. (1678). *Lectures de potentia restitutiva, or of spring*. Londres: John Martyn. <https://archive.org/details/bim_early-english-books-1641-1700_lectures-de-potentia-res_hooke-robert_1678> (H-02).
 - The Royal Society. *History of the Royal Society*. <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026).
@@ -1104,13 +1104,13 @@ La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea defi
 **Software:**
 
 - Julia (la versión con la que se generó `f01.json` consta en sus metadatos) y la biblioteca docente `FIM.jl` (`code/julia/FIM.jl/`, solo biblioteca estándar).
-- Quarto 1.10.19 con Observable JS; el runtime OJS de Quarto carga Observable Plot, Inputs y d3 desde jsdelivr (interactivo P01; aceptado en ADR-013, con la condición de que la página siga siendo útil sin JavaScript ni red, que cumple la tabla equivalente).
+- Quarto 1.10.19 con Observable JS; el runtime OJS de Quarto carga Observable Plot, Inputs y d3 desde jsdelivr (interactivo P01, con la condición de que la página siga siendo útil sin JavaScript ni red, que cumple la tabla equivalente).
 - CALFEM (función `hooke`), como documentación de la metodología: <https://github.com/CALFEM/calfem-matlab> (licencia MIT).
 - Adaptación de `resistencia` (`Resistencia.jl/src/Tensiones.jl` y `recursos/js/tensiones.js`, commit `3b2d487`, MIT): <https://github.com/me1catrr/resistencia>.
 
 ## Guion de la sesión (240 min)
 
-| Actividad | Tipo (`temario.toml`) | min |
+| Actividad | Tipo | min |
 |:--|:--|--:|
 | Activación: punto de partida (3.0, dos actividades) y dudas del test diagnóstico (1 min) | evaluacion-formativa | 6 |
 | Teoría I: desplazamiento, gradiente, deformaciones y compatibilidad (3.1–3.3), con 3 actividades | docencia | 25 |

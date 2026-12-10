@@ -37,5 +37,5 @@
 </svg>
 ```
 
-Las dos idealizaciones planas. A la derecha, la carga es igual en toda la longitud y el sólido continúa (discontinuo): ninguna sección puede alargarse según $z$. Los ejes son los del punto material, no los globales del colector (ADR-012).
+Las dos idealizaciones planas. A la derecha, la carga es igual en toda la longitud y el sólido continúa (discontinuo): ninguna sección puede alargarse según $z$. Los ejes son los del punto material, no los globales del colector.
 :::

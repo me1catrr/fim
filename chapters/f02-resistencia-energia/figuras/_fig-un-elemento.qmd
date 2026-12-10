@@ -27,5 +27,5 @@
 </svg>
 ```
 
-Modelo de `voladizo_matricial`: un elemento de Hermite, cargas nodales equivalentes de `cargas_nodales_equivalentes_viga2d` (en globales, con el giro antihorario positivo de ADR-012) y la carga $P$ en el nudo 2. Los momentos $\pm qL^2/12$ son los que hacen exacta la flecha nodal.
+Modelo de `voladizo_matricial`: un elemento de Hermite, cargas nodales equivalentes de `cargas_nodales_equivalentes_viga2d` (en globales, con el giro antihorario positivo) y la carga $P$ en el nudo 2. Los momentos $\pm qL^2/12$ son los que hacen exacta la flecha nodal.
 :::

@@ -25,5 +25,5 @@
 </svg>
 ```
 
-Barra del test diagnóstico: tracción uniaxial con la tensión sintética del enunciado (SIN) y el acero de la especificación (NOR).
+Barra del test diagnóstico: tracción uniaxial con la tensión sintética del enunciado (SIN) y el acero del colector (NOR).
 :::

@@ -2,7 +2,7 @@
 ```{=html}
 <svg class="fim-fig" id="svg-f02-trabajo-posterior" viewBox="0 0 400 394">
   <title>Tareas del trabajo posterior</title>
-  <desc>Siete barras horizontales, una por tarea, con longitud proporcional a sus minutos: E02.1 analítica, E02.2 Julia, E02.3 comparación de métodos, E02.4 dimensiones y θ, E02.5 informe, E00.3 secciones y masas y E00.4 centro de gravedad, par gravitatorio y peso propio. Las cuatro últimas, con borde discontinuo, necesitan los datos de N3 para sus cifras finales; hasta entonces se hacen en forma simbólica o con el brazo sintético.</desc>
+  <desc>Siete barras horizontales, una por tarea, con longitud proporcional a sus minutos: E02.1 analítica, E02.2 Julia, E02.3 comparación de métodos, E02.4 dimensiones y θ, E02.5 informe, E00.3 secciones y masas y E00.4 centro de gravedad, par gravitatorio y peso propio. Las cuatro últimas, con borde discontinuo, necesitan los datos del colector para sus cifras finales; hasta entonces se hacen en forma simbólica o con el brazo sintético.</desc>
   <text x="10" y="24" font-size="18">E02.1 analítica</text>
   <rect class="fim-fig-cuerpo" x="10" y="30" width="270" height="18" rx="4"/>
   <text x="10" y="76" font-size="18">E02.2 Julia</text>
@@ -18,9 +18,9 @@
   <text x="10" y="336" font-size="18">E00.4 G, par y peso</text>
   <rect class="fim-fig-cuerpo" x="10" y="342" width="180" height="18" rx="4" stroke-dasharray="6 4"/>
   <rect class="fim-fig-cuerpo" x="10" y="374" width="40" height="18" rx="4" stroke-dasharray="6 4"/>
-  <text x="58" y="389" font-size="18">cifras finales con N3</text>
+  <text x="58" y="389" font-size="18">cifras finales con datos reales</text>
 </svg>
 ```
 
-Reparto del trabajo posterior (la tabla da los minutos). Con borde discontinuo, las tareas cuyas cifras finales esperan a N3: se pueden hacer ya en forma simbólica y con el brazo sintético, y se completan sin cambiar el código cuando lleguen los datos.
+Reparto del trabajo posterior (la tabla da los minutos). Con borde discontinuo, las tareas cuyas cifras finales esperan a los datos del colector: se pueden hacer ya en forma simbólica y con el brazo sintético, y se completan sin cambiar el código cuando lleguen los datos.
 :::
