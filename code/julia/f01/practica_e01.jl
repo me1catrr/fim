@@ -9,6 +9,9 @@
 #   - Punto del alma del brazo en TENSIÓN PLANA (σz = τxz = τyz = 0).
 #   - Material homogéneo, isótropo y elástico lineal; pequeñas deformaciones.
 #   - Roseta rectangular: galgas a 0°, 45° y 90° del eje x del punto.
+#     En el código, x e y son los ejes x̄, ȳ de la galga sobre el alma (x̄ a lo
+#     largo del brazo, ȳ = x̄ girado +90°); z es la normal al alma, que es el
+#     eje de seguimiento x del colector. No se mezclan con los ejes globales.
 #   - Convenio de signos del curso: tracción positiva; distorsión ingenieril
 #     γxy = 2εxy; Voigt [εx, εy, γxy] y [σx, σy, τxy].
 #   - Unidades SI dentro de las funciones: Pa y deformaciones adimensionales.

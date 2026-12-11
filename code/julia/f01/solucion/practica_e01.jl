@@ -6,6 +6,9 @@
 #   - Punto del alma del brazo en TENSIÓN PLANA (σz = τxz = τyz = 0).
 #   - Material homogéneo, isótropo y elástico lineal; pequeñas deformaciones.
 #   - Roseta rectangular: galgas a 0°, 45° y 90° del eje x del punto.
+#     En el código, x e y son los ejes x̄, ȳ de la galga sobre el alma (x̄ a lo
+#     largo del brazo, ȳ = x̄ girado +90°); z es la normal al alma, que es el
+#     eje de seguimiento x del colector. No se mezclan con los ejes globales.
 #   - Convenio de signos del curso: tracción positiva; distorsión ingenieril
 #     γxy = 2εxy; Voigt [εx, εy, γxy] y [σx, σy, τxy].
 #   - Unidades SI dentro de las funciones: Pa y deformaciones adimensionales.
@@ -35,6 +38,7 @@ D = E/(1−ν²) [1 ν 0; ν 1 0; 0 0 (1−ν)/2]. Su término D₃₃ es G = E/
 Rechaza datos que no corresponden a un material isótropo estable.
 """
 function matriz_D_tension_plana(E, ν)
+    E < 1 && ν > 1 && throw(ArgumentError("E = $E y ν = $ν: parece que se intercambian los argumentos; el orden es (E en Pa, ν)"))
     E > 0 || throw(ArgumentError("E = $E: el módulo de elasticidad debe ser positivo (en Pa)"))
     -1 < ν < 0.5 || throw(ArgumentError("ν = $ν: un material isótropo estable exige −1 < ν < 1/2"))
     c = E / (1 - ν^2)

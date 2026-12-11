@@ -58,7 +58,7 @@ resources:
   <details class="fim-bloque fim-bloque-d" open>
     <summary><span class="fim-bloque-letra" aria-hidden="true">D</span><span><b>Defensa y cierre</b><small>3:31–4:00</small></span><span class="fim-momento-min">29 min</span></summary>
     <ul class="fim-acts">
-      <li><a href="#trabajo-posterior">Verificación, interpretación y defensa de E00</a><span>20 min</span></li>
+      <li><a href="../f00-preparacion/index.qmd#e00-simbólico-geometría-ejes-y-parámetros">Verificación, interpretación y defensa de E00</a><span>20 min</span></li>
       <li><a href="#autoevaluación">Autoevaluación final</a><span>9 min</span></li>
     </ul>
   </details>
@@ -100,7 +100,7 @@ Competencias de la guía de FIM a las que contribuye: conocimientos científicos
 
 **Lo que ya sabes.** En ERM-I y en el Bloque II de FIM has trabajado con el **tensor de tensiones** $\boldsymbol\sigma$ en un punto, la fórmula de Cauchy $\mathbf t = \boldsymbol\sigma\mathbf n$, las tensiones principales y los círculos de Mohr, y con la ley de Hooke en una dimensión, $\sigma = E\varepsilon$, con el efecto Poisson. Hoy no repetimos eso: lo **completamos** con la otra mitad del problema, cómo se **deforma** el sólido, y con la ley que une ambas mitades en tres dimensiones.
 
-**Por qué importa en el proyecto.** En la tipología de referencia (SENERtrough), los brazos del colector son de chapa de acero estampada; es un dato documentado solo en fuentes secundarias (DOC-LA), y en los modelos del curso el brazo se idealiza como una barra (HIP). Para saber si trabaja en régimen elástico y cuánto se deforma, necesitamos el material (E01), la relación entre lo que se puede medir (deformaciones, con galgas extensométricas) y lo que se compara con el límite del material (tensiones), y la hipótesis plana adecuada. Todo eso se usará después en las vigas de F02, en la hiperestática de F03 y en la matriz $\mathbf D$ de los elementos finitos de F05.
+**Por qué importa en el proyecto.** En la tipología de referencia (SENERtrough), los brazos del colector son de chapa de acero estampada; es un dato documentado solo en fuentes secundarias, y en los modelos del curso el brazo se idealiza como una barra (HIP). Para saber si trabaja en régimen elástico y cuánto se deforma, necesitamos el material (E01), la relación entre lo que se puede medir (deformaciones, con galgas extensométricas) y lo que se compara con el límite del material (tensiones), y la hipótesis plana adecuada. Todo eso se usará después en las vigas de F02, en la hiperestática de F03 y en la matriz $\mathbf D$ de los elementos finitos de F05.
 
 ::: {.historia titulo="Ut tensio, sic vis: Robert Hooke y los muelles"}
 Hacia 1662, la Royal Society de Londres nombró a Robert Hooke *Curator of Experiments*, encargado de las demostraciones experimentales de sus sesiones. En 1678 publicó *Lectures de potentia restitutiva, or of spring*, impresa, según su portada, para John Martyn, impresor de la Royal Society. Allí afirma que la fuerza de cualquier muelle está en la misma proporción que su extensión, y lo resume en latín: *ut tensio, sic vis* («como la extensión, así la fuerza»). Él mismo explica que había adelantado la idea en forma de anagrama, una práctica de la época para asegurarse la prioridad sin revelar el descubrimiento.
@@ -115,7 +115,7 @@ Hacia 1662, la Royal Society de Londres nombró a Robert Hooke *Curator of Exper
 
 ::: fuentes
 - R. Hooke, *Lectures de potentia restitutiva, or of spring*, Londres, John Martyn, 1678. Facsímil y OCR: <https://archive.org/details/bim_early-english-books-1641-1700_lectures-de-potentia-res_hooke-robert_1678> (consultado el 28/11/2026; la frase y el anagrama aparecen en el OCR del facsímil, con errores de reconocimiento). Registro H-02.
-- The Royal Society, «History of the Royal Society»: <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026): nombramiento de Hooke como *Curator of Experiments* hacia 1662 (registro H-28).
+- The Royal Society, «History of the Royal Society»: <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026): nombramiento de Hooke como *Curator of Experiments* hacia 1662 ().
 - La primera publicación del anagrama (1676) queda **pendiente** de comprobar.
 :::
 :::
@@ -403,7 +403,7 @@ Consecuencias que conviene ver en las ecuaciones:
 - para que la energía de deformación sea positiva en 3D (3.8) hace falta $E > 0$ y $-1 < \nu < \tfrac12$. Con $\nu \to \tfrac12$, $\lambda$ y $K$ tienden a infinito: material **incompresible**.
 
 ::: {.clase-dato clase="NOR"}
-**Acero estructural del colector:** $E =$ {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, $\nu =$ {{< num f01 material.nu dec=1 >}}, $G =$ {{< num f01 material.G_cte_GPa dec=0 unidad=GPa >}} (tabulado), $\rho =$ {{< num f01 material.rho dec=0 >}}&nbsp;kg/m³ y $\alpha =$ {{< num f01 material.alpha_micro dec=1 >}}·10⁻⁶&nbsp;K⁻¹, comunes a todos los aceros: CTE DB SE-A, apartado 4.2 (registro D-07). Límite elástico de S275 con espesor de hasta 16 mm: $f_y =$ {{< num f01 material.fy_MPa dec=0 unidad=MPa >}}, tabla 4.1 del mismo documento. La vigencia frente al Código Estructural está pendiente de confirmar.
+**Acero estructural del colector:** $E =$ {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, $\nu =$ {{< num f01 material.nu dec=1 >}}, $G =$ {{< num f01 material.G_cte_GPa dec=0 unidad=GPa >}} (tabulado), $\rho =$ {{< num f01 material.rho dec=0 >}}&nbsp;kg/m³ y $\alpha =$ {{< num f01 material.alpha_micro dec=1 >}}·10⁻⁶&nbsp;K⁻¹, comunes a todos los aceros: CTE DB SE-A, apartado 4.2. Límite elástico de S275 con espesor de hasta 16 mm: $f_y =$ {{< num f01 material.fy_MPa dec=0 unidad=MPa >}}, tabla 4.1 del mismo documento. La vigencia frente al Código Estructural está pendiente de confirmar.
 :::
 
 ::: {.clase-dato clase="HIP"}
@@ -789,7 +789,7 @@ $\tau_{xy} = G\gamma_{xy} =$ {{< num f01 pr1.tau_xy_MPa dec=2 unidad=MPa >}}.
 **Aviso fijo del ejercicio vertebrador.** Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles.
 :::
 
-**Enunciado.** El brazo del colector sale en voladizo del tubo de torsión. En la tipología de referencia es de chapa de acero estampada (SENERtrough; DOC-LA de fuente secundaria); aquí basta con saber que el alma es una chapa con las caras libres. En un punto del alma, cerca del empotramiento, se pega una roseta rectangular de tres galgas, orientadas a 0°, 45° y 90° del eje del brazo, que da las lecturas de la tabla. Determina el estado tensional del punto, sus tensiones principales y la tangencial máxima, y comprueba la hipótesis elástica.
+**Enunciado.** El brazo del colector sale en voladizo del tubo de torsión. En la tipología de referencia es de chapa de acero estampada (SENERtrough, según fuentes secundarias); aquí basta con saber que el alma es una chapa con las caras libres. En un punto del alma, cerca del empotramiento, se pega una roseta rectangular de tres galgas, orientadas a 0°, 45° y 90° del eje del brazo, que da las lecturas de la tabla. Determina el estado tensional del punto, sus tensiones principales y la tangencial máxima, y comprueba la hipótesis elástica.
 
 ::: {.clase-dato clase="SIN"}
 Lecturas de las galgas, **ficticias**: $\varepsilon_a(0°) =$ {{< num f01 e01.eps_a_me dec=0 >}}&nbsp;με, $\varepsilon_b(45°) =$ {{< num f01 e01.eps_b_me dec=0 >}}&nbsp;με y $\varepsilon_c(90°) =$ {{< num f01 e01.eps_c_me dec=0 >}}&nbsp;με. No proceden de ninguna medida en La Africana ni en otra planta, ni de un modelo de cargas del brazo: sirven para practicar el paso de deformaciones a tensiones.
@@ -880,7 +880,7 @@ $\sigma_1 = c + R =$ {{< num f01 e01.s1_MPa dec=1 unidad=MPa >}}.
 1. El radio del círculo del plano, porque $\sigma_1 > 0 > \sigma_3$
    - Correcto: $\sigma_z = 0$ es el principal intermedio y el círculo grande es el del plano.
 2. $\sigma_1/2$, en un plano inclinado respecto a la chapa
-   - Eso ocurre cuando los dos principales del plano tienen el mismo signo (caso de la predicción de P01), no aquí.
+   - Eso ocurre cuando los dos principales del plano tienen el mismo signo y son positivos (caso de la predicción de P01); si fueran los dos negativos, sería $|\sigma_3|/2$. No es el caso aquí.
 3. $\tau_{\bar x\bar y}$, la que se calcula con la galga a 45°
    - $\tau_{\bar x\bar y}$ es la tangencial en las caras de normales $\bar x$ e $\bar y$; en otros planos es mayor.
 :::
@@ -1059,7 +1059,7 @@ Un código que «da números» no está verificado. Los tests de `FIM.jl` (`code
 - **Otra vía de cálculo**: la $\mathbf D$ de tensión plana coincide con la inversa de la submatriz $(x, y, xy)$ de la flexibilidad 3D, y la de deformación plana con la submatriz de la rigidez 3D; los principales, con la solución trigonométrica de la cúbica característica.
 - **Casos físicos**: tracción uniaxial (Poisson), presión hidrostática ($\operatorname{tr}\boldsymbol\varepsilon = -p/K$), cortante puro ($\tau = G\gamma$), giro rígido sin deformación.
 - **Casos límite**: $\nu = 0$ (sin acoplamiento), $\nu = \tfrac12$ (rechazado con mensaje), $E$ y $\nu$ intercambiados (mensaje razonado).
-- **Benchmarks** del curso: **B-02** (energía $W > 0$ en 20 estados aleatorios con semilla fija). **B-01** (tensor $[[a, b, 0], [b, a, 0], [0, 0, c]]$ con principales $a \pm b$ y $c$) se incorporará a `FIM.jl` en una próxima versión.
+- **Pruebas de referencia** del curso: energía $W > 0$ en 20 estados aleatorios con semilla fija. La prueba del tensor $[[a, b, 0], [b, a, 0], [0, 0, c]]$, con principales $a \pm b$ y $c$, se incorporará a `FIM.jl` en una próxima versión.
 - **Reproducibilidad**: la integración continua regenera `f01.json` y exige el mismo resultado, y el interactivo P01 reproduce el JSON (`node:test`).
 
 Tolerancias justificadas en la cabecera de cada fichero de pruebas (relativas de $10^{-12}$ para fórmulas directas, de $10^{-8}$ para la cúbica cerca de raíces dobles).
@@ -1178,9 +1178,9 @@ Al final de la sesión (≈ 9 min, sin nota, intentos ilimitados). Si fallas alg
 ::: {.profundizar titulo="De Hooke a Navier, Cauchy y Lamé: nacimiento de la elasticidad"}
 Contenido voluntario; no computa en la carga.
 
-- **Navier** leyó el 14 de mayo de 1821 en la Academia de Ciencias de París su memoria sobre las leyes del equilibrio y del movimiento de los sólidos elásticos, publicada en 1827 en las *Mémoires de l'Académie des sciences* (t. 7). Partía de un modelo molecular con una sola constante elástica. Facsímil en Gallica: <https://gallica.bnf.fr/ark:/12148/bpt6k32227> (registro H-06, verificado).
-- **Cauchy** introdujo en 1823 el concepto de tensión sobre un plano, que es la base del tensor $\boldsymbol\sigma$ y de la fórmula $\mathbf t = \boldsymbol\sigma\mathbf n$ (registro H-08; verificado en fuente secundaria, el título y el año exactos de la versión desarrollada están pendientes).
-- **Lamé y Clapeyron** publicaron en 1831 su memoria sobre el equilibrio interior de los sólidos homogéneos, *J. reine angew. Math.* 7, en tres entregas: pp. 145–169 (<https://eudml.org/doc/146738>), 237–252 (<https://eudml.org/doc/146746>) y 381–413 (<https://eudml.org/doc/146751>) (registro H-09, verificado). Las constantes $\lambda$ y $\mu$ llevan hoy el nombre de Lamé; en qué obra aparecen por primera vez con esa notación está pendiente de comprobar en los originales.
+- **Navier** leyó el 14 de mayo de 1821 en la Academia de Ciencias de París su memoria sobre las leyes del equilibrio y del movimiento de los sólidos elásticos, publicada en 1827 en las *Mémoires de l'Académie des sciences* (t. 7). Partía de un modelo molecular con una sola constante elástica. Facsímil en Gallica: <https://gallica.bnf.fr/ark:/12148/bpt6k32227> (verificado).
+- **Cauchy** introdujo en 1823 el concepto de tensión sobre un plano, que es la base del tensor $\boldsymbol\sigma$ y de la fórmula $\mathbf t = \boldsymbol\sigma\mathbf n$ (verificado en fuente secundaria; el título y el año exactos de la versión desarrollada están pendientes).
+- **Lamé y Clapeyron** publicaron en 1831 su memoria sobre el equilibrio interior de los sólidos homogéneos, *J. reine angew. Math.* 7, en tres entregas: pp. 145–169 (<https://eudml.org/doc/146738>), 237–252 (<https://eudml.org/doc/146746>) y 381–413 (<https://eudml.org/doc/146751>) (verificado). Las constantes $\lambda$ y $\mu$ llevan hoy el nombre de Lamé; en qué obra aparecen por primera vez con esa notación está pendiente de comprobar en los originales.
 :::
 
 ::: {.profundizar titulo="Positividad de la energía elástica (Lean 4)"}
@@ -1195,12 +1195,12 @@ La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea defi
 
 ## 10 · Referencias
 
-**Fuentes históricas** (entre paréntesis, su identificador en el registro de fuentes del curso):
+**Fuentes históricas:**
 
-- Hooke, R. (1678). *Lectures de potentia restitutiva, or of spring*. Londres: John Martyn. <https://archive.org/details/bim_early-english-books-1641-1700_lectures-de-potentia-res_hooke-robert_1678> (H-02).
+- Hooke, R. (1678). *Lectures de potentia restitutiva, or of spring*. Londres: John Martyn. <https://archive.org/details/bim_early-english-books-1641-1700_lectures-de-potentia-res_hooke-robert_1678>.
 - The Royal Society. *History of the Royal Society*. <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026).
-- Navier, C.-L. (1827). Mémoire sur les lois de l'équilibre et du mouvement des corps solides élastiques. *Mémoires de l'Académie des sciences*, 7, 375 (H-06).
-- Lamé, G. y Clapeyron, B. (1831). Mémoire sur l'équilibre intérieur des corps solides homogènes. *Journal für die reine und angewandte Mathematik*, 7, 145–169, 237–252 y 381–413 (H-09).
+- Navier, C.-L. (1827). Mémoire sur les lois de l'équilibre et du mouvement des corps solides élastiques. *Mémoires de l'Académie des sciences*, 7, 375.
+- Lamé, G. y Clapeyron, B. (1831). Mémoire sur l'équilibre intérieur des corps solides homogènes. *Journal für die reine und angewandte Mathematik*, 7, 145–169, 237–252 y 381–413.
 
 **Bibliografía científica:**
 

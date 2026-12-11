@@ -103,8 +103,14 @@ function probar_e01()
                 T = [σ[1] σ[3] 0; σ[3] σ[2] 0; 0 0 0]
                 @test isapprox(collect(p), sort(eigvals(Symmetric(T)); rev = true);
                                rtol = RTOL_EIG, atol = RTOL_EIG * maximum(abs, σ))
-                @test isapprox(tau_max(p), (p[1] - p[3]) / 2; rtol = RTOL)
+                λ = eigvals(Symmetric(T))                 # radios de los tres círculos de Mohr
+                radios = [abs(λ[i] - λ[j]) / 2 for (i, j) in ((1, 2), (1, 3), (2, 3))]
+                @test isapprox(tau_max(p), maximum(radios); rtol = RTOL_EIG, atol = RTOL_EIG * maximum(abs, σ))
             end
+            # Casos cerrados: biaxial igual (τmax = σ/2, fuera del plano) y cortante puro (τmax = τ).
+            @test isapprox(tau_max(principales_tension_plana([150e6, 150e6, 0.0])), 75e6; rtol = RTOL)
+            @test isapprox(tau_max(principales_tension_plana([-80e6, -80e6, 0.0])), 40e6; rtol = RTOL)
+            @test isapprox(tau_max(principales_tension_plana([0.0, 0.0, 60e6])), 60e6; rtol = RTOL)
         end
 
         @testset "energía: positiva y coherente con ½σ:ε" begin
@@ -115,14 +121,20 @@ function probar_e01()
                 σ = tensiones_plano(D, ε)
                 W = densidad_energia_plano(σ, ε)
                 @test W > 0
-                @test isapprox(W, dot(ε, D * ε) / 2; rtol = 1e-12)
+                # Forma cerrada, independiente de D y de σ:
+                W_ref = E / (2 * (1 - ν^2)) * (ε[1]^2 + ε[2]^2 + 2ν * ε[1] * ε[2]) + G * ε[3]^2 / 2
+                @test isapprox(W, W_ref; rtol = 1e-12)
             end
         end
 
-        @testset "datos no válidos con mensaje" begin
+        @testset "datos no válidos, con mensaje razonado" begin
+            mensaje(f) = try f(); "" catch e; e isa ArgumentError ? e.msg : "no es ArgumentError" end
             @test_throws ArgumentError matriz_D_tension_plana(E, 0.5)
             @test_throws ArgumentError matriz_D_tension_plana(-E, 0.3)
-            @test_throws ArgumentError matriz_D_tension_plana(0.3, E)   # argumentos intercambiados
+            @test_throws ArgumentError matriz_D_tension_plana(0.0, 0.3)
+            @test occursin("ν", mensaje(() -> matriz_D_tension_plana(E, 0.5)))
+            @test occursin("E", mensaje(() -> matriz_D_tension_plana(-E, 0.3)))
+            @test occursin("intercambia", mensaje(() -> matriz_D_tension_plana(0.3, E)))  # argumentos cambiados
         end
 
         @testset "E01 frente a f01.json (FIM.jl)" begin
