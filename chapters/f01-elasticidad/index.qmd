@@ -32,8 +32,10 @@ resources:
     <summary><span class="fim-bloque-letra" aria-hidden="true">A</span><span><b>Fundamentos</b><small>0:00–1:09 · después, descanso de 20 min</small></span><span class="fim-momento-min">69 min</span></summary>
     <ul class="fim-acts">
       <li><a href="#punto-de-partida">Activación: punto de partida y dudas del test</a><span>6 min</span></li>
-      <li><a href="#del-sólido-rígido-al-sólido-deformable">Teoría I: desplazamiento, gradiente, deformaciones y compatibilidad (3.1–3.3)</a><span>25 min</span></li>
-      <li><a href="#tensión-en-un-punto-y-equilibrio-interno">Teoría II: tensión y equilibrio, Hooke generalizada y Lamé (3.4–3.5)</a><span>25 min</span></li>
+      <li><a href="#del-sólido-rígido-al-sólido-deformable">3.1–3.2 Desplazamiento, gradiente y tensor de deformaciones</a> <span class="fim-nivel">núcleo</span><span>18 min</span></li>
+      <li><a href="#compatibilidad-de-las-deformaciones">3.3 Compatibilidad</a> <span class="fim-nivel fim-nivel-breve">breve</span><span>6 min</span></li>
+      <li><a href="#tensión-en-un-punto-y-equilibrio-interno">3.4 Tensión y equilibrio: repaso del Bloque II</a> <span class="fim-nivel fim-nivel-breve">breve</span><span>5 min</span></li>
+      <li><a href="#ley-de-hooke-generalizada-material-isótropo">3.5 Hooke generalizada y Lamé</a> <span class="fim-nivel">núcleo</span><span>21 min</span></li>
       <li><a href="#problema-resuelto-1-del-campo-de-desplazamientos-a-las-tensiones">Problema resuelto 1: del campo de desplazamientos a las tensiones</a><span>13 min</span></li>
       <li class="fim-act-pausa">Descanso<span>20 min</span></li>
     </ul>
@@ -41,7 +43,9 @@ resources:
   <details class="fim-bloque fim-bloque-b" open>
     <summary><span class="fim-bloque-letra" aria-hidden="true">B</span><span><b>Aplicación física</b><small>1:29–2:31</small></span><span class="fim-momento-min">62 min</span></summary>
     <ul class="fim-acts">
-      <li><a href="#problema-de-contorno-equilibrio-y-condiciones-esenciales-y-naturales">Teoría III: problema de contorno, estados planos y energía (3.6–3.8)</a><span>25 min</span></li>
+      <li><a href="#problema-de-contorno-equilibrio-y-condiciones-esenciales-y-naturales">3.6 Problema de contorno: condiciones esenciales y naturales</a> <span class="fim-nivel">núcleo</span><span>12 min</span></li>
+      <li><a href="#tensión-plana-y-deformación-plana">3.7 Tensión plana y deformación plana</a> <span class="fim-nivel">núcleo</span><span>9 min</span></li>
+      <li><a href="#energía-de-deformación">3.8 Energía de deformación: significado físico y enlace con la sesión 2 (el desarrollo, en casa)</a> <span class="fim-nivel fim-nivel-breve">breve</span><span>4 min</span></li>
       <li><a href="#p01-del-estado-de-deformación-a-los-círculos-de-mohr">Interactivo P01: predecir, experimentar, interpretar</a><span>11 min</span></li>
       <li><a href="#problema-resuelto-2-e01-roseta-extensométrica-en-el-alma-del-brazo">Problema resuelto 2 (E01): roseta en el alma del brazo</a><span>26 min</span></li>
     </ul>
@@ -570,6 +574,8 @@ Tensión plana: $\varepsilon_z = -\dfrac{\nu}{1-\nu}(\varepsilon_x + \varepsilon
 :::
 
 ### 3.8 · Energía de deformación
+
+*En clase (4 min): qué significa físicamente la energía de deformación y por qué la usarás en la sesión 2. El desarrollo de las expresiones lo completas en casa.*
 
 Al deformarse, el sólido elástico almacena energía. Por unidad de volumen,
 
@@ -1223,11 +1229,11 @@ La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea defi
 | Actividad | Tipo | min |
 |:--|:--|--:|
 | Activación: punto de partida (3.0, dos actividades) y dudas del test diagnóstico (1 min) | evaluacion-formativa | 6 |
-| Teoría I: desplazamiento, gradiente, deformaciones y compatibilidad (3.1–3.3), con 3 actividades | docencia | 25 |
-| Teoría II: tensión y equilibrio, Hooke generalizada y Lamé (3.4–3.5), con 3 actividades | docencia | 25 |
+| Teoría I: desplazamiento, gradiente y deformaciones (3.1–3.2, núcleo, 18 min) y compatibilidad (3.3, breve, 6 min), con 3 actividades | docencia | 24 |
+| Teoría II: tensión y equilibrio (3.4, repaso breve, 5 min) y Hooke generalizada y Lamé (3.5, núcleo, 21 min), con 3 actividades | docencia | 26 |
 | Problema resuelto 1: del campo de desplazamientos a las tensiones | problemas | 13 |
 | Descanso | descanso | 20 |
-| Teoría III: problema de contorno, estados planos y energía (3.6–3.8), con 3 actividades | docencia | 25 |
+| Teoría III: problema de contorno (3.6, núcleo, 12 min), estados planos (3.7, núcleo, 9 min) y significado físico de la energía (3.8, breve, 4 min; el desarrollo, en casa), con 3 actividades | docencia | 25 |
 | Interactivo P01: predecir, experimentar, interpretar | problemas | 11 |
 | Problema resuelto 2 (E01): roseta en el alma del brazo, con la roseta interactiva | problemas | 26 |
 | Programación Julia guiada (6.1–6.4) | practica-julia | 60 |

@@ -1295,3 +1295,7 @@ details.bloque > summary { padding: 0.35rem 0; }
   color: var(--fim-muted); font-size: 0.88rem; line-height: 1.5; text-align: left;
 }
 #quarto-document-content h3 { margin-top: 2.6rem; }
+.fim-acts .fim-nivel { margin-left: 0.4rem; padding: 0 0.45rem; border: 1px solid var(--fim-accent); border-radius: 0.4rem; color: var(--fim-accent); font-size: 0.72rem; font-weight: 650; white-space: nowrap; }
+.fim-acts .fim-nivel-breve { border-style: dashed; border-color: var(--fim-muted); color: var(--fim-muted); }
+.fim-acts li > a { flex: 0 1 auto; }
+.fim-acts li > span:last-child { margin-left: auto; }
