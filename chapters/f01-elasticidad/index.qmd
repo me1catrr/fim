@@ -7,9 +7,77 @@ resources:
   - ../../data/referencia/f01.json
 ---
 
-*F01 · Elasticidad y Mecánica del Medio Continuo — {{< temario F01 sesion >}} presenciales · {{< temario F01 despues >}} de trabajo posterior*.
+## Hoja de ruta de la sesión {.unnumbered .sin-figura .agrupada motivo="Índice de la sesión: enlaza las actividades de los apartados"}
 
-**Entregable:** E01 · Materiales y comportamiento elástico del colector.
+::: {.fim-hoja-ruta}
+```{=html}
+<p class="fim-sesion-meta"><span>Lunes 21 de diciembre de 2026</span><span>{{< temario F01 sesion >}} en el aula</span><span>Entregable E01 · Material y comportamiento elástico</span></p>
+
+<section class="fim-momento fim-momento-antes" aria-labelledby="mom-antes">
+  <header><span class="fim-momento-ico" aria-hidden="true"></span><div><span class="fim-momento-eyebrow">Antes de clase · individual</span><h3 id="mom-antes" class="unnumbered unlisted">Preparación</h3></div><span class="fim-momento-min">{{< temario F01 antes >}}</span></header>
+  <ul class="fim-acts">
+    <li><a href="#antes-de-venir-a-clase">Lo que ya sabes y por qué importa en el colector</a><span>14 min</span></li>
+    <li><a href="#antes-de-venir-a-clase">Ficha histórica: Hooke y los muelles</a><span>5 min</span></li>
+    <li><a href="#antes-de-venir-a-clase">Test diagnóstico de la barra a tracción</a><span>11 min</span></li>
+  </ul>
+</section>
+
+<section class="fim-momento fim-momento-durante" aria-labelledby="mom-durante">
+  <header><span class="fim-momento-ico" aria-hidden="true"></span><div><span class="fim-momento-eyebrow">Durante la clase · en el aula</span><h3 id="mom-durante" class="unnumbered unlisted">Itinerario presencial</h3></div><span class="fim-momento-min">{{< temario F01 sesion >}}</span></header>
+  <div class="fim-reloj" role="img" aria-label="Reparto de los 240 minutos: bloque A, 69 min; descanso, 20 min; bloque B, 62 min; bloque C, 60 min; bloque D, 29 min.">
+    <span class="fim-reloj-a" style="flex:69">A · 69′</span><span class="fim-reloj-pausa" style="flex:20">20′</span><span class="fim-reloj-b" style="flex:62">B · 62′</span><span class="fim-reloj-c" style="flex:60">C · 60′</span><span class="fim-reloj-d" style="flex:29">D · 29′</span>
+  </div>
+  <div class="fim-plegado" data-fim-plegado hidden><button type="button" data-fim-plegar="abrir">Abrir todas</button><button type="button" data-fim-plegar="cerrar">Cerrar todas</button></div>
+  <details class="fim-bloque fim-bloque-a" open>
+    <summary><span class="fim-bloque-letra" aria-hidden="true">A</span><span><b>Fundamentos</b><small>0:00–1:09 · después, descanso de 20 min</small></span><span class="fim-momento-min">69 min</span></summary>
+    <ul class="fim-acts">
+      <li><a href="#punto-de-partida">Activación: punto de partida y dudas del test</a><span>6 min</span></li>
+      <li><a href="#del-sólido-rígido-al-sólido-deformable">Teoría I: desplazamiento, gradiente, deformaciones y compatibilidad (3.1–3.3)</a><span>25 min</span></li>
+      <li><a href="#tensión-en-un-punto-y-equilibrio-interno">Teoría II: tensión y equilibrio, Hooke generalizada y Lamé (3.4–3.5)</a><span>25 min</span></li>
+      <li><a href="#problema-resuelto-1-del-campo-de-desplazamientos-a-las-tensiones">Problema resuelto 1: del campo de desplazamientos a las tensiones</a><span>13 min</span></li>
+      <li class="fim-act-pausa">Descanso<span>20 min</span></li>
+    </ul>
+  </details>
+  <details class="fim-bloque fim-bloque-b" open>
+    <summary><span class="fim-bloque-letra" aria-hidden="true">B</span><span><b>Aplicación física</b><small>1:29–2:31</small></span><span class="fim-momento-min">62 min</span></summary>
+    <ul class="fim-acts">
+      <li><a href="#problema-de-contorno-equilibrio-y-condiciones-esenciales-y-naturales">Teoría III: problema de contorno, estados planos y energía (3.6–3.8)</a><span>25 min</span></li>
+      <li><a href="#p01-del-estado-de-deformación-a-los-círculos-de-mohr">Interactivo P01: predecir, experimentar, interpretar</a><span>11 min</span></li>
+      <li><a href="#problema-resuelto-2-e01-roseta-extensométrica-en-el-alma-del-brazo">Problema resuelto 2 (E01): roseta en el alma del brazo</a><span>26 min</span></li>
+    </ul>
+  </details>
+  <details class="fim-bloque fim-bloque-c" open>
+    <summary><span class="fim-bloque-letra" aria-hidden="true">C</span><span><b>Laboratorio Julia</b><small>2:31–3:31 · en grupo</small></span><span class="fim-momento-min">60 min</span></summary>
+    <ul class="fim-acts">
+      <li><a href="#especificación-y-predicción">Especificación y predicción</a><span></span></li>
+      <li><a href="#implementación-con-la-biblioteca-del-curso">Implementación con la biblioteca del curso</a><span></span></li>
+      <li><a href="#tests-independientes-y-detección-de-errores">Tests independientes y detección de errores</a><span></span></li>
+      <li><a href="#registro-del-uso-de-ia">Registro del uso de IA</a><span></span></li>
+    </ul>
+  </details>
+  <details class="fim-bloque fim-bloque-d" open>
+    <summary><span class="fim-bloque-letra" aria-hidden="true">D</span><span><b>Defensa y cierre</b><small>3:31–4:00</small></span><span class="fim-momento-min">29 min</span></summary>
+    <ul class="fim-acts">
+      <li><a href="#trabajo-posterior">Verificación, interpretación y defensa de E00</a><span>20 min</span></li>
+      <li><a href="#autoevaluación">Autoevaluación final</a><span>9 min</span></li>
+    </ul>
+  </details>
+</section>
+
+<section class="fim-momento fim-momento-despues" aria-labelledby="mom-despues">
+  <header><span class="fim-momento-ico" aria-hidden="true"></span><div><span class="fim-momento-eyebrow">Después de clase · en grupo</span><h3 id="mom-despues" class="unnumbered unlisted">Trabajo posterior y E01</h3></div><span class="fim-momento-min">{{< temario F01 despues >}}</span></header>
+  <ul class="fim-acts">
+    <li><a href="#trabajo-posterior">Tareas del trabajo posterior y sección E01 del informe</a><span></span></li>
+    <li><a href="#sé-hacer">Sé hacer…: tu seguimiento personal de la sesión</a><span></span></li>
+  </ul>
+</section>
+
+<section class="fim-momento fim-momento-profundizar" aria-labelledby="mom-prof">
+  <header><span class="fim-momento-ico" aria-hidden="true"></span><div><span class="fim-momento-eyebrow">Voluntario · no computa en la carga</span><h3 id="mom-prof" class="unnumbered unlisted">Para profundizar</h3></div></header>
+  <ul class="fim-acts"><li><a href="#para-profundizar">Lecturas y ampliaciones</a><span></span></li></ul>
+</section>
+```
+:::
 
 ## 01 · Objetivos de aprendizaje
 
@@ -1048,6 +1116,28 @@ Tarea 1: el campo deforma la malla como una viga en flexión pura: las secciones
 :::
 
 Criterio de calidad del informe: cada número sale de código ejecutado (no tecleado), cada valor lleva su clase de dato, cada resultado tiene al menos una verificación independiente y las hipótesis están declaradas.
+
+### Sé hacer… {#sé-hacer .unnumbered .sin-figura .agrupada motivo="Lista de comprobación personal de la sesión"}
+
+Marca lo que ya sabes hacer. Es un seguimiento **personal**: se guarda solo
+en este navegador, no se envía a ningún sitio y no cuenta para la nota.
+
+```{=html}
+<div class="fim-competencias" data-fim-competencias="F01">
+<ul>
+  <li><label><input type="checkbox" data-fim-comp="mov"> <span>Distingo desplazamiento, giro de sólido rígido y deformación.<small>Compruébalo con la actividad del giro rígido (3.1).</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="tensor"> <span>Calculo el tensor de deformaciones a partir de un campo de desplazamientos.<small>Compruébalo con el problema resuelto 1.</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="hooke"> <span>Formulo la ley de Hooke generalizada y relaciono E, ν, G, λ y K.<small>Compruébalo con las actividades de 3.5.</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="contorno"> <span>Distingo condiciones de contorno esenciales y naturales en un problema elástico.<small>Compruébalo con las actividades de 3.6.</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="plano"> <span>Elijo y justifico tensión plana o deformación plana.<small>Compruébalo con las actividades de 3.7 y el interactivo P01.</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="energia"> <span>Explico qué significa físicamente la energía de deformación.<small>Compruébalo con 3.8; se usa en la sesión 2.</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="roseta"> <span>Interpreto una roseta extensométrica y sus deformaciones principales.<small>Compruébalo con el problema resuelto 2.</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="julia"> <span>He ejecutado y verificado el código Julia con tests independientes.<small>Compruébalo con el laboratorio Julia (6.3).</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="e01"> <span>Mi grupo ha preparado la sección E01 del informe.<small>Compruébalo con el criterio de calidad de arriba.</small></span></label></li>
+</ul>
+<p class="fim-competencias-pie" hidden><span data-fim-comp-cuenta></span> <button type="button" data-fim-comp-borrar>Borrar mis marcas</button></p>
+</div>
+```
 
 ## 08 · Autoevaluación {.sin-figura motivo="Preguntas breves de repaso que remiten al apartado correspondiente"}
 

@@ -8,10 +8,10 @@ $font-family-sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI V
 $font-family-monospace: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
 $font-size-root: 17px;
 
-$primary: #4fd1b9;
+$primary: #7cc0dc;
 $body-bg: #0c141c;
 $body-color: #d5dfe6;
-$link-color: #5fd8c2;
+$link-color: #7cc0dc;
 $headings-color: #f2f6f8;
 $headings-font-weight: 650;
 $border-radius: 0.6rem;
@@ -19,7 +19,7 @@ $border-color: #24323e;
 
 $sidebar-bg: #0a1118;
 $sidebar-fg: #aebdc8;
-$sidebar-hl: #5fd8c2;
+$sidebar-hl: #7cc0dc;
 $footer-bg: #0a1118;
 $footer-fg: #8fa1ad;
 $code-block-bg: #131e28;
@@ -29,9 +29,9 @@ $code-block-bg: #131e28;
   --fim-ink: #f2f6f8;
   --fim-text: #d5dfe6;
   --fim-muted: #9aacb8;
-  --fim-accent: #5fd8c2;
-  --fim-accent-soft: #10302c;
-  --fim-sun: #f2b544;
+  --fim-accent: #7cc0dc;
+  --fim-accent-soft: #0f2a36;
+  --fim-sun: #e8ac55;
   --fim-surface: #111b24;
   --fim-card: #121d27;
   --fim-border: #24323e;
@@ -40,6 +40,12 @@ $code-block-bg: #131e28;
   --fim-mal: #ff9b7a;
   --fim-sobre-acento: #0c141c;
   --fim-violeta: #b9a4f5;
+  --fim-ambar-soft: #2a1f0e;
+  --fim-paso-antes: #8cbcea;
+  --fim-paso-durante: #7cc0dc;
+  --fim-paso-despues: #e8ac55;
+  --fim-paso-profundizar: #b9a4f5;
+  --fim-lamina: #08141a;
   /* Lenguaje gráfico de las figuras (ADR-014): mismos nombres que el tema
      claro, con contraste ≥ 4,5 sobre fondo, relleno, superficie y tarjeta. */
   --fim-fig-trazo: #e6edf2;

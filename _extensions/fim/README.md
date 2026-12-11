@@ -440,3 +440,25 @@ explicativos con función didáctica.
 - **`--estricto`**: falla si algo falta. Se activará cuando lo decida el
   profesor.
 
+
+## Modo aula, hoja de ruta y «Sé hacer…» (`aula.lua` + `assets/js/aula.js`)
+
+`aula.lua` carga `assets/js/aula.js` en todas las páginas HTML.
+
+- **Modo aula** (botón junto a la barra lateral; en móvil, en la barra
+  superior): oculta navegación, índice y pie, amplía texto, ecuaciones,
+  figuras (hasta el 68 % de la altura) y código, y recorre la página por
+  títulos, figuras, ecuaciones, actividades, bloques, tablas y código con → / ←
+  o PageDown / PageUp (mando de presentaciones). Esc sale. Los atajos no
+  actúan con el foco en un control (campo, botón, desplegable, deslizador,
+  ejercicio o interactivo) ni con teclas modificadoras. Se conserva al cambiar
+  de página (`sessionStorage`, clave `fim.aula.v1`).
+- **Hoja de ruta** (`.fim-hoja-ruta`, `.fim-momento-{antes,durante,despues,profundizar}`,
+  `details.fim-bloque`): el contenedor `[data-fim-plegado]` (con `hidden`)
+  recibe los botones «Abrir todas / Cerrar todas».
+- **«Sé hacer…»** (`[data-fim-competencias="F0N"]` con
+  `input[data-fim-comp="id"]`): marcas personales en `localStorage`, clave
+  `fim.comp.v1.F0N.id`. No se envían a ningún sitio ni cuentan para la nota.
+
+Sin JavaScript, los bloques se pliegan solos y las casillas funcionan sin
+guardarse.
