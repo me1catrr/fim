@@ -7,9 +7,81 @@ resources:
   - ../../data/referencia/f01.json
 ---
 
-*F01 · Elasticidad y Mecánica del Medio Continuo — {{< temario F01 sesion >}} presenciales · {{< temario F01 despues >}} de trabajo posterior*.
+## Hoja de ruta de la sesión {.unnumbered .sin-figura .agrupada motivo="Índice de la sesión: enlaza las actividades de los apartados"}
 
-**Entregable:** E01 · Materiales y comportamiento elástico del colector.
+::: {.fim-hoja-ruta}
+```{=html}
+<p class="fim-sesion-meta"><span>Lunes 21 de diciembre de 2026</span><span>{{< temario F01 sesion >}} en el aula</span><span>Entregable E01 · Material y comportamiento elástico</span></p>
+
+<section class="fim-momento fim-momento-antes" aria-labelledby="mom-antes">
+  <header><span class="fim-momento-ico" aria-hidden="true"></span><div><span class="fim-momento-eyebrow">Antes de clase · individual</span><h3 id="mom-antes" class="unnumbered unlisted">Preparación</h3></div><span class="fim-momento-min">{{< temario F01 antes >}}</span></header>
+  <ul class="fim-acts">
+    <li><a href="#antes-de-venir-a-clase">Lo que ya sabes y por qué importa en el colector</a><span>14 min</span></li>
+    <li><a href="#antes-de-venir-a-clase">Ficha histórica: Hooke y los muelles</a><span>5 min</span></li>
+    <li><a href="#antes-de-venir-a-clase">Test diagnóstico de la barra a tracción</a><span>11 min</span></li>
+  </ul>
+</section>
+
+<section class="fim-momento fim-momento-durante" aria-labelledby="mom-durante">
+  <header><span class="fim-momento-ico" aria-hidden="true"></span><div><span class="fim-momento-eyebrow">Durante la clase · en el aula</span><h3 id="mom-durante" class="unnumbered unlisted">Itinerario presencial</h3></div><span class="fim-momento-min">{{< temario F01 sesion >}}</span></header>
+  <div class="fim-reloj" role="img" aria-label="Reparto de los 240 minutos: bloque A, 69 min; descanso, 20 min; bloque B, 62 min; bloque C, 60 min; bloque D, 29 min.">
+    <span class="fim-reloj-a" style="flex:69">A · 69′</span><span class="fim-reloj-pausa" style="flex:20">20′</span><span class="fim-reloj-b" style="flex:62">B · 62′</span><span class="fim-reloj-c" style="flex:60">C · 60′</span><span class="fim-reloj-d" style="flex:29">D · 29′</span>
+  </div>
+  <div class="fim-plegado" data-fim-plegado hidden><button type="button" data-fim-plegar="abrir">Abrir todas</button><button type="button" data-fim-plegar="cerrar">Cerrar todas</button></div>
+  <details class="fim-bloque fim-bloque-a" open>
+    <summary><span class="fim-bloque-letra" aria-hidden="true">A</span><span><b>Fundamentos</b><small>0:00–1:09 · después, descanso de 20 min</small></span><span class="fim-momento-min">69 min</span></summary>
+    <ul class="fim-acts">
+      <li><a href="#punto-de-partida">Activación: punto de partida y dudas del test</a><span>6 min</span></li>
+      <li><a href="#del-sólido-rígido-al-sólido-deformable">3.1–3.2 Desplazamiento, gradiente y tensor de deformaciones</a> <span class="fim-nivel">núcleo</span><span>18 min</span></li>
+      <li><a href="#compatibilidad-de-las-deformaciones">3.3 Compatibilidad</a> <span class="fim-nivel fim-nivel-breve">breve</span><span>6 min</span></li>
+      <li><a href="#tensión-en-un-punto-y-equilibrio-interno">3.4 Tensión y equilibrio: repaso del Bloque II</a> <span class="fim-nivel fim-nivel-breve">breve</span><span>5 min</span></li>
+      <li><a href="#ley-de-hooke-generalizada-material-isótropo">3.5 Hooke generalizada y Lamé</a> <span class="fim-nivel">núcleo</span><span>21 min</span></li>
+      <li><a href="#problema-resuelto-1-del-campo-de-desplazamientos-a-las-tensiones">Problema resuelto 1: del campo de desplazamientos a las tensiones</a><span>13 min</span></li>
+      <li class="fim-act-pausa">Descanso<span>20 min</span></li>
+    </ul>
+  </details>
+  <details class="fim-bloque fim-bloque-b" open>
+    <summary><span class="fim-bloque-letra" aria-hidden="true">B</span><span><b>Aplicación física</b><small>1:29–2:31</small></span><span class="fim-momento-min">62 min</span></summary>
+    <ul class="fim-acts">
+      <li><a href="#problema-de-contorno-equilibrio-y-condiciones-esenciales-y-naturales">3.6 Problema de contorno: condiciones esenciales y naturales</a> <span class="fim-nivel">núcleo</span><span>12 min</span></li>
+      <li><a href="#tensión-plana-y-deformación-plana">3.7 Tensión plana y deformación plana</a> <span class="fim-nivel">núcleo</span><span>9 min</span></li>
+      <li><a href="#energía-de-deformación">3.8 Energía de deformación: significado físico y enlace con la sesión 2 (el desarrollo, en casa)</a> <span class="fim-nivel fim-nivel-breve">breve</span><span>4 min</span></li>
+      <li><a href="#p01-del-estado-de-deformación-a-los-círculos-de-mohr">Interactivo P01: predecir, experimentar, interpretar</a><span>11 min</span></li>
+      <li><a href="#problema-resuelto-2-e01-roseta-extensométrica-en-el-alma-del-brazo">Problema resuelto 2 (E01): roseta en el alma del brazo</a><span>26 min</span></li>
+    </ul>
+  </details>
+  <details class="fim-bloque fim-bloque-c" open>
+    <summary><span class="fim-bloque-letra" aria-hidden="true">C</span><span><b>Laboratorio Julia</b><small>2:31–3:31 · en grupo</small></span><span class="fim-momento-min">60 min</span></summary>
+    <ul class="fim-acts">
+      <li><a href="#especificación-y-predicción">Especificación y predicción</a><span></span></li>
+      <li><a href="#implementación-con-la-biblioteca-del-curso">Implementación con la biblioteca del curso</a><span></span></li>
+      <li><a href="#tests-independientes-y-detección-de-errores">Tests independientes y detección de errores</a><span></span></li>
+      <li><a href="#registro-del-uso-de-ia">Registro del uso de IA</a><span></span></li>
+    </ul>
+  </details>
+  <details class="fim-bloque fim-bloque-d" open>
+    <summary><span class="fim-bloque-letra" aria-hidden="true">D</span><span><b>Defensa y cierre</b><small>3:31–4:00</small></span><span class="fim-momento-min">29 min</span></summary>
+    <ul class="fim-acts">
+      <li><a href="../f00-preparacion/index.qmd#e00-simbólico-geometría-ejes-y-parámetros">Verificación, interpretación y defensa de E00</a><span>20 min</span></li>
+      <li><a href="#autoevaluación">Autoevaluación final</a><span>9 min</span></li>
+    </ul>
+  </details>
+</section>
+
+<section class="fim-momento fim-momento-despues" aria-labelledby="mom-despues">
+  <header><span class="fim-momento-ico" aria-hidden="true"></span><div><span class="fim-momento-eyebrow">Después de clase · en grupo</span><h3 id="mom-despues" class="unnumbered unlisted">Trabajo posterior y E01</h3></div><span class="fim-momento-min">{{< temario F01 despues >}}</span></header>
+  <ul class="fim-acts">
+    <li><a href="#trabajo-posterior">Tareas del trabajo posterior y sección E01 del informe</a><span></span></li>
+    <li><a href="#sé-hacer">Sé hacer…: tu seguimiento personal de la sesión</a><span></span></li>
+  </ul>
+</section>
+
+<section class="fim-momento fim-momento-profundizar" aria-labelledby="mom-prof">
+  <header><span class="fim-momento-ico" aria-hidden="true"></span><div><span class="fim-momento-eyebrow">Voluntario · no computa en la carga</span><h3 id="mom-prof" class="unnumbered unlisted">Para profundizar</h3></div></header>
+  <ul class="fim-acts"><li><a href="#para-profundizar">Lecturas y ampliaciones</a><span></span></li></ul>
+</section>
+```
+:::
 
 ## 01 · Objetivos de aprendizaje
 
@@ -32,7 +104,7 @@ Competencias de la guía de FIM a las que contribuye: conocimientos científicos
 
 **Lo que ya sabes.** En ERM-I y en el Bloque II de FIM has trabajado con el **tensor de tensiones** $\boldsymbol\sigma$ en un punto, la fórmula de Cauchy $\mathbf t = \boldsymbol\sigma\mathbf n$, las tensiones principales y los círculos de Mohr, y con la ley de Hooke en una dimensión, $\sigma = E\varepsilon$, con el efecto Poisson. Hoy no repetimos eso: lo **completamos** con la otra mitad del problema, cómo se **deforma** el sólido, y con la ley que une ambas mitades en tres dimensiones.
 
-**Por qué importa en el proyecto.** En la tipología de referencia (SENERtrough), los brazos del colector son de chapa de acero estampada; es un dato documentado solo en fuentes secundarias (DOC-LA), y en los modelos del curso el brazo se idealiza como una barra (HIP). Para saber si trabaja en régimen elástico y cuánto se deforma, necesitamos el material (E01), la relación entre lo que se puede medir (deformaciones, con galgas extensométricas) y lo que se compara con el límite del material (tensiones), y la hipótesis plana adecuada. Todo eso se usará después en las vigas de F02, en la hiperestática de F03 y en la matriz $\mathbf D$ de los elementos finitos de F05.
+**Por qué importa en el proyecto.** En la tipología de referencia (SENERtrough), los brazos del colector son de chapa de acero estampada; es un dato documentado solo en fuentes secundarias, y en los modelos del curso el brazo se idealiza como una barra (HIP). Para saber si trabaja en régimen elástico y cuánto se deforma, necesitamos el material (E01), la relación entre lo que se puede medir (deformaciones, con galgas extensométricas) y lo que se compara con el límite del material (tensiones), y la hipótesis plana adecuada. Todo eso se usará después en las vigas de F02, en la hiperestática de F03 y en la matriz $\mathbf D$ de los elementos finitos de F05.
 
 ::: {.historia titulo="Ut tensio, sic vis: Robert Hooke y los muelles"}
 Hacia 1662, la Royal Society de Londres nombró a Robert Hooke *Curator of Experiments*, encargado de las demostraciones experimentales de sus sesiones. En 1678 publicó *Lectures de potentia restitutiva, or of spring*, impresa, según su portada, para John Martyn, impresor de la Royal Society. Allí afirma que la fuerza de cualquier muelle está en la misma proporción que su extensión, y lo resume en latín: *ut tensio, sic vis* («como la extensión, así la fuerza»). Él mismo explica que había adelantado la idea en forma de anagrama, una práctica de la época para asegurarse la prioridad sin revelar el descubrimiento.
@@ -47,7 +119,7 @@ Hacia 1662, la Royal Society de Londres nombró a Robert Hooke *Curator of Exper
 
 ::: fuentes
 - R. Hooke, *Lectures de potentia restitutiva, or of spring*, Londres, John Martyn, 1678. Facsímil y OCR: <https://archive.org/details/bim_early-english-books-1641-1700_lectures-de-potentia-res_hooke-robert_1678> (consultado el 28/11/2026; la frase y el anagrama aparecen en el OCR del facsímil, con errores de reconocimiento). Registro H-02.
-- The Royal Society, «History of the Royal Society»: <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026): nombramiento de Hooke como *Curator of Experiments* hacia 1662 (registro H-28).
+- The Royal Society, «History of the Royal Society»: <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026): nombramiento de Hooke como *Curator of Experiments* hacia 1662 ().
 - La primera publicación del anagrama (1676) queda **pendiente** de comprobar.
 :::
 :::
@@ -79,7 +151,7 @@ Hacia 1662, la Royal Society de Londres nombró a Robert Hooke *Curator of Exper
 ## 03 · Fundamentos y formulación
 
 ::: durante
-**Sesión presencial.** Teoría y formulación en pizarra (75 min) con actividades breves intercaladas. Secuencia: principios físicos → formulación matemática → resolución manual. El guion de minutos está al final del capítulo.
+**Sesión presencial.** Teoría y formulación en pizarra (75 min) con actividades breves intercaladas. Secuencia: principios físicos → formulación matemática → resolución manual. Los minutos de cada bloque están en la hoja de ruta, al principio del capítulo, y el guion completo, al final.
 :::
 
 ::: hipotesis
@@ -335,7 +407,7 @@ Consecuencias que conviene ver en las ecuaciones:
 - para que la energía de deformación sea positiva en 3D (3.8) hace falta $E > 0$ y $-1 < \nu < \tfrac12$. Con $\nu \to \tfrac12$, $\lambda$ y $K$ tienden a infinito: material **incompresible**.
 
 ::: {.clase-dato clase="NOR"}
-**Acero estructural del colector:** $E =$ {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, $\nu =$ {{< num f01 material.nu dec=1 >}}, $G =$ {{< num f01 material.G_cte_GPa dec=0 unidad=GPa >}} (tabulado), $\rho =$ {{< num f01 material.rho dec=0 >}}&nbsp;kg/m³ y $\alpha =$ {{< num f01 material.alpha_micro dec=1 >}}·10⁻⁶&nbsp;K⁻¹, comunes a todos los aceros: CTE DB SE-A, apartado 4.2 (registro D-07). Límite elástico de S275 con espesor de hasta 16 mm: $f_y =$ {{< num f01 material.fy_MPa dec=0 unidad=MPa >}}, tabla 4.1 del mismo documento. La vigencia frente al Código Estructural está pendiente de confirmar.
+**Acero estructural del colector:** $E =$ {{< num f01 material.E_GPa dec=0 unidad=GPa >}}, $\nu =$ {{< num f01 material.nu dec=1 >}}, $G =$ {{< num f01 material.G_cte_GPa dec=0 unidad=GPa >}} (tabulado), $\rho =$ {{< num f01 material.rho dec=0 >}}&nbsp;kg/m³ y $\alpha =$ {{< num f01 material.alpha_micro dec=1 >}}·10⁻⁶&nbsp;K⁻¹, comunes a todos los aceros: CTE DB SE-A, apartado 4.2. Límite elástico de S275 con espesor de hasta 16 mm: $f_y =$ {{< num f01 material.fy_MPa dec=0 unidad=MPa >}}, tabla 4.1 del mismo documento. La vigencia frente al Código Estructural está pendiente de confirmar.
 :::
 
 ::: {.clase-dato clase="HIP"}
@@ -502,6 +574,8 @@ Tensión plana: $\varepsilon_z = -\dfrac{\nu}{1-\nu}(\varepsilon_x + \varepsilon
 :::
 
 ### 3.8 · Energía de deformación
+
+*En clase (4 min): qué significa físicamente la energía de deformación y por qué la usarás en la sesión 2. El desarrollo de las expresiones lo completas en casa.*
 
 Al deformarse, el sólido elástico almacena energía. Por unidad de volumen,
 
@@ -721,7 +795,7 @@ $\tau_{xy} = G\gamma_{xy} =$ {{< num f01 pr1.tau_xy_MPa dec=2 unidad=MPa >}}.
 **Aviso fijo del ejercicio vertebrador.** Secuencia de modelos docentes idealizados; no es un cálculo industrial certificado ni reproduce planos constructivos no disponibles.
 :::
 
-**Enunciado.** El brazo del colector sale en voladizo del tubo de torsión. En la tipología de referencia es de chapa de acero estampada (SENERtrough; DOC-LA de fuente secundaria); aquí basta con saber que el alma es una chapa con las caras libres. En un punto del alma, cerca del empotramiento, se pega una roseta rectangular de tres galgas, orientadas a 0°, 45° y 90° del eje del brazo, que da las lecturas de la tabla. Determina el estado tensional del punto, sus tensiones principales y la tangencial máxima, y comprueba la hipótesis elástica.
+**Enunciado.** El brazo del colector sale en voladizo del tubo de torsión. En la tipología de referencia es de chapa de acero estampada (SENERtrough, según fuentes secundarias); aquí basta con saber que el alma es una chapa con las caras libres. En un punto del alma, cerca del empotramiento, se pega una roseta rectangular de tres galgas, orientadas a 0°, 45° y 90° del eje del brazo, que da las lecturas de la tabla. Determina el estado tensional del punto, sus tensiones principales y la tangencial máxima, y comprueba la hipótesis elástica.
 
 ::: {.clase-dato clase="SIN"}
 Lecturas de las galgas, **ficticias**: $\varepsilon_a(0°) =$ {{< num f01 e01.eps_a_me dec=0 >}}&nbsp;με, $\varepsilon_b(45°) =$ {{< num f01 e01.eps_b_me dec=0 >}}&nbsp;με y $\varepsilon_c(90°) =$ {{< num f01 e01.eps_c_me dec=0 >}}&nbsp;με. No proceden de ninguna medida en La Africana ni en otra planta, ni de un modelo de cargas del brazo: sirven para practicar el paso de deformaciones a tensiones.
@@ -812,7 +886,7 @@ $\sigma_1 = c + R =$ {{< num f01 e01.s1_MPa dec=1 unidad=MPa >}}.
 1. El radio del círculo del plano, porque $\sigma_1 > 0 > \sigma_3$
    - Correcto: $\sigma_z = 0$ es el principal intermedio y el círculo grande es el del plano.
 2. $\sigma_1/2$, en un plano inclinado respecto a la chapa
-   - Eso ocurre cuando los dos principales del plano tienen el mismo signo (caso de la predicción de P01), no aquí.
+   - Eso ocurre cuando los dos principales del plano tienen el mismo signo y son positivos (caso de la predicción de P01); si fueran los dos negativos, sería $|\sigma_3|/2$. No es el caso aquí.
 3. $\tau_{\bar x\bar y}$, la que se calcula con la galga a 45°
    - $\tau_{\bar x\bar y}$ es la tangencial en las caras de normales $\bar x$ e $\bar y$; en otros planos es mayor.
 :::
@@ -924,6 +998,26 @@ $D_{33} = G$. Es un buen test: compruébalo numéricamente después de programar
 
 ### 6.2 · Implementación con la biblioteca del curso
 
+**Tu práctica.** En `code/julia/f01/` tienes la plantilla `practica_e01.jl`,
+con siete funciones por completar (roseta, matriz $\mathbf D$, tensiones,
+$\varepsilon_z$, principales, $\tau_{\max}$ y energía), y los tests
+independientes que la comprueban. Trabaja desde la raíz de tu copia del
+repositorio:
+
+```sh
+julia code/julia/f01/comprobar.jl        # tests independientes sobre tu código
+julia code/julia/f01/practica_e01.jl     # informe del punto de la roseta
+```
+
+Mientras falte alguna función, `comprobar.jl` te dice cuáles quedan; cuando todo
+pase, compara tu informe con los resultados de la biblioteca del curso que
+siguen. La plantilla solo usa la biblioteca estándar de Julia: cada paso lo
+escribes tú, sin cajas negras. Esta es la función que convierte las lecturas
+de la roseta, tal como aparece en la plantilla:
+
+{{< codigo archivo="code/julia/f01/practica_e01.jl" region="roseta" lang="julia" >}}
+
+
 La función `matriz_constitutiva` de la biblioteca docente `FIM.jl` equivale a `hooke` de CALFEM:
 
 {{< codigo archivo="code/julia/FIM.jl/src/tensiones.jl" region="matriz_constitutiva" lang="julia" >}}
@@ -971,7 +1065,7 @@ Un código que «da números» no está verificado. Los tests de `FIM.jl` (`code
 - **Otra vía de cálculo**: la $\mathbf D$ de tensión plana coincide con la inversa de la submatriz $(x, y, xy)$ de la flexibilidad 3D, y la de deformación plana con la submatriz de la rigidez 3D; los principales, con la solución trigonométrica de la cúbica característica.
 - **Casos físicos**: tracción uniaxial (Poisson), presión hidrostática ($\operatorname{tr}\boldsymbol\varepsilon = -p/K$), cortante puro ($\tau = G\gamma$), giro rígido sin deformación.
 - **Casos límite**: $\nu = 0$ (sin acoplamiento), $\nu = \tfrac12$ (rechazado con mensaje), $E$ y $\nu$ intercambiados (mensaje razonado).
-- **Benchmarks** del curso: **B-02** (energía $W > 0$ en 20 estados aleatorios con semilla fija). **B-01** (tensor $[[a, b, 0], [b, a, 0], [0, 0, c]]$ con principales $a \pm b$ y $c$) se incorporará a `FIM.jl` en una próxima versión.
+- **Pruebas de referencia** del curso: energía $W > 0$ en 20 estados aleatorios con semilla fija. La prueba del tensor $[[a, b, 0], [b, a, 0], [0, 0, c]]$, con principales $a \pm b$ y $c$, se incorporará a `FIM.jl` en una próxima versión.
 - **Reproducibilidad**: la integración continua regenera `f01.json` y exige el mismo resultado, y el interactivo P01 reproduce el JSON (`node:test`).
 
 Tolerancias justificadas en la cabecera de cada fichero de pruebas (relativas de $10^{-12}$ para fórmulas directas, de $10^{-8}$ para la cúbica cerca de raíces dobles).
@@ -1049,6 +1143,28 @@ Tarea 1: el campo deforma la malla como una viga en flexión pura: las secciones
 
 Criterio de calidad del informe: cada número sale de código ejecutado (no tecleado), cada valor lleva su clase de dato, cada resultado tiene al menos una verificación independiente y las hipótesis están declaradas.
 
+### Sé hacer… {#sé-hacer .unnumbered .sin-figura .agrupada motivo="Lista de comprobación personal de la sesión"}
+
+Marca lo que ya sabes hacer. Es un seguimiento **personal**: se guarda solo
+en este navegador, no se envía a ningún sitio y no cuenta para la nota.
+
+```{=html}
+<div class="fim-competencias" data-fim-competencias="F01">
+<ul>
+  <li><label><input type="checkbox" data-fim-comp="mov"> <span>Distingo desplazamiento, giro de sólido rígido y deformación.<small>Compruébalo con la actividad del giro rígido (3.1).</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="tensor"> <span>Calculo el tensor de deformaciones a partir de un campo de desplazamientos.<small>Compruébalo con el problema resuelto 1.</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="hooke"> <span>Formulo la ley de Hooke generalizada y relaciono E, ν, G, λ y K.<small>Compruébalo con las actividades de 3.5.</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="contorno"> <span>Distingo condiciones de contorno esenciales y naturales en un problema elástico.<small>Compruébalo con las actividades de 3.6.</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="plano"> <span>Elijo y justifico tensión plana o deformación plana.<small>Compruébalo con las actividades de 3.7 y el interactivo P01.</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="energia"> <span>Explico qué significa físicamente la energía de deformación.<small>Compruébalo con 3.8; se usa en la sesión 2.</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="roseta"> <span>Interpreto una roseta extensométrica y sus deformaciones principales.<small>Compruébalo con el problema resuelto 2.</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="julia"> <span>He ejecutado y verificado el código Julia con tests independientes.<small>Compruébalo con el laboratorio Julia (6.3).</small></span></label></li>
+  <li><label><input type="checkbox" data-fim-comp="e01"> <span>Mi grupo ha preparado la sección E01 del informe.<small>Compruébalo con el criterio de calidad de arriba.</small></span></label></li>
+</ul>
+<p class="fim-competencias-pie" hidden><span data-fim-comp-cuenta></span> <button type="button" data-fim-comp-borrar>Borrar mis marcas</button></p>
+</div>
+```
+
 ## 08 · Autoevaluación {.sin-figura motivo="Preguntas breves de repaso que remiten al apartado correspondiente"}
 
 Al final de la sesión (≈ 9 min, sin nota, intentos ilimitados). Si fallas alguna, la solución indica el apartado que conviene repasar.
@@ -1068,9 +1184,9 @@ Al final de la sesión (≈ 9 min, sin nota, intentos ilimitados). Si fallas alg
 ::: {.profundizar titulo="De Hooke a Navier, Cauchy y Lamé: nacimiento de la elasticidad"}
 Contenido voluntario; no computa en la carga.
 
-- **Navier** leyó el 14 de mayo de 1821 en la Academia de Ciencias de París su memoria sobre las leyes del equilibrio y del movimiento de los sólidos elásticos, publicada en 1827 en las *Mémoires de l'Académie des sciences* (t. 7). Partía de un modelo molecular con una sola constante elástica. Facsímil en Gallica: <https://gallica.bnf.fr/ark:/12148/bpt6k32227> (registro H-06, verificado).
-- **Cauchy** introdujo en 1823 el concepto de tensión sobre un plano, que es la base del tensor $\boldsymbol\sigma$ y de la fórmula $\mathbf t = \boldsymbol\sigma\mathbf n$ (registro H-08; verificado en fuente secundaria, el título y el año exactos de la versión desarrollada están pendientes).
-- **Lamé y Clapeyron** publicaron en 1831 su memoria sobre el equilibrio interior de los sólidos homogéneos, *J. reine angew. Math.* 7, en tres entregas: pp. 145–169 (<https://eudml.org/doc/146738>), 237–252 (<https://eudml.org/doc/146746>) y 381–413 (<https://eudml.org/doc/146751>) (registro H-09, verificado). Las constantes $\lambda$ y $\mu$ llevan hoy el nombre de Lamé; en qué obra aparecen por primera vez con esa notación está pendiente de comprobar en los originales.
+- **Navier** leyó el 14 de mayo de 1821 en la Academia de Ciencias de París su memoria sobre las leyes del equilibrio y del movimiento de los sólidos elásticos, publicada en 1827 en las *Mémoires de l'Académie des sciences* (t. 7). Partía de un modelo molecular con una sola constante elástica. Facsímil en Gallica: <https://gallica.bnf.fr/ark:/12148/bpt6k32227> (verificado).
+- **Cauchy** introdujo en 1823 el concepto de tensión sobre un plano, que es la base del tensor $\boldsymbol\sigma$ y de la fórmula $\mathbf t = \boldsymbol\sigma\mathbf n$ (verificado en fuente secundaria; el título y el año exactos de la versión desarrollada están pendientes).
+- **Lamé y Clapeyron** publicaron en 1831 su memoria sobre el equilibrio interior de los sólidos homogéneos, *J. reine angew. Math.* 7, en tres entregas: pp. 145–169 (<https://eudml.org/doc/146738>), 237–252 (<https://eudml.org/doc/146746>) y 381–413 (<https://eudml.org/doc/146751>) (verificado). Las constantes $\lambda$ y $\mu$ llevan hoy el nombre de Lamé; en qué obra aparecen por primera vez con esa notación está pendiente de comprobar en los originales.
 :::
 
 ::: {.profundizar titulo="Positividad de la energía elástica (Lean 4)"}
@@ -1085,12 +1201,12 @@ La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea defi
 
 ## 10 · Referencias
 
-**Fuentes históricas** (entre paréntesis, su identificador en el registro de fuentes del curso):
+**Fuentes históricas:**
 
-- Hooke, R. (1678). *Lectures de potentia restitutiva, or of spring*. Londres: John Martyn. <https://archive.org/details/bim_early-english-books-1641-1700_lectures-de-potentia-res_hooke-robert_1678> (H-02).
+- Hooke, R. (1678). *Lectures de potentia restitutiva, or of spring*. Londres: John Martyn. <https://archive.org/details/bim_early-english-books-1641-1700_lectures-de-potentia-res_hooke-robert_1678>.
 - The Royal Society. *History of the Royal Society*. <https://royalsociety.org/about-us/who-we-are/history/> (consultado el 28/11/2026).
-- Navier, C.-L. (1827). Mémoire sur les lois de l'équilibre et du mouvement des corps solides élastiques. *Mémoires de l'Académie des sciences*, 7, 375 (H-06).
-- Lamé, G. y Clapeyron, B. (1831). Mémoire sur l'équilibre intérieur des corps solides homogènes. *Journal für die reine und angewandte Mathematik*, 7, 145–169, 237–252 y 381–413 (H-09).
+- Navier, C.-L. (1827). Mémoire sur les lois de l'équilibre et du mouvement des corps solides élastiques. *Mémoires de l'Académie des sciences*, 7, 375.
+- Lamé, G. y Clapeyron, B. (1831). Mémoire sur l'équilibre intérieur des corps solides homogènes. *Journal für die reine und angewandte Mathematik*, 7, 145–169, 237–252 y 381–413.
 
 **Bibliografía científica:**
 
@@ -1113,11 +1229,11 @@ La condición $E > 0$, $-1 < \nu < \tfrac12$ equivale a que $\mathbf D$ sea defi
 | Actividad | Tipo | min |
 |:--|:--|--:|
 | Activación: punto de partida (3.0, dos actividades) y dudas del test diagnóstico (1 min) | evaluacion-formativa | 6 |
-| Teoría I: desplazamiento, gradiente, deformaciones y compatibilidad (3.1–3.3), con 3 actividades | docencia | 25 |
-| Teoría II: tensión y equilibrio, Hooke generalizada y Lamé (3.4–3.5), con 3 actividades | docencia | 25 |
+| Teoría I: desplazamiento, gradiente y deformaciones (3.1–3.2, núcleo, 18 min) y compatibilidad (3.3, breve, 6 min), con 3 actividades | docencia | 24 |
+| Teoría II: tensión y equilibrio (3.4, repaso breve, 5 min) y Hooke generalizada y Lamé (3.5, núcleo, 21 min), con 3 actividades | docencia | 26 |
 | Problema resuelto 1: del campo de desplazamientos a las tensiones | problemas | 13 |
 | Descanso | descanso | 20 |
-| Teoría III: problema de contorno, estados planos y energía (3.6–3.8), con 3 actividades | docencia | 25 |
+| Teoría III: problema de contorno (3.6, núcleo, 12 min), estados planos (3.7, núcleo, 9 min) y significado físico de la energía (3.8, breve, 4 min; el desarrollo, en casa), con 3 actividades | docencia | 25 |
 | Interactivo P01: predecir, experimentar, interpretar | problemas | 11 |
 | Problema resuelto 2 (E01): roseta en el alma del brazo, con la roseta interactiva | problemas | 26 |
 | Programación Julia guiada (6.1–6.4) | practica-julia | 60 |

@@ -1,33 +1,25 @@
 ---
 title: "Presentación"
+toc: false
+page-layout: full
 ---
 
-::: {.fim-hero}
-::: {.fim-hero-texto}
-[MÁSTER UNIVERSITARIO EN INGENIERÍA INDUSTRIAL]{.fim-eyebrow}
+::: {.fim-portada}
+::: {.fim-portada-texto}
+[Universidad de Córdoba · Máster Universitario en Ingeniería Industrial]{.fim-eyebrow}
 
-## Del sólido deformable al Método de los Elementos Finitos {.unnumbered}
+## Fundamentos de Ingeniería Mecánica {.unnumbered}
 
-**Fundamentos de Ingeniería Mecánica · Universidad de Córdoba**
+[Bloque III · Fundamentos de Ingeniería Estructural. Del sólido deformable al Método de los Elementos Finitos.]{.fim-portada-sub}
 
-Bloque III: Fundamentos de Ingeniería Estructural.
-Profesor: Rafael Castro Triguero.
-
-[Libro docente en preparación]{.fim-status}
+[[Comprender]{} [Formular]{} [Programar]{} [Verificar]{} [Aplicar]{}]{.fim-lema}
 :::
 
-::: {.fim-cifras}
-[[{{< temario total sesiones >}}]{.fim-cifra-valor} [sesiones presenciales de {{< temario F01 sesion >}}]{.fim-cifra-etiqueta}]{.fim-cifra}
-[[{{< temario total presencial >}}]{.fim-cifra-valor} [de clase, descansos incluidos]{.fim-cifra-etiqueta}]{.fim-cifra}
-[[1]{.fim-cifra-valor} [ejercicio estructural acumulativo]{.fim-cifra-etiqueta}]{.fim-cifra}
-[[Julia + IA]{.fim-cifra-valor} [Julia, con Claude como asistente opcional]{.fim-cifra-etiqueta}]{.fim-cifra}
-:::
-:::
-
-El curso calcula, paso a paso, la estructura que sostiene el espejo de un
-colector cilindroparabólico:
+::: {.fim-lamina}
+[[FIM / Proyecto estructural · colector cilindroparabólico]{} [Lámina 01]{}]{.fim-cajetin}
 
 ::: {#fig-portada-colector}
+
 ```{=html}
 <svg class="fim-fig" id="portada-colector" viewBox="0 0 400 340" data-niveles="conceptual">
   <title>Anatomía del colector cilindroparabólico docente</title>
@@ -73,11 +65,104 @@ colector cilindroparabólico:
 </svg>
 ```
 
-Las piezas del colector que se calculan en el curso, en la sección transversal.
-La parábola está a escala, con las proporciones del colector de referencia del
-curso; brazos, tubo y receptor son esquemáticos. La vista técnica añade los ejes
-de la sección (y hacia arriba, z hacia la izquierda y x, el eje del colector,
-hacia el lector), el giro de seguimiento θ y la gravedad.
+Sección transversal. Parábola a escala (W = 5,76 m, f = 1,71 m); brazos,
+tubo y receptor, esquemáticos.
+:::
+
+[[Geometría]{} [Elasticidad]{} [Energía]{} [Rigidez]{} [MEF]{}]{.fim-cadena}
+:::
+:::
+
+::: {.fim-proxima}
+::: {}
+[Próxima clase · lunes 21 de diciembre]{.fim-proxima-eyebrow}
+
+[Sesión 1 · Elasticidad y Mecánica del Medio Continuo]{.fim-proxima-titulo}
+
+[{{< temario F01 sesion >}} en el aula · Entregable E01]{.fim-proxima-meta}
+:::
+
+[Abrir la sesión 1 →](chapters/f01-elasticidad/index.qmd){.fim-boton-claro}
+:::
+
+## Sesiones {.unnumbered}
+
+
+{{< temario total sesiones >}} sesiones de {{< temario F01 sesion >}} y una clase de arranque. Cada una añade un
+modelo al proyecto del colector y tiene su capítulo en el libro.
+
+::: {.fim-ruta}
+::: {.fim-etapa .fim-etapa-previa}
+[0]{.fim-codigo aria-hidden="true"}
+
+::: {.fim-etapa-cuerpo}
+### Sesión 0 · Clase de arranque y preparación {.unnumbered}
+
+[Diagnóstico, entorno Julia y primer contacto con el colector: una clase presencial y trabajo en casa.]{.fim-pregunta}
+
+[[Presencial: 4 dic 2026, 11:00–13:00]{.fim-chip} [{{< temario F00 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E00 · Geometría y datos, simbólico (se completa en la sesión 2) · {{< temario F00 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F00 >}}]{.fim-meta}
+:::
+:::
+
+::: {.fim-etapa .fim-etapa-actual}
+[1]{.fim-codigo aria-hidden="true"}
+
+::: {.fim-etapa-cuerpo}
+### Sesión 1 · Elasticidad y Mecánica del Medio Continuo {.unnumbered}
+
+[¿Cómo describir la deformación de un sólido y relacionarla con su estado tensional?]{.fim-pregunta}
+
+[[{{< temario F01 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E01 · Material y comportamiento elástico · {{< temario F01 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F01 >}}]{.fim-meta}
+:::
+:::
+
+::: {.fim-etapa}
+[2]{.fim-codigo aria-hidden="true"}
+
+::: {.fim-etapa-cuerpo}
+### Sesión 2 · Modelos estructurales y métodos energéticos {.unnumbered}
+
+[¿Cómo calcular desplazamientos sin resolver todas las ecuaciones diferenciales?]{.fim-pregunta}
+
+[[{{< temario F02 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E02 · Brazo resistente aislado · completa E00 · {{< temario F02 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F02 >}}]{.fim-meta}
+:::
+:::
+
+::: {.fim-etapa}
+[3]{.fim-codigo aria-hidden="true"}
+
+::: {.fim-etapa-cuerpo}
+### Sesión 3 · Hiperestaticidad, flexibilidad y equilibrio {.unnumbered}
+
+[¿Qué ocurre cuando el equilibrio no basta?]{.fim-pregunta}
+
+[[{{< temario F03 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E03 · Brazo reforzado con un tirante · {{< temario F03 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F03 >}}]{.fim-meta}
+:::
+:::
+
+::: {.fim-etapa}
+[4]{.fim-codigo aria-hidden="true"}
+
+::: {.fim-etapa-cuerpo}
+### Sesión 4 · Método directo de rigidez {.unnumbered}
+
+[¿Cómo programar un ordenador para resolver una estructura de muchas barras?]{.fim-pregunta}
+
+[[{{< temario F04 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E04 · Estructura transversal por el método de rigidez · {{< temario F04 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F04 >}}]{.fim-meta}
+:::
+:::
+
+::: {.fim-etapa}
+[5]{.fim-codigo aria-hidden="true"}
+
+::: {.fim-etapa-cuerpo}
+### Sesión 5 · Introducción al Método de los Elementos Finitos {.unnumbered}
+
+[¿Cómo obtener la matriz de rigidez sin una expresión analítica previa?]{.fim-pregunta}
+
+[[{{< temario F05 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E05 · Análisis paramétrico, verificación e informe final · {{< temario F05 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F05 >}}]{.fim-meta}
+:::
+:::
 :::
 
 ## Propósito
@@ -198,84 +283,6 @@ Recorrido del ejercicio vertebrador: un modelo por entregable, del dato a la
 estructura completa. Cada entregable se defiende en clase.
 :::
 
-La ruta del curso tiene una tarjeta por sesión. Cada tarjeta indica la
-dedicación (preparación antes de clase, clase presencial y trabajo posterior),
-el entregable que se trabaja, que se elabora en grupo, y el estado de
-revisión del capítulo, con el enlace para abrirlo cuando ya está publicado.
-
-::: {.fim-ruta}
-::: {.fim-etapa .fim-etapa-previa}
-[0]{.fim-codigo aria-hidden="true"}
-
-::: {.fim-etapa-cuerpo}
-### Sesión 0 · Clase de arranque y preparación {.unnumbered}
-
-[Diagnóstico, entorno Julia y primer contacto con el colector: una clase presencial y trabajo en casa.]{.fim-pregunta}
-
-[[Presencial: 4 dic 2026, 11:00–13:00]{.fim-chip} [{{< temario F00 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E00 · Geometría y datos, simbólico (se completa en la sesión 2) · {{< temario F00 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F00 >}}]{.fim-meta}
-:::
-:::
-
-::: {.fim-etapa}
-[1]{.fim-codigo aria-hidden="true"}
-
-::: {.fim-etapa-cuerpo}
-### Sesión 1 · Elasticidad y Mecánica del Medio Continuo {.unnumbered}
-
-[¿Cómo describir la deformación de un sólido y relacionarla con su estado tensional?]{.fim-pregunta}
-
-[[{{< temario F01 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E01 · Material y comportamiento elástico · {{< temario F01 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F01 >}}]{.fim-meta}
-:::
-:::
-
-::: {.fim-etapa}
-[2]{.fim-codigo aria-hidden="true"}
-
-::: {.fim-etapa-cuerpo}
-### Sesión 2 · Modelos estructurales y métodos energéticos {.unnumbered}
-
-[¿Cómo calcular desplazamientos sin resolver todas las ecuaciones diferenciales?]{.fim-pregunta}
-
-[[{{< temario F02 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E02 · Brazo resistente aislado · completa E00 · {{< temario F02 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F02 >}}]{.fim-meta}
-:::
-:::
-
-::: {.fim-etapa}
-[3]{.fim-codigo aria-hidden="true"}
-
-::: {.fim-etapa-cuerpo}
-### Sesión 3 · Hiperestaticidad, flexibilidad y equilibrio {.unnumbered}
-
-[¿Qué ocurre cuando el equilibrio no basta?]{.fim-pregunta}
-
-[[{{< temario F03 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E03 · Brazo reforzado con un tirante · {{< temario F03 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F03 >}}]{.fim-meta}
-:::
-:::
-
-::: {.fim-etapa}
-[4]{.fim-codigo aria-hidden="true"}
-
-::: {.fim-etapa-cuerpo}
-### Sesión 4 · Método directo de rigidez {.unnumbered}
-
-[¿Cómo programar un ordenador para resolver una estructura de muchas barras?]{.fim-pregunta}
-
-[[{{< temario F04 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E04 · Estructura transversal por el método de rigidez · {{< temario F04 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F04 >}}]{.fim-meta}
-:::
-:::
-
-::: {.fim-etapa}
-[5]{.fim-codigo aria-hidden="true"}
-
-::: {.fim-etapa-cuerpo}
-### Sesión 5 · Introducción al Método de los Elementos Finitos {.unnumbered}
-
-[¿Cómo obtener la matriz de rigidez sin una expresión analítica previa?]{.fim-pregunta}
-
-[[{{< temario F05 dedicacion >}}]{.fim-chip .fim-chip-dedicacion} [E05 · Análisis paramétrico, verificación e informe final · {{< temario F05 modalidad >}}]{.fim-chip .fim-chip-entregable} {{< estado F05 >}}]{.fim-meta}
-:::
-:::
-:::
 
 Las **{{< temario total presencial >}} presenciales** ({{< temario total sesiones >}}
 sesiones de {{< temario F01 sesion >}}) incluyen los descansos. El trabajo

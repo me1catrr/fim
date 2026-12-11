@@ -73,17 +73,18 @@ preguntas:
       En un punto, el vector tensión sobre el plano de normal unitaria
       $\mathbf n$ es…
     opciones:
-      - texto: "$\\mathbf t = \\boldsymbol\\sigma\\,\\mathbf n$ (fórmula de Cauchy)"
-        correcta: true
-        feedback: >-
-          Correcto. Con $\boldsymbol\sigma$ simétrico, $t_j = \sigma_{ij} n_i =
-          \sigma_{ji} n_i$. Es lo que estudiaste en ERM-I y en el Bloque II.
-      - texto: "$\\mathbf t = \\boldsymbol\\sigma : \\mathbf n$, un escalar"
+      - texto: "$\\mathbf t = \\boldsymbol\\sigma : \\mathbf n$, un escalar normal al plano"
         feedback: >-
           No: la doble contracción no tiene sentido entre un tensor de 2.º
           orden y un vector, y $\mathbf t$ es un **vector** (tiene parte normal
           y parte tangencial).
-      - texto: "$\\mathbf t = \\mathbf n / \\boldsymbol\\sigma$"
+      - texto: "$\\mathbf t = \\boldsymbol\\sigma\\,\\mathbf n$, un vector con parte normal y tangencial"
+        correcta: true
+        feedback: >-
+          Correcto: es la fórmula de Cauchy. Con $\boldsymbol\sigma$ simétrico,
+          $t_j = \sigma_{ij} n_i = \sigma_{ji} n_i$. Es lo que estudiaste en ERM-I
+          y en el Bloque II.
+      - texto: "$\\mathbf t = \\mathbf n / \\boldsymbol\\sigma$, un vector paralelo a la normal"
         feedback: "No existe la división por un tensor; además, las unidades no serían de tensión."
     solucion: >-
       $\mathbf t = \boldsymbol\sigma\mathbf n$. Su componente normal es
@@ -126,23 +127,23 @@ preguntas:
       Una chapa delgada, con sus dos caras libres, se carga en su plano. ¿Qué
       hipótesis y qué matriz constitutiva corresponden?
     opciones:
-      - texto: "Tensión plana: $\\sigma_z = 0$ y $\\varepsilon_z \\neq 0$; $D_{11} = E/(1-\\nu^2)$"
+      - texto: "Deformación plana: $\\varepsilon_z = 0$, $\\sigma_z \\neq 0$ y $D_{11} = E(1-\\nu)/[(1+\\nu)(1-2\\nu)]$"
+        feedback: >-
+          Es el caso contrario: un sólido **largo** coartado según $z$ (un
+          muro, un túnel). En una chapa delgada nada impide que cambie el
+          espesor. Confundirlas sobrestima la rigidez.
+      - texto: "Estado tridimensional completo, sin componentes nulas, con $D_{11} = \\lambda + 2\\mu$"
+        feedback: >-
+          La ley 3D siempre es válida, pero la hipótesis de tensión plana es
+          exacta en las caras y muy buena en todo el espesor de una chapa
+          delgada: es la simplificación adecuada.
+      - texto: "Tensión plana: $\\sigma_z = 0$, $\\varepsilon_z \\neq 0$ y $D_{11} = E/(1-\\nu^2)$"
         correcta: true
         feedback: >-
           Correcto: las caras libres imponen $\boldsymbol\sigma\mathbf e_z =
           \mathbf 0$ (condición natural) y, por ser delgada, se admite en todo
           el espesor. El espesor cambia: $\varepsilon_z = -\nu(\varepsilon_x +
           \varepsilon_y)/(1-\nu)$.
-      - texto: "Deformación plana: $\\varepsilon_z = 0$ y $\\sigma_z \\neq 0$"
-        feedback: >-
-          Es el caso contrario: un sólido **largo** coartado según $z$ (un
-          muro, un túnel). En una chapa delgada nada impide que cambie el
-          espesor. Confundirlas sobrestima la rigidez.
-      - texto: "Ninguna: hay que usar la ley tridimensional completa sin simplificar"
-        feedback: >-
-          La ley 3D siempre es válida, pero la hipótesis de tensión plana es
-          exacta en las caras y muy buena en todo el espesor de una chapa
-          delgada: es la simplificación adecuada.
     solucion: "Tensión plana, con la matriz $\\mathbf D$ de tensión plana. Repasa el apartado 3.7."
 
   - id: f01-a02
@@ -172,17 +173,17 @@ preguntas:
       Para el empotramiento del brazo del colector en la estructura de
       torsión, ¿qué tipo de condición de contorno es?
     opciones:
-      - texto: "Esencial (de desplazamientos): $\\mathbf u = \\mathbf 0$ en la unión"
-        correcta: true
-        feedback: >-
-          Correcto: se prescribe el desplazamiento (y, en el modelo de viga,
-          el giro). Elimina los movimientos de sólido rígido.
       - texto: "Natural (de tensiones): $\\boldsymbol\\sigma\\mathbf n = \\mathbf 0$ en la unión"
         feedback: >-
           No: $\boldsymbol\sigma\mathbf n = \mathbf 0$ es una superficie
           **libre**. En el empotramiento aparecen reacciones: la tensión no es
           un dato, es una incógnita.
-      - texto: "Ambas a la vez, en todas las componentes"
+      - texto: "Esencial (de desplazamientos): $\\mathbf u = \\mathbf 0$ en la unión"
+        correcta: true
+        feedback: >-
+          Correcto: se prescribe el desplazamiento (y, en el modelo de viga,
+          el giro). Elimina los movimientos de sólido rígido.
+      - texto: "Mixta: $\\mathbf u = \\mathbf 0$ y $\\boldsymbol\\sigma\\mathbf n = \\mathbf 0$ a la vez en la unión"
         feedback: >-
           En cada punto del contorno y en cada dirección se prescribe **una**
           de las dos, desplazamiento o tensión, nunca ambas: el problema
@@ -198,19 +199,22 @@ preguntas:
       En un punto en tensión plana, $\sigma_1 > \sigma_2 > 0$ en el plano y
       $\sigma_z = 0$. ¿Dónde está la tensión tangencial máxima?
     opciones:
-      - texto: "En el plano, con valor $(\\sigma_1 - \\sigma_2)/2$"
+      - texto: "En el plano de la chapa, a 45° de 1 y de 2; vale $(\\sigma_1 - \\sigma_2)/2$"
         feedback: >-
           Es el radio del círculo del plano, pero no es el mayor: con las dos
           principales del mismo signo, el círculo que contiene $\sigma_z = 0$
           es más grande.
-      - texto: "En planos que contienen la dirección 2 y forman 45° con 1 y con $z$; vale $\\sigma_1/2$"
+      - texto: "Fuera del plano, a 45° de 1 y de $z$; vale $\\sigma_1/2$"
         correcta: true
         feedback: >-
           Correcto: los principales 3D son $\sigma_1 \geq \sigma_2 \geq 0$ y
           $\tau_{\max} = (\sigma_1 - 0)/2$. Es el error clásico de quedarse en
           el círculo 2D; lo comprobaste en el interactivo P01.
-      - texto: "Es nula, porque $\\sigma_z = 0$"
-        feedback: "$\\sigma_z = 0$ hace que $z$ sea dirección principal, no que se anulen las tangenciales de otros planos."
+      - texto: "En el plano, sobre las caras de normales $x$ e $y$; vale $\\tau_{xy}$"
+        feedback: >-
+          $\tau_{xy}$ es la tangencial en las caras de normales $x$ e $y$; en
+          general no es la máxima, y con $\sigma_1 > \sigma_2 > 0$ la máxima
+          está fuera del plano de la chapa.
     solucion: "$\\tau_{\\max} = \\sigma_1/2$, fuera del plano de la chapa. Repasa el interactivo P01 (apartado 04)."
 
   - id: f01-a05
@@ -222,16 +226,16 @@ preguntas:
       Un compañero programa `matriz_constitutiva(:tension_plana, 0.3, 210e9)`.
       ¿Qué ocurre con la implementación de FIM?
     opciones:
-      - texto: "Lanza un error que sugiere que se han intercambiado $E$ y $\\nu$"
+      - texto: "Devuelve sin aviso una matriz con términos negativos y absurdos"
+        feedback: "Sin la comprobación previa devolvería números sin sentido físico; por eso se valida la entrada."
+      - texto: "Devuelve la matriz correcta, porque Julia ordena los argumentos"
+        feedback: "En Julia los argumentos posicionales se asignan por orden: `E = 0.3` y `nu = 210e9`."
+      - texto: "Lanza un error que sugiere que se intercambiaron $E$ y $\\nu$"
         correcta: true
         feedback: >-
           Correcto: el orden es `(tipo, E, nu)`. La función detecta un
           $E < 1$ Pa junto a un $\nu > 1$ y lo explica, en lugar de devolver
           una matriz absurda.
-      - texto: "Devuelve una matriz con valores negativos"
-        feedback: "Sin la comprobación previa devolvería números sin sentido físico; por eso se valida la entrada."
-      - texto: "Funciona igual, porque el orden de los argumentos no importa"
-        feedback: "En Julia los argumentos posicionales se asignan por orden: `E = 0.3` y `nu = 210e9`."
     solucion: >-
       Error razonado. Los tests independientes y la validación de entradas
       son parte de la verificación. Repasa los apartados 6.3 y 3.5.

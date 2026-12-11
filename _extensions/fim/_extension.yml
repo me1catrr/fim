@@ -7,6 +7,7 @@ contributes:
     - estado_capitulo.lua
     - bloques.lua
     - figura.lua
+    - aula.lua
     - path: ejercicios.lua
       at: post-quarto
   shortcodes:
