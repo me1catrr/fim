@@ -1246,3 +1246,52 @@ body.fim-aula :is(h2, h3, figure, .quarto-figure, .ejercicio, .bloque, .fim-mome
   .quarto-secondary-nav .quarto-page-breadcrumbs { min-width: 0; overflow: hidden; }
   .quarto-secondary-nav .fim-aula-boton { margin-left: auto; flex: none; }
 }
+
+/* ---------- Interior del libro (2026-12): menos recuadros, lectura continua ----------
+   Las cajas didácticas pasan a ser notas al margen izquierdo: conservan el
+   estilo del filete (continuo, discontinuo, doble, punteado) y el símbolo del
+   título, que las distinguen sin depender del color, pero sin marco completo
+   ni barra de título. Los ejercicios se quedan como tarjeta ligera. */
+.bloque {
+  margin: 1.5rem 0;
+  overflow: visible;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+  border-left-width: 3px;
+  border-radius: 0;
+  background: transparent;
+}
+.bloque-titulo {
+  padding: 0 0 0.15rem 1rem;
+  border-bottom: 0;
+  background: none;
+  color: var(--fim-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bloque-cuerpo { padding: 0.1rem 0 0.1rem 1rem; }
+.bloque-convenio, .bloque-hipotesis { background: linear-gradient(90deg, var(--fim-surface), transparent 85%); padding-block: 0.6rem; }
+.bloque-cultural { border-left-width: 3px; background: var(--fim-surface); border-radius: 0 0.75rem 0.75rem 0; padding-block: 0.7rem; }
+.bloque-cultural > .bloque-titulo { background: none; color: var(--fim-sun); }
+details.bloque { padding: 0.1rem 0 0.4rem 1rem; }
+details.bloque > summary { padding: 0.35rem 0; }
+
+.ejercicio {
+  margin: 1.6rem 0;
+  border-color: var(--fim-border);
+  border-radius: 0.85rem;
+  background: var(--fim-card);
+  box-shadow: none;
+}
+.ej-cabecera { padding-top: 0.7rem; }
+.ej-insignia { font-size: 0.72rem; font-weight: 600; background: var(--fim-surface); border-color: transparent; }
+
+/* Ecuaciones: aire alrededor y número alineado; figuras con pie discreto. */
+#quarto-document-content mjx-container[display="true"] { margin: 1.1rem 0 !important; }
+#quarto-document-content .quarto-float-caption, #quarto-document-content figcaption {
+  color: var(--fim-muted); font-size: 0.88rem; line-height: 1.5; text-align: left;
+}
+#quarto-document-content h3 { margin-top: 2.6rem; }

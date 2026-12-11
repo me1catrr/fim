@@ -147,7 +147,7 @@ Hacia 1662, la Royal Society de Londres nombró a Robert Hooke *Curator of Exper
 ## 03 · Fundamentos y formulación
 
 ::: durante
-**Sesión presencial.** Teoría y formulación en pizarra (75 min) con actividades breves intercaladas. Secuencia: principios físicos → formulación matemática → resolución manual. El guion de minutos está al final del capítulo.
+**Sesión presencial.** Teoría y formulación en pizarra (75 min) con actividades breves intercaladas. Secuencia: principios físicos → formulación matemática → resolución manual. Los minutos de cada bloque están en la hoja de ruta, al principio del capítulo, y el guion completo, al final.
 :::
 
 ::: hipotesis
