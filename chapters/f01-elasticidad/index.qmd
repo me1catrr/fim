@@ -992,6 +992,26 @@ $D_{33} = G$. Es un buen test: compruébalo numéricamente después de programar
 
 ### 6.2 · Implementación con la biblioteca del curso
 
+**Tu práctica.** En `code/julia/f01/` tienes la plantilla `practica_e01.jl`,
+con siete funciones por completar (roseta, matriz $\mathbf D$, tensiones,
+$\varepsilon_z$, principales, $\tau_{\max}$ y energía), y los tests
+independientes que la comprueban. Trabaja desde la raíz de tu copia del
+repositorio:
+
+```sh
+julia code/julia/f01/comprobar.jl        # tests independientes sobre tu código
+julia code/julia/f01/practica_e01.jl     # informe del punto de la roseta
+```
+
+Mientras falte alguna función verás errores «Por completar: …»; cuando todo
+pase, compara tu informe con los resultados de la biblioteca del curso que
+siguen. La plantilla solo usa la biblioteca estándar de Julia: cada paso lo
+escribes tú, sin cajas negras. Esta es la función que convierte las lecturas
+de la roseta, tal como aparece en la plantilla:
+
+{{< codigo archivo="code/julia/f01/practica_e01.jl" region="roseta" lang="julia" >}}
+
+
 La función `matriz_constitutiva` de la biblioteca docente `FIM.jl` equivale a `hooke` de CALFEM:
 
 {{< codigo archivo="code/julia/FIM.jl/src/tensiones.jl" region="matriz_constitutiva" lang="julia" >}}
