@@ -1009,7 +1009,7 @@ julia code/julia/f01/comprobar.jl        # tests independientes sobre tu código
 julia code/julia/f01/practica_e01.jl     # informe del punto de la roseta
 ```
 
-Mientras falte alguna función verás errores «Por completar: …»; cuando todo
+Mientras falte alguna función, `comprobar.jl` te dice cuáles quedan; cuando todo
 pase, compara tu informe con los resultados de la biblioteca del curso que
 siguen. La plantilla solo usa la biblioteca estándar de Julia: cada paso lo
 escribes tú, sin cajas negras. Esta es la función que convierte las lecturas

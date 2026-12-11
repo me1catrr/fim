@@ -21,6 +21,6 @@ julia code/julia/f01/test/runtests.jl         # tests de la solución
 
 Antes de programar, escribe tu predicción (orden de magnitud y signo de σx,
 τxy y σ₁) y fija tus referencias independientes. Mientras queden funciones por
-completar, `comprobar.jl` muestra errores «Por completar: …».
+completar, `comprobar.jl` solo lista las que faltan; con todas completas, pasa los tests.
 
 Código original de FIM (MIT).
